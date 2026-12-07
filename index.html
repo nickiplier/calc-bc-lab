@@ -211,15 +211,76 @@ details.chk button{font-size:14px;min-height:36px;padding:4px 12px;margin-top:6p
 .thm,.der,.lesson section.card{scroll-margin-top:110px}
 .jumped{outline:3px solid var(--hl);outline-offset:4px;border-radius:8px}
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}}
+
+/* Stage 3: hand-drawn touches, rewards, focus mode, lesson navigation */
+h1::after{content:'';display:block;width:150px;height:12px;margin-top:6px;background:var(--pen);opacity:.75;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 12'%3E%3Cpath d='M2 8 C 20 2, 30 12, 48 6 S 78 2, 96 7 S 128 11, 158 4' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 12'%3E%3Cpath d='M2 8 C 20 2, 30 12, 48 6 S 78 2, 96 7 S 128 11, 158 4' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.mk{background-image:linear-gradient(100deg,transparent 0 1%,color-mix(in srgb,var(--hl) 70%,transparent) 2% 97%,transparent 99%);background-size:100% 46%;background-repeat:no-repeat;background-position:0 88%;padding:0 4px;margin:0 -4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media(prefers-color-scheme:dark){.mk{background-image:linear-gradient(100deg,transparent 0 1%,color-mix(in srgb,var(--hl) 32%,transparent) 2% 97%,transparent 99%)}}
+@media(min-width:1260px){body::before,body::after{content:'';position:fixed;width:110px;height:150px;background:var(--pen);opacity:.16;pointer-events:none;z-index:0}
+ body::before{left:calc(50% - 660px);top:180px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160'%3E%3Cg fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M70 12 C 58 6, 50 18, 56 40 S 64 110, 54 132 S 34 152, 28 140'/%3E%3Cpath d='M14 120 Q 40 60 64 92 T 110 40'/%3E%3Cpath d='M20 60 L 104 20' stroke-dasharray='6 6'/%3E%3Ccircle cx='62' cy='42' r='3'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160'%3E%3Cg fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M70 12 C 58 6, 50 18, 56 40 S 64 110, 54 132 S 34 152, 28 140'/%3E%3Cpath d='M14 120 Q 40 60 64 92 T 110 40'/%3E%3Cpath d='M20 60 L 104 20' stroke-dasharray='6 6'/%3E%3Ccircle cx='62' cy='42' r='3'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-6deg)}
+ body::after{right:calc(50% - 660px);bottom:90px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160'%3E%3Cg fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M10 140 L 10 20 M 10 140 L 110 140'/%3E%3Cpath d='M12 130 C 40 128, 60 100, 70 70 S 96 30, 110 26'/%3E%3Cpath d='M30 140 v -14 h 14 v 14 M 44 140 v -26 h 14 v 26 M 58 140 v -46 h 14 v 46'/%3E%3Cpath d='M86 112 l 8 -8 m -8 0 l 8 8'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160'%3E%3Cg fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M10 140 L 10 20 M 10 140 L 110 140'/%3E%3Cpath d='M12 130 C 40 128, 60 100, 70 70 S 96 30, 110 26'/%3E%3Cpath d='M30 140 v -14 h 14 v 14 M 44 140 v -26 h 14 v 26 M 58 140 v -46 h 14 v 46'/%3E%3Cpath d='M86 112 l 8 -8 m -8 0 l 8 8'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(5deg)}}
+main{position:relative;z-index:1}
+#ls-myth .myth{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 22px;background:light-dark(#fff6b3,#38341c);color:var(--ink);border:0;border-radius:4px;padding:22px 18px 14px;margin:20px 4px 8px;box-shadow:0 6px 12px -6px rgba(0,0,0,.35),0 1px 0 rgba(0,0,0,.06);transform:rotate(-.6deg)}
+#ls-myth .myth:nth-of-type(2n){transform:rotate(.5deg)}
+#ls-myth .myth::before{content:'';position:absolute;top:-10px;left:calc(50% - 44px);width:88px;height:22px;background:light-dark(rgba(255,255,255,.65),rgba(255,255,255,.14));border:1px solid light-dark(rgba(0,0,0,.06),rgba(255,255,255,.08));transform:rotate(-3deg)}
+#ls-myth .myth .lbl{color:light-dark(#6b5d10,#d9cc8c)}
+.rings{display:flex;flex-wrap:wrap;gap:12px 22px;margin:12px 0 0;align-items:center}
+.ring{display:flex;align-items:center;gap:10px}.ring svg{width:52px;height:52px;flex:none;transform:rotate(-90deg)}
+@media (max-width:600px){.rings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ring svg{width:44px;height:44px}}
+.ring .bg{fill:none;stroke:var(--tint);stroke-width:6}.ring .fg{fill:none;stroke:var(--pen);stroke-width:6;stroke-linecap:round}
+.ring.goal .fg{stroke:var(--ok)}.ring b{display:block;font-size:20px;line-height:1.1}.ring span{font-size:14px;color:var(--soft)}
+.flame{display:inline-block;width:30px;height:34px;background:#f08a24;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 1 3 3 4-1-3-1-6 0-9z'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 1 3 3 4-1-3-1-6 0-9z'/%3E%3C/svg%3E") no-repeat center/contain;vertical-align:-6px}
+.flame.off{background:var(--line)}
+.stamp{position:absolute;top:10px;right:14px;font:700 15px/1.05 "Atkinson Hyperlegible",sans-serif;letter-spacing:.12em;color:var(--red);border:3px solid var(--red);border-radius:8px;padding:6px 10px;text-align:center;transform:rotate(-12deg);opacity:.85;pointer-events:none;mix-blend-mode:multiply}
+@media(prefers-color-scheme:dark){.stamp{mix-blend-mode:normal}}
+.stamped{position:relative}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 28px)}
+.toast .flame{width:24px;height:28px}
+.kbtn{min-height:36px;min-width:36px;padding:4px 10px;border-radius:999px;font-size:15px;border-color:var(--line)}
+@media (max-width:700px){.kbtn{display:none}}
+dialog.keys{border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:22px 24px;max-width:min(560px,calc(100vw - 24px));width:100%}
+dialog.keys::backdrop{background:rgba(10,14,24,.45)}
+dialog.keys h2{margin:0 0 6px}dialog.keys h3{margin:14px 0 4px;font-size:16px}
+dialog.keys dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}dialog.keys dt{white-space:nowrap}dialog.keys dd{margin:0}
+kbd{font:700 13px/1 ui-monospace,monospace;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:3px 6px;background:var(--tint)}
+body.focusmode header,body.focusmode .scope,body.focusmode #pm,body.focusmode label:has(#tm),body.focusmode [data-go="practice:journal"],body.focusmode h1,body.focusmode .skip{display:none}
+body.focusmode main{max-width:760px;padding-top:28px}
+.exitfocus{position:fixed;top:10px;right:12px;z-index:10;font-size:14px;min-height:38px;padding:4px 12px}
+.secbar{position:sticky;top:var(--hdr,64px);z-index:4;margin:0 -6px;padding:8px 10px 10px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(4px);display:flex;gap:10px;align-items:baseline;font-size:14px;border-bottom:1px solid var(--line)}
+.secbar .sb-u{font-weight:700;color:var(--pen)}.secbar .sb-s{font-family:Kalam,cursive;font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.secbar .sb-p{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:transparent}.secbar .sb-p i{display:block;height:100%;width:0;background:var(--pen);border-radius:0 3px 3px 0}
+.lesson section.card>h2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fold{flex:none;min-height:36px;min-width:36px;padding:0;border-radius:8px;border-color:var(--line);position:relative}
+.fold::before{content:'';position:absolute;left:50%;top:50%;width:9px;height:9px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translate(-50%,-70%) rotate(45deg)}
+.collapsed .fold::before{transform:translate(-70%,-50%) rotate(-45deg)}
+.lesson section.collapsed>:not(h2){display:none}.lesson section.collapsed{padding-bottom:clamp(10px,2vw,16px)}.lesson section.collapsed>h2{margin-bottom:0}
+.continue{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:14px 0}.continue .note{margin:0}
+.flash{touch-action:pan-y;user-select:none;-webkit-user-select:none;position:relative}
+.flash[data-sw=got]{box-shadow:inset 0 0 0 3px var(--ok)}.flash[data-sw=miss]{box-shadow:inset 0 0 0 3px var(--red)}
+.swipehint{font-size:14px}
+.banner{max-width:980px;margin:12px auto 0;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--red) 12%,var(--card));border:1.5px solid var(--red);font-size:15px}
+@media(prefers-reduced-motion:no-preference){
+ .ring .fg{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+ .stamp{animation:stampin .45s cubic-bezier(.2,1.4,.4,1) both}@keyframes stampin{from{transform:rotate(-12deg) scale(1.8);opacity:0}}
+ .toast{animation:toastin .35s ease-out}@keyframes toastin{from{transform:translate(-50%,20px);opacity:0}}
+ .toast.streak .flame,.flame.lit{animation:flick 1.2s ease-in-out 2}@keyframes flick{50%{transform:scale(1.25) rotate(-6deg)}}
+ .flash.fly{transition:transform .25s ease-in,opacity .25s}}
+@media(max-width:600px){#ls-myth .myth{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <a class="skip" href="#app" onclick="event.preventDefault();var h=document.querySelector('#app h1');if(h){h.tabIndex=-1;h.focus()}">Skip to content</a>
 <header><div class="top">
 <div class="brand"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 26C10 26 14 4 22 4S34 18 38 22" fill="none" stroke="var(--pen)" stroke-width="2.5" stroke-linecap="round"/><path d="M8 13L36 1" stroke="var(--hl)" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="4" r="3" fill="var(--ink)"/></svg>Calc BC Lab</div>
-<a class="where" id="where" href="#course" title="Where you are in the course"></a>
+<a class="where" id="where" href="#course" title="Where you are in the course"></a><button type="button" class="kbtn" id="keysbtn" aria-haspopup="dialog" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
 <nav id="nav"><a href="#today">Today</a><a href="#learn">Learn</a><a href="#formulas">Formulas</a><a href="#practice">Practice</a><a href="#tutor">Tutor</a></nav>
 </div></header>
+<dialog class="keys" id="keys" aria-labelledby="keysh"><h2 id="keysh">Keyboard shortcuts</h2>
+<h3>Anywhere</h3><dl><dt><kbd>?</kbd></dt><dd>Show this list</dd><dt><kbd>Esc</kbd></dt><dd>Close it, or leave focus mode</dd></dl>
+<h3>Practice</h3><dl><dt><kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd></dt><dd>Pick an answer</dd><dt><kbd>Enter</kbd></dt><dd>Check, then next problem</dd><dt><kbd>H</kbd></dt><dd>Hint</dd><dt><kbd>F</kbd></dt><dd>Focus mode on or off</dd></dl>
+<h3>Flashcards</h3><dl><dt><kbd>Space</kbd></dt><dd>Show the answer</dd><dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Missed it / Almost / Got it</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Missed it / Got it (or swipe the card)</dd><dt><kbd>W</kbd></dt><dd>Why?</dd></dl>
+<h3>Lessons</h3><dl><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next / previous section</dd></dl>
+<form method="dialog" class="row" style="margin-top:16px"><button class="pri">Close</button></form></dialog>
 <main id="app"><p class="muted">Loading your notebook…</p></main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -1351,8 +1412,11 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 let S={cards:{},att:[],days:[],through:10,updated:0};
 try{const r=JSON.parse(localStorage.getItem('calcbc')||'null');if(r&&r.cards)S=Object.assign(S,r)}catch(e){}
 let cloud=null,saveT=null,syncNote='';
+function toast(html,cls){document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast '+(cls||'');t.setAttribute('role','status');t.innerHTML=html;document.body.appendChild(t);setTimeout(()=>t.remove(),3800)}
+const ring=(p,cls)=>{const r=22,c=2*Math.PI*r;return `<svg viewBox="0 0 52 52" aria-hidden="true"><circle class="bg" cx="26" cy="26" r="${r}"/><circle class="fg" cx="26" cy="26" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${c.toFixed(1)}" data-off="${(c*(1-Math.max(0,Math.min(1,p)))).toFixed(1)}"/></svg>`};
+function saveLocal(){try{localStorage.setItem('calcbc',JSON.stringify(S))}catch(e){}}
 function pushCloud(){clearTimeout(saveT);saveT=null;if(cloud)cloud.set({json:JSON.stringify(S),updated:S.updated}).catch(()=>{syncNote='is saved in this browser. (The last sync to your account failed; it will retry on your next change.)'})}
-function save(){S.updated=Date.now();if(!S.days.includes(today()))S.days.push(today());S.days=S.days.slice(-120);
+function save(){S.updated=Date.now();if(!S.days.includes(today())){S.days.push(today());const n=streak();if(n>=2)setTimeout(()=>toast(`<span class="flame" aria-hidden="true"></span>${n}-day streak! Keep it going.`,'streak'),300)}S.days=S.days.slice(-120);
   try{localStorage.setItem('calcbc',JSON.stringify(S))}catch(e){}
   clearTimeout(saveT);saveT=setTimeout(pushCloud,1500)}
 /* Two copies of progress (this browser and the account) are merged, never overwritten wholesale.
@@ -1419,7 +1483,14 @@ view.today=()=>{
   const next=now&&TOPICS[now.n].find(([t])=>!topicOn(t));
   const nIn=CARDS.filter(itemOn).length,pIn=PROBS.filter(itemOn).length;
   app.innerHTML=`<h1>Today's session</h1>
-  <div class="stats muted"><span><b>${streak()}</b>day streak</span><span><b>${d}</b>formulas due</span><span><b>${todayN}</b>problems today</span></div>
+  ${(()=>{const sk=streak(),inC=CARDS.filter(itemOn),settled=inC.length?inC.reduce((n,c)=>n+Math.min(S.cards[c.id]?.box||0,3)/3,0)/inC.length:0,
+     lt=UNITS.flatMap(u=>TOPICS[u.n].filter(([t])=>topicOn(t))),solid=lt.filter(([t])=>mastery(t).lvl==='strong').length;
+     return `<div class="rings"><div class="ring"><span class="flame ${sk?'lit':'off'}" aria-hidden="true"></span><div><b>${sk}</b><span>day streak</span></div></div>
+     <div class="ring goal">${ring(todayN/10)}<div><b>${todayN}/10</b><span>problems today</span></div></div>
+     <div class="ring">${ring(settled)}<div><b>${Math.round(settled*100)}%</b><span>formulas settled · ${d} due</span></div></div>
+     <div class="ring">${ring(lt.length?solid/lt.length:0)}<div><b>${solid}/${lt.length}</b><span>topics solid</span></div></div></div>`})()}
+  ${(()=>{const L=S.last;if(!L||!L.r||Date.now()-L.t>14*DAY)return '';const cont=L.r==='practice'&&P.cur&&!P.results&&P.mode===L.a;
+     return `<div class="card continue"><p class="note">Pick up where you left off:</p><b style="flex:1 1 12em">${esc(L.l)}</b><button class="hl" data-go="${cont?'practice':L.r+(L.a?':'+L.a:'')}">Continue</button></div>`})()}
   ${S.plan?'':`<div class="card setup"><h2>Tell the lab where you are in the course</h2><p>Right now everything from all 10 units is mixed in. Mark the unit and topics you've learned, and your formulas, practice and tutor will stick to those.</p><button class="hl" data-go="course">Set where I am</button></div>`}
   ${(()=>{const r=recNext();return r?`<div class="card next"><span class="n">Study next</span><b>${esc(r.h)}</b><p>${r.p}</p><div class="row"><button class="pri" data-go="${r.go}">${r.b}</button>${r.l?`<button data-go="${r.l}">Read the lesson</button>`:''}</div></div>`:''})()}
   <div class="steps">
@@ -1472,7 +1543,7 @@ view.course=()=>{
   app.querySelectorAll('[data-topic]').forEach(c=>c.onchange=()=>{const t=c.dataset.topic;setTopic(t,c.checked);fq=[];fi=0;fdone=0;render();document.querySelector(`[data-topic="${t}"]`)?.focus()});
 };
 
-let learnU=0,learnJump=null;
+let learnU=S.last&&S.last.r==='learn'&&UNITS[parseInt(S.last.a,10)-1]?parseInt(S.last.a,10):0,learnJump=null;
 const paras=t=>String(t||'').split(' ¶ ').map(x=>`<p>${x}</p>`).join('');
 const WL=window.WHY_LINK||{};
 function whyGo(id){const l=WL[id];if(!l)return '';const [u,sec]=l.split(':');const L=LESSONS[u];let what='the Unit '+u+' lesson';
@@ -1488,6 +1559,7 @@ view.learn=(arg)=>{let jump=null;if(arg){const [a1,a2]=String(arg).split(':');if
   const linkHtml=t=>{const m=t.match(/^((?:Back|Ahead) to Units? )([\d and]+):/);const first=m&&parseInt(m[2],10);
     return `<li>${m?`<b>${m[1]}${m[2]}:</b>`+t.slice(m[0].length):t}${first&&first!==u.n?` <button type="button" data-go="learn:${first}">Open Unit ${first}</button>`:''}</li>`};
   app.innerHTML=`<h1>Learn</h1><div class="chips">${UNITS.map(x=>`<button aria-pressed="${x.n===learnU}" data-u="${x.n}" class="${plan(x.n)==='not'?'off':''}" title="${plan(x.n)==='done'?'Learned':plan(x.n)==='now'?'Learning now':'Not started'}">Unit ${x.n}${plan(x.n)==='now'?' · now':''}</button>`).join('')}</div>
+  <div class="secbar" id="secbar" aria-hidden="true"><span class="sb-u">Unit ${u.n}</span><span class="sb-s" id="sbs">The question</span><span class="sb-p"><i id="readp"></i></span></div>
   <div class="lesson pop">
    <div class="card" id="ls-q"><span class="tag">Unit ${u.n}</span><h2 style="margin:8px 0 0">${esc(u.title)}</h2>
     <p class="lbl">The question this unit answers</p><p class="bigq">${L.q}</p>
@@ -1525,7 +1597,7 @@ function startFlash(u){fUnit=u||null;fOut=false;let pool=u?CARDS.filter(c=>c.u==
 view.formulas=(arg)=>{if(arg!==undefined&&arg!==null)startFlash(arg);else if(fi>=fq.length&&!fdone)startFlash();
   const c=fq[fi];
   if(!c){const none=!CARDS.some(itemOn);const next=CARDS.filter(x=>itemOn(x)&&S.cards[x.id]).map(x=>S.cards[x.id].due).sort((a,b)=>a-b)[0];
-    app.innerHTML=`<h1>Formulas</h1><div class="card flash"><p class="note">${fdone?'Session done — '+fdone+' cards reviewed.':none?'You haven\u2019t marked any topics as learned yet.':'Nothing due right now.'}</p>${none?'<button class="hl" data-go="course">Set where I am</button>':''}<p class="muted">${next?'Next card due '+new Date(next).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})+'.':''}</p><div class="row" ${none?'hidden':''}><button class="pri" id="cram">Cram all learned formulas</button><button data-go="practice:mix">Go practice</button></div></div>`;
+    app.innerHTML=`<h1>Formulas</h1><div class="card flash ${fdone?'stamped':''}">${fdone?'<span class="stamp" aria-hidden="true">ALL<br>DONE</span>':''}<p class="note" ${fdone?'style="padding-right:90px"':''}>${fdone?'Session done — '+fdone+' cards reviewed.':none?'You haven\u2019t marked any topics as learned yet.':'Nothing due right now.'}</p>${none?'<button class="hl" data-go="course">Set where I am</button>':''}<p class="muted">${next?'Next card due '+new Date(next).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})+'.':''}</p><div class="row" ${none?'hidden':''}><button class="pri" id="cram">Cram all learned formulas</button><button data-go="practice:mix">Go practice</button></div></div>`;
     app.querySelector('#cram').onclick=()=>{fq=CARDS.filter(itemOn).sort(()=>Math.random()-.5).slice(0,20);fi=0;fdone=0;fshow=false;render()};return}
   const st=S.cards[c.id]||{box:0};
   app.innerHTML=`<h1>Formulas</h1><p class="muted">Card ${fi+1} of ${fq.length}${fUnit?' · Unit '+fUnit+' only':''} · Box ${st.box+1} of 6</p>
@@ -1533,13 +1605,22 @@ view.formulas=(arg)=>{if(arg!==undefined&&arg!==null)startFlash(arg);else if(fi>
   <div class="card flash pop"><span class="tag">Unit ${c.u} · ${esc(UNITS[c.u-1].title)}</span><div class="front">${c.f}</div>
   ${fshow?`<div class="back">${c.b}</div>${fwhy&&WHY[c.id]?`<div class="whytxt" id="whytxt">${WHY[c.id]} ${whyGo(c.id)}</div>`:''}<div class="row">${WHY[c.id]?`<button id="whyb" aria-expanded="${fwhy}">${fwhy?'Hide why':'Why?'}</button>`:''}<button id="miss" style="border-color:var(--red);color:var(--red)">Missed it</button><button id="close">Almost</button><button class="pri" id="got">Got it</button></div>`
   :`<p class="note">Say it or write it first. Then check.</p><button class="hl" id="show">Show answer</button>`}</div>
-  <p class="muted">Keys: space = show, W = why, 1 / 2 / 3 = missed / almost / got it.</p>`;
+  <p class="muted swipehint">${fshow?'Swipe the card right for Got it, left for Missed it. ':'Tap the card to show the answer. '}Keys: space = show, W = why, 1 / 2 / 3 = missed / almost / got it. <button type="button" class="linkish" data-keys>All shortcuts</button></p>`;
   const grade=g=>{const s=S.cards[c.id]||{box:0};s.box=g===0?0:g===1?Math.max(0,s.box):Math.min(5,s.box+1);s.due=Date.now()+(g===0?0:BOXES[s.box]*DAY);s.r=Date.now();S.cards[c.id]=s;
     if(g===0)fq.push(c);fi++;fdone++;fshow=false;fwhy=false;save();render()};
   const q=id=>app.querySelector(id);
   if(q('#show'))q('#show').onclick=()=>{fshow=true;render()};
   if(q('#whyb'))q('#whyb').onclick=()=>{fwhy=!fwhy;render()};
   if(q('#miss')){q('#miss').onclick=()=>grade(0);q('#close').onclick=()=>grade(1);q('#got').onclick=()=>grade(2)}
+  const card=q('.flash');let x0=null,y0=0,dx=0,pid=null;
+  card.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button,a,summary'))return;x0=e.clientX;y0=e.clientY;dx=0;pid=e.pointerId});
+  card.addEventListener('pointermove',e=>{if(x0==null||e.pointerId!==pid)return;dx=e.clientX-x0;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-y0)){try{card.setPointerCapture(pid)}catch(_){}}
+    if(fshow&&card.hasPointerCapture&&card.hasPointerCapture(pid)){card.style.transform=`translateX(${dx}px) rotate(${dx/40}deg)`;card.dataset.sw=dx>80?'got':dx<-80?'miss':''}});
+  const end=e=>{if(x0==null)return;const moved=Math.abs(dx)>8;x0=null;
+    if(!fshow){if(!moved&&e.type==='pointerup'){fshow=true;render()}return}
+    if(Math.abs(dx)>80){const g=dx>0?2:0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){card.classList.add('fly');card.style.transform=`translateX(${dx>0?120:-120}%) rotate(${dx>0?12:-12}deg)`;card.style.opacity='0';setTimeout(()=>grade(g),220)}else grade(g)}
+    else{card.style.transform='';delete card.dataset.sw}};
+  card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);
 };
 
 /* Practice. The clock only runs while the practice tab is open and the page is visible.
@@ -1573,7 +1654,7 @@ const mjDue=()=>mjList().filter(e=>!e.fixed&&e.due<=Date.now()).sort((a,b)=>a.du
 function journal(p,ok,pick){if(!S.mj)S.mj={};const e=S.mj[p.id];const now=Date.now();
   if(!ok){S.mj[p.id]={box:0,due:now+DAY*MJ[0],n:(e?e.n:0)+1,pick,t:now,...(p.ai?{p}:{})};return}
   if(!e||e.fixed)return;if(P.mode!=='review'&&e.due>now)return;
-  const box=e.box+1;S.mj[p.id]=Object.assign({},e,box>=MJ.length?{box,fixed:true,due:0}:{box,due:now+DAY*MJ[box]})}
+  const box=e.box+1;S.mj[p.id]=Object.assign({},e,box>=MJ.length?{box,fixed:true,due:0}:{box,due:now+DAY*MJ[box]});if(box>=MJ.length)setTimeout(()=>toast('✓ Mistake fixed: you\u2019ve now got it right three times.'),200)}
 view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false;if(P.showJ){clearInterval(tick);pauseClock();journalView();return}
   if(arg==='frq'||(!arg&&P.mode==='frq')){P.mode='frq';clearInterval(tick);pauseClock();frqView();return}
   if(arg)startSet(arg);else if(!P.cur)startSet(P.mode);if(P.results){clearInterval(tick);showResults();return}resumeClock();
@@ -1583,7 +1664,7 @@ view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false
   app.innerHTML=`<h1>Practice</h1>
   <div class="row"><select id="pm" aria-label="Problem set"><option value="mix">Mixed · weighted to weak units</option><option value="review">Mistake review · ${mjDue().length} due</option><option value="frq">Free response (AP-style, graded)</option>${P.mode[0]==='T'?`<option value="${P.mode}">Topic: ${esc(TNAME[P.mode.slice(1)]||'')}</option>`:''}${UNITS.map(u=>`<option value="${u.n}" ${P.mode==u.n?'selected':''}>Unit ${u.n}: ${esc(u.title)}${plan(u.n)==='not'?' (not started)':plan(u.n)==='now'?' (learning now)':''}</option>`).join('')}</select>
   <label class="row" style="gap:6px"><input type="checkbox" id="tm" ${P.timed?'checked':''} style="width:20px;height:20px"> AP clock</label>
-  <span class="muted" aria-live="polite">Score ${P.score}/${P.i}${mix?' · question '+Math.min(P.i+(P.checked?0:1),P.size)+' of '+P.size:''}</span><span class="timer" id="clock" role="timer" aria-label="Time left on this question"></span><button type="button" data-go="practice:journal">Mistake journal${mjList().filter(e=>!e.fixed).length?' · '+mjList().filter(e=>!e.fixed).length:''}</button></div>
+  <span class="muted" aria-live="polite">Score ${P.score}/${P.i}${mix?' · question '+Math.min(P.i+(P.checked?0:1),P.size)+' of '+P.size:''}</span><span class="timer" id="clock" role="timer" aria-label="Time left on this question"></span><button type="button" id="focusb" aria-pressed="${document.body.classList.contains('focusmode')}">Focus mode</button><button type="button" data-go="practice:journal">Mistake journal${mjList().filter(e=>!e.fixed).length?' · '+mjList().filter(e=>!e.fixed).length:''}</button></div>
   <p class="scope">${P.out?'You haven’t marked any of this unit’s topics as learned, so these problems may use things you haven’t covered.':'Only problems on topics you’ve learned ('+esc(whereText())+').'}${mix&&P.size<10?' Only '+P.size+' problem'+(P.size>1?'s match':' matches')+' so far, so this set has '+P.size+'.':''} <a href="#course">Change</a></p>
   <div class="card prob pop" style="margin-top:14px"><span class="tag">Unit ${p.u} · ${esc(UNITS[p.u-1].title)}${p.ai?' · AI-made':''}</span>
    <div class="q" id="pq">${p.ai?esc(p.q):p.q}</div>
@@ -1610,6 +1691,7 @@ view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false
   if(q('#next'))q('#next').onclick=()=>{if(done){P.results=true;render();window.scrollTo(0,0);return}P.genMsg='';loadProb(nextProb());render()};
   if(q('#why'))q('#why').onclick=()=>askTutor('I just did this AP Calc BC problem and want to understand it better.\n\nProblem: '+p.q+'\nChoices: '+p.c.join(' | ')+'\nCorrect answer: '+p.c[p.a]+(P.pick!==p.a?'\nI picked: '+p.c[P.pick]:'')+'\nGiven solution: '+p.s+'\n\nExplain it a different way, and tell me what concept I should review.','explain');
   if(q('#gen'))q('#gen').onclick=genProb;
+  q('#focusb').onclick=()=>setFocusMode(!document.body.classList.contains('focusmode'));
   const draw=()=>{const el=document.getElementById('clock');if(!el)return;if(!P.timed||P.checked){el.textContent='';return}
     const s=Math.floor(elapsed()/1000),lim=120,left=lim-s;el.textContent=(left<0?'+':'')+Math.floor(Math.abs(left)/60)+':'+String(Math.abs(left)%60).padStart(2,'0');el.className='timer'+(left<0?' over':'')};
   clearInterval(tick);draw();tick=setInterval(draw,500);
@@ -1636,7 +1718,7 @@ function frqView(){const q=FRQS.find(x=>x.id===FR.id);const sel=`<select id="pm"
     <textarea id="fa${i}" aria-label="Your answer to part ${L}" placeholder="Show your work and write your reason in a sentence." ${graded?'readonly':''}>${esc(FR.ans[i]||'')}</textarea>
     ${graded?`<div class="rubric"><p class="lbl">Rubric · ${p.pts.length} point${p.pts.length>1?'s':''}</p><ul>${p.pts.map(([d,ex],j)=>{const g=gr&&gr.points[j];return `<li class="${g?(g.earned?'got':'miss'):''}">${FR.self?`<label><input type="checkbox" data-pt="${i}-${j}" ${(FR.selfPts||{})[i+'-'+j]?'checked':''}> `:g?`<span class="mark" aria-label="${g.earned?'Earned':'Not earned'}">${g.earned?'✓':'✗'}</span> `:''}<b>${d}</b>${FR.self?'</label>':''}<div class="earn"><span class="lbl">Wording that earns it</span> ${ex}</div>${g&&g.feedback?`<div class="fb">${esc(g.feedback)}</div>`:''}</li>`}).join('')}</ul>${gr&&gr.comment?`<p class="fb">${esc(gr.comment)}</p>`:''}</div>`:''}
   </section>`}).join('')}
-  ${graded?`<div class="frqscore" aria-live="polite"><b id="fscore">${score}</b> / ${total} points${FR.res&&FR.res.summary?`<p>${esc(FR.res.summary)}</p>`:''}</div>`:''}
+  ${graded?`<div class="frqscore stamped" aria-live="polite">${FR.res?`<span class="stamp" aria-hidden="true">${score>=total*.7?'NICE<br>WORK':'GRADED'}</span>`:''}<b id="fscore">${score}</b> / ${total} points${FR.res&&FR.res.summary?`<p>${esc(FR.res.summary)}</p>`:''}</div>`:''}
   <div class="row" style="margin-top:12px">${graded?`<button id="fretry">Try it again</button><button data-go="practice:frq">Another question</button>`
     :`<button class="pri" id="fgrade" ${aiReady()&&!FR.busy?'':'disabled'}>${FR.busy?'Grading…':'Grade with the tutor'}</button><button id="fself" ${FR.busy?'disabled':''}>Grade it myself</button>${FR.busy?'<button id="fstop">Stop</button>':''}`}</div>
   <p class="muted" aria-live="polite">${FR.err?esc(FR.err):aiReady()||graded?'':'The AI grader isn’t available in this view, so use the rubric to grade yourself.'}</p></div>`;
@@ -1674,6 +1756,9 @@ Return ONLY JSON, no prose, no code fence: {"parts":[{"points":[{"earned":true,"
     FR.res=o;frqSave(q,o.parts.reduce((n,p)=>n+p.points.filter(x=>x.earned).length,0))}
   catch(e){FR.err=e&&e.name==='AbortError'?'Grading stopped.':e&&e.code==='rate_limited'?'Too many requests. Try again in a minute, or grade it yourself.':e&&e.code==='not_granted'?'AI access wasn’t allowed. You can grade it yourself with the rubric.':'The grade came back garbled. Try again, or grade it yourself.'}
   FR.busy=false;FR.ctrl=null;if(route==='practice')render()}
+function setFocusMode(on){document.body.classList.toggle('focusmode',on);document.querySelector('.exitfocus')?.remove();
+  if(on){const b=document.createElement('button');b.type='button';b.className='exitfocus';b.textContent='Exit focus (Esc)';b.onclick=()=>setFocusMode(false);document.body.appendChild(b)}
+  const fb=document.getElementById('focusb');if(fb)fb.setAttribute('aria-pressed',String(on));if(!on)fb?.focus()}
 function journalView(){const all=mjList().sort((a,b)=>(a.fixed?1:0)-(b.fixed?1:0)||a.due-b.due),due=mjDue().length,L='ABCD';
   const when=e=>e.fixed?'Fixed ✓':e.due<=Date.now()?'Due now':'Next try '+new Date(e.due).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
   app.innerHTML=`<h1>Mistake journal</h1><p>Every problem you miss lands here with the wrong answer you picked and why it was tempting. Retry it the next day, then after 3 and 7 days. Three unaided wins and it's fixed.</p>
@@ -1685,7 +1770,7 @@ function journalView(){const all=mjList().sort((a,b)=>(a.fixed?1:0)-(b.fixed?1:0
 function showResults(){const set=P.set,n=set.length||1,per={};set.forEach(a=>{per[a.u]=per[a.u]||[0,0];per[a.u][1]++;if(a.ok)per[a.u][0]++});
   const avg=Math.round(set.reduce((s,a)=>s+(a.s||0),0)/n),hints=set.filter(a=>a.ok&&a.hint).length,pct=P.score/n;
   app.innerHTML=`<h1>${P.mode==='review'?'Mistake review done':'Set complete'}: ${P.score}/${set.length}</h1><p class="note">${pct>=.8?'Exam-ready pace on these. Keep the streak going.':pct>=.5?'Solid base. The misses below are your next study targets.':'Good — now you know exactly what to work on. Read the lesson, then retry.'}</p>
-  <div class="card"><p>Average time per question: <b>${avg}s</b> ${avg>120?'(AP pace is about 120s — speed comes with reps)':'(on AP pace)'}</p>
+  <div class="card stamped"><span class="stamp" aria-hidden="true">${pct>=.8?'EXAM<br>READY':'SET<br>DONE'}</span><p style="padding-right:96px">Average time per question: <b>${avg}s</b> ${avg>120?'(AP pace is about 120s — speed comes with reps)':'(on AP pace)'}</p>
   ${hints?`<p class="muted">${hints} of your correct answers used a hint. They count here, but your unit accuracy only counts unaided answers.</p>`:''}
   <table class="sheet"><tbody>${Object.entries(per).map(([u,[a,b]])=>`<tr><td>Unit ${u}: ${esc(UNITS[u-1].title)}</td><td>${a}/${b} ${a<b?`<button data-go="learn:${u}" style="margin-left:10px">Review lesson</button>`:''}</td></tr>`).join('')}</tbody></table>
   <div class="row" style="margin-top:14px"><button class="pri" data-go="practice:mix">Another set</button><button data-go="today">Back to today</button></div></div>`}
@@ -1746,11 +1831,38 @@ function render(arg){const h=(location.hash||'#today').slice(1);route=view[h]?h:
   if(route!=='practice'){clearInterval(tick);pauseClock()}
   const ae=document.activeElement,fk=ae&&app.contains(ae)?focusKey(ae):null;
   const wh=document.getElementById('where');if(wh){wh.textContent=whereText()==='Not set'?'Set where I am':whereText();wh.setAttribute('aria-current',route==='course'?'page':'false')}
+  if(route!=='practice'&&document.body.classList.contains('focusmode'))setFocusMode(false);
   view[route](arg);tex(app);restoreFocus(fk);
-  if(learnJump&&route==='learn'){const id=learnJump;learnJump=null;setTimeout(()=>{const el=document.getElementById(id);if(!el)return;
+  app.querySelectorAll('h2').forEach(h=>{if(h.querySelector('.mk')||!h.firstChild)return;const sp=document.createElement('span');sp.className='mk';while(h.firstChild&&!(h.firstChild.nodeType===1&&h.firstChild.classList.contains('fold')))sp.appendChild(h.firstChild);h.prepend(sp)});
+  requestAnimationFrame(()=>app.querySelectorAll('.ring .fg').forEach(c=>c.style.strokeDashoffset=c.dataset.off));
+  trackLast();if(route==='learn')initLessonNav();
+  if(learnJump&&route==='learn'){const id=learnJump;learnJump=null;setTimeout(()=>{const el=document.getElementById(id);if(!el)return;const sc=el.closest('section.collapsed');if(sc)sc.querySelector('.fold')?.click();
     el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});el.focus({preventScroll:true});el.classList.add('jumped');setTimeout(()=>el.classList.remove('jumped'),2400)},0)}
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go,i=g.indexOf(':');goTo(i<0?g:g.slice(0,i),i<0?null:g.slice(i+1))});
   app.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>askTutor(b.dataset.ask,'understand'))}
+/* "Continue where you left off": S.last={r,a,l,t}, kept in this browser (and synced with the rest of S). */
+function trackLast(sec,secName){let L=null;
+  if(route==='learn')L={r:'learn',a:learnU+(sec?':'+sec:''),l:`Unit ${learnU} lesson: ${UNITS[learnU-1].title}`+(secName?` · ${secName}`:'')};
+  else if(route==='formulas'&&fq.length&&fi<fq.length)L={r:'formulas',a:fUnit?String(fUnit):'',l:`Flashcards${fUnit?' · Unit '+fUnit:''}`};
+  else if(route==='practice'&&!P.showJ){const m=P.mode;L={r:'practice',a:m,l:m==='frq'?'Free response'+(FR.id?': '+(FRQS.find(x=>x.id===FR.id)||{}).title:''):m==='mix'?'Mixed practice set'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m==='review'?'Mistake review':m[0]==='T'?'Practice: '+(TNAME[m.slice(1)]||''):'Unit '+m+' practice'}}
+  if(!L)return;L.t=Date.now();const o=S.last;if(o&&o.r===L.r&&o.a===L.a&&o.l===L.l&&L.t-o.t<6e4)return;S.last=L;saveLocal()}
+/* Lesson navigation: sticky section bar with reading progress, foldable sections, J/K keys. */
+const FOLD={};let lessonSecs=[],secRAF=0;
+function initLessonNav(){const les=app.querySelector('.lesson');if(!les)return;
+  lessonSecs=[...les.querySelectorAll(':scope > .card[id]')];
+  les.querySelectorAll('section.card').forEach(sec=>{const h=sec.querySelector('h2');if(!h||h.querySelector('.fold'))return;const name=h.textContent.trim();const b=document.createElement('button');b.type='button';b.className='fold';
+    const set=c=>{sec.classList.toggle('collapsed',c);b.setAttribute('aria-expanded',String(!c));b.setAttribute('aria-label',(c?'Expand: ':'Collapse: ')+name)};
+    b.onclick=()=>{const c=!sec.classList.contains('collapsed');set(c);FOLD[learnU+sec.id]=c;onLessonScroll()};set(!!FOLD[learnU+sec.id]);h.appendChild(b)});
+  onLessonScroll()}
+function secNameOf(el){const h=el.querySelector('h2,.lbl');return el.id==='ls-q'?'The question':(h?h.textContent.trim():'')}
+function onLessonScroll(){if(route!=='learn')return;const bar=document.getElementById('secbar');if(!bar||!lessonSecs.length)return;
+  const hdr=document.querySelector('header').offsetHeight+bar.offsetHeight+16;let cur=lessonSecs[0];for(const s of lessonSecs)if(s.getBoundingClientRect().top<=hdr)cur=s;
+  const nm=secNameOf(cur);const sb=document.getElementById('sbs');if(sb&&sb.textContent!==nm)sb.textContent=nm;
+  const les=app.querySelector('.lesson'),r=les.getBoundingClientRect(),tot=r.height-innerHeight+hdr,p=Math.max(0,Math.min(1,(hdr-r.top)/Math.max(1,tot)));
+  const pi=document.getElementById('readp');if(pi)pi.style.width=(p*100).toFixed(1)+'%';
+  if(cur.id!==onLessonScroll.last){onLessonScroll.last=cur.id;trackLast(cur.id==='ls-q'?'':cur.id,cur.id==='ls-q'?'':nm)}}
+addEventListener('scroll',()=>{if(route!=='learn'||secRAF)return;secRAF=requestAnimationFrame(()=>{secRAF=0;onLessonScroll()})},{passive:true});
+const setHdr=()=>document.documentElement.style.setProperty('--hdr',(document.querySelector('header')?.offsetHeight||64)+'px');addEventListener('resize',setHdr);setHdr();
 /* Keep keyboard focus in place when a view redraws (otherwise it falls back to the page body). */
 const FKEYS=['c','plan','topic','u','m','why','sec','s'];
 function focusKey(el){if(el.id)return '#'+CSS.escape(el.id);for(const k of FKEYS)if(el.dataset[k]!=null)return `[data-${k}="${CSS.escape(el.dataset[k])}"]`;if(el.dataset.go)return `[data-go="${CSS.escape(el.dataset.go)}"]`;return null}
@@ -1761,9 +1873,25 @@ function goTo(r,a){if(location.hash==='#'+r){render(a);window.scrollTo(0,0);focu
 function focusHead(){const h=app.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 let pendingArg=null;
 window.addEventListener('hashchange',()=>{const a=pendingArg;pendingArg=null;render(a);window.scrollTo(0,0);if(!document.getElementById('ta')||document.activeElement!==document.getElementById('ta'))focusHead()});
-document.addEventListener('keydown',e=>{if(route!=='formulas'||/TEXTAREA|SELECT|INPUT/.test(e.target.tagName))return;
-  const b=k=>document.getElementById(k);if(e.key===' '&&b('show')){e.preventDefault();b('show').click()}
-  else if((e.key==='w'||e.key==='W')&&b('whyb'))b('whyb').click();else if(e.key==='1'&&b('miss'))b('miss').click();else if(e.key==='2'&&b('close'))b('close').click();else if(e.key==='3'&&b('got'))b('got').click()});
+document.addEventListener('keydown',e=>{const t=e.target,typing=/TEXTAREA|SELECT|INPUT/.test(t.tagName)||t.isContentEditable;
+  if(e.key==='Escape'&&document.body.classList.contains('focusmode')&&!document.getElementById('keys').open){setFocusMode(false);return}
+  if(typing||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,b=id=>document.getElementById(id),onBtn=/^(BUTTON|A|SUMMARY|SELECT)$/.test(t.tagName);
+  if(k==='?'){e.preventDefault();openKeys();return}
+  if(route==='formulas'){if(k===' '&&b('show')){e.preventDefault();b('show').click()}
+    else if((k==='w'||k==='W')&&b('whyb'))b('whyb').click();else if((k==='1'||k==='ArrowLeft')&&b('miss'))b('miss').click();else if(k==='2'&&b('close'))b('close').click();else if((k==='3'||k==='ArrowRight')&&b('got'))b('got').click()}
+  else if(route==='practice'&&app.querySelector('.prob')){const i='abcd'.indexOf(k.toLowerCase()),j='1234'.indexOf(k),n=i>=0?i:j;
+    if(n>=0){const c=app.querySelectorAll('.choices [data-c]')[n];if(c&&!c.disabled){e.preventDefault();c.click()}}
+    else if(k==='Enter'&&!onBtn){const c=b('check'),x=b('next');if(c&&!c.disabled){e.preventDefault();c.click()}else if(x){e.preventDefault();x.click()}}
+    else if((k==='h'||k==='H')&&b('hint')&&!b('hint').disabled)b('hint').click();
+    else if(k==='f'||k==='F')b('focusb')?.click()}
+  else if(route==='learn'&&(k==='j'||k==='k'||k==='J'||k==='K')&&lessonSecs.length){const hdr=document.querySelector('header').offsetHeight+60;
+    let idx=0;lessonSecs.forEach((s,n)=>{if(s.getBoundingClientRect().top<=hdr)idx=n});const nx=lessonSecs[Math.max(0,Math.min(lessonSecs.length-1,idx+(k.toLowerCase()==='j'?1:-1)))];
+    nx.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});(nx.querySelector('h2')||nx).setAttribute('tabindex','-1');(nx.querySelector('h2')||nx).focus({preventScroll:true})}});
+function openKeys(){const d=document.getElementById('keys');if(d&&!d.open){keysFrom=document.activeElement;d.showModal()}}
+let keysFrom=null;document.getElementById('keys').addEventListener('close',()=>{keysFrom?.focus?.()});
+document.getElementById('keysbtn').onclick=openKeys;
+document.addEventListener('click',e=>{if(e.target.closest('[data-keys]'))openKeys()});
+addEventListener('load',()=>{if(!window.katex||!window.renderMathInElement){const d=document.createElement('div');d.className='banner';d.setAttribute('role','status');d.textContent='Math formatting couldn’t load (check your connection), so formulas show as plain text like $x^2$. Everything else works. Reload to try again.';document.querySelector('main').before(d)}});
 render();
 
 /* ---------- CAPABILITIES ---------- */
