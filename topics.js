@@ -23,15 +23,21 @@ link: Ahead to Unit 10: the integral test compares an infinite series with an im
 book: 5.2 Approximating Areas under Curves · 5.7 Numerical Integration
 line: Estimate a total from a rate using rectangles and trapezoids.
 goal: Build left, right, midpoint and trapezoidal sums from a formula or a table ¶ Tell whether an estimate is too big or too small ¶ Say what the sum means, with units
+words: rate || how fast an amount changes, for example liters per minute
+words: Riemann sum || an estimate of a total: add up (width $\times$ height) over thin pieces
+words: subinterval (piece) || one of the small parts you cut $[a,b]$ into; $\Delta x$ is its width
+words: overestimate / underestimate || an estimate that is too big / too small
+words: concave up || the graph bends upward, like a cup
 ih: Start with a car trip
-ip: A car drives at a steady $30$ miles per hour for $2$ hours. It goes $30\times2=60$ miles. On a graph of speed against time, that's the area of a rectangle: height $30$, width $2$. Rate $\times$ time is an area. ¶ Now the speed changes, and you only have three readings: $20$ mph at $t=0$, $30$ mph at $t=1$ and $50$ mph at $t=2$ hours. During the first hour the car sped up from $20$ to $30$. If it had stayed at $20$ all hour, it would have gone $20$ miles. If it had gone $30$ all hour, $30$ miles. The truth is in between. The second hour is somewhere between $30$ and $50$ miles. ¶ So the whole trip is between $20+30=50$ and $30+50=80$ miles. Averaging the two ends of each hour gives a better guess: $\frac{20+30}{2}+\frac{30+50}{2}=25+40=65$ miles.
+ip: A car drives at a steady $30$ miles per hour for $2$ hours. It goes $30\times2=60$ miles. On a graph of speed against time, that's the area of a rectangle: height $30$, width $2$. Rate $\times$ time is an area. ¶ Now the speed changes, and you only have three readings: $20$ mph at $t=0$, $30$ mph at $t=1$ and $50$ mph at $t=2$ hours. During the first hour the car sped up from $20$ to $30$. If it had stayed at $20$ all hour, it would have gone $20$ miles. If it had gone $30$ all hour, $30$ miles. The truth is in between. The second hour is somewhere between $30$ and $50$ miles. ¶ So the whole trip is between $20+30=50$ and $30+50=80$ miles. The average of the two ends of each hour gives a better guess: $\frac{20+30}{2}+\frac{30+50}{2}=25+40=65$ miles.
 ih: See it
 viz: riemann
-cap: Rectangles estimate the area under $f(x)=2+\sin x$ on $[0,6]$. Raise $n$ and switch methods: every method closes in on the exact value, $13-\cos6\approx12.0398$.
+cap: Rectangles estimate the area under $f(x)=2+\sin x$ on $[0,6]$. The exact area is $13-\cos6\approx12.0398$.
+guide: The blue curve is $f(x)=2+\sin x$, for $x$ from $0$ to $6$. Each yellow box is one piece of the sum. ¶ The slider $n$ sets the number of pieces. The Method menu sets the height of each piece: the left edge, the right edge, the middle, or a trapezoid. ¶ The line under the picture gives the sum, the exact area, and the error (sum minus exact). || Choose Left and move $n$ slowly from $1$ to $60$ (or press Play). Then set $n=4$ and switch between the four methods. || With a small $n$, the four methods give different numbers. Where the curve goes up, the left boxes stay under the curve and the right boxes stick out above it. ¶ When $n$ gets large, every method gets very close to the same number, $12.04$. The error goes to $0$. || A Riemann sum adds width $\times$ height. More pieces that are thinner give a better estimate, and in the limit you get the exact area: [[Riemann sums|6:6a:pf-sums]], [[over or under|6:6a:pf-over]], [[from a sum to an integral|6:6a:pf-rlim]].
 ih: The general recipe
 ip: Every estimate above follows the same four steps. ¶ 1. Cut $[a,b]$ into $n$ pieces. With equal pieces, each has width $\Delta x=\frac{b-a}{n}$, and the cut points are $x_0=a,\;x_1=a+\Delta x,\;\dots,\;x_n=b$. ¶ 2. On each piece, pretend the rate is constant: pick one height. ¶ 3. Each piece contributes height $\times$ width. ¶ 4. Add up the pieces. ¶ The only choice is which height to use. The left edge gives a left sum, the right edge a right sum, the middle a midpoint sum. Averaging both edges gives a trapezoidal sum. In the car trip, $50$ miles was the left sum, $80$ the right sum and $65$ the trapezoidal sum.
 ih: Too big or too small?
-ip: The car kept speeding up. So in each hour the left end was the slowest moment and the right end the fastest. That's why the left sum came out too small and the right sum too big. ¶ For trapezoids, what matters is how the graph bends. If it curves upward (concave up), each straight trapezoid top sits above the curve, so the trapezoids include a little extra area.
+ip: The car kept speeding up. So in each hour the left end was the slowest moment and the right end the fastest. That's why the left sum came out too small and the right sum too big. ¶ For trapezoids, what matters is how the graph bends. If it bends upward (concave up), the straight top of each trapezoid is above the curve. So the trapezoids include a little extra area.
 box: Riemann sums || With $n$ equal pieces, $\Delta x=\frac{b-a}{n}$ and $x_i=a+i\,\Delta x$: ¶ Left: $L_n=\Delta x\,[f(x_0)+f(x_1)+\dots+f(x_{n-1})]$ ¶ Right: $R_n=\Delta x\,[f(x_1)+f(x_2)+\dots+f(x_n)]$ ¶ Midpoint: $M_n=\Delta x\,[f(m_1)+f(m_2)+\dots+f(m_n)]$, where $m_i=\frac{x_{i-1}+x_i}{2}$ is the middle of piece $i$. ¶ Unequal widths (common in AP tables): add (width of the piece) $\times$ (its height), one piece at a time.
 id: pf-sums
 ph: Where these formulas come from
@@ -53,10 +59,17 @@ prf: So the left rectangle fits under the graph, and the right rectangle covers 
 prf: Area of the left rectangle $\le$ exact area of the strip $\le$ area of the right rectangle. || A region that fits inside another has a smaller area.
 prf: Add over all the pieces: $L_n\le\text{exact area}\le R_n$. || Adding inequalities piece by piece keeps them true.
 prf: For a decreasing $f$ the left edge has the largest value, so every inequality flips. || The same argument with "smallest" and "largest" swapped.
-prf: Trapezoids: concave up means the slope keeps increasing. From the left edge, the graph starts out flatter than the straight top and ends steeper, so it sags below the straight top. || A concave-up graph lies below each of its chords. (Concave down: the graph bulges above each chord, so each trapezoid misses some area.)
+prf: Trapezoids: concave up means the slope keeps increasing. From the left edge, the graph starts out flatter than the straight top and ends steeper, so the curve stays below the straight top. || A concave-up graph lies below each of its chords. (Concave down: the graph bulges above each chord, so each trapezoid misses some area.)
 prf: So each trapezoid covers its strip, and $T_n\ge\text{exact area}$. || The same adding-up step as before.
 break: If $f$ rises and then falls on $[a,b]$, these rules say nothing: a left sum can be too big on some pieces and too small on others.
 exam: AP asks "Is this an overestimate or an underestimate? Explain." The explanation must name the property and the interval: "because $f$ is increasing on $[0,2]$" or "because the graph of $f$ is concave up on $[0,2]$". From a table alone you usually can't tell, unless the problem says $f$ is increasing or concave up.
+box: From a limit of sums to an integral || $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}f(a+k\,\Delta x)\,\Delta x=\int_a^bf(x)\,dx$, where $\Delta x=\dfrac{b-a}{n}$. ¶ To read a sum like this, find three things: ¶ 1. $\Delta x$: the factor that goes to $0$, like $\frac3n$. ¶ 2. $a$ and $x$: write the inside as $a+k\,\Delta x$. That expression is $x$, and $a$ is where the pieces start. ¶ 3. $b=a+n\,\Delta x$: the start plus the total length. ¶ What is left, written with $x$, is $f(x)$.
+id: pf-rlim
+ph: Why the limit is an integral
+prf: In the sum, $x_k=a+k\,\Delta x$ is the right edge of piece $k$. || Piece $k$ ends $k$ widths to the right of $a$. The last edge is $x_n=a+n\Delta x=b$.
+prf: So the sum adds $f(x_k)\cdot\Delta x$ over $n$ equal pieces of $[a,b]$. That is a right Riemann sum. || Height at the right edge $\times$ width, added up. [[Riemann sums|6:6a:pf-sums]]
+prf: As $n\to\infty$, $\Delta x\to0$, and the right sums of a continuous $f$ go to the definite integral. || That is the definition of the integral. [[The definite integral|6:6b:pf-def]]
+exam: AP gives a limit of a sum and four integrals. More than one form can be correct. For example, $\lim\sum\frac3n\sqrt{1+\frac{3k}{n}}$ is $\int_1^4\sqrt x\,dx$ (with $x=1+\frac{3k}{n}$) and also $\int_0^3\sqrt{1+x}\,dx$ (with $x=\frac{3k}{n}$). Check that $b-a$ equals $n\cdot\Delta x$.
 ex: A table with unequal widths || Water flows into a tank at $R(t)$ liters per minute. $R(0)=4$, $R(3)=7$, $R(5)=6$, $R(9)=10$. Estimate the total water that flows in from $t=0$ to $t=9$, written $\int_0^9R(t)\,dt$, with a left sum and with a trapezoidal sum.
 plan: We only know $R$ at four times, so we can't find the exact total. We estimate it with sums. The widths aren't equal, so we work one piece at a time instead of using the $\Delta x$ formulas.
 st: The pieces are $[0,3]$, $[3,5]$ and $[5,9]$, with widths $3$, $2$ and $4$ minutes. || Each width is the end time minus the start time of its piece. || [[Riemann sums, unequal widths|6:6a:pf-sums]]
@@ -74,33 +87,48 @@ st: Left sum: $1\cdot[f(0)+f(1)]=1\cdot(0+1)=1$. || The left edges of the two pi
 st: $f'(x)=2x$, which is positive on $(0,2]$, so $f$ is increasing on $[0,2]$. || A positive derivative means the function is rising. || [[Increasing/decreasing test|5:thm-2]]
 st: So the left sum, $1$, is an underestimate. || On an increasing function, each left height is the lowest point of its piece. || [[Over or under|6:6a:pf-over]]
 st: Trapezoidal sum: $\frac12[f(0)+2f(1)+f(2)]=\frac12(0+2+4)=3$. || The inside point $x_1$ counts twice; the two ends count once. || [[Trapezoidal sum|6:6a:pf-trap]]
-st: $f''(x)=2>0$, so the graph is concave up, and $3$ is an overestimate. || A concave-up graph sags below each straight trapezoid top. || $f''>0$ means concave up (Unit 5); [[over or under|6:6a:pf-over]]
+st: $f''(x)=2>0$, so the graph is concave up, and $3$ is an overestimate. || A concave-up graph stays below the straight top of each trapezoid. || $f''>0$ means concave up (Unit 5); [[over or under|6:6a:pf-over]]
 chk: In Topic 2 you'll find the exact area: $\int_0^2x^2\,dx=\frac83\approx2.67$. It lies between $1$ and $3$, as predicted. ✓ The picture agrees too: the two left rectangles have heights $0$ and $1$, and they clearly miss the steep part of the curve near $x=2$.
 ap: "The left Riemann sum is an underestimate because $f$ is increasing on $[0,2]$." "The trapezoidal sum is an overestimate because the graph of $f$ is concave up on $[0,2]$."
-link: Ahead to Topic 2: the exact area is the number these sums close in on as the pieces get thinner. That number is the definite integral.
+ex: From a limit of sums to an integral || Write $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac2n\left(1+\frac{2k}{n}\right)^3$ as a definite integral, and find its value.
+plan: This is a limit of a Riemann sum. Find $\Delta x$, then $x$ and $a$, then $b$. Then the sum becomes an integral, and FTC part 2 (Topic 2) gives the value.
+st: $\Delta x=\frac2n$. || It is the factor outside that goes to $0$ as $n$ grows. || [[From a sum to an integral|6:6a:pf-rlim]]
+st: The inside is $1+\frac{2k}{n}=1+k\cdot\frac2n=a+k\,\Delta x$ with $a=1$. So $x=1+\frac{2k}{n}$. || The pieces start at $a=1$ and move $\frac2n$ each step. || [[From a sum to an integral|6:6a:pf-rlim]]
+st: $b=a+n\,\Delta x=1+n\cdot\frac2n=3$. || $n$ pieces of width $\frac2n$ have total length $2$. || [[From a sum to an integral|6:6a:pf-rlim]]
+st: With $x$ in place of $1+\frac{2k}{n}$, the term is $x^3$. So the limit is $\displaystyle\int_1^3x^3\,dx$. || $f(x)$ is the rest of the term, written with $x$. || [[From a sum to an integral|6:6a:pf-rlim]]
+st: $\displaystyle\int_1^3x^3\,dx=\left[\frac{x^4}{4}\right]_1^3=\frac{81}{4}-\frac14=20$. || Find an antiderivative, then subtract. || [[FTC part 2|6:6b:thm-1]]
+chk: Another correct reading is $x=\frac{2k}{n}$ on $[0,2]$ with $f(x)=(1+x)^3$. Then $\int_0^2(1+x)^3\,dx=\left[\frac{(1+x)^4}{4}\right]_0^2=\frac{81}{4}-\frac14=20$. The same number. ✓
+ap: "$\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac2n\left(1+\frac{2k}{n}\right)^3=\int_1^3x^3\,dx=20$."
+link: Ahead to Topic 2: the exact area is the number that these sums get closer and closer to as the pieces get thinner. That number is the definite integral.
 link: Back to Unit 5: the over-or-under rules use what $f'$ and $f''$ say about the shape of a graph.
 link: Ahead to Unit 8: area, volume and distance all use the same move: slice, treat each slice as simple, add up.
 link: Ahead to Unit 10: the integral test compares a series with exactly these rectangles.
 quiz: $g$ is increasing and concave down on $[0,4]$. What is the trapezoidal sum for $\int_0^4g(x)\,dx$? || An overestimate || *An underestimate || Exactly right || You can't tell without numbers || Trapezoids depend on concavity, not on increasing or decreasing. When the graph is concave down, each straight top cuts under the curve, so every trapezoid misses a sliver of area. "Increasing" is what decides left and right sums.
-myth: "More rectangles always make a left Riemann sum bigger." || More detail feels like more area. || For an increasing function, left sums underestimate and grow toward the true value. For a decreasing function, left sums overestimate and shrink toward it. They approach the integral from whichever side the shape dictates.
+myth: "More rectangles always make a left Riemann sum bigger." || More detail feels like more area. || For an increasing function, left sums underestimate and grow toward the true value. For a decreasing function, left sums overestimate and shrink toward it. They come closer to the integral from below or from above. The shape of $f$ decides which.
 myth: "Left sums are always too small." || The first picture you see is usually an increasing curve. || It depends on the function. A left sum underestimates when $f$ is increasing and overestimates when $f$ is decreasing.
-sum: A Riemann sum adds width $\times$ height over the pieces. ¶ Left and right sums: increasing or decreasing decides over or under. Trapezoids: concavity decides. ¶ Unequal widths in a table: use each piece's own width. ¶ Always say what the number means, with units.
-check: Why do left and right Riemann sums of a continuous function have the same limit, even though they use different heights? || As the rectangles get thinner, the left and right heights of each one get closer together (continuity), so the gap between the two sums shrinks to $0$.
+sum: A Riemann sum adds width $\times$ height over the pieces. ¶ The limit of a Riemann sum is a definite integral: find $\Delta x$, $a$ and $b$, and $f$. ¶ Left and right sums: increasing or decreasing decides over or under. Trapezoids: concavity decides. ¶ Unequal widths in a table: use each piece's own width. ¶ Always say what the number means, with units.
+check: Why do left and right Riemann sums of a continuous function have the same limit, even though they use different heights? || As the rectangles get thinner, the left and right heights of each one get closer together (because $f$ is continuous). So the gap between the two sums goes to $0$.
 check: A function is decreasing. Is the trapezoidal sum an overestimate or an underestimate? || You can't tell from "decreasing". It depends on concavity. Trapezoids overestimate when the function is concave up (each chord lies above the curve) and underestimate when it's concave down.
 
 ### 6b
 book: 5.3 Definite Integrals · 5.4 Fundamental Theorem of Calculus · 5.5 Properties of Integrals
 line: The exact total: what an integral means, and the two theorems that compute it and differentiate it.
-goal: Read $\int_a^bf(x)\,dx$ as signed area and as net change ¶ Compute a definite integral with an antiderivative (FTC part 2) ¶ Differentiate $g(x)=\int_a^xf(t)\,dt$, including a moving limit like $x^2$ (FTC part 1) ¶ Tell where $g$ increases, peaks or bends, using only the graph of $f$
+goal: Read $\int_a^bf(x)\,dx$ as signed area and as net change ¶ Integrate across a hole or a jump ¶ Compute a definite integral with an antiderivative (FTC part 2) ¶ Differentiate $g(x)=\int_a^xf(t)\,dt$, including a moving limit like $x^2$ (FTC part 1) ¶ Tell where $g$ increases, peaks or bends, using only the graph of $f$
+words: definite integral || the exact total $\int_a^bf(x)\,dx$: the limit of Riemann sums
+words: signed area || area above the $x$-axis counts as positive, area below counts as negative
+words: net change || the final amount minus the starting amount
+words: accumulation function || a function like $g(x)=\int_a^xf(t)\,dt$: the total collected from $a$ up to $x$
+words: inflection point || a point where the graph changes from concave up to concave down, or the reverse
 ih: From estimates to an exact number
-ip: In Topic 1, with two pieces, the area under $f(x)=x^2$ on $[0,2]$ was somewhere between the left sum $1$ and the right sum $1\cdot[f(1)+f(2)]=5$. Use more pieces and the gap closes: ¶ $4$ pieces: left $1.75$, right $3.75$. $\;100$ pieces: left $2.6268$, right $2.7068$. ¶ Both sums squeeze toward one number, $\frac83\approx2.6667$. That number is the definite integral, $\int_0^2x^2\,dx$: the exact area, not an estimate.
+ip: In Topic 1, with two pieces, the area under $f(x)=x^2$ on $[0,2]$ was somewhere between the left sum $1$ and the right sum $1\cdot[f(1)+f(2)]=5$. Use more pieces and the gap closes: ¶ $4$ pieces: left $1.75$, right $3.75$. $\;100$ pieces: left $2.6268$, right $2.7068$. ¶ Both sums get closer and closer to one number, $\frac83\approx2.6667$. That number is the definite integral, $\int_0^2x^2\,dx$: the exact area, not an estimate.
 ih: Signed area and net change
 ip: If the graph dips below the axis, the heights there are negative, so those rectangles count as negative. The integral is signed area: area above the axis minus area below. ¶ For a rate, that is exactly right. If $v(t)$ is a velocity, the rectangles below the axis are times when you moved backward, and they should subtract. So $\int_a^bv(t)\,dt$ is your net change in position.
 ih: The shortcut: watch the area grow
 ip: Taking $n\to\infty$ by hand is slow. Instead, let the right edge move. Call $A(x)$ the area under $f$ from the left end up to $x$, and look at two easy cases. ¶ Constant height: $f(t)=3$, starting at $0$. The area is a rectangle, $A(x)=3x$. Its slope is $3$, the height of $f$. ¶ A slanted line: $f(t)=t$, starting at $0$. The area is a triangle, $A(x)=\frac12\cdot x\cdot x=\frac{x^2}{2}$. Its slope is $x$, again the height of $f$ at the moving edge.
 viz: ftc1
-cap: Top: the area under $f$ from $0$ to $x$, with area below the axis counted as negative. Bottom: that area as a function, $A(x)=\int_0^xf(t)\,dt$. Move $x$ and watch the slope of $A$ (green) always equal the height $f(x)$. That's FTC part 1.
-ip: The pattern always holds: the area grows at a rate equal to the height at the moving edge, so $A'(x)=f(x)$. That's the Fundamental Theorem, part 1. ¶ It turns areas into antiderivatives. $A$ is an antiderivative of $f$, and any other antiderivative $F$ differs from $A$ by a constant, which cancels when you subtract. So $\int_a^bf(x)\,dx=F(b)-F(a)$. That's part 2. ¶ Try it on the opening example: $F(x)=\frac{x^3}{3}$ has $F'(x)=x^2$, so $\int_0^2x^2\,dx=\frac83-0=\frac83$, the number the sums were closing in on.
+cap: Top: the area under $f$ from $0$ to $x$. Bottom: that area as a function, $A(x)=\int_0^xf(t)\,dt$.
+guide: Top graph: the function $f$. The colored region goes from $0$ to the moving edge $x$: yellow above the axis, red below it. ¶ Bottom graph: $A(x)$, the size of that region (red counts as negative), drawn as a function of $x$. ¶ The green line touches the bottom graph at $x$. Its slope is how fast the area is growing right now. || Move the slider slowly, or press Play. Stop at three places: where $f(x)$ is large, where $f(x)=0$, and where $f(x)$ is negative. || The slope of the green line is always the same number as the height $f(x)$ in the top graph (the line under the picture shows both). ¶ Where $f(x)=0$, the green line is flat: $A$ has a peak or a valley. ¶ Where $f(x)<0$, the area shrinks, so $A$ goes down. || FTC part 1: $A'(x)=f(x)$. The area grows at a rate equal to the height at the moving edge. [[FTC part 1|6:6b:thm-0]], [[reading $g$ from the graph of $f$|6:6b:pf-accum]].
+ip: The pattern is always true: the area grows at a rate equal to the height at the moving edge. So $A'(x)=f(x)$. That's the Fundamental Theorem, part 1. ¶ It turns areas into antiderivatives. $A$ is an antiderivative of $f$, and any other antiderivative $F$ differs from $A$ by a constant, which cancels when you subtract. So $\int_a^bf(x)\,dx=F(b)-F(a)$. That's part 2. ¶ Try it on the opening example: $F(x)=\frac{x^3}{3}$ has $F'(x)=x^2$, so $\int_0^2x^2\,dx=\frac83-0=\frac83$, the number the sums were getting closer to.
 box: The definite integral || $\displaystyle\int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}f(x_i^*)\,\Delta x$, with $\Delta x=\frac{b-a}{n}$ and any point $x_i^*$ in piece $i$. ¶ It is signed area: area above the $x$-axis minus area below. For a rate, it is the net change in the amount. ¶ For a continuous $f$ on $[a,b]$ the limit exists, and every way of choosing the points (left, right, midpoint) gives the same answer.
 id: pf-def
 ph: Why left, right and midpoint sums have the same limit
@@ -119,9 +147,9 @@ prf: In a Riemann sum, $\sum[k\,f(x_i)+g(x_i)]\Delta x=k\sum f(x_i)\Delta x+\sum
 prf: Take the limit of both sides. || The limit of a sum is the sum of the limits, and a constant factor comes out of a limit. [[Limit laws|1:idea]]
 box: Fundamental Theorem of Calculus, part 1 || If $f$ is continuous on $[a,b]$ and $g(x)=\displaystyle\int_a^xf(t)\,dt$, then $g'(x)=f(x)$. ¶ With a moving upper limit: $\dfrac{d}{dx}\displaystyle\int_a^{u(x)}f(t)\,dt=f(u(x))\,u'(x)$.
 id: thm-0
-prf: Take $h>0$. Then $g(x+h)-g(x)=\displaystyle\int_a^{x+h}f(t)\,dt-\int_a^xf(t)\,dt=\int_x^{x+h}f(t)\,dt$. || The area up to $x+h$ minus the area up to $x$ leaves the thin sliver from $x$ to $x+h$. [[Adding intervals|6:6b:pf-props]]
+prf: Take $h>0$. Then $g(x+h)-g(x)=\displaystyle\int_a^{x+h}f(t)\,dt-\int_a^xf(t)\,dt=\int_x^{x+h}f(t)\,dt$. || The area up to $x+h$ minus the area up to $x$ leaves the thin strip from $x$ to $x+h$. [[Adding intervals|6:6b:pf-props]]
 prf: Let $m$ and $M$ be the smallest and largest values of $f$ on $[x,x+h]$. || A continuous function on a closed interval has a smallest and a largest value. [[Extreme Value Theorem|5:thm-0]]
-prf: $m\cdot h\le\displaystyle\int_x^{x+h}f(t)\,dt\le M\cdot h$. || The sliver fits between a rectangle of height $m$ and a rectangle of height $M$, both of width $h$.
+prf: $m\cdot h\le\displaystyle\int_x^{x+h}f(t)\,dt\le M\cdot h$. || The strip fits between a rectangle of height $m$ and a rectangle of height $M$, both of width $h$.
 prf: Divide by $h$: $m\le\dfrac{g(x+h)-g(x)}{h}\le M$. || Dividing by a positive number keeps the inequalities.
 prf: As $h\to0^+$, both $m$ and $M$ approach $f(x)$. || $f$ is continuous at $x$, so every value of $f$ on the shrinking interval gets close to $f(x)$.
 prf: So the difference quotient approaches $f(x)$, which means $g'(x)=f(x)$. For $h<0$ the same argument works on $[x+h,x]$. || The [[Squeeze Theorem|1:thm-1]], and a derivative is the limit of the difference quotient.
@@ -136,6 +164,24 @@ prf: $F(b)-F(a)=[A(b)+C]-[A(a)+C]=A(b)-A(a)$. || The $C$'s cancel. That's why a 
 prf: $A(a)=\int_a^af(t)\,dt=0$ and $A(b)=\int_a^bf(t)\,dt$, so $F(b)-F(a)=\int_a^bf(x)\,dx$. || [[Zero-width property|6:6b:pf-props]]
 break: $f$ has to be integrable on the whole interval, with no blow-ups. $\int_{-1}^1\frac{1}{x^2}\,dx$ "evaluated" naively gives $\left[-\frac1x\right]_{-1}^1=-1-1=-2$: a negative area for a positive function. The blow-up at $0$ breaks the theorem. This is really an improper integral (Topic 7), and it diverges.
 exam: Net change: $\int_a^bR(t)\,dt$ is the amount gained. Classic FRQ setup: amount at time $t$ = starting amount + $\int_0^t$(rate in $-$ rate out). Calculator parts apply it directly with numerical integration.
+box: Holes and jumps || If $f$ has a hole (a removable discontinuity) or a jump at $x=c$, the integral $\int_a^bf(x)\,dx$ still exists. ¶ A hole changes nothing: one point has no width, so it adds no area. ¶ At a jump, split the integral at $c$ and use the right formula on each side: $\displaystyle\int_a^bf(x)\,dx=\int_a^cf(x)\,dx+\int_c^bf(x)\,dx$.
+id: pf-jump
+ph: Why a hole or a jump doesn't matter
+prf: Change the value of $f$ at one point. In a Riemann sum, at most one term (or two, if the point is a cut point) uses that value. || Only a piece that contains the point can use its height.
+prf: Each of those terms is a height times $\Delta x$. As $n\to\infty$, $\Delta x\to0$, so the change in the sum goes to $0$. The limit, the integral, does not change. || A fixed height times a width that goes to $0$ goes to $0$.
+prf: A jump at $c$: on $[a,c]$, $f$ is equal to a continuous formula except maybe at the one point $c$. The same is true on $[c,b]$. So both integrals exist, and they add up to $\int_a^bf$. || The step before, then [[adding intervals|6:6b:pf-props]].
+break: An infinite discontinuity (a vertical asymptote) is different: the area near it can be infinite. That is an improper integral (Topic 7).
+exam: AP gives a piecewise $f$ or a graph with a jump or an open circle. Split at the jump and add. The value at one single point never changes the integral.
+box: Reading $g$ from the graph of $f$ || Let $g(x)=\displaystyle\int_a^xf(t)\,dt$. Then $g'(x)=f(x)$ and $g''(x)=f'(x)$. So: ¶ $g$ increases where $f>0$ and decreases where $f<0$. ¶ $g$ has a relative maximum where $f$ changes from positive to negative, and a relative minimum where $f$ changes from negative to positive. ¶ $g$ is concave up where $f$ is increasing, and concave down where $f$ is decreasing. ¶ $g$ has an inflection point where $f$ changes from increasing to decreasing (or the reverse): at a peak or a valley of the graph of $f$. ¶ Values: $g(a)=0$, and $g(x)$ is the signed area from $a$ to $x$.
+id: pf-accum
+ph: Why each rule is true
+prf: $g'(x)=f(x)$. || [[FTC part 1|6:6b:thm-0]]
+prf: $g''(x)=f'(x)$, where $f$ has a derivative. || Differentiate both sides of $g'=f$.
+prf: The sign of $g'$ is the sign of $f$. A positive derivative means rising, a negative one means falling, and a change from $+$ to $-$ is a peak. || [[Increasing/decreasing and the first derivative test|5:thm-2]]
+prf: Concave up means the slope $g'$ is increasing. Since $g'=f$, this happens where $f$ is increasing. || The meaning of concavity (Unit 5): the slope gets larger.
+prf: An inflection point is where the concavity changes. So it is where $f$ changes from increasing to decreasing, or from decreasing to increasing. || The step before, used on both sides of the point.
+break: A zero of $f$ is not always a maximum or minimum of $g$. If $f$ touches $0$ and stays positive, like $f(t)=(t-2)^2$ at $t=2$, then $g$ keeps increasing.
+exam: Write the reason with $g'$: "$g$ has a relative maximum at $x=4$ because $g'(x)=f(x)$ changes from positive to negative at $x=4$." For concavity: "$g$ is concave down on $(2,6)$ because $g'=f$ is decreasing there." Saying only "$f$ changes sign" can lose the point.
 ex: Compute with part 2 || Find $\int_1^3(2x+1)\,dx$.
 plan: It's a definite integral, and $2x+1$ has an easy antiderivative. So use FTC part 2: find an antiderivative, then subtract. No sums needed.
 st: An antiderivative of $2x+1$ is $F(x)=x^2+x$. || $x^2$ has derivative $2x$, and $x$ has derivative $1$. || [[Power rule for integrals|6:6c:pf-power]] and the [[sum rule|6:6b:pf-props]]
@@ -156,6 +202,21 @@ st: On $(0,3)$, $g'=f>0$, so $g$ is increasing. On $(3,5)$, $g'=f<0$, so $g$ is 
 st: $g'$ changes from positive to negative at $x=3$, so $g$ has a relative maximum at $x=3$. || Rising and then falling makes a peak. || [[First derivative test|5:thm-2]]
 chk: Picture it: up to $x=3$, each step to the right adds area above the axis, so $g$ grows. After $x=3$, each step adds negative area, so $g$ shrinks. Its largest value near $3$ is at $3$. ✓
 ap: "$g$ has a relative maximum at $x=3$ because $g'(x)=f(x)$ changes sign from positive to negative at $x=3$."
+ex: Concavity and inflection from the graph of $f$ || The graph of $f$ is two line segments: from $(0,-1)$ to $(2,3)$, and from $(2,3)$ to $(6,-3)$. Let $g(x)=\int_0^xf(t)\,dt$. On $(0,6)$, where is $g$ concave up, where does it have an inflection point, and where does it have relative extrema?
+plan: $g'=f$ and $g''=f'$. Concavity comes from the slope of $f$. Maximums and minimums come from the sign of $f$, so we need the zeros of $f$.
+st: $f$ is increasing on $(0,2)$ and decreasing on $(2,6)$, so $g''=f'$ is positive on $(0,2)$ and negative on $(2,6)$. || The first segment goes up, the second goes down. || [[Reading $g$ from the graph of $f$|6:6b:pf-accum]]
+st: So $g$ is concave up on $(0,2)$ and concave down on $(2,6)$. It has an inflection point at $x=2$. || Concave up where $g'=f$ is increasing; the concavity changes at $x=2$. || [[Reading $g$ from the graph of $f$|6:6b:pf-accum]]
+st: Zeros of $f$: the first segment goes from $-1$ to $3$ over a width of $2$, so it rises $2$ per unit and is $0$ at $x=0.5$. The second segment falls from $3$ to $-3$ over a width of $4$, so it falls $1.5$ per unit and is $0$ at $x=2+\frac{3}{1.5}=4$. || A line's zero: start value divided by how fast it changes. || Slope of a line
+st: $f<0$ on $(0,0.5)$, $f>0$ on $(0.5,4)$, $f<0$ on $(4,6)$. So $g$ has a relative minimum at $x=0.5$ and a relative maximum at $x=4$. || $g'=f$ changes from $-$ to $+$ at $0.5$, and from $+$ to $-$ at $4$. || [[First derivative test|5:thm-2]]
+chk: Find values with areas. $g(0.5)=-\frac12(0.5)(1)=-0.25$ (a small triangle below the axis). $g(4)=-0.25+\frac12(3.5)(3)=-0.25+5.25=5$ (a triangle above the axis from $0.5$ to $4$, height $3$). So $g$ dips a little below $g(0)=0$ at $0.5$, then climbs to $5$ at $4$. ✓
+ap: "$g$ has an inflection point at $x=2$ because $g'=f$ changes from increasing to decreasing at $x=2$."
+ex: An integral across a jump || $f(x)=3$ for $x<1$ and $f(x)=2x$ for $x\ge1$. Find $\int_0^3f(x)\,dx$.
+plan: $f$ jumps at $x=1$ (from $3$ to $2$). An integral still works across a jump: split at $x=1$ and use the right formula on each side.
+st: $\displaystyle\int_0^3f(x)\,dx=\int_0^1f(x)\,dx+\int_1^3f(x)\,dx$. || Split at the jump. || [[Holes and jumps|6:6b:pf-jump]]
+st: $\displaystyle\int_0^13\,dx=3$. || On $[0,1)$, $f(x)=3$. The value at $x=1$ alone adds no area. || [[Holes and jumps|6:6b:pf-jump]]
+st: $\displaystyle\int_1^32x\,dx=\big[x^2\big]_1^3=9-1=8$. || On $[1,3]$, $f(x)=2x$. || [[FTC part 2|6:6b:thm-1]]
+st: Total: $3+8=11$. || Add the two parts. || [[Adding intervals|6:6b:pf-props]]
+chk: Geometry: a rectangle $1\times3$ (area $3$) and a trapezoid from $x=1$ to $x=3$ with heights $2$ and $6$: $2\cdot\frac{2+6}{2}=8$. Total $11$. ✓
 link: Back to Topic 1: the definite integral is the number that Riemann sums close in on.
 link: Back to Unit 5: the proof of part 2 uses "zero derivative means constant", from the Mean Value Theorem.
 link: Ahead to Topics 3–6: part 2 needs an antiderivative, so the next topics are a toolkit for finding them.
@@ -163,8 +224,8 @@ link: Ahead to Unit 7: part 1 says $y=\int_a^xf(t)\,dt$ solves $y'=f(x)$ with $y
 link: Ahead to Unit 8: "starting amount $+\int$ rate" is the setup for most accumulation free-response questions.
 quiz: A particle's velocity is $v(t)$ meters per second, and $\int_0^5v(t)\,dt=-3$. What does this tell you? || It traveled a total of $3$ meters || *At $t=5$ it is $3$ meters to the left of (behind) where it started || Its velocity at $t=5$ is $-3$ || Something is wrong: an area can't be negative || The integral of velocity is the net change in position (displacement). Backward motion counts as negative, so $-3$ means it ended up $3$ meters behind its start. Total distance would need $\int_0^5|v(t)|\,dt$, which could be much larger.
 myth: "The integral is just the area under the curve." || Area is the main picture you're taught. || It's signed area: regions below the axis count as negative. That's what makes $\int v\,dt$ the displacement (backward motion subtracts). For total distance or geometric area you need $|v|$, or top minus bottom.
-myth: "$\frac{d}{dx}\int_a^{x^2}f(t)\,dt=f(x^2)$." || FTC 1 says to plug in the upper limit. || When the edge moves at a rate other than $1$, area sweeps in faster or slower. The edge $x^2$ moves at rate $2x$, so the answer is $f(x^2)\cdot2x$.
-sum: $\int_a^bf(x)\,dx$ is the limit of Riemann sums: signed area, or the net change of an amount. ¶ Part 2: find an antiderivative and subtract, $F(b)-F(a)$. ¶ Part 1: if $g(x)=\int_a^xf(t)\,dt$, then $g'=f$. A moving limit adds a chain-rule factor. ¶ Read $g$ from $f$: $g$ increases where $f>0$, peaks where $f$ changes from $+$ to $-$, and bends where $f$ turns around.
+myth: "$\frac{d}{dx}\int_a^{x^2}f(t)\,dt=f(x^2)$." || FTC 1 says to plug in the upper limit. || When the edge moves at a rate other than $1$, the area grows faster or slower. The edge $x^2$ moves at rate $2x$, so the answer is $f(x^2)\cdot2x$.
+sum: $\int_a^bf(x)\,dx$ is the limit of Riemann sums: signed area, or the net change of an amount. ¶ A hole or a jump doesn't stop an integral: split at the jump and add. ¶ Part 2: find an antiderivative and subtract, $F(b)-F(a)$. ¶ Part 1: if $g(x)=\int_a^xf(t)\,dt$, then $g'=f$. A moving limit adds a chain-rule factor. ¶ Read $g$ from $f$: $g$ increases where $f>0$, has a maximum where $f$ changes from $+$ to $-$, is concave up where $f$ increases, and has an inflection point where $f$ turns around.
 check: Water flows into a tank at $R(t)$ liters per minute. What does $\int_0^{10}R(t)\,dt$ mean, and what are its units? || The total liters that flowed in during the first 10 minutes. Units: (liters per minute) $\times$ minutes = liters.
 check: $g(x)=\int_0^xf(t)\,dt$, and the graph of $f$ is above the axis on $(0,3)$. What is $g$ doing there? || Increasing, because $g'=f>0$. Each step to the right adds positive area.
 check: Why is there no $+C$ in a definite integral? || The constant appears in both $F(b)$ and $F(a)$, and it cancels when you subtract.
@@ -173,13 +234,18 @@ check: Why is there no $+C$ in a definite integral? || The constant appears in b
 book: 5.1 Antiderivatives
 line: Run the derivative rules backwards, and remember the $+C$.
 goal: Turn each derivative rule into an integral rule ¶ Rewrite an integrand into a form you recognize ¶ Use a starting value to find the $C$ ¶ Check any answer by differentiating it
+words: antiderivative || a function $F$ whose derivative is $f$
+words: indefinite integral || $\int f(x)\,dx$: all the antiderivatives of $f$, written $F(x)+C$
+words: integrand || the function inside the integral
+words: constant of integration || the $+C$: any number, because a constant has derivative $0$
 ih: Run a derivative backwards
 ip: Which function has derivative $2x$? You know one: $x^2$. But $x^2+5$ and $x^2-1$ also have derivative $2x$, because a constant has slope $0$. So the answer is really a whole family: $x^2+C$. ¶ Try a few more. Derivative $\cos x$: $\sin x+C$. Derivative $3x^2$: $x^3+C$. Derivative $x^2$: you need something like $x^3$, but $(x^3)'=3x^2$ is $3$ times too big, so use $\frac{x^3}{3}+C$.
 ih: See it
 viz: family
-cap: Five members of the family $y=\frac{x^3}{3}-x+C$. Move $x$: the tangent lines at that $x$ are all parallel, because every curve has slope $x^2-1$ there. Changing $C$ only slides the graph up or down.
+cap: Five members of the family $y=\frac{x^3}{3}-x+C$, for $C=-2,-1,0,1,2$.
+guide: Five curves $y=\frac{x^3}{3}-x+C$. The dark curve is the one you choose with the slider Highlight C. ¶ The short black lines are tangent lines at the same $x$ on every curve. The dots show where they touch. || Move the slider $x$ left and right. Then change Highlight C. || At any $x$, the five tangent lines are parallel: they have the same slope, $x^2-1$. ¶ Changing $C$ only moves a curve up or down. It never changes a slope. || All five curves have the same derivative, $x^2-1$. So each one is an antiderivative, and $\int(x^2-1)\,dx=\frac{x^3}{3}-x+C$. A starting value picks one curve. [[Antiderivatives and $+C$|6:6c:pf-plusc]]
 ih: The general idea
-ip: An antiderivative of $f$ is any function $F$ with $F'=f$. Every derivative rule you know, read backwards, is an integral rule. The notation $\int f(x)\,dx=F(x)+C$ means "all the antiderivatives of $f$". ¶ A starting value, like $f(0)=5$, picks one curve out of the family: the one through that point. ¶ Most of the work is rewriting into a form you recognize: roots become powers, and a fraction with a single term on the bottom splits apart. You can always check an answer by differentiating it.
+ip: An antiderivative of $f$ is any function $F$ with $F'=f$. Every derivative rule you know, read backwards, is an integral rule. The notation $\int f(x)\,dx=F(x)+C$ means "all the antiderivatives of $f$". ¶ A starting value, like $f(0)=5$, chooses one curve from the family: the one that goes through that point. ¶ Most of the work is rewriting into a form you recognize: roots become powers, and a fraction with a single term on the bottom splits apart. You can always check an answer by differentiating it.
 box: Antiderivatives and $+C$ || If $F'=f$ on an interval, then every antiderivative of $f$ there is $F(x)+C$ for some constant $C$. We write $\int f(x)\,dx=F(x)+C$. ¶ Sums and constant multiples: $\displaystyle\int[k\,f(x)+g(x)]\,dx=k\int f(x)\,dx+\int g(x)\,dx$.
 id: pf-plusc
 prf: Suppose $G$ is another antiderivative of $f$. Then $(G-F)'=f-f=0$. || The derivative of a difference is the difference of the derivatives.
@@ -207,16 +273,15 @@ prf: $(\sin x)'=\cos x$ and $(-\cos x)'=-(-\sin x)=\sin x$. || The [[derivatives
 prf: $(\tan x)'=\sec^2x$ and $(-\cot x)'=-(-\csc^2x)=\csc^2x$. || The [[quotient rule|2:der-2]] on $\frac{\sin x}{\cos x}$ and $\frac{\cos x}{\sin x}$, with $\sin^2x+\cos^2x=1$.
 prf: $(\sec x)'=\sec x\tan x$ and $(-\csc x)'=-(-\csc x\cot x)=\csc x\cot x$. || The [[chain rule|3:der-0]] on $(\cos x)^{-1}$ and $(\sin x)^{-1}$.
 prf: The minus signs come from the "co" functions: the derivatives of $\cos$, $\cot$ and $\csc$ each have a minus sign, so the formulas that undo them do too. || The pattern in the three lines above.
-box: Integrals that give inverse trig functions || $\displaystyle\int\frac{dx}{\sqrt{1-x^2}}=\arcsin x+C$ ¶ $\displaystyle\int\frac{dx}{1+x^2}=\arctan x+C$ ¶ $\displaystyle\int\frac{dx}{x\sqrt{x^2-1}}=\operatorname{arcsec}|x|+C$ (rarely tested) ¶ For versions with a constant $a>0$ in place of $1$, see Topic 4.
+box: Integrals that give inverse trig functions || $\displaystyle\int\frac{dx}{\sqrt{1-x^2}}=\arcsin x+C$ ¶ $\displaystyle\int\frac{dx}{1+x^2}=\arctan x+C$ ¶  For versions with a constant $a>0$ in place of $1$, see Topic 4.
 id: pf-invtrig
 prf: Let $y=\arcsin x$. Then $\sin y=x$, with $-\frac\pi2\le y\le\frac\pi2$. || The definition of arcsine: the angle in that range whose sine is $x$.
 prf: Differentiate both sides with respect to $x$: $\cos y\cdot y'=1$, so $y'=\frac{1}{\cos y}$. || Implicit differentiation, which uses the [[chain rule|3:der-0]].
 prf: $\cos y=\sqrt{1-\sin^2y}=\sqrt{1-x^2}$. || $\sin^2y+\cos^2y=1$, and $\cos y\ge0$ when $y$ is in $[-\frac\pi2,\frac\pi2]$, so take the positive root.
 prf: So $(\arcsin x)'=\frac{1}{\sqrt{1-x^2}}$. Read backwards, that's the first formula. || An antiderivative is a derivative read backwards.
 prf: The same steps for $y=\arctan x$: $\sec^2y\cdot y'=1$, and $\sec^2y=1+\tan^2y=1+x^2$, so $(\arctan x)'=\frac{1}{1+x^2}$. || $1+\tan^2y=\sec^2y$. See also the [[derivative of $\arctan x$|3:der-2]].
-prf: The same method gives $(\operatorname{arcsec}x)'=\frac{1}{|x|\sqrt{x^2-1}}$. For $x>0$ that is the integrand. For $x<0$, $\frac{d}{dx}\operatorname{arcsec}(-x)=\frac{-1}{|x|\sqrt{x^2-1}}$, which equals $\frac{1}{x\sqrt{x^2-1}}$ because $|x|=-x$ there. So $\operatorname{arcsec}|x|$ works on both sides. || The [[chain rule|3:der-0]] with inside function $-x$.
 ex: Rewrite, then use the power rule || Find $\int\left(3\sqrt x-\frac{4}{x^2}\right)dx$.
-plan: The integrand is a sum of powers in disguise. Rewrite the root and the fraction as powers of $x$, then use the power rule term by term.
+plan: The integrand is really a sum of powers, written in another form. Rewrite the root and the fraction as powers of $x$, then use the power rule term by term.
 st: $3\sqrt x-\frac{4}{x^2}=3x^{1/2}-4x^{-2}$. || The power rule only works on $x^n$, so roots and fractions must become powers first. || Exponent rules: $\sqrt x=x^{1/2}$, $\frac{1}{x^n}=x^{-n}$
 st: $\int\left(3x^{1/2}-4x^{-2}\right)dx=3\int x^{1/2}\,dx-4\int x^{-2}\,dx$. || Constants come out front, and the integral splits over the difference. || [[Sums and constant multiples|6:6c:pf-plusc]]
 st: $\int x^{1/2}\,dx=\frac{x^{3/2}}{3/2}=\frac23x^{3/2}$. || Raise the power by one ($\frac12+1=\frac32$) and divide by the new power. Here $n=\frac12\ne-1$. || [[Power rule for integrals|6:6c:pf-power]]
@@ -245,19 +310,24 @@ check: How can you check an antiderivative without looking anything up? || Diffe
 quiz: What is $\int\frac{1}{x^3}\,dx$? || $\ln|x^3|+C$ || *$-\dfrac{1}{2x^2}+C$ || $-\dfrac{3}{x^4}+C$ || $\dfrac{1}{2x^2}+C$ || Rewrite as $x^{-3}$, then raise the power: $\frac{x^{-2}}{-2}=-\frac{1}{2x^2}$. The $\ln$ rule is only for $x^{-1}$. $-\frac3{x^4}$ is the derivative, not the antiderivative. Check by differentiating: $\left(-\frac12x^{-2}\right)'=x^{-3}$. ✓
 myth: "$\int f(x)g(x)\,dx=\int f(x)\,dx\cdot\int g(x)\,dx$." || It works for sums, so it feels like it should work for products. || There's no product rule for integrals. $\int x\cdot x\,dx=\frac{x^3}{3}$, but $\frac{x^2}{2}\cdot\frac{x^2}{2}=\frac{x^4}{4}$. Products need a technique: substitution or integration by parts.
 myth: "The $+C$ is just decoration." || It disappears in definite integrals, so it seems unimportant. || It stands for the whole family of answers. In a starting-value problem or a differential equation, dropping it before you use the given value gives the wrong function. On AP free response that costs points.
-sum: An antiderivative is a derivative rule read backwards. ¶ Indefinite integrals get $+C$. A starting value pins it down. ¶ Rewrite first: powers instead of roots, split single-term fractions. ¶ Check by differentiating.
+sum: An antiderivative is a derivative rule read backwards. ¶ Indefinite integrals get $+C$. A starting value tells you the value of $C$. ¶ Rewrite first: powers instead of roots, split single-term fractions. ¶ Check by differentiating.
 
 ### 6d
 book: 5.6 Substitution Rule · 7.1 Basic Approaches
 line: Undo the chain rule: spot an inside function and its derivative.
 goal: Spot an inside function whose derivative is also in the integrand ¶ Fix a missing constant factor ¶ Change the limits in a definite integral
+words: inside function || the part inside another function, like $x^2$ in $\cos(x^2)$
+words: substitution || replacing the inside function by one letter, $u$, so the integral becomes simpler
+words: $du$ || the small change in $u$: $du=u'(x)\,dx$
+words: limits of integration || the numbers $a$ and $b$ in $\int_a^b$; they are values of the variable
 ih: The chain rule, read backwards
 ip: By the chain rule, $\frac{d}{dx}\sin(x^2)=\cos(x^2)\cdot2x$. Read it backwards: $\int\cos(x^2)\cdot2x\,dx=\sin(x^2)+C$. ¶ Two more pairs. $\frac{d}{dx}(x^3+1)^4=4(x^3+1)^3\cdot3x^2$, so $\int4(x^3+1)^3\cdot3x^2\,dx=(x^3+1)^4+C$. And $\frac{d}{dx}e^{5x}=e^{5x}\cdot5$, so $\int5e^{5x}\,dx=e^{5x}+C$. ¶ Every one of these integrands has the same shape: a function of an inside piece, times the derivative of that inside piece.
 ih: See it
-viz: chain
-cap: The chain rule as two stretches: $x\mapsto u=x^2\mapsto y=\sin u$. A small change in $x$ is stretched by $\frac{du}{dx}=2x$, then by $\frac{dy}{du}=\cos u$. Substitution runs this backwards: the factor $2x\,dx$ in the integrand is exactly $du$, the small change in the inside piece.
+viz: subst
+cap: With $u=x^2$, the integral $\int_0^b2x\cos(x^2)\,dx$ becomes $\int_0^{b^2}\cos u\,du$. Both graphs use the same scale, so you can compare the areas by eye.
+guide: Left ($x$-world): the graph of $y=2x\cos(x^2)$, shaded yellow from $x=0$ to $x=b$. Right ($u$-world): the graph of $y=\cos u$, shaded yellow from $u=0$ to $u=b^2$. (On a phone, the $x$-world is on top.) ¶ The blue strip is one thin piece. On the left it starts at $x$ and has width $dx=0.08$. On the right it is the matching piece: it starts at $u=x^2$. ¶ Slider 1 moves $b$. Slider 2 moves the strip. The line under the picture gives both yellow areas and the strip sizes. || Move $b$ and compare the two yellow areas in the line under the picture. Then press Play to move the blue strip from left to right, and watch its width on the right. || 1. The two yellow areas are always the same number, $\sin(b^2)$. ¶ 2. The right picture ends at $b^2$, not at $b$. ¶ 3. The right strip has height $\cos(x^2)$ and width $du\approx2x\,dx$. The left strip has height $2x\cos(x^2)$ and width $dx$. The factor $2x$ moved from the height to the width, so the two strips have the same area. || $u=x^2$ gives $du=2x\,dx$: the $2x$ in the integral becomes the change in width. The limits change from $x$-values ($0$ and $b$) to $u$-values ($0$ and $b^2$): $\int_0^b2x\cos(x^2)\,dx=\int_0^{b^2}\cos u\,du$. [[Substitution with limits|6:6d:pf-subdef]]
 ih: The general method
-ip: 1. Choose $u$ = the inside piece. ¶ 2. Differentiate it: $du=u'(x)\,dx$. ¶ 3. Rewrite the whole integrand in terms of $u$ and $du$. No $x$ may be left over. ¶ 4. Integrate in $u$, then put $x$ back. ¶ If the derivative is off by a constant, like $x\,dx$ when $du=2x\,dx$, write $x\,dx=\frac12du$. Only constants can be fixed this way. A missing $x$ can't be.
+ip: 1. Choose $u$ = the inside piece (the inside function). ¶ 2. Differentiate it: $du=u'(x)\,dx$. ¶ 3. Rewrite the whole integrand in terms of $u$ and $du$. No $x$ may be left over. ¶ 4. Integrate in $u$, then put $x$ back. ¶ If the derivative is off by a constant, like $x\,dx$ when $du=2x\,dx$, write $x\,dx=\frac12du$. Only constants can be fixed this way. A missing $x$ can't be.
 box: $u$-substitution || If $u=g(x)$, then $du=g'(x)\,dx$ and $\displaystyle\int f(g(x))\,g'(x)\,dx=\int f(u)\,du=F(u)+C=F(g(x))+C$, where $F'=f$.
 id: der-1
 prf: Let $F$ be an antiderivative of $f$. Then $\frac{d}{dx}F(g(x))=F'(g(x))\,g'(x)=f(g(x))\,g'(x)$. || The [[chain rule|3:der-0]]
@@ -322,13 +392,18 @@ sum: Substitution is the chain rule backwards. ¶ Look for an inside piece whose
 book: 7.2 Integration by Parts
 line: Undo the product rule: trade one integral for an easier one.
 goal: Choose $u$ and $dv$ so the new integral is simpler ¶ Use the formula once, or twice when needed ¶ Do it with limits for a definite integral
+words: integration by parts || the product rule, read backwards: $\int u\,dv=uv-\int v\,du$
+words: $u$ and $dv$ || the two parts you split the integrand into: you differentiate $u$ and integrate $dv$
+words: LIATE || a memory aid for choosing $u$: Logs, Inverse trig, Algebraic, Trig, Exponentials
 ih: The product rule, read backwards
 ip: By the product rule, $\frac{d}{dx}(x\sin x)=\sin x+x\cos x$. Integrate both sides: $x\sin x=\int\sin x\,dx+\int x\cos x\,dx$. ¶ Now solve for the integral you couldn't do on its own: $\int x\cos x\,dx=x\sin x-\int\sin x\,dx=x\sin x+\cos x+C$. ¶ Check: $(x\sin x+\cos x)'=\sin x+x\cos x-\sin x=x\cos x$. ✓ The product rule traded a hard integral ($x\cos x$) for an easy one ($\sin x$).
 ih: See it
 viz: parts
-cap: Plot $v=\ln u$ for $u$ from $1$ to $b$. The region under the curve is $\int v\,du$, and the region to its left is $\int u\,dv$. Together they fill the rectangle from $(0,0)$ to $(b,\ln b)$, whose area is $u\cdot v=b\ln b$. So $\int v\,du=uv-\int u\,dv$.
+cap: The curve $v=\ln u$ for $u$ from $1$ to $b$, and the rectangle with corners $(0,0)$ and $(b,\ln b)$.
+vopt: Extra picture (optional): integration by parts as areas
+guide: The curve $v=\ln u$. Here the horizontal axis is $u$ and the vertical axis is $v$. ¶ Yellow: the region under the curve, from $u=1$ to $u=b$. Its area is $\int v\,du$. ¶ Blue: the region to the left of the curve, between the curve and the $v$-axis. Its area is $\int u\,dv$. ¶ The dashed box is the rectangle with corners $(0,0)$ and $(b,\ln b)$. The slider moves $b$. || Move $b$ (or press Play) and read the three numbers under the picture. || Yellow and blue together always fill the dashed box exactly. The box has area width $\times$ height $=u\cdot v=b\ln b$. || So $\int v\,du=uv-\int u\,dv$: that is integration by parts. Here it gives $\int_1^b\ln u\,du=b\ln b-(b-1)$. You don't need this picture on the AP exam; the formula is enough. [[Integration by parts|6:6e:der-0]]
 ih: The general method
-ip: Name one factor $u$ and the rest $dv$. Then $\int u\,dv=uv-\int v\,du$. The formula doesn't finish the integral. It trades it for a new one, $\int v\,du$. ¶ The trade pays off when $u$ gets simpler when you differentiate it ($x\to1$, $\ln x\to\frac1x$) and $dv$ is easy to integrate. ¶ A guide for picking $u$: LIATE. Logs, Inverse trig, Algebraic (powers of $x$), Trig, Exponentials. Choose $u$ from earlier in the list.
+ip: Name one factor $u$ and the rest $dv$. Then $\int u\,dv=uv-\int v\,du$. The formula doesn't finish the integral. It trades it for a new one, $\int v\,du$. ¶ The trade helps when $u$ gets simpler when you differentiate it ($x\to1$, $\ln x\to\frac1x$) and $dv$ is easy to integrate. ¶ A guide for picking $u$: LIATE. Logs, Inverse trig, Algebraic (powers of $x$), Trig, Exponentials. Choose $u$ from earlier in the list.
 box: Integration by parts || $\displaystyle\int u\,dv=uv-\int v\,du$ ¶ Pick $u$ to get simpler when you differentiate it (LIATE). Pick $dv$ to be something you can integrate.
 id: der-0
 prf: $\frac{d}{dx}[uv]=u'v+uv'$. || The [[product rule|2:der-1]]
@@ -353,7 +428,7 @@ st: $u=\ln x$ and $dv=dx$. || We can differentiate $\ln x$, but we don't know it
 st: $du=\frac1x\,dx$ and $v=x$. || $(\ln x)'=\frac1x$ and $\int dx=x$. || The [[derivative of $\ln x$|3:der-1]]
 st: $\int\ln x\,dx=x\ln x-\int x\cdot\frac1x\,dx$. || Substitute into $uv-\int v\,du$. || [[Integration by parts|6:6e:der-0]]
 st: $=x\ln x-\int1\,dx=x\ln x-x+C$. || $x\cdot\frac1x=1$ (here $x>0$). || [[Power rule|6:6c:pf-power]]
-chk: $(x\ln x-x)'=\ln x+x\cdot\frac1x-1=\ln x$. ✓ The diagram above shows the same result with areas.
+chk: $(x\ln x-x)'=\ln x+x\cdot\frac1x-1=\ln x$. ✓ The optional picture above shows the same result with areas.
 ex: With limits || Find $\int_0^\pi x\sin x\,dx$.
 plan: A definite integral of $x$ times a trig function: use parts with $u=x$, in the version with limits.
 st: $u=x$ and $dv=\sin x\,dx$, so $du=dx$ and $v=-\cos x$. || $x$ gets simpler, and $\int\sin x\,dx=-\cos x$. || LIATE; [[trig integrals|6:6c:pf-trig]]
@@ -381,6 +456,10 @@ sum: Integration by parts is the product rule backwards: $\int u\,dv=uv-\int v\,
 book: 7.3 Partial Fractions · 7.1 Basic Approaches
 line: Break a fraction into simple pieces that integrate to $\ln$ and $\arctan$.
 goal: Divide first when the top's degree is at least the bottom's ¶ Split $\frac{1}{(x-a)(x-b)}$ into simple fractions ¶ Complete the square to reach $\arctan$
+words: partial fractions || splitting one fraction into a sum of simpler fractions
+words: degree || the highest power of $x$ in a polynomial
+words: linear factor || a factor like $(x-a)$, with power $1$
+words: completing the square || rewriting $x^2+bx+c$ as $(x+\frac b2)^2+k$
 ih: Adding fractions, backwards
 ip: Add two simple fractions over a common denominator: $\frac{1}{x-2}-\frac{1}{x+1}=\frac{(x+1)-(x-2)}{(x-2)(x+1)}=\frac{3}{x^2-x-2}$. ¶ Each piece on the left is easy to integrate, because $\int\frac{dx}{x-2}=\ln|x-2|+C$. The combined fraction on the right looks hard. So to integrate $\frac{3}{x^2-x-2}$, run the addition backwards and split it into the two simple pieces: ¶ $\int\frac{3}{x^2-x-2}\,dx=\ln|x-2|-\ln|x+1|+C$.
 ih: The general method
@@ -437,13 +516,18 @@ sum: Divide first if the top's degree is at least the bottom's. ¶ Factor the bo
 book: 7.4 Improper Integrals
 line: Integrals over an infinite interval or across a blow-up, defined as limits.
 goal: Recognize the two kinds: an infinite limit, or a function that blows up ¶ Write the limit correctly, the way the AP exam wants it ¶ Decide whether the integral converges ¶ Know when $\int_1^\infty\frac{dx}{x^p}$ converges
+words: improper integral || an integral over an infinite interval, or of a function that blows up (goes to $\pm\infty$) somewhere in the interval
+words: converges || the limit is a finite number
+words: diverges || the limit is infinite or does not exist
+words: $p$-integral || $\int_1^\infty\frac{dx}{x^p}$, the standard example
 ih: Start with a table
 ip: Find the area under $y=\frac{1}{x^2}$ from $x=1$ to $x=b$, for bigger and bigger $b$. An antiderivative is $-\frac1x$, so the area is $1-\frac1b$: ¶ $b=10$: $0.9$. $\;b=100$: $0.99$. $\;b=1000$: $0.999$. The area levels off at $1$. ¶ Now do the same under $y=\frac1x$, where the area is $\ln b$: ¶ $b=10$: $2.30$. $\;b=100$: $4.61$. $\;b=1000$: $6.91$. It keeps growing, slowly but without bound.
 ih: See it
 viz: improper
-cap: The shaded area is $\int_1^b\frac{dx}{x^p}$. Move $b$ to the right, and read how the area behaves far beyond the picture. Try $p=2$, then $p=1$, then $p=0.6$. Only powers above $1$ give a finite area.
+cap: The shaded area is $\int_1^b\frac{dx}{x^p}$.
+guide: The curve $y=\frac{1}{x^p}$. The yellow area goes from $x=1$ to $x=b$. ¶ Slider 1 sets the power $p$. Slider 2 moves $b$. The line under the picture gives the area for this $b$, and also for $b=100$ and $b=10{,}000$ (far outside the picture). || Set $p=2$ and press Play. Then try $p=1$, and then $p=0.6$. || With $p=2$, the area stops growing: it gets close to $1$. With $p=1$ or $p=0.6$, the area keeps growing when $b$ grows. ¶ The curves look alike, but $\frac{1}{x^2}$ goes to $0$ much faster than $\frac1x$. || $\int_1^\infty\frac{dx}{x^p}$ converges when $p>1$ and diverges when $p\le1$. [[$p$-integrals|6:6g:pf-pint]], [[improper integrals|6:6g:pf-impdef]]
 ih: The general idea
-ip: An integral is improper when the interval goes to infinity or the function blows up somewhere in it. You can't plug in $\infty$ or a blow-up point. So integrate up to a safe point $b$, then take a limit, as in Unit 1. If the limit is a finite number, the integral converges. Otherwise it diverges. ¶ So an infinitely long region can have a finite area. Under $\frac1{x^2}$ the height falls fast enough; under $\frac1x$ it doesn't.
+ip: An integral is improper when the interval goes to infinity, or when the function blows up (goes to $\pm\infty$) somewhere in the interval. You can't plug in $\infty$, or a point where the function blows up. So integrate up to a safe point $b$, then take a limit, as in Unit 1. If the limit is a finite number, the integral converges. Otherwise it diverges. ¶ So an infinitely long region can have a finite area. Under $\frac1{x^2}$ the height falls fast enough; under $\frac1x$ it doesn't.
 box: Improper integrals || Infinite interval: $\displaystyle\int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^bf(x)\,dx$ ¶ Blow-up at an endpoint, for example at $x=a$: $\displaystyle\int_a^cf(x)\,dx=\lim_{t\to a^+}\int_t^cf(x)\,dx$ ¶ A blow-up inside the interval: split the integral there. Both halves must converge. ¶ If the limit is a finite number, the integral converges. If not, it diverges.
 id: pf-impdef
 ph: Why it's defined this way

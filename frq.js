@@ -1,5 +1,6 @@
 /* AP-style free-response questions for Calc BC Lab. Each part lists rubric points as [what earns it, sample wording].
-   t lists the topics a student needs; the question only shows as "in scope" when all are learned. No calculator needed. */
+   t lists the topics a student needs; the question only shows as "in scope" when all are learned.
+   Optional: calc (calculator active), level ('Challenge'), fig (a VIZ diagram drawn above the stem), and a third rubric entry: how students often lose that point. */
 window.FRQS = (() => {
   const r = String.raw;
   return [
@@ -169,6 +170,49 @@ window.FRQS = (() => {
         pts: [[r`Trapezoidal sum`, r`$4\cdot\frac{70+76}{2}+6\cdot\frac{76+88}{2}+6\cdot\frac{88+90}{2}=292+492+534=1318$`],
               [r`Approximation`, r`$\frac{1318}{16}=82.375$`],
               [r`Meaning with units`, r`The average temperature of the liquid over the first $16$ minutes is about $82.4$ °F.`]],
-        model: r`$\frac{1318}{16}\approx82.4$ °F: the average temperature over $0\le t\le16$.` } ] }
+        model: r`$\frac{1318}{16}\approx82.4$ °F: the average temperature over $0\le t\le16$.` } ] },
+  { id: 'f8', u: 6, t: ['6b', '6d'], title: 'Challenge: the graph of f', level: 'Challenge', fig: 'graphF8', figText: 'The graph of f on [-2, 6]: a line segment from (-2, 2) to (0, 0); the lower half of the circle with center (2, 0) and radius 2, lowest point (2, -2); a line segment from (4, 0) to (6, 2).',
+    stem: r`The graph of $f$ on $[-2,6]$ is shown above. It has three parts: a line segment from $(-2,2)$ to $(0,0)$; the lower half of the circle with center $(2,0)$ and radius $2$; and a line segment from $(4,0)$ to $(6,2)$. Let $g(x)=\displaystyle\int_0^xf(t)\,dt$.`,
+    parts: [
+      { q: r`Find $g(4)$ and $g(-2)$.`,
+        pts: [[r`$g(4)$ with a reason`, r`$g(4)=\int_0^4f(t)\,dt=-2\pi$, because the region is a half disk of radius $2$ below the axis: $-\frac12\pi(2)^2=-2\pi$.`, r`Writing $+2\pi$: area below the axis counts as negative.`],
+              [r`$g(-2)$, with the limits reversed correctly`, r`$g(-2)=\int_0^{-2}f(t)\,dt=-\int_{-2}^0f(t)\,dt=-\frac12(2)(2)=-2$.`, r`Writing $g(-2)=2$. Going from $0$ back to $-2$ reverses the limits, so the sign flips.`]],
+        model: r`$g(4)=-2\pi$ (a half disk below the axis). $g(-2)=-\int_{-2}^0f=-2$.` },
+      { q: r`On what open interval or intervals is $g$ both increasing and concave down? Give a reason for your answer.`,
+        pts: [[r`The interval`, r`$(-2,0)$`, r`Giving $(-2,2)$ (only concave down), or $(-2,0)\cup(4,6)$ (only increasing).`],
+              [r`Reason using $g'=f$`, r`On $(-2,0)$, $g'(x)=f(x)>0$, so $g$ is increasing, and $g'=f$ is decreasing, so $g$ is concave down.`, r`A reason that talks only about $f$ ("$f$ is positive and decreasing") without saying $g'=f$.`]],
+        model: r`$g'=f$. $g$ increases where $f>0$: $(-2,0)$ and $(4,6)$. $g$ is concave down where $f$ decreases: $(-2,2)$. Both: $(-2,0)$.` },
+      { q: r`Find the $x$-coordinate of each relative maximum of $g$ on the open interval $(-2,6)$. Justify your answer.`,
+        pts: [[r`$x=0$ with a correct reason`, r`$g$ has a relative maximum at $x=0$ because $g'(x)=f(x)$ changes from positive to negative at $x=0$.`, r`"Because $f(0)=0$" is not enough: $f$ is also $0$ at $x=4$, which is a minimum. Name $g'$ and the direction of the sign change.`]],
+        model: r`$x=0$, because $g'=f$ changes from positive to negative there. (At $x=4$, $g'$ changes from negative to positive: a minimum.)` },
+      { q: r`Find the absolute minimum value of $g$ on $[-2,6]$. Justify your answer.`,
+        pts: [[r`Candidates: endpoints and critical points`, r`$g(-2)=-2$, $g(0)=0$, $g(4)=-2\pi$, $g(6)=-2\pi+\frac12(2)(2)=2-2\pi$.`, r`Forgetting the endpoints, or forgetting $x=4$.`],
+              [r`The minimum value`, r`The absolute minimum value is $-2\pi$ (at $x=4$), the smallest candidate.`, r`Giving the location $x=4$ instead of the value $-2\pi$.`]],
+        model: r`Candidates: $g(-2)=-2$, $g(0)=0$, $g(4)=-2\pi\approx-6.28$, $g(6)=2-2\pi\approx-4.28$. Minimum value: $-2\pi$.` },
+      { q: r`Find $\displaystyle\int_{1/2}^{7/2}f(2x-3)\,dx$.`,
+        pts: [[r`Substitution with new limits`, r`$u=2x-3$, $du=2\,dx$. When $x=\frac12$, $u=-2$; when $x=\frac72$, $u=4$. So the integral is $\frac12\int_{-2}^4f(u)\,du$.`, r`Keeping the limits $\frac12$ and $\frac72$, or forgetting the $\frac12$.`],
+              [r`Value`, r`$\frac12\left(2-2\pi\right)=1-\pi$`, r`Adding the half disk instead of subtracting it.`]],
+        model: r`$\frac12\int_{-2}^4f(u)\,du=\frac12(2-2\pi)=1-\pi$.` } ] },
+
+  { id: 'f9', u: 6, t: ['6a', '6b'], title: 'Challenge: a tank with a table', level: 'Challenge', calc: true,
+    stem: r`Water flows into a tank at the rate $E(t)=20+15\sin\left(\frac t2\right)$ liters per hour, for $0\le t\le8$ hours. Water leaves the tank at the rate $L(t)$ liters per hour. $L$ is differentiable and its graph is concave down. The table gives some values of $L$ ($t$ in hours, $L(t)$ in liters per hour): $$\begin{array}{c|cccccc}t&0&1&3&4&7&8\\\hline L(t)&18&24&30&31&26&22\end{array}$$ At $t=0$ the tank holds $200$ liters. A calculator is allowed.`,
+    parts: [
+      { q: r`Use a trapezoidal sum with the five subintervals in the table to approximate $\displaystyle\int_0^8L(t)\,dt$. Show the computations that lead to your answer, and give units.`,
+        pts: [[r`Trapezoidal sum with the unequal widths`, r`$1\cdot\frac{18+24}2+2\cdot\frac{24+30}2+1\cdot\frac{30+31}2+3\cdot\frac{31+26}2+1\cdot\frac{26+22}2$`, r`Using the same width for every piece. The widths are $1,2,1,3,1$.`],
+              [r`Value with units`, r`$=21+54+30.5+85.5+24=215$ liters`, r`Giving units of liters per hour. A rate times hours gives liters.`]],
+        model: r`$21+54+30.5+85.5+24=215$ liters.` },
+      { q: r`Explain the meaning of $\displaystyle\int_0^8E(t)\,dt$ in the context of the problem, and find its value.`,
+        pts: [[r`Meaning, with units and the time interval`, r`$\int_0^8E(t)\,dt$ is the total number of liters of water that flow into the tank from $t=0$ to $t=8$ hours.`, r`Saying "the amount of water in the tank" (that also needs the $200$ liters and the water that leaves), or leaving out the time interval.`],
+              [r`Value`, r`$\int_0^8E(t)\,dt\approx209.609$ liters (calculator)`, r`Rounding too early. AP wants $3$ decimal places.`]],
+        model: r`The total liters that enter during $0\le t\le8$ hours: about $209.609$ liters.` },
+      { q: r`Is the amount of water in the tank increasing or decreasing at time $t=4$? Give a reason for your answer.`,
+        pts: [[r`Compares $E(4)$ and $L(4)$`, r`$E(4)=20+15\sin2\approx33.639$ and $L(4)=31$.`, r`Using $E'(4)$ or $L'(4)$. The question is about the rates themselves.`],
+              [r`Conclusion with reason`, r`Increasing, because $E(4)-L(4)\approx2.639>0$: water enters faster than it leaves.`, r`A conclusion with no comparison.`]],
+        model: r`$A'(4)=E(4)-L(4)\approx33.639-31=2.639>0$, so the amount is increasing.` },
+      { q: r`Use your answers from parts (a) and (b) to estimate the amount of water in the tank at $t=8$. Is your estimate greater than or less than the actual amount? Explain your reasoning.`,
+        pts: [[r`Expression: start + in $-$ out`, r`$A(8)=200+\int_0^8E(t)\,dt-\int_0^8L(t)\,dt$`, r`Leaving out the starting $200$ liters.`],
+              [r`Estimate`, r`$\approx200+209.609-215=194.609$ liters`, r`Adding the water that leaves instead of subtracting it.`],
+              [r`Over or under, with a reason`, r`Greater than the actual amount. $L$ is concave down, so the trapezoidal sum $215$ is less than $\int_0^8L(t)\,dt$. Subtracting a number that is too small makes the estimate too big.`, r`Saying "underestimate" because the trapezoids are too small. The trapezoidal sum is subtracted, so the error flips.`]],
+        model: r`$200+209.609-215\approx194.6$ liters. It's an overestimate: concave down means the trapezoids underestimate $\int L$, and that amount is subtracted.` } ] }
   ];
 })();

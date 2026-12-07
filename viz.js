@@ -461,6 +461,66 @@ window.VIZ = (() => {
     watch(svg, draw);
   }
 
+  /* Unit 6, Topic 4: substitution keeps the area. Left: y = 2x·cos(x²) on [0, b]. Right: y = cos u on [0, b²]. Same scale on both. */
+  function subst(host) {
+    const { svg, ctrl, out } = frame(host, true);
+    let b = 1.1, x = 0.5; const dx = 0.08;
+    const g = t => 2 * t * Math.cos(t * t), c = u => Math.cos(u);
+    const area = (f, a, z, n = 80) => { let p = ''; for (let i = 0; i <= n; i++) { const t = a + (z - a) * i / n; p += ` ${t},${f(t)}`; } return p; };
+    const draw = () => {
+      const W = svg.clientWidth || 600, H = svg.clientHeight || 440, side = W >= 520;
+      const pw = side ? W / 2 : W, ph = side ? H : H / 2, xr = [-0.08, 1.7], yr = [-0.12, 1.45], pad = 26;
+      const mk = (ox, oy) => { const sx = (pw - 2 * pad) / (xr[1] - xr[0]), sy = (ph - 2 * pad - 14) / (yr[1] - yr[0]);
+        return { xr, yr, X: v => ox + pad + (v - xr[0]) * sx, Y: v => oy + ph - pad - (v - yr[0]) * sy, narrow: true }; };
+      const L = mk(0, 0), R = side ? mk(pw, 0) : mk(0, ph);
+      const poly = (S, f, a, z, cls) => { const pts = area(f, a, z).trim().split(' ').map(q => { const [u, v] = q.split(',').map(Number); return `${S.X(u)},${S.Y(v)}`; }).join(' ');
+        return `<polygon class="${cls}" points="${S.X(a)},${S.Y(0)} ${pts} ${S.X(z)},${S.Y(0)}"/>`; };
+      const ax = S => line(S, xr[0], 0, xr[1], 0, 'vz-ax') + line(S, 0, yr[0], 0, yr[1], 'vz-ax');
+      const tick = (S, v, t) => line(S, v, -0.05, v, 0.05, 'vz-s') + lab(S.X(v), S.Y(0) + 18, t, 'middle');
+      const x2 = x + dx, u1 = x * x, u2 = x2 * x2;
+      let s = ax(L) + ax(R);
+      s += poly(L, g, 0, b, 'vz-hl') + poly(R, c, 0, b * b, 'vz-hl');
+      s += poly(L, g, x, x2, 'vz-strip') + poly(R, c, u1, u2, 'vz-strip');
+      s += `<path class="vz-f" d="${path(L, g, 0, 1.25)}"/><path class="vz-f" d="${path(R, c, 0, 1.65)}"/>`;
+      s += tick(L, b, 'b') + tick(R, b * b, 'b²') + lab(L.X(1.62), L.Y(0) - 6, 'x', 'end') + lab(R.X(1.62), R.Y(0) - 6, 'u', 'end');
+      s += lab(L.X(0.05), L.Y(1.33), 'x-world: y = 2x·cos(x²)') + lab(R.X(0.05), R.Y(1.33), 'u-world: y = cos u');
+      if (!side) s += `<line class="vz-ax" x1="0" x2="${W}" y1="${ph}" y2="${ph}"/>`;
+      else s += `<line class="vz-ax" x1="${pw}" x2="${pw}" y1="0" y2="${H}"/>`;
+      svg.innerHTML = s;
+      svg.setAttribute('aria-label', `Two graphs with the same scale. Left: the area under y = 2x cos(x squared) from 0 to ${b.toFixed(2)}. Right: the area under y = cos u from 0 to ${(b * b).toFixed(2)}. Both areas are ${fmt(Math.sin(b * b), 3)}.`);
+      bs.show('= ' + b.toFixed(2)); xs.show('= ' + x.toFixed(2));
+      const sa = Math.sin(u2) - Math.sin(u1);
+      out.textContent = `Yellow areas: left ∫₀ᵇ 2x·cos(x²) dx = ${fmt(Math.sin(b * b), 3)}, right ∫₀^(b²) cos u du = ${fmt(Math.sin(b * b), 3)}. The same number, sin(b²). `
+        + `Blue strip: on the left it sits at x = ${x.toFixed(2)} with width dx = ${dx}. On the right it sits at u = x² = ${u1.toFixed(2)} with width du = ${(u2 - u1).toFixed(3)} ≈ 2x·dx = ${(2 * x * dx).toFixed(3)}. Both strips have area ${fmt(sa, 3)}.`;
+    };
+    const bs = slider(ctrl, 'Upper limit b', 0.3, 1.25, 0.01, b, v => { b = v; if (x > b - dx) { x = Math.max(0, b - dx); xs.inp.value = x; } draw(); });
+    const xs = slider(ctrl, 'Strip at x', 0, 1.17, 0.01, x, v => { x = Math.min(v, b - dx); draw(); });
+    button(ctrl, 'Play', () => play(host, xs, 0, b - dx, 4000));
+    watch(svg, draw);
+  }
+
+  /* FRQ f8: a fixed graph of f (line, lower semicircle, line) on a grid. No controls. */
+  function graphF8(host) {
+    const { svg, ctrl, out } = frame(host);
+    ctrl.remove();
+    const f = x => x <= 0 ? -x : x <= 4 ? -Math.sqrt(Math.max(0, 4 - (x - 2) ** 2)) : x - 4;
+    const draw = () => {
+      const S = scale(svg, [-2.6, 6.6], [-2.6, 2.6], true, 22);
+      let s = '';
+      for (let x = -2; x <= 6; x++) s += line(S, x, -2.5, x, 2.5, 'vz-grid');
+      for (let y = -2; y <= 2; y++) s += line(S, -2.5, y, 6.5, y, 'vz-grid');
+      s += line(S, -2.6, 0, 6.6, 0, 'vz-ax') + line(S, 0, -2.6, 0, 2.6, 'vz-ax');
+      for (let x = -2; x <= 6; x++) if (x) s += `<text class="vz-t" x="${S.X(x)}" y="${S.Y(0) - 6}" text-anchor="middle">${x}</text>`;
+      for (const y of [-2, -1, 1, 2]) s += `<text class="vz-t" x="${S.X(0) - 6}" y="${S.Y(y) + 4}" text-anchor="end">${y}</text>`;
+      s += `<path class="vz-f" d="${path(S, f, -2, 6, 600)}"/>` + dot(S, -2, 2, 'vz-pt', 4) + dot(S, 6, 2, 'vz-pt', 4);
+      s += lab(S.X(6.4), S.Y(2.3), 'y = f(x)', 'end');
+      svg.innerHTML = s;
+      svg.setAttribute('aria-label', 'Graph of f on [−2, 6]: a line segment from (−2, 2) down to (0, 0); the lower half of the circle with center (2, 0) and radius 2, reaching its lowest point (2, −2); and a line segment from (4, 0) up to (6, 2).');
+    };
+    out.textContent = 'Graph of f. Grid lines are 1 unit apart.';
+    watch(svg, draw);
+  }
+
   /* Unit 6, Topic 5: integration by parts as areas. On v = ln u, the two shaded regions fill the u·v rectangle. */
   function parts(host) {
     const { svg, ctrl, out } = frame(host);
@@ -569,5 +629,5 @@ window.VIZ = (() => {
     draw();
   }
 
-  return { limit, secant, chain, ladder, mvt, riemann, slope, disks, polar, taylor, partial, ivt, ftc1, slopematch, seriesflow, improper, family, parts };
+  return { limit, secant, chain, ladder, mvt, riemann, slope, disks, polar, taylor, partial, ivt, ftc1, slopematch, seriesflow, improper, family, parts, subst, graphF8 };
 })();

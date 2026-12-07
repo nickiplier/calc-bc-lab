@@ -156,7 +156,9 @@ details.chk button{font-size:14px;min-height:36px;padding:4px 12px;margin-top:6p
 .vz-g{fill:none;stroke:var(--soft);stroke-width:1.6;stroke-dasharray:6 5}
 .vz-s{stroke:var(--ink);stroke-width:2.2}
 .vz-hl{fill:var(--hl);fill-opacity:.5;stroke:var(--ink);stroke-width:.8;stroke-opacity:.55}
-.vz-band{fill:var(--pen);fill-opacity:.12}.vz-band2{fill-opacity:.3}.vz-rect{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}
+.vz-band{fill:var(--pen);fill-opacity:.12}.vz-band2{fill-opacity:.3}
+.vz-grid{stroke:var(--line);stroke-width:1}
+.vz-strip{fill:var(--pen);fill-opacity:.6;stroke:var(--pen);stroke-width:1}.vz-rect{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}
 .vz-pt{fill:var(--pen)}.vz-pt2{fill:var(--ink)}.vz-hole{fill:var(--card);stroke:var(--pen);stroke-width:2.5}
 .vz-okl{stroke:var(--ok);stroke-width:3}.vz-okp{fill:var(--ok)}
 .vz-fld{stroke:var(--soft);stroke-width:1.4;stroke-linecap:round}
@@ -219,6 +221,15 @@ details.chk button{font-size:14px;min-height:36px;padding:4px 12px;margin-top:6p
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}}
 
 /* Topic-by-topic lessons */
+.xsw{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0 8px;flex-wrap:wrap}.xtag{display:inline-block;font-size:11px;font-weight:700;color:var(--soft);border:1px dashed var(--soft);border-radius:4px;padding:0 4px;margin-right:4px}.xrow td{opacity:.85}
+.tbk{font-size:12px;color:var(--soft);font-weight:600}details.tbooks{margin:10px 0 4px}details.tbooks summary{cursor:pointer;font-weight:700;font-size:14px}details.tbooks ol{margin:6px 0 0;padding-left:22px;font-size:14px}
+.vguide{border-left:4px solid var(--pen);background:color-mix(in srgb,var(--pen) 7%,transparent);padding:8px 12px;margin:6px 0 14px;border-radius:0 8px 8px 0}.vguide dl{margin:4px 0 0}.vguide dt{font-weight:700;margin-top:6px}.vguide dd{margin:2px 0 0}.vguide dd p{margin:2px 0}
+details.vopt{border:1px dashed var(--soft);border-radius:8px;padding:6px 10px;margin:10px 0}details.vopt>summary{cursor:pointer;font-weight:700}
+.words dl{margin:4px 0 0;display:grid;gap:4px}.words dl>div{display:flex;gap:6px;flex-wrap:wrap}.words dt{font-weight:700}.words dt::after{content:":"}.words dd{margin:0}
+.lvrow,.lvlrow{gap:10px;margin-top:8px;align-items:center}.lvlrow label{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:700}
+.lvtag,.calctag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:4px;border:1.5px solid var(--line)}.lvtag.lv3{background:var(--hl);color:var(--hlink);border-color:var(--hl)}.calctag{border-color:var(--pen);color:var(--pen)}.calctag.no{border-color:var(--soft);color:var(--soft)}
+.fullsol{margin-top:12px;border-top:1.5px dashed var(--line);padding-top:8px}.tricky{border-left:4px solid var(--red);padding:6px 12px;margin-top:10px;background:color-mix(in srgb,var(--red) 7%,transparent);border-radius:0 8px 8px 0}.tricky p{margin:2px 0}
+.lose{font-size:14px;color:var(--red);margin-top:4px}.lose .lbl{color:var(--red)}
 .book{font-size:13px;font-weight:700;color:var(--soft);line-height:1.35}
 .tmeta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:12px 0 0}
 .tsteps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -600,6 +611,7 @@ w: That's $f(0)$, an endpoint, but not the largest. || That's the minimum value,
 ---
 u: 6
 t: 6b,6c
+d: 1
 q: $\displaystyle\int_0^{\pi/2}\cos x\,dx=$
 c: $0$ || $1$ || $-1$ || $\frac\pi2$
 a: 1
@@ -1086,6 +1098,7 @@ w: - || That's the right sum, using $f(1)$ and $f(2)$. || That's the exact integ
 ---
 u: 6
 t: 6c
+d: 1
 q: $\displaystyle\int\left(3x^2+e^x\right)dx=$
 c: $x^3+e^x+C$ || $6x+e^x+C$ || $x^3+xe^x+C$ || $3x^3+e^x+C$
 a: 0
@@ -1131,6 +1144,7 @@ w: - || You can't integrate the top and bottom separately and multiply. || Dropp
 ---
 u: 6
 t: 6g
+d: 1
 q: $\displaystyle\int_1^\infty\frac{1}{x^2}\,dx=$
 c: $1$ || diverges || $0$ || $\frac12$
 a: 0
@@ -1410,6 +1424,7 @@ w: - || Added instead of subtracting. || That's just $f(3)$. || Divided by the i
 ---
 u: 6
 t: 6c
+d: 1
 q: $\displaystyle\int\sec^2x\,dx=$
 c: $\tan x+C$ || $\sec x\tan x+C$ || $\dfrac{\sec^3x}{3}+C$ || $2\sec x+C$
 a: 0
@@ -1434,6 +1449,459 @@ a: 0
 h: $\sqrt[3]{n^4}=n^{4/3}$.
 s: It's a $p$-series with $p=\frac43>1$, so it converges.
 w: - || Flipped the exponent: $\sqrt[3]{n^4}=n^{4/3}$. || Right $p$, wrong rule: $p>1$ converges. || The ratio between terms isn't constant.
+---
+u: 6
+t: 6a,6b
+d: 3
+q: $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac3n\sqrt{1+\frac{3k}{n}}=$
+c: $\dfrac{14}{3}$ || $2\sqrt3$ || $\dfrac{14}{9}$ || $7$
+a: 0
+h: Find $\Delta x$ first. The inside of the root, $1+\frac{3k}{n}$, is the $x$-value, so it tells you where the pieces start.
+s: With $\Delta x=\frac3n$ and $x=1+\frac{3k}{n}$, the sum is a right Riemann sum for $\int_1^4\sqrt x\,dx=\frac23(8-1)=\frac{14}{3}$.
+w: - || That's $\int_0^3\sqrt x\,dx$: you used $\sqrt x$ but started at $0$. The inside $1+\frac{3k}n$ starts at $1$. Use $\sqrt x$ on $[1,4]$, or $\sqrt{1+x}$ on $[0,3]$. || That's $\int_0^1\sqrt{1+3x}\,dx$: you took $\Delta x=\frac1n$ and lost the factor $3$. || You forgot the factor $\frac23$ from the power rule: $\left[x^{3/2}\right]_1^4=7$.
+p: A limit of a Riemann sum is a definite integral. Find $\Delta x$, then $a$ and $x$, then $b$. Then use FTC part 2.
+x: $\Delta x=\frac3n$. || It is the factor that goes to $0$ as $n$ grows. || [[From a sum to an integral|6:6a:pf-rlim]]
+x: $1+\frac{3k}{n}=1+k\cdot\frac3n$, so $a=1$ and $x=1+\frac{3k}n$. || The inside has the form "start $+\;k\,\Delta x$". || [[From a sum to an integral|6:6a:pf-rlim]]
+x: $b=1+n\cdot\frac3n=4$, and the term is $\sqrt x$. So the limit is $\int_1^4\sqrt x\,dx$. || $b$ is the start plus the total length $n\,\Delta x$. || [[From a sum to an integral|6:6a:pf-rlim]]
+x: $\int_1^4x^{1/2}\,dx=\left[\frac23x^{3/2}\right]_1^4=\frac23(8-1)=\frac{14}3$. || Power rule, then subtract. || [[Power rule for integrals|6:6c:pf-power]], [[FTC part 2|6:6b:thm-1]]
+e: Read it the other way: $x=\frac{3k}{n}$ on $[0,3]$ with $f(x)=\sqrt{1+x}$. Then $\int_0^3\sqrt{1+x}\,dx=\left[\frac23(1+x)^{3/2}\right]_0^3=\frac23(8-1)=\frac{14}3$. The same number. ✓
+r: Two different integrals are correct here, $\int_1^4\sqrt x\,dx$ and $\int_0^3\sqrt{1+x}\,dx$. Mixing them (start at $0$ but keep $\sqrt x$) is wrong, and that wrong answer is one of the choices.
+---
+u: 6
+t: 6a
+d: 3
+q: $R$ is increasing and concave up on $[0,6]$. Some values are given: $\begin{array}{c|cccc}t&0&2&5&6\\\hline R(t)&4&8&14&18\end{array}$ Using these four points, which is true about the trapezoidal sum $T$ for $\int_0^6R(t)\,dt$?
+c: $T=61$, and it is an overestimate || $T=61$, and it is an underestimate || $T=66$, and it is an overestimate || $T=46$, and it is an underestimate
+a: 0
+h: The widths are $2$, $3$ and $1$, not equal. Then: which property decides over or under for trapezoids?
+s: $T=2\cdot\frac{4+8}2+3\cdot\frac{8+14}2+1\cdot\frac{14+18}2=12+33+16=61$. $R$ is concave up, so $T$ is an overestimate.
+w: - || "Under" is true for a concave-down graph. Concave up means each straight trapezoid top is above the curve, so trapezoids give too much. || $66$ uses a width of $2$ for every piece. The widths are $2$, $3$ and $1$. || $46$ is the left sum. "Increasing" decides left and right sums, not trapezoids.
+p: The widths are not equal, so compute each trapezoid with its own width. Then concavity decides over or under.
+x: Widths: $2-0=2$, $5-2=3$, $6-5=1$. || Each width is the end of the piece minus its start. || [[Riemann sums, unequal widths|6:6a:pf-sums]]
+x: $T=2\cdot\frac{4+8}2+3\cdot\frac{8+14}2+1\cdot\frac{14+18}2=12+33+16=61$. || Width times the average of the two edge heights, for each piece. || [[Trapezoidal sum|6:6a:pf-trap]]
+x: $R$ is concave up, so each straight top lies above the graph. $T$ is an overestimate. || A concave-up graph lies below its chords. || [[Over or under|6:6a:pf-over]]
+e: Left sum $=2(4)+3(8)+1(14)=46$ and right sum $=2(8)+3(14)+1(18)=76$. Their average is $\frac{46+76}{2}=61$. ✓
+r: Two traps at once. The short formula $\frac{\Delta x}2[f_0+2f_1+\dots+f_n]$ only works with equal widths. And "increasing" is true but is the wrong reason: for trapezoids, only concavity matters.
+---
+u: 6
+t: 6b
+d: 3
+q: $f$ is continuous, $\int_0^5f(x)\,dx=7$ and $\int_3^5f(x)\,dx=2$. What is $\int_0^3\big(2f(x)+1\big)\,dx$?
+c: $13$ || $11$ || $21$ || $17$
+a: 0
+h: First find $\int_0^3f(x)\,dx$ from the two given integrals.
+s: $\int_0^3f=7-2=5$, so $\int_0^3(2f+1)\,dx=2(5)+3=13$.
+w: - || $\int_0^31\,dx$ is the width of the interval, $3$, not $1$. || You added $\int_3^5f$ instead of subtracting it: $\int_0^3f=7-2=5$, not $9$. || $2\cdot7+3$ uses the whole interval $[0,5]$. First remove the piece from $3$ to $5$.
+p: Use adding intervals to get $\int_0^3f$. Then use the sum and constant-multiple rules.
+x: $\int_0^3f+\int_3^5f=\int_0^5f$, so $\int_0^3f=7-2=5$. || The two pieces together make $[0,5]$. || [[Adding intervals|6:6b:pf-props]]
+x: $\int_0^3(2f(x)+1)\,dx=2\int_0^3f(x)\,dx+\int_0^31\,dx$. || Split the sum, and move the constant $2$ out. || [[Sums and constant multiples|6:6b:pf-props]]
+x: $=2(5)+3=13$. || $\int_0^31\,dx$ is a rectangle with height $1$ and width $3$. || Area of a rectangle
+e: Test with a step function that fits the data: $f=\frac53$ on $[0,3)$ and $f=1$ on $[3,5]$. Then $\int_0^5f=5+2=7$ ✓, and $\int_0^3\left(2\cdot\frac53+1\right)dx=\frac{13}3\cdot3=13$. ✓ (A jump is allowed: [[holes and jumps|6:6b:pf-jump]].)
+r: The "$+1$" looks like it adds $1$, but it adds $1$ for every unit of width. And the two given intervals overlap, so you subtract, not add.
+---
+u: 6
+t: 6b,3a
+d: 3
+q: $F(x)=\displaystyle\int_{\sin x}^{2x}\sqrt{1+t^3}\,dt$. What is $F'(0)$?
+c: $1$ || $3$ || $0$ || $-1$
+a: 0
+h: Write $F(x)=\int_0^{2x}\sqrt{1+t^3}\,dt-\int_0^{\sin x}\sqrt{1+t^3}\,dt$. Then differentiate each part with the chain rule.
+s: $F'(x)=\sqrt{1+8x^3}\cdot2-\sqrt{1+\sin^3x}\cdot\cos x$, so $F'(0)=2-1=1$.
+w: - || You added the lower-limit term. The lower limit is subtracted. || You left out the chain-rule factors $2$ and $\cos x$: $\sqrt1-\sqrt1=0$. || Upper and lower are swapped. It is (top term) $-$ (bottom term).
+p: Both limits move. Split at a fixed number ($0$), then use FTC part 1 with the chain rule on each part.
+x: $F(x)=\int_0^{2x}\sqrt{1+t^3}\,dt-\int_0^{\sin x}\sqrt{1+t^3}\,dt$. || Adding intervals, then reversing the limits of the lower part. || [[Properties of the integral|6:6b:pf-props]]
+x: $\frac{d}{dx}\int_0^{2x}\sqrt{1+t^3}\,dt=\sqrt{1+(2x)^3}\cdot2$. || The height at the moving edge times how fast the edge moves. || [[FTC part 1 with a moving limit|6:6b:thm-0]]
+x: $\frac{d}{dx}\int_0^{\sin x}\sqrt{1+t^3}\,dt=\sqrt{1+\sin^3x}\cdot\cos x$. || The same rule, with inside function $\sin x$. || [[Chain rule|3:der-0]]
+x: $F'(0)=\sqrt1\cdot2-\sqrt1\cdot1=1$. || At $x=0$: $2x=0$, $\sin0=0$ and $\cos0=1$. || Evaluate
+e: Near $0$ the integrand is about $1$, so $F(x)\approx2x-\sin x\approx2x-x=x$. Its slope at $0$ is $1$. ✓
+r: Three details must all be right: the lower limit is subtracted, each limit has its own chain-rule factor, and $\cos0=1$ (not $0$).
+---
+u: 6
+t: 6b
+d: 3
+q: $f$ is continuous on $[0,6]$, with $f>0$ on $(0,2)$ and $f<0$ on $(2,6)$. Also, $f$ is increasing on $(0,1)$, decreasing on $(1,4)$ and increasing on $(4,6)$. Let $g(x)=\int_0^xf(t)\,dt$. Which statements must be true? I. $g$ has a relative maximum at $x=2$. II. The graph of $g$ is concave down on $(1,4)$. III. $g(6)<0$.
+c: I only || I and II only || II and III only || I, II and III
+a: 1
+h: Use $g'=f$ and $g''=f'$. For III, think of $g(6)$ as signed area.
+s: I: $g'=f$ changes from positive to negative at $2$. II: $g'=f$ is decreasing on $(1,4)$. III: $g(6)$ is (area above on $(0,2)$) $-$ (area below on $(2,6)$), and the sizes are not given.
+w: I is true, but II is true too: $g$ is concave down where $g'=f$ is decreasing. || - || I is true: $g'=f$ changes from $+$ to $-$ at $2$. And III does not have to be true. || III does not have to be true. $g(6)$ = (area above the axis on $(0,2)$) $-$ (area below on $(2,6)$), and you don't know which is bigger.
+p: Turn each statement about $g$ into a statement about $f$, using $g'=f$ and $g''=f'$. For III, use signed area.
+x: I: $g'=f$ changes from $+$ to $-$ at $x=2$. True. || A sign change of $g'$ from $+$ to $-$ is a relative maximum. || [[Reading $g$ from the graph of $f$|6:6b:pf-accum]]
+x: II: $g'=f$ is decreasing on $(1,4)$, so $g$ is concave down there. True. || Concave down means the slope $g'$ is decreasing. || [[Reading $g$ from the graph of $f$|6:6b:pf-accum]]
+x: III: $g(6)=\int_0^2f+\int_2^6f$ = (area above) $-$ (area below). Neither size is given. || With the same signs, $f$ could have a tall bump on $(0,2)$ and a shallow dip on $(2,6)$, or the opposite. || [[Signed area|6:6b:pf-def]]
+x: So only I and II must be true. || "Must be true" means true for every $f$ that fits the facts. || Logic
+e: Two functions that both fit: a tall bump on $(0,2)$ with a shallow dip after it gives $g(6)>0$. A small bump with a deep dip gives $g(6)<0$. So III can go either way. ✓
+r: III sounds right because $f$ is negative on the longer interval. But the length alone doesn't decide an area; the height matters too. "Must be true" questions punish guessing from one picture in your head.
+---
+u: 6
+t: 6b,5d
+d: 3
+k: 1
+q: A tank holds $A(t)$ liters of water at time $t$ minutes. $A(0)=50$ and $A'(t)=2+3\cos\left(\dfrac{t^2}{10}\right)$ for $0\le t\le8$. What is the greatest amount of water in the tank for $0\le t\le8$?
+c: $72.02$ liters || $68.02$ liters || $67.03$ liters || $22.02$ liters
+a: 0
+h: Candidates: the endpoints and the zeros of $A'$. Find each value with $A(t)=50+\int_0^tA'(x)\,dx$.
+s: $A'=0$ at $t\approx4.796$ and $t\approx6.311$. $A(0)=50$, $A(4.796)\approx68.02$, $A(6.311)\approx67.03$, $A(8)\approx72.02$. The greatest is $72.02$ liters, at $t=8$.
+w: - || That's $A$ at $t\approx4.796$, a relative maximum. The endpoint $t=8$ is higher. A relative maximum is not always the absolute maximum. || That's $A$ at $t\approx6.311$, which is a relative minimum. || That's the change $\int_0^8A'(t)\,dt$. You forgot the starting $50$ liters.
+p: Absolute maximum on a closed interval: use the candidates test. The values of $A$ come from FTC: start + accumulated change.
+x: Solve $A'(t)=0$ on the calculator: $t\approx4.796$ and $t\approx6.311$. || Critical points are where $A'=0$. || Candidates test (Unit 5)
+x: $A(t)=50+\int_0^tA'(x)\,dx$. || Amount = start + net change. || [[FTC part 2|6:6b:thm-1]]
+x: $A(4.796)\approx68.02$, $A(6.311)\approx67.03$, $A(8)\approx50+22.02=72.02$. || Numerical integration on the calculator. || Calculator: numerical integral
+x: The largest candidate is $A(8)\approx72.02$ liters. || Compare all candidates, endpoints too. || Candidates test (Unit 5)
+e: $A'(7)=2+3\cos(4.9)\approx2.56>0$: the water is still rising near the end, so a maximum at $t=8$ makes sense. ✓
+r: The first critical point looks like "the" maximum. But $A'$ becomes positive again after $t\approx6.31$, and the water rises above the first peak by $t=8$.
+---
+u: 6
+t: 6b,6e
+d: 3
+q: $g(x)=\displaystyle\int_0^x(t^2-4)e^{-t}\,dt$. What is the minimum value of $g$ on $[0,5]$?
+c: $-2-6e^{-2}$ || $-2-33e^{-5}$ || $0$ || $-6e^{-2}$
+a: 0
+h: $g'(x)=(x^2-4)e^{-x}$. Find where it changes sign. Then find $g(2)$ with integration by parts (twice).
+s: $g'$ is negative on $(0,2)$ and positive on $(2,5)$, so the minimum is $g(2)$. With $G(t)=-(t^2+2t-2)e^{-t}$: $g(2)=G(2)-G(0)=-6e^{-2}-2$.
+w: - || That's $g(5)$, an endpoint. $g$ is increasing on $(2,5)$, so $g(5)>g(2)$. || That's $g(0)$. $g$ goes down right after $0$, so $0$ is not the minimum. || You forgot to subtract the antiderivative's value at $0$. It is $G(0)=2$, not $0$.
+p: The minimum of an accumulation function: $g'=$ the integrand gives the critical point. The value needs an antiderivative (parts twice).
+x: $g'(x)=(x^2-4)e^{-x}$, which is $0$ at $x=2$ ($x=-2$ is outside the interval). || FTC part 1. $e^{-x}$ is never $0$. || [[FTC part 1|6:6b:thm-0]]
+x: $g'<0$ on $(0,2)$ and $g'>0$ on $(2,5)$, so the smallest value is at $x=2$. || Decreasing, then increasing: the lowest point is at the turn. || [[Reading $g$ from the graph of $f$|6:6b:pf-accum]]
+x: Parts twice: $\int(t^2-4)e^{-t}\,dt=-(t^2+2t-2)e^{-t}+C$. || First $u=t^2-4$, $dv=e^{-t}dt$; then $u=2t$, $dv=e^{-t}dt$. || [[Integration by parts|6:6e:der-0]]
+x: $g(2)=\left[-(t^2+2t-2)e^{-t}\right]_0^2=-6e^{-2}-2$. || At $t=0$ the bracket is $-(-2)e^0=2$, and you subtract it. || [[FTC part 2|6:6b:thm-1]]
+e: Differentiate: $\frac{d}{dt}\left[-(t^2+2t-2)e^{-t}\right]=-(2t+2)e^{-t}+(t^2+2t-2)e^{-t}=(t^2-4)e^{-t}$. ✓ Also $-2-6e^{-2}\approx-2.81$ is less than $g(5)\approx-2.22$. ✓
+r: Three skills in one question: FTC part 1 for the critical point, the candidates idea, and parts twice with a lower-limit value that is not $0$.
+---
+u: 6
+t: 6d,6b
+d: 3
+q: $f'$ is continuous. Some values of $f$: $\begin{array}{c|ccc}x&1&2&4\\\hline f(x)&3&7&12\end{array}$ What is $\displaystyle\int_1^2x\,f'(x^2)\,dx$?
+c: $\dfrac92$ || $9$ || $2$ || $4$
+a: 0
+h: Let $u=x^2$. What are $du$ and the new limits?
+s: $u=x^2$, $du=2x\,dx$: $\int_1^2xf'(x^2)\,dx=\frac12\int_1^4f'(u)\,du=\frac12[f(4)-f(1)]=\frac92$.
+w: - || You forgot the $\frac12$: $du=2x\,dx$, so $x\,dx=\frac12du$. || You kept the old limits $1$ and $2$: $\frac12[f(2)-f(1)]=2$. The new limits are $1^2$ and $2^2$. || Old limits and no $\frac12$: $f(2)-f(1)=4$.
+p: The inside function $x^2$ and (almost) its derivative $x$ are both there, so substitute. Then FTC part 2, with $f$ as the antiderivative of $f'$, uses the table.
+x: $u=x^2$, $du=2x\,dx$, so $x\,dx=\frac12du$. || Fix the missing constant $2$. || [[$u$-substitution|6:6d:der-1]]
+x: $x=1\Rightarrow u=1$ and $x=2\Rightarrow u=4$. || The new limits are $u$-values. || [[Substitution with limits|6:6d:pf-subdef]]
+x: $\frac12\int_1^4f'(u)\,du=\frac12[f(4)-f(1)]$. || $f$ is an antiderivative of $f'$. || [[FTC part 2|6:6b:thm-1]]
+x: $=\frac12(12-3)=\frac92$. || Read $f(4)$ and $f(1)$ from the table. || Table
+e: Work backwards: $\frac{d}{dx}\left[\frac12f(x^2)\right]=\frac12f'(x^2)\cdot2x=xf'(x^2)$ ✓. So the answer is $\frac12f(4)-\frac12f(1)=\frac92$. ✓
+r: The table gives $f(2)$ as bait. You only use it if you forget to change the limits.
+---
+u: 6
+t: 6d,6b
+d: 3
+q: $f$ is continuous, $\int_0^2f(x)\,dx=6$ and $\int_0^1f(x)\,dx=2$. What is $\displaystyle\int_0^1f(2x)\,dx$?
+c: $3$ || $2$ || $1$ || $12$
+a: 0
+h: Let $u=2x$. Where does $u$ go when $x$ goes from $0$ to $1$?
+s: $u=2x$, $dx=\frac12du$, and $u$ goes from $0$ to $2$: $\frac12\int_0^2f(u)\,du=\frac12\cdot6=3$.
+w: - || You used $\int_0^1f$, but $2x$ goes from $0$ to $2$ when $x$ goes from $0$ to $1$. || You used the $\frac12$ but kept the old limits: $\frac12\int_0^1f=1$. || You multiplied by $2$ instead of dividing: $du=2\,dx$ means $dx=\frac12du$.
+p: Substitution with limits, where the new integral is given as a number.
+x: $u=2x$, $du=2\,dx$, so $dx=\frac12du$. || The inside function is $2x$. || [[$u$-substitution|6:6d:der-1]]
+x: $x=0\Rightarrow u=0$ and $x=1\Rightarrow u=2$. || Change the limits to $u$-values. || [[Substitution with limits|6:6d:pf-subdef]]
+x: $\int_0^1f(2x)\,dx=\frac12\int_0^2f(u)\,du=\frac12\cdot6=3$. || The letter does not matter: $\int_0^2f(u)\,du=\int_0^2f(x)\,dx=6$. || Same integral, new letter
+e: Test with $f(x)=2x+1$, which fits: $\int_0^2(2x+1)\,dx=4+2=6$ ✓ and $\int_0^1(2x+1)\,dx=1+1=2$ ✓. Then $\int_0^1(4x+1)\,dx=2+1=3$. ✓
+r: The given $\int_0^1f=2$ has the same limits as the question, so it looks like the one to use. It is there to catch you.
+---
+u: 6
+t: 6f,6d,6g
+d: 3
+q: $\displaystyle\int_{-\infty}^{\infty}\frac{dx}{x^2+2x+5}=$
+c: $\dfrac\pi2$ || $\dfrac\pi4$ || $\pi$ || The integral diverges.
+a: 0
+h: Complete the square, then use $\int\frac{du}{u^2+a^2}=\frac1a\arctan\frac ua$. Split the integral at one point, for example $x=-1$.
+s: $x^2+2x+5=(x+1)^2+4$, so an antiderivative is $\frac12\arctan\frac{x+1}2$. It goes to $\frac\pi4$ as $x\to\infty$ and to $-\frac\pi4$ as $x\to-\infty$. Total: $\frac\pi2$.
+w: - || That's only half: from $-1$ to $\infty$ (or from $-\infty$ to $-1$). || You forgot the $\frac12$ in $\frac1a\arctan\frac{x+1}a$ with $a=2$. || Infinite at both ends does not mean infinite area. The integrand gets small like $\frac1{x^2}$, so each half converges.
+p: Two skills: complete the square to reach $\arctan$, and an improper integral with two infinite ends, split into two limits.
+x: $x^2+2x+5=(x+1)^2+4=(x+1)^2+2^2$. || Half of $2$ is $1$, and $5-1=4$. || [[Completing the square|6:6f:pf-sq]]
+x: $\int\frac{dx}{(x+1)^2+2^2}=\frac12\arctan\frac{x+1}2+C$. || The $\arctan$ form with $a=2$ and $u=x+1$. || [[Inverse trig with a constant|6:6d:pf-aform]]
+x: $\int_{-1}^\infty=\lim_{b\to\infty}\frac12\arctan\frac{b+1}2-0=\frac12\cdot\frac\pi2=\frac\pi4$. || Both ends are infinite, so split at $-1$ and use a limit on each half. || [[Improper integrals|6:6g:pf-impdef]]
+x: $\int_{-\infty}^{-1}=0-\lim_{a\to-\infty}\frac12\arctan\frac{a+1}2=\frac\pi4$. Total: $\frac\pi4+\frac\pi4=\frac\pi2$. || $\arctan\to-\frac\pi2$ as its input goes to $-\infty$. || [[Improper integrals|6:6g:pf-impdef]]
+e: The graph is symmetric about $x=-1$, so the two halves must be equal. ✓ A calculator integral from $-1000$ to $1000$ gives about $1.5688$, close to $\frac\pi2\approx1.5708$. ✓
+r: It looks like it must diverge ("infinite on both sides"), but it doesn't. And the $\frac12$ that comes from $a=2$ is easy to drop.
+---
+u: 6
+t: 6e,6g
+d: 3
+q: $\displaystyle\int_0^\infty x\,e^{-x}\,dx=$
+c: $1$ || $0$ || $-1$ || The integral diverges.
+a: 0
+h: Parts with $u=x$ and $dv=e^{-x}dx$. Then you need $\lim_{b\to\infty}\frac{b+1}{e^b}$.
+s: $\int xe^{-x}dx=-(x+1)e^{-x}+C$. So the integral is $\lim_{b\to\infty}\left[-(b+1)e^{-b}\right]-\left[-(0+1)e^0\right]=0+1=1$.
+w: - || $-(b+1)e^{-b}\to0$, but the value at $0$ is $-1$, and you subtract it: $0-(-1)=1$. || A sign error: it is (value at the top) minus (value at the bottom) $=0-(-1)$. || $x$ grows, but $e^{-x}$ shrinks much faster, so the area is finite.
+p: An improper integral of a product: integration by parts for the antiderivative, then a limit ($\frac\infty\infty$, so L'Hôpital's rule).
+x: $\int xe^{-x}\,dx=-xe^{-x}+\int e^{-x}\,dx=-(x+1)e^{-x}+C$. || $u=x$, $du=dx$, $dv=e^{-x}dx$, $v=-e^{-x}$. || [[Integration by parts|6:6e:der-0]]
+x: $\int_0^\infty xe^{-x}\,dx=\lim_{b\to\infty}\left[-(b+1)e^{-b}+1\right]$. || Replace $\infty$ by $b$. At $0$ the antiderivative is $-1$. || [[Improper integrals|6:6g:pf-impdef]]
+x: $\lim_{b\to\infty}\frac{b+1}{e^b}=\lim_{b\to\infty}\frac1{e^b}=0$. || The form is $\frac\infty\infty$, so use L'Hôpital's rule. || [[L'Hôpital's rule|4:thm-0]]
+x: So the integral is $0+1=1$. || Add the two parts. || Limit laws
+e: Differentiate: $\frac{d}{dx}\left[-(x+1)e^{-x}\right]=-e^{-x}+(x+1)e^{-x}=xe^{-x}$. ✓ The integrand is positive, so the answer must be positive. ✓
+r: Two common slips: losing the $-1$ from the lower limit, and thinking "there's an $x$ that grows, so it diverges".
+---
+u: 6
+t: 6f,6g
+d: 3
+q: $\displaystyle\int_2^\infty\frac{dx}{x^2-1}=$
+c: $\dfrac12\ln3$ || $\ln3$ || $-\dfrac12\ln3$ || The integral diverges.
+a: 0
+h: Partial fractions. Then combine the two logs into one log before you take the limit.
+s: $\frac1{x^2-1}=\frac12\left(\frac1{x-1}-\frac1{x+1}\right)$, with antiderivative $\frac12\ln\frac{x-1}{x+1}$. Its limit at $\infty$ is $0$, and at $2$ it is $\frac12\ln\frac13$. Answer: $0-\frac12\ln\frac13=\frac12\ln3$.
+w: - || You forgot the $\frac12$: $\frac1{x^2-1}=\frac12\left(\frac1{x-1}-\frac1{x+1}\right)$. || A sign error: (limit at the top) $-$ (value at $2$) $=0-\frac12\ln\frac13=+\frac12\ln3$. || Each log alone goes to $\infty$, but combine them first: $\frac12\ln\frac{x-1}{x+1}\to\frac12\ln1=0$. "$\infty-\infty$" is not an answer.
+p: Partial fractions for the antiderivative, then a limit. Combine the logs before the limit.
+x: $\frac1{(x-1)(x+1)}=\frac{A}{x-1}+\frac{B}{x+1}$. $x=1$ gives $A=\frac12$; $x=-1$ gives $B=-\frac12$. || Clear denominators, then plug in the zeros of the bottom. || [[Partial fractions|6:6f:pf-pf]]
+x: Antiderivative: $\frac12\ln|x-1|-\frac12\ln|x+1|=\frac12\ln\left|\frac{x-1}{x+1}\right|$. || Each piece is a log, and $\ln a-\ln b=\ln\frac ab$. || [[Partial fractions|6:6f:pf-pf]]
+x: $\lim_{b\to\infty}\frac12\ln\frac{b-1}{b+1}=\frac12\ln1=0$. || $\frac{b-1}{b+1}\to1$. || [[Improper integrals|6:6g:pf-impdef]]
+x: Answer: $0-\frac12\ln\frac13=\frac12\ln3$. || $-\ln\frac13=\ln3$. || Log rules
+e: $\frac12\ln3\approx0.549$. For $x\ge2$, $\frac1{x^2-1}$ is a little bigger than $\frac1{x^2}$, and $\int_2^\infty\frac{dx}{x^2}=\frac12$. A value a little above $0.5$ makes sense. ✓
+r: Taking the limit of each log separately gives "$\infty-\infty$", which looks like divergence. Combine the logs first, and the limit is simply $0$.
+---
+u: 6
+t: 6g,6e
+d: 3
+q: Which of these improper integrals converge? I. $\displaystyle\int_1^\infty x^{-3/2}\,dx$ II. $\displaystyle\int_0^1x^{-3/2}\,dx$ III. $\displaystyle\int_0^1\ln x\,dx$
+c: I only || I and III only || I and II only || I, II and III
+a: 1
+h: Compute each one with a limit. For III, use parts and $\lim_{t\to0^+}t\ln t$.
+s: I $=2$. II: $\frac2{\sqrt t}-2\to\infty$ as $t\to0^+$, so it diverges. III: $[x\ln x-x]_t^1\to-1$. So I and III converge.
+w: III converges too: $\int_0^1\ln x\,dx=-1$. || - || II diverges. Here the problem is near $0$, not at $\infty$, and the power $\frac32$ is too big there. || II diverges: $\int_t^1x^{-3/2}dx=\frac2{\sqrt t}-2\to\infty$.
+p: Compute each one with a limit. Don't use "$p>1$ converges" for an interval near $0$: that rule is only for $\int_1^\infty$.
+x: I: $\lim_{b\to\infty}\left[-2x^{-1/2}\right]_1^b=0+2=2$. Converges. || Power rule, then the limit. || [[$p$-integrals|6:6g:pf-pint]]
+x: II: the integrand blows up at $0$. $\lim_{t\to0^+}\left[-2x^{-1/2}\right]_t^1=\lim_{t\to0^+}\left(-2+\frac2{\sqrt t}\right)=\infty$. Diverges. || The problem is at $0$, so the limit is $t\to0^+$. || [[Improper integrals|6:6g:pf-impdef]]
+x: III: $\int\ln x\,dx=x\ln x-x$. Then $\lim_{t\to0^+}\left[(0-1)-(t\ln t-t)\right]=-1$, because $t\ln t\to0$. Converges. || Parts with $dv=dx$. For $t\ln t$, write $\frac{\ln t}{1/t}$ (form $\frac{-\infty}{\infty}$): L'Hôpital gives $\frac{1/t}{-1/t^2}=-t\to0$. || [[Integration by parts|6:6e:der-0]], [[L'Hôpital's rule|4:thm-0]]
+x: So I and III converge, and II diverges. || Collect the three results. || Logic
+e: III should be negative, because $\ln x<0$ on $(0,1)$. $-1$ is negative. ✓ I matches the $p$-integral formula: $\frac1{p-1}=\frac{1}{1/2}=2$. ✓
+r: I and II have the same power, but one converges and one diverges: near $0$ the rule flips. III looks dangerous because $\ln x\to-\infty$, but it goes there slowly enough.
+---
+u: 6
+t: 6g,6b
+d: 3
+q: $\displaystyle\int_0^2\frac{dx}{(x-1)^2}=$
+c: $-2$ || $2$ || $0$ || The integral diverges.
+a: 3
+h: Where is the integrand undefined? Split the integral there.
+s: The integrand blows up at $x=1$, inside $[0,2]$. $\int_0^1\frac{dx}{(x-1)^2}=\lim_{t\to1^-}\left[-\frac1{x-1}\right]_0^t=\infty$, so the integral diverges.
+w: You used FTC across $x=1$, where the integrand blows up. A positive function can't have a negative integral. || The sign is fixed, but the method is still wrong: FTC does not work across the asymptote at $x=1$. || The two halves are mirror images, but both are positive. They add; they don't cancel. || -
+p: Before you use FTC, check the integrand between the limits. If it blows up inside, split there. Both halves must converge.
+x: $\frac1{(x-1)^2}$ is undefined at $x=1$, which is inside $[0,2]$. || A vertical asymptote inside the interval makes the integral improper. || [[Improper integrals|6:6g:pf-impdef]]
+x: Split: $\int_0^2=\int_0^1+\int_1^2$. || Each half has the problem at one end. || [[Improper integrals|6:6g:pf-impdef]]
+x: $\int_0^1\frac{dx}{(x-1)^2}=\lim_{t\to1^-}\left[-\frac1{x-1}\right]_0^t=\lim_{t\to1^-}\left(-\frac1{t-1}-1\right)=\infty$. || $t-1\to0^-$, so $-\frac1{t-1}\to+\infty$. || One-sided limits (Unit 1)
+x: One half diverges, so the whole integral diverges. || Both halves must converge. || [[Improper integrals|6:6g:pf-impdef]]
+e: $-2$ is impossible: the integrand is positive wherever it exists, so the integral can't be negative. ✓
+r: Plugging in the limits gives a clean number, $-2$. Nothing warns you, unless you check the integrand between the limits first.
+---
+u: 6
+t: 6b
+d: 3
+q: $\displaystyle\int_{-2}^{2}\left(x^3\cos x+3\right)dx=$
+c: $12$ || $0$ || $6$ || $24$
+a: 0
+h: Split it into two integrals. Compare the graph of $x^3\cos x$ on the left of $0$ with the graph on the right of $0$.
+s: The graph of $x^3\cos x$ on $[-2,0]$ is the graph on $[0,2]$ turned upside down (and mirrored), so the signed areas cancel: $0$. The $3$ gives a rectangle $4\times3=12$.
+w: - || Only the $x^3\cos x$ part cancels. The $+3$ is a rectangle above the axis. || $6$ is $\int_0^23\,dx$. The interval $[-2,2]$ has width $4$. || You doubled after already using the full width $4$.
+p: $x^3\cos x$ would need parts three times. Use areas instead: split the integral, and look at the shape of each part.
+x: $\int_{-2}^2(x^3\cos x+3)\,dx=\int_{-2}^2x^3\cos x\,dx+\int_{-2}^23\,dx$. || Sum rule. || [[Properties of the integral|6:6b:pf-props]]
+x: Let $h(x)=x^3\cos x$. Then $h(-x)=(-x)^3\cos(-x)=-x^3\cos x=-h(x)$. || $(-x)^3=-x^3$ and $\cos(-x)=\cos x$. || Algebra
+x: So the region on $[-2,0]$ is the region on $[0,2]$, mirrored and flipped to the other side of the axis: the same size, the opposite sign. The signed areas cancel: $\int_{-2}^2h(x)\,dx=0$. || Signed area: below the axis counts as negative. || [[Signed area|6:6b:pf-def]]
+x: $\int_{-2}^23\,dx=3\cdot4=12$. Total: $12$. || A rectangle with height $3$ and width $4$. || Area of a rectangle
+e: A calculator integral gives $\int_{-2}^2(x^3\cos x+3)\,dx\approx12.000$. ✓
+r: The integrand looks too hard to integrate, and that is the point: you need the picture, not an antiderivative. But "it's odd, so the answer is $0$" is wrong because of the $+3$.
+---
+u: 6
+t: 6b,8b
+d: 3
+k: 1
+q: A particle moves along a line with velocity $v(t)=3\cos\left(\dfrac{t^2}{4}\right)$ for $0\le t\le4$. What is the total distance the particle travels from $t=0$ to $t=4$?
+c: $8.961$ || $2.769$ || $5.865$ || $3.096$
+a: 0
+h: Total distance is $\int_0^4|v(t)|\,dt$. Where does $v$ change sign?
+s: $v=0$ at $t=\sqrt{2\pi}\approx2.507$. Distance $=\int_0^4|v(t)|\,dt\approx5.865+3.096=8.961$.
+w: - || $2.769$ is $\int_0^4v(t)\,dt$, the displacement. Backward motion was subtracted, not added. || $5.865$ is only the forward part, from $0$ to $2.507$. || $3.096$ is only the backward part, from $2.507$ to $4$.
+p: Distance needs the absolute value of velocity: the area between the graph of $v$ and the axis, all counted as positive.
+x: $v(t)=0$ when $\frac{t^2}4=\frac\pi2$, so $t=\sqrt{2\pi}\approx2.507$. $v>0$ before and $v<0$ after. || $\cos\theta=0$ first at $\theta=\frac\pi2$. || Zeros of cosine
+x: Forward: $\int_0^{2.507}v\,dt\approx5.865$. Backward: $\int_{2.507}^4v\,dt\approx-3.096$. || Split where $v$ changes sign. || [[Signed area|6:6b:pf-def]]
+x: Distance $\approx5.865+3.096=8.961$. (Or enter $\int_0^4|v(t)|\,dt$ directly.) || Count backward motion as positive distance. || Distance $=\int|v|\,dt$ (Unit 8)
+e: Displacement $=5.865-3.096=2.769$ is smaller than the distance, as it must be when the particle turns around. ✓
+r: The integral of velocity and the integral of speed look alike on the calculator screen. Only one has the absolute value.
+---
+u: 6
+t: 6c,6d,6e,6f
+d: 3
+q: Which integral needs integration by parts? (It can't be done with a substitution, or by splitting a fraction.)
+c: $\displaystyle\int x\,e^{x^2}\,dx$ || $\displaystyle\int x\,e^{x}\,dx$ || $\displaystyle\int\frac{e^x}{1+e^x}\,dx$ || $\displaystyle\int\frac{dx}{x^2-4}$
+a: 1
+h: For each one, ask: is there an inside function whose derivative is also there? Does the bottom factor?
+s: Only $\int xe^x\,dx$ needs parts: $u=x$, $dv=e^xdx$ gives $xe^x-e^x+C$. The others are substitutions or partial fractions.
+w: $u=x^2$ gives $du=2x\,dx$, and the $x$ is there: $\frac12e^{x^2}+C$. A substitution. || - || $u=1+e^x$, $du=e^x\,dx$: $\ln(1+e^x)+C$. A substitution. || The bottom factors into $(x-2)(x+2)$: partial fractions.
+p: Choose a technique in order: a basic rule? A substitution (an inside function and its derivative)? A fraction whose bottom factors? A product with no inside function: parts.
+x: $\int xe^{x^2}dx$: the inside function is $x^2$, and its derivative $2x$ is there (up to the $2$). Substitution. || The $x$ in front matches $du=2x\,dx$. || [[$u$-substitution|6:6d:der-1]]
+x: $\int\frac{e^x}{1+e^x}dx$: the top is the derivative of the bottom. A log. || $\int\frac{f'}{f}=\ln|f|$. || [[Logs from substitution|6:6d:pf-logderiv]]
+x: $\int\frac{dx}{x^2-4}$: the bottom factors as $(x-2)(x+2)$. Partial fractions. || Two different linear factors. || [[Partial fractions|6:6f:pf-pf]]
+x: $\int xe^x\,dx$: a product with no inside function. The $x$ is not the derivative of anything inside $e^x$. Parts with $u=x$. || $x$ gets simpler when you differentiate it. || [[Integration by parts|6:6e:der-0]]
+e: $(xe^x-e^x)'=e^x+xe^x-e^x=xe^x$. ✓
+r: The first two choices look almost the same. The difference is the square in $e^{x^2}$: it makes an inside function, and its derivative $2x$ is in the integrand.
+---
+u: 6
+t: 6b
+d: 3
+k: 1
+q: $f'(x)=\sqrt{1+x^3}$ and $f(0)=1$. What is $f(2)$?
+c: $4.241$ || $3.241$ || $7.000$ || $2.241$
+a: 0
+h: $f(2)=f(0)+\int_0^2f'(x)\,dx$. This integral has no easy antiderivative.
+s: $f(2)=1+\int_0^2\sqrt{1+x^3}\,dx\approx1+3.241=4.241$.
+w: - || That's $\int_0^2f'(x)\,dx$, the change in $f$. Add the starting value $f(0)=1$. || That uses the slope at $x=2$, $f'(2)=3$, for the whole interval: $1+3\cdot2$. That's a one-piece right Riemann sum, not the exact change. || You subtracted the starting value instead of adding it.
+p: FTC: final value = starting value + accumulated change. The antiderivative has no formula, so use the calculator for the integral.
+x: $f(2)=f(0)+\int_0^2f'(x)\,dx$. || The integral of a rate is the net change. || [[FTC part 2|6:6b:thm-1]]
+x: $\int_0^2\sqrt{1+x^3}\,dx\approx3.241$ (calculator). || $\sqrt{1+x^3}$ has no elementary antiderivative. || Calculator: numerical integral
+x: $f(2)\approx1+3.241=4.241$. || Add the starting value. || [[FTC part 2|6:6b:thm-1]]
+e: $f'$ is between $1$ and $3$ on $[0,2]$, so the change is between $1\cdot2=2$ and $3\cdot2=6$. $3.241$ fits. ✓
+r: Many functions have no formula for their antiderivative. The calculator gives the change, but you must still add the starting value.
+---
+u: 6
+t: 6b,5d
+d: 3
+k: 1
+q: $g(x)=\displaystyle\int_0^x\sin(t^2)\,dt$. What is the maximum value of $g$ on $[0,3]$?
+c: $0.895$ || $0.774$ || $1.772$ || $0.430$
+a: 0
+h: $g'(x)=\sin(x^2)$. Where is it $0$ on $[0,3]$? Then use the candidates test.
+s: $g'=0$ at $x=\sqrt\pi\approx1.772$ and $x=\sqrt{2\pi}\approx2.507$. Candidates: $g(0)=0$, $g(1.772)\approx0.895$, $g(2.507)\approx0.430$, $g(3)\approx0.774$. Maximum: $0.895$.
+w: - || That's $g(3)$, an endpoint. After $x=\sqrt\pi$, $g$ went down and didn't climb back that high. || That's $x=\sqrt\pi$, where the maximum is, not the maximum value. || That's $g(\sqrt{2\pi})$, a relative minimum.
+p: The candidates test for an accumulation function: $g'$ from FTC part 1, the values from the calculator.
+x: $g'(x)=\sin(x^2)=0$ when $x^2=\pi$ or $x^2=2\pi$: $x\approx1.772$ or $x\approx2.507$. ($3\pi>9$, so there are no more in $[0,3]$.) || $\sin\theta=0$ at multiples of $\pi$. || [[FTC part 1|6:6b:thm-0]]
+x: Candidates: $g(0)=0$, $g(1.772)\approx0.895$, $g(2.507)\approx0.430$, $g(3)\approx0.774$. || Endpoints and critical points, with numerical integrals. || Candidates test (Unit 5)
+x: The largest is $0.895$, at $x=\sqrt\pi$. || Compare all four. || Candidates test (Unit 5)
+e: $g'>0$ on $(0,\sqrt\pi)$ and $g'<0$ on $(\sqrt\pi,\sqrt{2\pi})$, so $x=\sqrt\pi$ is a relative maximum. That agrees. ✓
+r: Two of the choices are "where" ($x=1.772$) and "what" ($0.895$). Read what the question asks for. And the endpoint $x=3$ must be checked too.
+---
+u: 6
+t: 6b
+d: 3
+k: 1
+q: For which number $k>0$ is $\displaystyle\int_0^ke^{-x^2}\,dx=0.8$?
+c: $1.172$ || $1.609$ || $0.472$ || $0.800$
+a: 0
+h: Define $F(k)=\int_0^ke^{-x^2}\,dx$ on the calculator and solve $F(k)=0.8$.
+s: $e^{-x^2}$ has no elementary antiderivative, so solve $\int_0^ke^{-x^2}\,dx-0.8=0$ on the calculator: $k\approx1.172$.
+w: - || $1.609=\ln5$ solves $\int_0^ke^{-x}\,dx=0.8$. The exponent is $-x^2$, not $-x$. || $0.472$ solves $e^{-k^2}=0.8$: you set the height equal to $0.8$, not the area. || The area under a curve below $1$ is less than its width, so $k$ must be more than $0.8$.
+p: The integral is a function of its upper limit. Solve an equation with that function on the calculator.
+x: Let $F(k)=\int_0^ke^{-x^2}\,dx$. It increases, because $F'(k)=e^{-k^2}>0$. || FTC part 1, so there is only one solution. || [[FTC part 1|6:6b:thm-0]]
+x: Solve $F(k)=0.8$ with the calculator's solver: $k\approx1.172$. || There is no formula for the antiderivative of $e^{-x^2}$. || Calculator: solve with a numerical integral
+e: $\int_0^{1.172}e^{-x^2}\,dx\approx0.800$. ✓ Size check: the height is at most $1$, so the area $0.8$ needs a width above $0.8$. ✓
+r: Each wrong choice comes from changing the problem a little: a different integrand ($e^{-x}$), height instead of area, or "area = width".
+---
+u: 6
+t: 6b
+d: 3
+k: 1
+q: $f$ is continuous and $\int_0^3f(x)\,dx=4$. What is $\displaystyle\int_0^3\left(2f(x)-x\,e^{-x^2}\right)dx$?
+c: $7.500$ || $8.500$ || $3.500$ || $7.000$
+a: 0
+h: Split into two integrals. The first uses the given value; the second is a number you can find (by hand or with the calculator).
+s: $2\cdot4-\int_0^3xe^{-x^2}\,dx=8-\frac12\left(1-e^{-9}\right)\approx7.500$.
+w: - || A sign error: the second integral is subtracted. || You forgot the factor $2$ on $\int f$. || You treated $\int_0^3xe^{-x^2}\,dx$ as $1$. It is about $0.500$.
+p: Sum and constant-multiple rules. Then one integral comes from the given value and the other from the calculator (or a substitution).
+x: $\int_0^3(2f-xe^{-x^2})\,dx=2\int_0^3f\,dx-\int_0^3xe^{-x^2}\,dx$. || Split the integral and take out the $2$. || [[Properties of the integral|6:6b:pf-props]]
+x: $2\cdot4=8$. || The given value. || Given
+x: $\int_0^3xe^{-x^2}\,dx\approx0.500$ (calculator). By hand: $u=-x^2$ gives $\frac12(1-e^{-9})$. || Either way works. || [[$u$-substitution|6:6d:der-1]]
+x: $8-0.500=7.500$. || Subtract. || Arithmetic
+e: $\frac12(1-e^{-9})=0.49994$, so the answer is $7.50006\approx7.500$. ✓
+r: You can't integrate $f$, and you don't need to. The properties let you use the given number for one part and the calculator for the rest.
+---
+u: 6
+t: 6a,6b
+d: 3
+k: 1
+q: $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac1n\,e^{(k/n)^2}=$
+c: $1.463$ || $1.718$ || $2.718$ || $0.747$
+a: 0
+h: Write it as a definite integral. The antiderivative has no formula, so use the calculator.
+s: With $\Delta x=\frac1n$ and $x=\frac kn$, it is $\int_0^1e^{x^2}\,dx\approx1.463$.
+w: - || $1.718=e-1=\int_0^1e^x\,dx$. The exponent is $x^2$, not $x$. || $2.718=e$ is just the last height, $e^{1^2}$. The sum adds many heights times small widths. || $0.747=\int_0^1e^{-x^2}\,dx$. The exponent is $+x^2$.
+p: A limit of a Riemann sum is an integral. Find $\Delta x$, $a$ and $b$. The integral has no elementary antiderivative, so finish with the calculator.
+x: $\Delta x=\frac1n$, $x=\frac kn=0+k\cdot\frac1n$, so $a=0$ and $b=1$. || Start $+\;k\,\Delta x$, and $b=a+n\,\Delta x$. || [[From a sum to an integral|6:6a:pf-rlim]]
+x: The limit is $\int_0^1e^{x^2}\,dx$. || The term is $e^{x^2}$ with $x=\frac kn$. || [[From a sum to an integral|6:6a:pf-rlim]]
+x: $\int_0^1e^{x^2}\,dx\approx1.463$ (calculator). || No elementary antiderivative. || Calculator: numerical integral
+e: On $[0,1]$, $e^{x^2}$ is between $1$ and $e\approx2.718$, so the area is between $1$ and $2.718$. $1.463$ fits. ✓
+r: The sum looks like it needs a formula. It doesn't: recognize the integral, then let the calculator do the rest.
+---
+u: 6
+t: 6d
+d: 2
+q: $\displaystyle\int_1^4\frac{e^{\sqrt x}}{\sqrt x}\,dx=$
+c: $2(e^2-e)$ || $2(e^4-e)$ || $e^2-e$ || $2e^2$
+a: 0
+h: Let $u=\sqrt x$. Then $du=\frac{1}{2\sqrt x}\,dx$. Change the limits too.
+s: $u=\sqrt x$, $\frac{dx}{\sqrt x}=2\,du$, $u$ from $1$ to $2$: $2\int_1^2e^u\,du=2(e^2-e)$.
+w: - || You kept the old limits $1$ and $4$. The new limits are $\sqrt1=1$ and $\sqrt4=2$. || You lost the $2$: $\frac{dx}{\sqrt x}=2\,du$. || You forgot to subtract the value at the lower limit.
+p: The inside function $\sqrt x$ and its derivative (up to a constant) are both there. Substitute and change the limits.
+x: $u=\sqrt x$, $du=\frac{1}{2\sqrt x}\,dx$, so $\frac{dx}{\sqrt x}=2\,du$. || Fix the constant $\frac12$. || [[$u$-substitution|6:6d:der-1]]
+x: $x=1\Rightarrow u=1$; $x=4\Rightarrow u=2$. || New limits. || [[Substitution with limits|6:6d:pf-subdef]]
+x: $2\int_1^2e^u\,du=2(e^2-e)$. || $\int e^u\,du=e^u$. || [[Exponentials|6:6c:pf-exp]]
+e: $2(e^2-e)\approx9.34$, and a calculator integral gives $9.3415$. ✓
+r: One technique and one trap: the limits must change.
+---
+u: 6
+t: 6f,6d
+d: 2
+q: $\displaystyle\int_{-1}^{1}\frac{dx}{x^2+2x+5}=$
+c: $\dfrac\pi8$ || $\dfrac\pi4$ || $\dfrac\pi2$ || $\ln2$
+a: 0
+h: Complete the square: $x^2+2x+5=(x+1)^2+4$.
+s: $\frac12\arctan\frac{x+1}2\Big|_{-1}^1=\frac12\arctan1-0=\frac\pi8$.
+w: - || You forgot the $\frac12$ in $\frac1a\arctan\frac ua$ with $a=2$. || That's the integral over the whole line, from $-\infty$ to $\infty$. || The bottom doesn't factor, so it is not a log. It's an $\arctan$.
+p: The bottom does not factor, so complete the square and use the $\arctan$ form.
+x: $x^2+2x+5=(x+1)^2+2^2$. || Half of $2$ is $1$; $5-1=4$. || [[Completing the square|6:6f:pf-sq]]
+x: Antiderivative: $\frac12\arctan\frac{x+1}2$. || $\int\frac{du}{u^2+a^2}=\frac1a\arctan\frac ua$ with $a=2$. || [[Inverse trig with a constant|6:6d:pf-aform]]
+x: $\frac12\arctan1-\frac12\arctan0=\frac12\cdot\frac\pi4=\frac\pi8$. || FTC part 2. || [[FTC part 2|6:6b:thm-1]]
+e: The integrand is between $\frac18$ and $\frac14$ on $[-1,1]$, so the area is between $0.25$ and $0.5$. $\frac\pi8\approx0.393$. ✓
+r: One technique and one trap: the $\frac12$ from $a=2$.
+---
+u: 6
+t: 6e
+d: 2
+q: $\displaystyle\int_0^\pi x\cos x\,dx=$
+c: $-2$ || $2$ || $0$ || $\pi$
+a: 0
+h: Parts with $u=x$, $dv=\cos x\,dx$.
+s: $\int x\cos x\,dx=x\sin x+\cos x$. $[x\sin x+\cos x]_0^\pi=(0-1)-(0+1)=-2$.
+w: - || A sign error: $\int\sin x\,dx=-\cos x$, so you get $+\cos x$ in the answer, and $\cos\pi=-1$. || $x\sin x$ is $0$ at both ends, but the $\cos x$ part is not. || $\pi$ comes from plugging $\pi$ into $x$ and stopping there.
+p: A product of $x$ and a trig function: parts with $u=x$.
+x: $u=x$, $dv=\cos x\,dx$, $du=dx$, $v=\sin x$. || $x$ gets simpler when differentiated. || [[Integration by parts|6:6e:der-0]]
+x: $\int x\cos x\,dx=x\sin x-\int\sin x\,dx=x\sin x+\cos x+C$. || $-\int\sin x\,dx=+\cos x$. || [[Trig integrals|6:6c:pf-trig]]
+x: $[x\sin x+\cos x]_0^\pi=(\pi\cdot0+(-1))-(0+1)=-2$. || Value at $\pi$ minus value at $0$. || [[Parts with limits|6:6e:pf-ibpdef]]
+e: On $(\frac\pi2,\pi)$, $x\cos x$ is negative and larger in size than the positive part on $(0,\frac\pi2)$, so a negative answer makes sense. ✓
+r: One technique and one trap: the sign of $\int\sin x\,dx$.
+---
+u: 6
+t: 6f
+d: 2
+q: $\displaystyle\int_2^3\frac{dx}{x^2-1}=$
+c: $\dfrac12\ln\dfrac32$ || $\ln\dfrac32$ || $-\dfrac12\ln\dfrac32$ || $\dfrac12\ln2$
+a: 0
+h: $\frac1{x^2-1}=\frac12\left(\frac1{x-1}-\frac1{x+1}\right)$.
+s: $\frac12\ln\left|\frac{x-1}{x+1}\right|\Big|_2^3=\frac12\left(\ln\frac12-\ln\frac13\right)=\frac12\ln\frac32$.
+w: - || You forgot the $\frac12$ from the partial fractions. || A sign error: (top) $-$ (bottom) $=\frac12\ln\frac12-\frac12\ln\frac13$, which is positive. || You used only the $\ln|x-1|$ piece.
+p: The bottom factors into different linear factors: partial fractions, then logs.
+x: $\frac{1}{(x-1)(x+1)}=\frac{1/2}{x-1}-\frac{1/2}{x+1}$. || Plug in $x=1$ and $x=-1$ after clearing denominators. || [[Partial fractions|6:6f:pf-pf]]
+x: Antiderivative: $\frac12\ln\left|\frac{x-1}{x+1}\right|$. || Two logs, combined. || [[Partial fractions|6:6f:pf-pf]]
+x: $\frac12\ln\frac24-\frac12\ln\frac13=\frac12\ln\left(\frac12\cdot3\right)=\frac12\ln\frac32$. || $\ln a-\ln b=\ln\frac ab$. || Log rules
+e: $\frac12\ln\frac32\approx0.203$, and a calculator integral gives $0.2027$. ✓
+r: One technique and one trap: the $\frac12$.
+---
+u: 6
+t: 6b
+d: 2
+q: $f(x)=x$ for $x<2$, and $f(x)=5-x$ for $x\ge2$. What is $\displaystyle\int_0^4f(x)\,dx$?
+c: $6$ || $8$ || $12$ || It does not exist, because $f$ is not continuous.
+a: 0
+h: $f$ jumps at $x=2$. Split the integral there.
+s: $\int_0^2x\,dx+\int_2^4(5-x)\,dx=2+4=6$.
+w: - || $8=\int_0^4x\,dx$: you used one formula for the whole interval. || $12=\int_0^4(5-x)\,dx$: you used the second formula everywhere. || A jump does not stop an integral. Split at the jump and add.
+p: $f$ has a jump at $x=2$ (from $2$ to $3$). An integral still works: split there.
+x: $\int_0^4f=\int_0^2x\,dx+\int_2^4(5-x)\,dx$. || Split at the jump. || [[Holes and jumps|6:6b:pf-jump]]
+x: $\int_0^2x\,dx=2$. || A triangle with base $2$ and height $2$. || [[Signed area|6:6b:pf-def]]
+x: $\int_2^4(5-x)\,dx=\left[5x-\frac{x^2}2\right]_2^4=12-8=4$. || FTC part 2. || [[FTC part 2|6:6b:thm-1]]
+x: Total: $2+4=6$. || Add the parts. || [[Adding intervals|6:6b:pf-props]]
+e: Geometry: from $2$ to $4$ the region is a trapezoid with heights $3$ and $1$ and width $2$: $2\cdot\frac{3+1}2=4$. ✓
+r: A jump looks like it might break the integral. It doesn't: split and add.
 `;
 
 /* ---------- PARSE ---------- */
@@ -1449,6 +1917,12 @@ const TOPICS={
 9:[['9a','Parametric derivatives'],['9b','Parametric arc length and vector motion'],['9c','Polar coordinates and polar slopes'],['9d','Polar area']],
 10:[['10a','Geometric series and the nth term test'],['10b','Integral test and p-series'],['10c','Comparison tests'],['10d','Alternating series and error bound'],['10e','Ratio test; absolute vs conditional'],['10f','Taylor polynomials and Lagrange error'],['10g','Radius and interval of convergence'],['10h','Known Maclaurin series and building new ones']]};
 const TNAME=Object.fromEntries(Object.values(TOPICS).flat());
+/* Textbook sections (Briggs et al., Calculus for AP) for each topic. Topic-by-topic units also carry their own book line. */
+const TBOOK={'1a':'2.1, 2.2','1b':'2.3','1c':'2.6','1d':'2.4, 2.5','1e':'2.6','2a':'3.1','2b':'3.2','2c':'3.3','2d':'3.3, 3.5, 3.9','2e':'3.4','2f':'3.5, 3.9',
+ '3a':'3.7','3b':'3.8','3c':'3.10','3d':'3.3','4a':'3.6','4b':'3.6','4c':'3.11','4d':'4.5','4e':'4.7','5a':'4.6, 4.1','5b':'4.2','5c':'4.2, 4.3','5d':'4.1, 4.4','5e':'4.2, 4.3',
+ '6a':'5.2, 5.7','6b':'5.3, 5.4, 5.5','6c':'5.1','6d':'5.6, 7.1','6e':'7.2','6f':'7.3, 7.1','6g':'7.4','7a':'8.1, 8.2','7b':'8.2','7c':'8.3','7d':'8.3, 8.4',
+ '8a':'5.5','8b':'6.1','8c':'6.2','8d':'6.3','8e':'6.5','9a':'11.1, 11.2','9b':'11.2, 11.6, 11.7','9c':'11.3, 11.4','9d':'11.4',
+ '10a':'9.3, 9.4','10b':'9.4','10c':'9.5','10d':'9.6','10e':'9.5, 9.6','10f':'10.1','10g':'10.2, 10.3','10h':'10.3, 10.4'};
 const lt=t=>String(t).replace(/</g,'&lt;');
 const UNITS = TITLES.map((title,i)=>({n:i+1,title}));
 const LESSONS = {};
@@ -1475,10 +1949,12 @@ for(const blk of (window.TOPIC_SRC||'').split(/\n## /).filter(x=>x.trim())){
   for(const l of head.slice(1)){const m=l.match(/^(\w+): (.*)$/);if(!m)continue;const k=m[1],v=lt(m[2]);
     if(k==='group'){const [g,ids]=v.split(' || ');U.groups.push({name:g,ids:ids.trim().split(/\s+/)})}else if(k==='link')U.link.push(v);else if(['book','q','map','notap'].includes(k))U[k]=v}
   for(const tb of parts.slice(1)){const lines=tb.trim().split('\n'),id=lines[0].trim();
-    const T={id,book:'',line:'',goal:'',idea:'',flow:[],viz:[],box:null,boxes:[],ex:[],quiz:null,myth:[],sum:'',thm:[],der:[],check:[],link:[]};let cur=null,ctx='';
+    const T={id,book:'',line:'',goal:'',idea:'',flow:[],viz:[],words:[],box:null,boxes:[],ex:[],quiz:null,myth:[],sum:'',thm:[],der:[],check:[],link:[]};let cur=null,ctx='';
     const lastEx=()=>T.ex[T.ex.length-1];
     for(const l of lines.slice(1)){const m=l.match(/^(\w+): (.*)$/);if(!m)continue;const k=m[1],v=ruleLinks(lt(m[2]));
       if(k==='viz'){const z={name:v,cap:''};T.viz.push(z);T.flow.push({viz:z})}else if(k==='cap'&&T.viz.length)T.viz[T.viz.length-1].cap=v;
+      else if(k==='guide'&&T.viz.length)T.viz[T.viz.length-1].guide=v.split(' || ');else if(k==='vopt'&&T.viz.length)T.viz[T.viz.length-1].opt=v;
+      else if(k==='words'){const [w,m]=v.split(' || ');T.words.push([w,m||''])}
       else if(k==='ih')T.flow.push({h:v});else if(k==='ip')T.flow.push({p:v});
       else if(k==='box'){const [h,b]=v.split(' || ');cur={h,b:b||'',id:'',ph:'',pi:'',prf:[],breaks:[],exam:''};T.boxes.push(cur);if(!T.box)T.box=cur;ctx='box'}
       else if(ctx==='box'&&k==='prf'){const [a,r]=v.split(' || ');cur.prf.push([a,r||''])}
@@ -1507,10 +1983,18 @@ const CBYID=Object.fromEntries(CARDS.map(c=>[c.id,c]));
 const FCATS=(window.FORM_CATS||'').trim().split('\n').filter(Boolean).map(l=>{const [id,title,book,ids]=l.split(' || ');return{id:id.trim(),u:parseInt(id,10),title:lt(title),book:book.trim(),ids:ids.trim().split(/\s+/).filter(x=>CBYID[x])}});
 const catsOf=u=>FCATS.filter(k=>k.u===+u);
 /* A new card (c72+) only counts toward mastery once you've seen it, so adding cards never lowers a saved score. */
-const counted=c=>+c.id.slice(1)<72||!!S.cards[c.id];
+const counted=c=>!isX(c)&&(+c.id.slice(1)<72||!!S.cards[c.id]);
+/* Extra cards: in the textbook but not on the AP exam (CED). Hidden from the bank and reviews unless S.xtra is on. IDs stay. */
+const XTRA=new Set(['c87','c88','c89','c117']);
+const isX=c=>!!c&&XTRA.has(c.id)&&!S.xtra;
 const PROBS = PROB_SRC.trim().split(/\n---\n/).map((b,i)=>{const o={id:'p'+i};
-  for(const l of b.trim().split('\n')){const k=l.slice(0,1),v=lt(l.slice(3));if(k==='u')o.u=+v;else if(k==='q')o.q=v;else if(k==='c')o.c=v.split(' || ');else if(k==='a')o.a=+v;else if(k==='h')o.h=v;else if(k==='s')o.s=v;else if(k==='t')o.t=v.split(',');else if(k==='w')o.w=v.split(' || ')}
-  return o});
+  for(const l of b.trim().split('\n')){const k=l.slice(0,1),v=lt(l.slice(3));if(k==='u')o.u=+v;else if(k==='q')o.q=v;else if(k==='c')o.c=v.split(' || ');else if(k==='a')o.a=+v;else if(k==='h')o.h=v;else if(k==='s')o.s=v;else if(k==='t')o.t=v.split(',');else if(k==='w')o.w=v.split(' || ');
+    else if(k==='d')o.d=+v;else if(k==='k')o.k=v.trim()==='1';else if(k==='p')o.pl=ruleLinks(v);else if(k==='x')(o.x=o.x||[]).push(ruleLinks(v).split(' || '));else if(k==='e')o.e=ruleLinks(v);else if(k==='r')o.r=ruleLinks(v)}
+  if(!o.d)o.d=2;return o});
+/* Levels: 1 Basic, 2 Standard, 3 Challenge. o.k marks calculator-active problems. Challenge sets (mode 'C<unit>') walk through a unit's Challenge problems once. */
+const LEVEL={1:'Basic',2:'Standard',3:'Challenge'};
+const chalOf=u=>PROBS.filter(p=>p.u===+u&&p.d===3);
+const lvlOk=p=>(P.lvl==='all'||String(p.d)===P.lvl)&&(P.calc==='any'||(P.calc==='calc')===!!p.k);
 
 /* ---------- STATE ---------- */
 const DAY=864e5, BOXES=[0,1,3,7,14,30];
@@ -1543,7 +2027,7 @@ function plan(u){return S.plan&&S.plan[u]?S.plan[u]:(u<=S.through?'done':'not')}
 const unitOn=u=>plan(u)!=='not';
 const inScope=unitOn;
 function topicOn(t){const p=plan(parseInt(t,10));return p==='done'||(p==='now'&&(S.topicsDone||[]).includes(t))}
-const itemOn=x=>(x.t||[]).every(topicOn);
+const itemOn=x=>!isX(x)&&(x.t||[]).every(topicOn);
 function setPlan(u,v){if(!S.plan)S.plan=Object.fromEntries(UNITS.map(x=>[x.n,plan(x.n)]));S.plan[u]=v;if(!S.topicsDone)S.topicsDone=[];save()}
 function setTopic(t,on){if(!S.plan)setPlan(parseInt(t,10),plan(parseInt(t,10)));const a=new Set(S.topicsDone||[]);on?a.add(t):a.delete(t);S.topicsDone=[...a];save()}
 const nowUnits=()=>UNITS.filter(u=>plan(u.n)==='now');
@@ -1633,7 +2117,7 @@ view.course=()=>{
   <p class="muted">Classes don't all follow the AP order. Mark each unit the way your class has gone. For the unit you're on, tick each topic once you've learned it.</p>
   <div class="card">${UNITS.map(u=>{const p=plan(u.n);return `<div class="urow"><div class="urow-h"><b>Unit ${u.n}: ${esc(u.title)}</b>
    <div class="seg" role="group" aria-label="Unit ${u.n} status">${[['done','Learned'],['now','Learning now'],['not','Not yet']].map(([v,l])=>`<button type="button" data-plan="${u.n}:${v}" aria-pressed="${p===v}">${l}</button>`).join('')}</div></div>
-   ${p==='now'?`<div class="tlist">${TOPICS[u.n].map(([t,name])=>`<label><input type="checkbox" data-topic="${t}" ${topicOn(t)?'checked':''}> ${esc(name)}</label>`).join('')}</div>`:''}</div>`}).join('')}</div>
+   ${p==='now'?`<div class="tlist">${TOPICS[u.n].map(([t,name])=>`<label><input type="checkbox" data-topic="${t}" ${topicOn(t)?'checked':''}> ${esc(name)} <span class="tbk">(Textbook ${TBOOK[t]||''})</span></label>`).join('')}</div>`:''}</div>`}).join('')}</div>
   <div class="row" style="margin-top:16px"><button data-go="today">Back to today</button><button data-go="formulas">Review my formulas</button><button data-go="practice:mix">Practice what I've learned</button></div>`;
   const qsel=app.querySelector('#qu'),tsel=app.querySelector('#qt');
   const fillT=()=>{const u=+qsel.value;const lastOn=[...TOPICS[u]].reverse().find(([t])=>topicOn(t)&&plan(u)==='now');
@@ -1660,13 +2144,14 @@ function whyGo(id){const l=WL[id];if(!l)return '';const [u,sec,sub]=l.split(':')
   if(sec.startsWith('der-')&&L&&L.der[+sec.slice(4)])what='the derivation in Unit '+u;else if(sec.startsWith('thm-')&&L&&L.thm[+sec.slice(4)])what='the proof in Unit '+u;else if(sec==='see')what='the visual in Unit '+u;
   return `<button type="button" class="linkish golesson" data-go="learn:${u}:${sec}">See ${what} →</button>`}
 const whyBtn=id=>WHY[id]?`<button type="button" data-why="${id}" aria-expanded="false">Why?</button>`:'';
-function sheetRows(cs){return cs.map(c=>`<tr><td>${c.f}</td><td>${c.b}</td><td class="w">${whyBtn(c.id)}</td></tr><tr class="whyrow" id="w-${c.id}" hidden><td colspan="3">${WHY[c.id]||''} ${whyGo(c.id)}</td></tr>`).join('')}
+function sheetRows(cs){return cs.map(c=>`<tr${XTRA.has(c.id)?' class="xrow"':''}><td>${XTRA.has(c.id)?'<span class="xtag">Extra · not on the AP exam</span> ':''}${c.f}</td><td>${c.b}</td><td class="w">${whyBtn(c.id)}</td></tr><tr class="whyrow" id="w-${c.id}" hidden><td colspan="3">${WHY[c.id]||''} ${whyGo(c.id)}</td></tr>`).join('')}
 const fcOpen=new Set();
-function catSheet(u,drill){const ks=catsOf(u);if(!ks.length)return `<table class="sheet"><tbody>${sheetRows(CARDS.filter(c=>c.u===+u))}</tbody></table>`;
-  return `<div class="row fcall"><button type="button" class="linkish" data-fcall="1">Open all</button><button type="button" class="linkish" data-fcall="0">Close all</button></div>`+ks.map(k=>{const n=k.ids.length;
+const xSwitch=u=>CARDS.some(c=>c.u===+u&&XTRA.has(c.id))?`<label class="xsw"><input type="checkbox" data-xtra ${S.xtra?'checked':''}> Show extra formulas <span class="muted">(in the textbook, not on the AP exam)</span></label>`:'';
+function catSheet(u,drill){const ks=catsOf(u).map(k=>Object.assign({},k,{ids:k.ids.filter(x=>!isX(CBYID[x]))})).filter(k=>k.ids.length);if(!ks.length)return `<table class="sheet"><tbody>${sheetRows(CARDS.filter(c=>c.u===+u&&!isX(c)))}</tbody></table>`;
+  return xSwitch(u)+`<div class="row fcall"><button type="button" class="linkish" data-fcall="1">Open all</button><button type="button" class="linkish" data-fcall="0">Close all</button></div>`+ks.map(k=>{const n=k.ids.length;
   return `<details class="fcat" id="fc-${k.id}" ${fcOpen.has(k.id)?'open':''}><summary><span class="fct">${k.title}</span> <span class="fcm">(Textbook ${k.book}) · ${n} formula${n>1?'s':''}</span></summary>
    <table class="sheet"><tbody>${sheetRows(k.ids.map(x=>CBYID[x]))}</tbody></table>${drill?`<div class="row"><button type="button" data-go="formulas:K${k.id}">Drill these ${n}</button></div>`:''}</details>`}).join('')}
-function bindCats(root){root.querySelectorAll('details.fcat').forEach(d=>d.addEventListener('toggle',()=>{d.open?fcOpen.add(d.id.slice(3)):fcOpen.delete(d.id.slice(3))}));
+function bindCats(root){root.querySelectorAll('[data-xtra]').forEach(b=>b.onchange=()=>{S.xtra=b.checked;save();render()});root.querySelectorAll('details.fcat').forEach(d=>d.addEventListener('toggle',()=>{d.open?fcOpen.add(d.id.slice(3)):fcOpen.delete(d.id.slice(3))}));
   root.querySelectorAll('[data-fcall]').forEach(b=>b.onclick=()=>{const box=b.closest('section,.card,main')||root;box.querySelectorAll('details.fcat').forEach(d=>d.open=b.dataset.fcall==='1')})}
 function bindWhy(root){bindCats(root);root.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>{const r=root.querySelector('#w-'+b.dataset.why);if(!r)return;r.hidden=!r.hidden;b.setAttribute('aria-expanded',String(!r.hidden));b.textContent=r.hidden?'Why?':'Hide'})}
 const SECS=[['ls-q','The question'],['ls-idea','Core idea'],['ls-see','See it'],['ls-thm','Why it’s true'],['ls-der','Where formulas come from'],['ls-link','Connections'],['ls-myth','Misconceptions'],['ls-chk','Check yourself'],['ls-form','Formula sheet']];
@@ -1681,6 +2166,7 @@ function oldLearn(jump){const u=UNITS[learnU-1],L=LESSONS[u.n];
    <div class="card" id="ls-q"><span class="tag">Unit ${u.n}</span><h2 style="margin:8px 0 0">${esc(u.title)}</h2>
     <p class="lbl">The question this unit answers</p><p class="bigq">${L.q}</p>
     ${plan(u.n)==='now'?`<p class="scope">You're learning this unit now: ${learned(u.n).length} of ${TOPICS[u.n].length} topics marked as learned. <a href="#course">Update</a></p>`:plan(u.n)==='not'?`<p class="scope">You haven't started this unit in class yet. Reading ahead is fine; it won't show up in your reviews until you mark it as learned. <a href="#course">Update</a></p>`:''}
+    <details class="tbooks"><summary>Topics in this unit and their textbook sections</summary><ol>${TOPICS[u.n].map(([t,n])=>`<li>${esc(n)} <span class="tbk">(Textbook ${TBOOK[t]||''})</span></li>`).join('')}</ol></details>
     <nav class="secnav" aria-label="Lesson sections">${secs.slice(1).map(([id,t])=>`<button type="button" data-sec="${id}">${t}</button>`).join('')}</nav></div>
    <section class="card" id="ls-idea"><h2>The core idea</h2>${paras(L.core)}</section>
    ${L.viz.length?`<section class="card" id="ls-see"><h2>See it</h2>${L.viz.map(v=>`<div class="viz" data-viz="${esc(v.name)}"></div><p class="muted cap">${v.cap}</p>`).join('')}</section>`:''}
@@ -1719,7 +2205,10 @@ view.learn=(arg)=>{let jump=null;
 const learnChips=()=>`<div class="chips learnchips">${UNITS.map(x=>`<button aria-pressed="${x.n===learnU}" data-u="${x.n}" class="${plan(x.n)==='not'?'off':''}" title="${plan(x.n)==='done'?'Learned':plan(x.n)==='now'?'Learning now':'Not started'}">Unit ${x.n}${plan(x.n)==='now'?' · now':''}</button>`).join('')}</div>`;
 const bookNums=b=>(String(b).match(/\d+\.\d+/g)||[]).join(', ');
 const mythHtml=ms=>ms.map(([w,f,r])=>`<div class="myth"><p class="wrong"><span class="wl">Wrong idea:</span> ${w}</p><div><p class="lbl">Why it feels right</p><p>${f}</p></div><div><p class="lbl">Why it’s wrong</p><p>${r}</p></div></div>`).join('');
-const vizHtml=vs=>vs.map(v=>`<div class="viz" data-viz="${esc(v.name)}"></div><p class="muted cap">${v.cap}</p>`).join('');
+const GUIDE=['What you see','Try this','What to notice','The rule it shows'];
+const vizHtml=vs=>vs.map(v=>{const g=v.guide?`<div class="vguide"><p class="lbl">How to use this picture</p><dl>${v.guide.map((x,i)=>`<dt>${GUIDE[i]||''}</dt><dd>${paras(x)}</dd>`).join('')}</dl></div>`:'';
+  const body=`<div class="viz" data-viz="${esc(v.name)}"></div><p class="muted cap">${v.cap}</p>${g}`;
+  return v.opt?`<details class="vopt"><summary>${v.opt}</summary>${body}</details>`:body}).join('');
 function bindLearnCommon(){
   app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{render(b.dataset.u);window.scrollTo(0,0)});
   const lc=app.querySelector('.learnchips'),on=lc&&lc.querySelector('[aria-pressed=true]');if(lc&&on&&lc.scrollWidth>lc.clientWidth)lc.scrollLeft=on.offsetLeft-lc.clientWidth/2+on.offsetWidth/2;
@@ -1755,7 +2244,7 @@ function unitMapView(TU){const u=UNITS[TU.n-1],[st,why]=startTopic(TU),k0=TU.ord
 const boxHtml=bx=>`<article class="rulebox" ${bx.id?`id="${bx.id}" tabindex="-1"`:''}><h3>${bx.h}</h3>${bx.b.split(' ¶ ').map(x=>`<p>${x}</p>`).join('')}
   ${bx.prf.length?`<details class="proof"><summary>${bx.ph||'Proof'}</summary>${bx.pi?`<p>${bx.pi}</p>`:''}<ol class="pfsteps">${bx.prf.map(([a,r])=>`<li><div>${a}</div>${r?`<p class="pfr"><span class="lbl">Because</span> ${r}</p>`:''}</li>`).join('')}</ol>${bx.breaks.length?`<p class="lbl">What breaks without the conditions</p><ul class="breaks">${bx.breaks.map(b=>`<li>${b}</li>`).join('')}</ul>`:''}${bx.exam?`<p class="lbl">On the AP exam</p><p>${bx.exam}</p>`:''}</details>`:''}</article>`;
 function topicView(TU,t){const u=UNITS[TU.n-1],T=TU.t[t],ord=TU.order,k=ord.indexOf(t),prev=ord[k-1],next=ord[k+1],ms=mastery(t),pl=plan(u.n);
-  const cards=CARDS.filter(c=>c.t.includes(t)),frqs=FRQS.filter(q=>q.t.includes(t));
+  const cards=CARDS.filter(c=>c.t.includes(t)&&!isX(c)),frqs=FRQS.filter(q=>q.t.includes(t));
   const ask=`Help me understand the AP Calc BC topic "${TNAME[t]}" (Unit ${u.n}: ${u.title}). Start with the intuition and one tiny example, then check my understanding.`;
   const deep=[T.link.length?`<details class="deep"><summary>How this topic connects (${T.link.length})</summary><ul class="links">${T.link.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:'',...T.thm.map(x=>`<details class="deep" id="${x.id||''}" tabindex="-1"><summary>Want the proof? ${x.name}</summary><div class="thm">
      <p class="lbl">In plain words</p><p>${x.says}</p><p class="lbl">Why it must be true</p><p>${x.why}</p>
@@ -1772,7 +2261,8 @@ function topicView(TU,t){const u=UNITS[TU.n-1],T=TU.t[t],ord=TU.order,k=ord.inde
     <p class="tmeta"><span class="tag">Unit ${u.n} · Topic ${k+1} of ${ord.length}</span><span class="book">Textbook: ${T.book}</span></p>
     <h2 data-head tabindex="-1">${TNAME[t]}</h2><p class="tline">${T.line}</p>
     <div class="tstat"><span class="mt ${ms.lvl}"><span class="dot" aria-hidden="true"></span>${LVL[ms.lvl]}</span>${status}</div>
-    <p class="lbl">What you’ll learn</p><ul class="goals">${T.goal.split(' ¶ ').map(g=>`<li>${g}</li>`).join('')}</ul></div>
+    <p class="lbl">What you’ll learn</p><ul class="goals">${T.goal.split(' ¶ ').map(g=>`<li>${g}</li>`).join('')}</ul>
+    ${T.words.length?`<div class="words"><p class="lbl">Words in this topic</p><dl>${T.words.map(([w,m])=>`<div><dt>${w}</dt><dd>${m}</dd></div>`).join('')}</dl></div>`:''}</div>
    <section class="card" id="tp-idea"><h2>The idea</h2>${T.flow.map(x=>x.h?`<h3 class="ih">${x.h}</h3>`:x.p?paras(x.p):vizHtml([x.viz])).join('')}</section>
    ${T.boxes.length?`<section class="card" id="tp-key" data-name="The rules"><h2>${T.boxes.length>1?'The rules, and why they’re true':'The rule, and why it’s true'}</h2>${T.boxes.some(b=>b.prf.length)?'<p class="muted">Each rule has a short proof under it. Open it when you want to see why the rule must be true.</p>':''}${T.boxes.map(boxHtml).join('')}</section>`:''}
    ${T.ex.length?`<section class="card" id="tp-ex"><h2>Worked example${T.ex.length>1?'s':''}</h2>${T.ex.map((e,i)=>`<article class="wex" id="ex-${i+1}"><h3><span class="exn" aria-hidden="true">${i+1}</span><span>${e.h}</span></h3><p class="exq">${e.q}</p>${e.plan?`<div class="plan"><p class="lbl">Plan</p><p>${e.plan}</p></div>`:''}${e.steps.length?`<ol class="wsteps xsteps">${e.steps.map(([d,w,r])=>`<li><div class="sdo">${d}</div>${w?`<p class="swhy"><span class="lbl">Why</span> ${w}</p>`:''}${r?`<p class="srule"><span class="lbl">Rule</span> ${r}</p>`:''}</li>`).join('')}</ol>`:`<ol class="wsteps">${e.s.split(' ¶ ').map(x=>`<li>${x}</li>`).join('')}</ol>`}${e.chk?`<div class="chkans"><p class="lbl">Check the answer</p><p>${e.chk}</p></div>`:''}${e.ap?`<div class="apsay"><p class="lbl">Say it like this on the AP exam</p><p>${e.ap}</p></div>`:''}</article>`).join('')}</section>`:''}
@@ -1802,12 +2292,12 @@ const fTopic=()=>typeof fUnit==='string'&&fUnit[0]==='T'?fUnit.slice(1):null;
 const fCat=()=>typeof fUnit==='string'&&fUnit[0]==='K'?FCATS.find(k=>k.id===fUnit.slice(1))||null:null;
 const fLabel=()=>fTopic()?'Topic: '+TNAME[fTopic()]:fCat()?'Group: '+fCat().title:'Unit '+fUnit;
 let fBank=null;
-function startFlash(u){fUnit=u||null;fOut=false;const tp=fTopic(),kc=fCat(),inU=c=>tp?c.t.includes(tp):kc?kc.ids.includes(c.id):c.u===+u;let pool=u?CARDS.filter(c=>inU(c)&&itemOn(c)):CARDS.filter(itemOn);
+function startFlash(u){fUnit=u||null;fOut=false;const tp=fTopic(),kc=fCat(),inU=c=>!isX(c)&&(tp?c.t.includes(tp):kc?kc.ids.includes(c.id):c.u===+u);let pool=u?CARDS.filter(c=>inU(c)&&itemOn(c)):CARDS.filter(itemOn);
   if(u&&!pool.length){pool=CARDS.filter(inU);fOut=true}
   let q=pool.filter(c=>!S.cards[c.id]||S.cards[c.id].due<=Date.now());if(!q.length&&u)q=pool.slice();
   fq=q.sort(()=>Math.random()-.5).slice(0,20);fi=0;fshow=false;fdone=0}
 /* Formula bank: every formula of a unit, in collapsible groups (route formulas:B<unit>). */
-function bankView(){const u=fBank,ks=catsOf(u),n=ks.reduce((a,k)=>a+k.ids.length,0);
+function bankView(){const u=fBank,ks=catsOf(u).map(k=>k.ids.filter(x=>!isX(CBYID[x]))).filter(x=>x.length),n=ks.reduce((a,k)=>a+k.length,0);
   app.innerHTML=`<h1>Formulas</h1><div class="row"><button type="button" data-go="formulas:F">← Flashcards</button></div>
   <section class="card pop" id="fbank"><h2 data-head tabindex="-1">Formula bank · Unit ${u}: ${esc(UNITS[u-1].title)}</h2>
    <div class="chips learnchips" role="group" aria-label="Choose a unit">${UNITS.map(x=>`<button type="button" data-bu="${x.n}" aria-pressed="${x.n===u}"${unitOn(x.n)?'':' class="off"'}>Unit ${x.n}</button>`).join('')}</div>
@@ -1849,14 +2339,16 @@ view.formulas=(arg)=>{if(typeof arg==='string'&&arg[0]==='B'){fBank=+arg.slice(1
 
 /* Practice. The clock only runs while the practice tab is open and the page is visible.
    A mixed set is P.size questions (10, or fewer when fewer problems match what you've learned), tracked in P.set. */
-let P={out:false,i:0,pick:null,checked:false,hint:false,score:0,mode:'mix',timed:true,cur:null,order:[],el:0,run:null,set:[],size:10,gen:false,genMsg:'',results:false};
+let P={lvl:'all',calc:'any',lvlOut:false,out:false,i:0,pick:null,checked:false,hint:false,score:0,mode:'mix',timed:true,cur:null,order:[],el:0,run:null,set:[],size:10,gen:false,genMsg:'',results:false};
 let tick=null;
 const elapsed=()=>P.el+(P.run?Date.now()-P.run:0);
 function pauseClock(){if(P.run){P.el+=Date.now()-P.run;P.run=null}}
 function resumeClock(){if(!P.run&&P.cur&&!P.checked)P.run=Date.now()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseClock();else if(route==='practice')resumeClock()});
-function nextProb(){const m=P.mode;let pool;P.out=false;
+function nextProb(){const m=String(P.mode);let pool;P.out=false;P.lvlOut=false;
   const used=new Set(P.set.map(a=>a.id)),recent=new Set(S.att.slice(-12).map(a=>a.id));
+  if(m[0]==='C'){const left=chalOf(m.slice(1)).filter(p=>(P.calc==='any'||(P.calc==='calc')===!!p.k)&&!used.has(p.id));return left.length?left[Math.floor(Math.random()*left.length)]:null}
+  const lv=a=>{if(m==='review')return a;const f=a.filter(lvlOk);if(!f.length&&a.length)P.lvlOut=true;return f.length?f:a};
   if(m==='mix'){const avail=u=>PROBS.some(p=>p.u===u&&itemOn(p)&&!used.has(p.id));
     let us=UNITS.filter(u=>unitOn(u.n)&&avail(u.n));if(!us.length)us=UNITS.filter(u=>PROBS.some(p=>p.u===u.n&&itemOn(p)));
     if(!us.length)return null;
@@ -1865,10 +2357,11 @@ function nextProb(){const m=P.mode;let pool;P.out=false;
   else if(m==='review'){const ids=mjDue().map(e=>e.id).filter(id=>!used.has(id));if(!ids.length)return null;const id=ids[0];return probById(id)}
   else if(m[0]==='T'){const t=m.slice(1);pool=PROBS.filter(p=>(p.t||[]).includes(t)&&itemOn(p));if(!pool.length){pool=PROBS.filter(p=>(p.t||[]).includes(t));P.out=true}}
   else{pool=PROBS.filter(p=>p.u===+m&&itemOn(p));if(!pool.length){pool=PROBS.filter(p=>p.u===+m);P.out=true}}
-  const tiers=[pool.filter(p=>!used.has(p.id)&&!recent.has(p.id)),pool.filter(p=>!used.has(p.id)),pool.filter(p=>p.id!==P.cur?.id),pool];
+  pool=lv(pool);const tiers=[pool.filter(p=>!used.has(p.id)&&!recent.has(p.id)),pool.filter(p=>!used.has(p.id)),pool.filter(p=>p.id!==P.cur?.id),pool];
   const src=tiers.find(t=>t.length);return src[Math.floor(Math.random()*src.length)]}
 function loadProb(p){P.cur=p;if(!p)return;P.pick=null;P.checked=false;P.hint=false;P.el=0;P.run=route==='practice'&&!document.hidden?Date.now():null;P.order=[0,1,2,3].slice(0,p.c.length).sort(()=>Math.random()-.5)}
-function startSet(mode){P.results=false;P.mode=mode;P.i=0;P.score=0;P.set=[];P.genMsg='';P.cur=null;P.size=mode==='mix'?Math.min(10,PROBS.filter(itemOn).length):mode==='review'?mjDue().length:Infinity;loadProb(nextProb())}
+function startSet(mode){P.results=false;P.mode=mode;P.i=0;P.score=0;P.set=[];P.genMsg='';P.cur=null;const m=String(mode);
+  P.size=m==='mix'?Math.min(10,PROBS.filter(itemOn).length):m==='review'?mjDue().length:m[0]==='C'?chalOf(m.slice(1)).filter(p=>P.calc==='any'||(P.calc==='calc')===!!p.k).length:Infinity;loadProb(nextProb())}
 /* Mistake journal: S.mj[id]={box,due,n,pick,t[,p]}. Wrong answers enter at box 0 (due tomorrow).
    Each unaided correct retry moves it up a box (1, 3, 7 days); after the last box it's marked fixed. */
 const MJ=[1,3,7];
@@ -1883,31 +2376,36 @@ view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false
   if(arg&&arg.startsWith('frq:')){const id=arg.slice(4);P.mode='frq';if(FR.id!==id)FR={id:FRQS.some(q=>q.id===id)?id:null,ans:{},res:null,self:false,busy:false,err:'',ctrl:null};clearInterval(tick);pauseClock();frqView();return}
   if(arg==='frq'||(!arg&&P.mode==='frq')){P.mode='frq';clearInterval(tick);pauseClock();frqView();return}
   if(arg)startSet(arg);else if(!P.cur)startSet(P.mode);if(P.results){clearInterval(tick);showResults();return}resumeClock();
-  const p=P.cur;const L='ABCD',mix=P.mode==='mix'||P.mode==='review',done=mix&&P.i>=P.size;
+  const p=P.cur;const L='ABCD',isC=String(P.mode)[0]==='C',mix=P.mode==='mix'||P.mode==='review'||isC,done=mix&&P.i>=P.size;
   if(!p&&P.mode==='review'){app.innerHTML=`<h1>Practice</h1><div class="card empty"><p class="note" style="margin-top:0">No mistakes are due for review right now.</p><p>Missed problems come back the day after, then 3 and 7 days later.</p><div class="row"><button class="pri" data-go="practice:mix">Start a mixed set</button><button data-go="practice:journal">Open the journal</button></div></div>`;return}
   if(!p){app.innerHTML=`<h1>Practice</h1><div class="card"><p class="note" style="margin-top:0">No practice problems match what you’ve learned yet.</p><p>Mark the topics you’ve covered and practice will pull from those.</p><div class="row"><button class="hl" data-go="course">Set where I am</button><button data-go="practice:${UNITS.find(u=>plan(u.n)!=='not')?.n||1}">Practice a unit anyway</button></div></div>`;return}
   app.innerHTML=`<h1>Practice</h1>
-  <div class="row"><select id="pm" aria-label="Problem set"><option value="mix">Mixed · weighted to weak units</option><option value="review">Mistake review · ${mjDue().length} due</option><option value="frq">Free response (AP-style, graded)</option>${P.mode[0]==='T'?`<option value="${P.mode}">Topic: ${esc(TNAME[P.mode.slice(1)]||'')}</option>`:''}${UNITS.map(u=>`<option value="${u.n}" ${P.mode==u.n?'selected':''}>Unit ${u.n}: ${esc(u.title)}${plan(u.n)==='not'?' (not started)':plan(u.n)==='now'?' (learning now)':''}</option>`).join('')}</select>
+  <div class="row"><select id="pm" aria-label="Problem set"><option value="mix">Mixed · weighted to weak units</option><option value="review">Mistake review · ${mjDue().length} due</option><option value="frq">Free response (AP-style, graded)</option><option value="C6">Challenge set · Unit 6 (${chalOf(6).length} questions)</option>${P.mode[0]==='T'?`<option value="${P.mode}">Topic: ${esc(TNAME[P.mode.slice(1)]||'')}</option>`:''}${UNITS.map(u=>`<option value="${u.n}" ${P.mode==u.n?'selected':''}>Unit ${u.n}: ${esc(u.title)}${plan(u.n)==='not'?' (not started)':plan(u.n)==='now'?' (learning now)':''}</option>`).join('')}</select>
   <label class="row" style="gap:6px"><input type="checkbox" id="tm" ${P.timed?'checked':''} style="width:20px;height:20px"> AP clock</label>
   <span class="muted" aria-live="polite">Score ${P.score}/${P.i}${mix?' · question '+Math.min(P.i+(P.checked?0:1),P.size)+' of '+P.size:''}</span><span class="timer" id="clock" role="timer" aria-label="Time left on this question"></span><button type="button" id="focusb" aria-pressed="${document.body.classList.contains('focusmode')}">Focus mode</button><button type="button" data-go="practice:journal">Mistake journal${mjList().filter(e=>!e.fixed).length?' · '+mjList().filter(e=>!e.fixed).length:''}</button></div>
-  <p class="scope">${P.out?'You haven’t marked any of this unit’s topics as learned, so these problems may use things you haven’t covered.':'Only problems on topics you’ve learned ('+esc(whereText())+').'}${mix&&P.size<10?' Only '+P.size+' problem'+(P.size>1?'s match':' matches')+' so far, so this set has '+P.size+'.':''} <a href="#course">Change</a></p>
-  <div class="card prob pop" style="margin-top:14px"><span class="tag">Unit ${p.u} · ${esc(UNITS[p.u-1].title)}${p.ai?' · AI-made':''}</span>
+  <div class="row lvlrow">${isC?`<span class="muted">Challenge set: harder questions like a unit test. Each one combines several skills and has a trap.</span>`:`<label>Level <select id="lv"><option value="all">All levels</option><option value="1">Basic</option><option value="2">Standard</option><option value="3">Challenge</option></select></label>`}<label>Calculator <select id="cv"><option value="any">Any</option><option value="calc">Calculator active</option><option value="nocalc">No calculator</option></select></label>${isC?'':`<button type="button" data-go="practice:C6">Challenge set · Unit 6</button>`}</div>
+  ${P.lvlOut?`<p class="scope">No ${P.lvl==='all'?'':esc(LEVEL[P.lvl]||'')+' '}problems${P.calc==='any'?'':P.calc==='calc'?' with a calculator':' without a calculator'} here yet, so this one is from all levels.</p>`:''}
+  <p class="scope">${isC?'The Unit 6 Challenge set uses all Unit 6 topics, even ones you haven’t marked as learned.':P.out?'You haven’t marked any of this unit’s topics as learned, so these problems may use things you haven’t covered.':'Only problems on topics you’ve learned ('+esc(whereText())+').'}${mix&&P.size<10?' Only '+P.size+' problem'+(P.size>1?'s match':' matches')+' so far, so this set has '+P.size+'.':''} <a href="#course">Change</a></p>
+  <div class="card prob pop" style="margin-top:14px"><span class="tag">Unit ${p.u} · ${esc(UNITS[p.u-1].title)}${p.ai?' · AI-made':''}</span>${p.ai?'':` <span class="lvtag lv${p.d}">${LEVEL[p.d]}</span>`}${p.k?' <span class="calctag">Calculator active</span>':p.d===3?' <span class="calctag no">No calculator</span>':''}
    <div class="q" id="pq">${p.ai?esc(p.q):p.q}</div>
    <div class="choices" role="group" aria-labelledby="pq">${P.order.map((ci,k)=>{const cls=P.checked?(ci===p.a?'right':ci===P.pick?'wrong':''):'';return `<button data-c="${ci}" aria-pressed="${P.pick===ci}" class="${cls}" ${P.checked?'disabled':''}><span class="l">${L[k]}</span><span>${p.ai?esc(p.c[ci]):p.c[ci]}</span></button>`}).join('')}</div>
    ${P.hint&&!P.checked?`<div class="hint">Hint: ${p.ai?esc(p.h):p.h}</div>`:''}
    <div aria-live="polite">${P.checked?`<p class="verdict ${P.pick===p.a?'ok':'no'}">${P.pick===p.a?'Correct.':'Not quite — the answer is '+L[P.order.indexOf(p.a)]+'.'}</p>
      ${P.pick!==p.a&&p.w&&p.w[P.pick]?`<div class="tempt"><b>Why ${L[P.order.indexOf(P.pick)]} is tempting:</b> ${p.w[P.pick]}</div>`:''}
-     <div class="sol"><b>Solution.</b> ${p.ai?esc(p.s):p.s}</div>
+     <div class="sol"><b>${p.x?'Answer.':'Solution.'}</b> ${p.ai?esc(p.s):p.s}</div>
+     ${p.x?`<div class="fullsol"><p class="lbl">Full solution</p>${p.pl?`<div class="plan"><p class="lbl">Plan</p><p>${p.pl}</p></div>`:''}<ol class="wsteps xsteps">${p.x.map(([d,w,r])=>`<li><div class="sdo">${d}</div>${w?`<p class="swhy"><span class="lbl">Why</span> ${w}</p>`:''}${r?`<p class="srule"><span class="lbl">Rule</span> ${r}</p>`:''}</li>`).join('')}</ol>${p.e?`<div class="chkans"><p class="lbl">Check the answer</p><p>${p.e}</p></div>`:''}${p.r?`<div class="tricky"><p class="lbl">What made this tricky</p><p>${p.r}</p></div>`:''}</div>`:''}
      ${p.w?`<details class="alltempt"><summary>Why each wrong answer is tempting</summary><ul>${P.order.filter(ci=>ci!==p.a&&p.w[ci]).map(ci=>`<li><b>${L[P.order.indexOf(ci)]}.</b> ${p.w[ci]}</li>`).join('')}</ul></details>`:''}
      ${P.pick!==p.a?`<p class="muted">Saved to your <button type="button" class="linkish" data-go="practice:journal">mistake journal</button>. It comes back tomorrow, then at growing gaps until you get it right three times.</p>`:''}`:''}</div>
    <div class="row" style="margin-top:14px">${P.checked?`<button class="pri" id="next">${done?'See results':'Next problem'}</button><button id="why">Explain it differently</button>`
      :`<button class="pri" id="check" ${P.pick==null?'disabled':''}>Check</button><button id="hint" ${P.hint?'disabled':''}>Hint</button>`}
-   ${done?'':`<button id="gen" ${aiReady()&&!P.gen?'':'disabled'} ${aiReady()?'':'title="AI is not available in this view"'}>${P.gen?'Writing a problem…':'New AI problem'+(mix?'':' · Unit '+P.mode)}</button>`}</div>
+   ${done||isC?'':`<button id="gen" ${aiReady()&&!P.gen?'':'disabled'} ${aiReady()?'':'title="AI is not available in this view"'}>${P.gen?'Writing a problem…':'New AI problem'+(mix?'':' · Unit '+P.mode)}</button>`}</div>
    <p class="muted" id="genmsg" aria-live="polite">${esc(P.genMsg)}</p>
   </div>`;
   const q=id=>app.querySelector(id);
   q('#pm').value=String(P.mode);q('#pm').onchange=e=>render(e.target.value);
   q('#tm').onchange=e=>{P.timed=e.target.checked;render()};
+  if(q('#lv')){q('#lv').value=P.lvl;q('#lv').onchange=e=>{P.lvl=e.target.value;startSet(P.mode);render()}}
+  q('#cv').value=P.calc;q('#cv').onchange=e=>{P.calc=e.target.value;startSet(P.mode);render()};
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{P.pick=+b.dataset.c;render()});
   if(q('#hint'))q('#hint').onclick=()=>{P.hint=true;render()};
   if(q('#check'))q('#check').onclick=()=>{pauseClock();P.checked=true;P.i++;const ok=P.pick===p.a;if(ok)P.score++;const sec=Math.round(elapsed()/1000);
@@ -1918,7 +2416,7 @@ view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false
   if(q('#gen'))q('#gen').onclick=genProb;
   q('#focusb').onclick=()=>setFocusMode(!document.body.classList.contains('focusmode'));
   const draw=()=>{const el=document.getElementById('clock');if(!el)return;if(!P.timed||P.checked){el.textContent='';return}
-    const s=Math.floor(elapsed()/1000),lim=120,left=lim-s;el.textContent=(left<0?'+':'')+Math.floor(Math.abs(left)/60)+':'+String(Math.abs(left)%60).padStart(2,'0');el.className='timer'+(left<0?' over':'')};
+    const s=Math.floor(elapsed()/1000),lim=p.k||p.d===3?180:120,left=lim-s;el.textContent=(left<0?'+':'')+Math.floor(Math.abs(left)/60)+':'+String(Math.abs(left)%60).padStart(2,'0');el.className='timer'+(left<0?' over':'')};
   clearInterval(tick);draw();tick=setInterval(draw,500);
 };
 /* Free response. FR holds the open question, typed answers and the latest grading. S.frq[id]={best,last,d} keeps scores. */
@@ -1929,25 +2427,26 @@ const frqOn=q=>q.t.every(topicOn);
 function frqView(){const q=FRQS.find(x=>x.id===FR.id);const sel=`<select id="pm" aria-label="Problem set"><option value="mix">Mixed · weighted to weak units</option><option value="review">Mistake review · ${mjDue().length} due</option><option value="frq" selected>Free response (AP-style, graded)</option>${UNITS.map(u=>`<option value="${u.n}">Unit ${u.n}: ${esc(u.title)}</option>`).join('')}</select>`;
   const bind=()=>{const pm=app.querySelector('#pm');if(pm)pm.onchange=e=>render(e.target.value)};
   if(!FRQS.length){app.innerHTML=`<h1>Free response</h1><div class="card empty"><p class="note" style="margin-top:0">The free-response questions didn’t load.</p><p>Reload the page to try again. Multiple-choice practice still works.</p><button data-go="practice:mix">Multiple choice</button></div>`;return}
-  if(!q){const rows=FRQS.map(x=>{const on=frqOn(x),r=(S.frq||{})[x.id];return `<button type="button" class="frqrow ${on?'':'off'}" data-frq="${x.id}"><b>${esc(x.title)}</b><span class="muted">Unit ${x.u} · ${frqPts(x)} points${r?' · best '+r.best+'/'+frqPts(x):''}${on?'':' · uses topics you haven’t marked yet'}</span></button>`}).join('');
+  if(!q){const rows=FRQS.map(x=>{const on=frqOn(x),r=(S.frq||{})[x.id];return `<button type="button" class="frqrow ${on?'':'off'}" data-frq="${x.id}"><b>${esc(x.title)}</b><span class="muted">Unit ${x.u} · ${frqPts(x)} points · ${x.calc?'calculator active':'no calculator'}${r?' · best '+r.best+'/'+frqPts(x):''}${on?'':' · uses topics you haven’t marked yet'}</span></button>`}).join('');
     app.innerHTML=`<h1>Free response</h1><div class="row">${sel}</div>
     <p>Real AP free-response questions are graded point by point, and many points are for <b>justification</b>: naming the theorem, stating its conditions, and giving the reason in a sentence. Write a full answer to each part, then let the tutor grade it against the rubric, or grade it yourself.</p>
     <div class="frqlist">${rows}</div>`;bind();
     app.querySelectorAll('[data-frq]').forEach(b=>b.onclick=()=>{FR={id:b.dataset.frq,ans:{},res:null,self:false,busy:false,err:'',ctrl:null};render();window.scrollTo(0,0)});return}
   const total=frqPts(q),graded=FR.res||FR.self;
   const score=FR.res?FR.res.parts.reduce((n,p)=>n+p.points.filter(x=>x.earned).length,0):FR.self?Object.values(FR.selfPts||{}).filter(Boolean).length:0;
-  app.innerHTML=`<h1>${esc(q.title)}</h1><div class="row"><button type="button" id="frqback">All free-response questions</button><span class="tag">Unit ${q.u} · ${total} points · no calculator</span></div>
+  app.innerHTML=`<h1>${esc(q.title)}</h1><div class="row"><button type="button" id="frqback">All free-response questions</button><span class="tag">Unit ${q.u} · ${total} points · ${q.calc?'calculator active':'no calculator'}</span>${q.level?` <span class="lvtag lv3">${esc(q.level)}</span>`:''}</div>
   ${frqOn(q)?'':`<p class="scope">This one uses topics you haven’t marked as learned yet. <a href="#course">Update</a></p>`}
-  <div class="card frq"><p class="stem">${q.stem}</p>
+  <div class="card frq">${q.fig?`<div class="viz" data-viz="${esc(q.fig)}"></div>`:''}<p class="stem">${q.stem}</p>
   ${q.parts.map((p,i)=>{const L='abcdef'[i],gr=FR.res&&FR.res.parts[i];return `<section class="fpart"><p><b>(${L})</b> ${p.q}</p>
     <textarea id="fa${i}" aria-label="Your answer to part ${L}" placeholder="Show your work and write your reason in a sentence." ${graded?'readonly':''}>${esc(FR.ans[i]||'')}</textarea>
-    ${graded?`<div class="rubric"><p class="lbl">Rubric · ${p.pts.length} point${p.pts.length>1?'s':''}</p><ul>${p.pts.map(([d,ex],j)=>{const g=gr&&gr.points[j];return `<li class="${g?(g.earned?'got':'miss'):''}">${FR.self?`<label><input type="checkbox" data-pt="${i}-${j}" ${(FR.selfPts||{})[i+'-'+j]?'checked':''}> `:g?`<span class="mark" aria-label="${g.earned?'Earned':'Not earned'}">${g.earned?'✓':'✗'}</span> `:''}<b>${d}</b>${FR.self?'</label>':''}<div class="earn"><span class="lbl">Wording that earns it</span> ${ex}</div>${g&&g.feedback?`<div class="fb">${esc(g.feedback)}</div>`:''}</li>`}).join('')}</ul>${gr&&gr.comment?`<p class="fb">${esc(gr.comment)}</p>`:''}</div>`:''}
+    ${graded?`<div class="rubric"><p class="lbl">Rubric · ${p.pts.length} point${p.pts.length>1?'s':''}</p><ul>${p.pts.map(([d,ex,lose],j)=>{const g=gr&&gr.points[j];return `<li class="${g?(g.earned?'got':'miss'):''}">${FR.self?`<label><input type="checkbox" data-pt="${i}-${j}" ${(FR.selfPts||{})[i+'-'+j]?'checked':''}> `:g?`<span class="mark" aria-label="${g.earned?'Earned':'Not earned'}">${g.earned?'✓':'✗'}</span> `:''}<b>${d}</b>${FR.self?'</label>':''}<div class="earn"><span class="lbl">Wording that earns it</span> ${ex}</div>${lose?`<div class="lose"><span class="lbl">How this point is often lost</span> ${lose}</div>`:''}${g&&g.feedback?`<div class="fb">${esc(g.feedback)}</div>`:''}</li>`}).join('')}</ul>${gr&&gr.comment?`<p class="fb">${esc(gr.comment)}</p>`:''}</div>`:''}
   </section>`}).join('')}
   ${graded?`<div class="frqscore stamped" aria-live="polite">${FR.res?`<span class="stamp" aria-hidden="true">${score>=total*.7?'NICE<br>WORK':'GRADED'}</span>`:''}<b id="fscore">${score}</b> / ${total} points${FR.res&&FR.res.summary?`<p>${esc(FR.res.summary)}</p>`:''}</div>`:''}
   <div class="row" style="margin-top:12px">${graded?`<button id="fretry">Try it again</button><button data-go="practice:frq">Another question</button>`
     :`<button class="pri" id="fgrade" ${aiReady()&&!FR.busy?'':'disabled'}>${FR.busy?'Grading…':'Grade with the tutor'}</button><button id="fself" ${FR.busy?'disabled':''}>Grade it myself</button>${FR.busy?'<button id="fstop">Stop</button>':''}`}</div>
   <p class="muted" aria-live="polite">${FR.err?esc(FR.err):aiReady()||graded?'':'The AI grader isn’t available in this view, so use the rubric to grade yourself.'}</p></div>`;
   bind();
+  app.querySelectorAll('[data-viz]').forEach(el=>{const f=window.VIZ&&window.VIZ[el.dataset.viz];try{f?f(el):el.innerHTML='<p class="muted">This graph didn’t load.</p>'}catch(e){el.innerHTML='<p class="muted">This graph didn’t load.</p>'}});
   app.querySelectorAll('textarea[id^="fa"]').forEach(t=>t.oninput=()=>{FR.ans[+t.id.slice(2)]=t.value});
   app.querySelector('#frqback').onclick=()=>{FR.ctrl?.abort();FR={id:null,ans:{},res:null,self:false,busy:false,err:'',ctrl:null};render()};
   const g=app.querySelector('#fgrade');if(g)g.onclick=()=>gradeFRQ(q);
@@ -1963,12 +2462,13 @@ async function gradeFRQ(q){if(FR.busy||!sample)return;const ans=q.parts.map((p,i
   FR.busy=true;FR.err='';render();
   const rub=q.parts.map((p,i)=>`Part (${'abcdef'[i]}): ${p.q}
 Rubric points:
-`+p.pts.map(([d,ex],j)=>`  ${j+1}. ${d}. Sample wording that earns it: ${ex}`).join('\n')+`
+`+p.pts.map(([d,ex,lose],j)=>`  ${j+1}. ${d}. Sample wording that earns it: ${ex}${lose?` Common way to lose it: ${lose}`:''}`).join('\n')+`
 Model answer: ${p.model}
 Student answer: ${ans[i]||'(blank)'}`).join('\n\n');
   const prompt=`You are an experienced AP Calculus BC exam reader. Grade this student's free-response answer strictly against the rubric, the way the AP reading does: award a point only when the student's work clearly earns it, accept equivalent correct work and wording, give no credit for unsupported answers where a reason is required, and don't penalize a later part for an earlier arithmetic slip if the method is right ("consistent with previous work").
 
-Question: ${q.stem}
+Question: ${q.stem}${q.figText?`
+Figure: ${q.figText}`:''}${q.calc?'\nA graphing calculator is allowed on this question.':''}
 
 ${rub}
 
@@ -2081,7 +2581,7 @@ function trackLast(sec,secName){let L=null;
   else if(route==='learn')L={r:'learn',a:learnU+(sec?':'+sec:''),l:`Unit ${learnU} ${TL[learnU]?'roadmap':'lesson'}: ${UNITS[learnU-1].title}`+(secName?` · ${secName}`:'')};
   else if(route==='formulas'&&fBank)L={r:'formulas',a:'B'+fBank,l:`Formula bank · Unit ${fBank}`};
   else if(route==='formulas'&&fq.length&&fi<fq.length)L={r:'formulas',a:fUnit?String(fUnit):'',l:`Flashcards${fUnit?' · '+fLabel():''}`};
-  else if(route==='practice'&&!P.showJ){const m=P.mode;L={r:'practice',a:m,l:m==='frq'?'Free response'+(FR.id?': '+(FRQS.find(x=>x.id===FR.id)||{}).title:''):m==='mix'?'Mixed practice set'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m==='review'?'Mistake review':m[0]==='T'?'Practice: '+(TNAME[m.slice(1)]||''):'Unit '+m+' practice'}}
+  else if(route==='practice'&&!P.showJ){const m=P.mode;L={r:'practice',a:m,l:m==='frq'?'Free response'+(FR.id?': '+(FRQS.find(x=>x.id===FR.id)||{}).title:''):m==='mix'?'Mixed practice set'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m==='review'?'Mistake review':String(m)[0]==='C'?'Challenge set · Unit '+String(m).slice(1)+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m[0]==='T'?'Practice: '+(TNAME[m.slice(1)]||''):'Unit '+m+' practice'}}
   if(!L)return;L.t=Date.now();const o=S.last;if(o&&o.r===L.r&&o.a===L.a&&o.l===L.l&&L.t-o.t<6e4)return;S.last=L;saveLocal()}
 /* Lesson navigation: sticky section bar with reading progress, foldable sections, J/K keys. */
 const FOLD={};let lessonSecs=[],secRAF=0;

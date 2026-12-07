@@ -86,6 +86,9 @@ window.FORM_MORE = String.raw`
 10f :: Taylor polynomial of degree $n$ about $x=a$ :: $P_n(x)=\displaystyle\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k$
 10g :: Radius and interval of convergence :: Use the ratio test to get $|x-a|<R$; then test each endpoint separately
 10h :: Building new series :: Substitute into a known series, or differentiate or integrate term by term. The radius stays the same; the endpoints may change
+6a :: Limit of a Riemann sum as an integral :: $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}f\!\left(a+k\,\Delta x\right)\Delta x=\int_a^bf(x)\,dx$, with $\Delta x=\frac{b-a}{n}$
+6b :: Reading $g(x)=\int_a^xf(t)\,dt$ from the graph of $f$ :: $g'=f$ and $g''=f'$: $g$ increases where $f>0$, has a max where $f$ changes from $+$ to $-$, is concave up where $f$ increases, has an inflection point where $f$ turns around
+6b :: Integral across a hole or a jump :: A hole adds no area. At a jump at $c$, split: $\int_a^bf(x)\,dx=\int_a^cf(x)\,dx+\int_c^bf(x)\,dx$
 `;
 window.WHY_MORE = String.raw`
 c72 :: "The limit is $L$" means the outputs close in on $L$ from both sides. If the left side heads to one value and the right side to another, there's no single target, so the two-sided limit doesn't exist.
@@ -171,6 +174,9 @@ c151 :: Signs can only help: some negative terms cancel part of the total. If ev
 c152 :: Match the function's value and first $n$ derivatives at $x=a$. Differentiating $(x-a)^k$ $k$ times gives $k!$, which is why each coefficient is divided by $k!$.
 c153 :: The ratio test gives a limit that depends on $|x-a|$; it's less than $1$ exactly inside a radius. At the endpoints that limit is exactly $1$, so the test can't decide and you check them another way.
 c154 :: A known series is just an equation between functions. Replace $x$ by something, or differentiate or integrate both sides, and you get a new true equation. Those operations don't change where the terms shrink fast enough, so the radius stays.
+c155 :: The sum is a right Riemann sum: $\Delta x$ is the width, $a+k\Delta x$ is the right edge of piece $k$, and the last edge is $a+n\Delta x=b$. Riemann sums of a continuous function go to the integral as the widths go to $0$.
+c156 :: FTC part 1 gives $g'=f$. Differentiate again: $g''=f'$. Then the Unit 5 rules for $g$ (sign of $g'$, slope of $g'$) become rules about the graph of $f$.
+c157 :: Changing $f$ at one point changes only one term of a Riemann sum, and that term is a height times $\Delta x\to0$. So a hole changes nothing, and at a jump each side is a normal integral.
 `;
 window.WHY_LINK_MORE = {
   c72:'1:idea',c73:'1:idea',c74:'1:thm-1',c75:'1:idea',c76:'1:idea',c77:'1:der-1',
@@ -186,7 +192,8 @@ window.WHY_LINK_MORE = {
   c132:'7:idea',c133:'7:see',c134:'7:see',c135:'7:der-1',
   c136:'8:idea',c137:'8:idea',c138:'8:idea',c139:'8:idea',c140:'8:der-1',c141:'8:der-1',
   c142:'9:der-2',c143:'9:der-2',c144:'9:idea',c145:'9:der-3',c146:'9:der-0',
-  c147:'10:idea',c148:'10:thm-2',c149:'10:thm-3',c150:'10:thm-3',c151:'10:thm-4',c152:'10:der-0',c153:'10:thm-5',c154:'10:der-2'
+  c147:'10:idea',c148:'10:thm-2',c149:'10:thm-3',c150:'10:thm-3',c151:'10:thm-4',c152:'10:der-0',c153:'10:thm-5',c154:'10:der-2',
+  c155:'6:6a:pf-rlim',c156:'6:6b:pf-accum',c157:'6:6b:pf-jump'
 };
 window.FORM_CATS = String.raw`
 1-lim || What a limit means || 2.1, 2.2 || c72
@@ -214,14 +221,14 @@ window.FORM_CATS = String.raw`
 4-lh || L'Hôpital's Rule || 4.7 || c21
 5-thm || Mean Value and Extreme Value Theorems || 4.6, 4.1 || c24 c25
 5-inc || Increasing, decreasing and the first derivative test || 4.2 || c96 c97 c26 c98
-5-conc || Concavity and the second derivative test || 4.2 || c99 c27 c28
+5-conc || Concavity and the second derivative test || 4.2, 4.3 || c99 c27 c28
 5-abs || Absolute extrema and optimization || 4.1, 4.4 || c100
-6-sum || Riemann and trapezoidal sums || 5.2, 5.7 || c101 c102 c103 c38 c104 c105
-6-def || Definite integrals and their properties || 5.3, 5.5 || c106 c107 c108 c109
-6-ftc || Fundamental Theorem of Calculus || 5.4 || c110 c30 c29
+6-sum || Riemann and trapezoidal sums || 5.2, 5.7 || c101 c102 c103 c38 c104 c105 c155
+6-def || Definite integrals and their properties || 5.3, 5.5 || c106 c107 c108 c109 c157
+6-ftc || Fundamental Theorem of Calculus || 5.4 || c110 c30 c29 c156
 6-basic || Basic antiderivatives: powers, exponentials, logs || 5.1 || c111 c31 c112 c36
 6-trig || Trig integrals || 5.1 || c113 c114 c32 c115 c33 c116
-6-invtrig || Integrals that give inverse trig functions || 3.10, 5.6 || c35 c34 c117 c118 c119
+6-invtrig || Integrals that give inverse trig functions || 5.1, 5.6 || c35 c34 c117 c118 c119
 6-sub || Substitution || 5.6, 7.1 || c120 c121 c122 c123 c124
 6-ibp || Integration by parts || 7.2 || c37 c125
 6-pf || Partial fractions, long division, completing the square || 7.3, 7.1 || c126 c127 c128 c129
@@ -229,7 +236,7 @@ window.FORM_CATS = String.raw`
 7-sf || Slope fields and verifying solutions || 8.1, 8.2 || c132 c133 c134
 7-euler || Euler's method || 8.2 || c43
 7-sep || Separation of variables || 8.3 || c40
-7-models || Exponential and logistic models || 8.4 || c135 c41 c42
+7-models || Exponential and logistic models || 8.3, 8.4 || c135 c41 c42
 8-avg || Average value || 5.5 || c44
 8-motion || Motion and accumulation || 6.1 || c136 c50 c137
 8-area || Area between curves || 6.2 || c45 c138 c139
