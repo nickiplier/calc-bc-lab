@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calc BC Lab</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@400;700&display=swap">
+<style>
+/* VOICE: a calm, encouraging study partner; clear, never cute.
+   IDEA: a graph-paper notebook — every screen is a page you work on.
+   PICTURE: the working tool itself (today's plan, the card, the problem) on graph paper, a hand-drawn tangent-line mark.
+   COLOUR and TYPE: blue pen on gridded paper, highlighter yellow for the one thing to do now, red pen only for mistakes; Atkinson Hyperlegible, Kalam for margin notes.
+   LAYOUT: tab bar, one column of work up to 980px, stacked on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfcfe,#0f1522);--grid:light-dark(#e3eaf5,#18213326);--grid2:light-dark(#e3eaf5,#1a2436);
+--ink:light-dark(#1b2333,#e7ecf6);--soft:light-dark(#566079,#a3aec4);--pen:light-dark(#1f4fd1,#86a8ff);
+--hl:light-dark(#ffe45c,#ffe45c);--hlink:#1b2333;--red:light-dark(#d23a3c,#ff7b7b);--ok:light-dark(#18804f,#5fd39a);
+--card:light-dark(#ffffff,#151d2e);--line:light-dark(#cfd8e8,#2a3550);--tint:light-dark(#eef3ff,#1a2540)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;
+background:var(--bg);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);background-size:24px 24px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:2px solid var(--pen)}
+.top{max-width:980px;margin:auto;padding:10px max(4vw,14px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:20px;margin-right:auto}
+.brand svg{width:40px;height:30px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{padding:10px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--pen);color:var(--bg)}
+nav a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+main{max-width:980px;margin:auto;padding:24px max(4vw,14px) 64px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:28px 0 10px}
+h3{font-size:18px;margin:16px 0 6px}
+.note{font-family:Kalam,cursive;color:var(--pen);font-size:18px}
+.muted{color:var(--soft);font-size:15px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px);box-shadow:0 2px 0 var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.step{display:flex;flex-direction:column;gap:6px}
+.step .n{font-family:Kalam,cursive;font-size:30px;line-height:1;color:var(--pen)}
+.step b{font-size:19px}.step p{margin:0 0 8px;color:var(--soft);font-size:15px;flex:1}
+.step.now{border-color:var(--ink);box-shadow:6px 6px 0 var(--hl)}
+button,.btn{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:9px 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--pen);border-color:var(--pen);color:var(--bg)}
+button.hl{background:var(--hl);border-color:var(--hl);color:var(--hlink)}
+button:disabled{opacity:.45;cursor:default}
+select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 0}
+.stats span b{font-size:22px;margin-right:4px}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:15px}
+.bar .t{height:14px;background:var(--tint);border-radius:7px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--pen);border-radius:7px}
+.bar .t i.lo{background:var(--red)}
+.bar .v{text-align:right;white-space:nowrap;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.chips button{font-size:14px;padding:6px 12px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pen);background:var(--tint);border-radius:6px;padding:2px 8px}
+.lesson p{margin:6px 0}.lesson ul{margin:6px 0;padding-left:1.2em}
+.trap{border-left:4px solid var(--red);padding:2px 0 2px 12px;margin:8px 0}
+table.sheet{width:100%;border-collapse:collapse;font-size:16px}
+.sheet td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top}
+.sheet td:first-child{width:40%;font-weight:700}
+.flash{min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px}
+.flash .front{font-size:22px;font-weight:700}
+.flash .back{font-size:21px;padding:12px 18px;background:var(--tint);border-radius:10px}
+.prob .q{font-size:19px;margin:10px 0 14px}
+.choices{display:grid;gap:8px}
+.choices button{text-align:left;font-weight:400;display:flex;gap:12px;align-items:center;border-color:var(--line)}
+.choices button .l{font-weight:700;color:var(--pen);flex:none}
+.choices button[aria-pressed=true]{border-color:var(--pen);box-shadow:inset 0 0 0 2px var(--pen)}
+.choices button.right{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+.choices button.wrong{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.verdict{font-weight:700;font-size:19px}.verdict.ok{color:var(--ok)}.verdict.no{color:var(--red)}
+.sol{background:var(--tint);border-radius:10px;padding:12px 16px;margin-top:10px}
+.hint{font-family:Kalam,cursive;color:var(--pen);font-size:18px;margin-top:8px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.timer.over{color:var(--red)}
+.log{display:flex;flex-direction:column;gap:12px;margin:14px 0;max-height:60vh;overflow-y:auto}
+.msg{padding:12px 16px;border-radius:12px;max-width:92%}
+.msg.u{align-self:flex-end;background:var(--pen);color:var(--bg)}
+.msg.a{align-self:flex-start;background:var(--card);border:1.5px solid var(--line)}
+.msg p{margin:0 0 8px}.msg p:last-child{margin:0}
+textarea{width:100%;min-height:96px;resize:vertical}
+.katex{font-size:1.06em}
+.lesson .katex,.whytxt .katex,.whyrow .katex{white-space:normal}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+html{scroll-padding-top:84px}
+.where{font-size:14px;font-weight:700;color:var(--pen);background:var(--tint);border-radius:999px;padding:8px 14px;text-decoration:none;min-height:36px;display:flex;align-items:center;white-space:nowrap}
+.where:hover{text-decoration:underline}
+.setup{border-color:var(--ink);box-shadow:6px 6px 0 var(--hl);margin-top:16px}
+.setup h2{margin-top:0}
+.urow{padding:14px 0;border-top:1px solid var(--line)}.urow:first-of-type{border-top:0;padding-top:4px}
+.urow-h{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.seg button{border:0;border-radius:0;font-size:14px;min-height:40px;padding:6px 12px;background:var(--card)}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--pen);color:var(--bg)}
+.tlist{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin:10px 0 0;padding:10px 12px;background:var(--tint);border-radius:10px}
+.tlist label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px;cursor:pointer}
+.tlist input{width:20px;height:20px;flex:none;accent-color:var(--pen)}
+.quick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.quick label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
+.chips button.off{opacity:.55}
+.scope{font-size:14px;color:var(--soft);margin:4px 0 0}
+.scope a{color:var(--pen);font-weight:700}
+@media(max-width:700px){.quick{grid-template-columns:minmax(0,1fr)}}
+.bigq{font-family:Kalam,cursive;color:var(--pen);font-size:clamp(20px,2.6vw,25px);line-height:1.35;margin:8px 0 0;text-wrap:pretty}
+.secnav{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:thin}
+.secnav button{flex:none;font-size:14px;padding:6px 12px;border-color:var(--line)}
+.lesson .card{margin-top:16px}.lesson h2{margin-top:0}
+.lbl{font-weight:700;font-size:14px;color:var(--soft);margin:14px 0 2px}
+.lbl+p{margin-top:0}
+.thm+.thm,.der+.der{border-top:1px solid var(--line);padding-top:6px;margin-top:18px}
+.thm h3,.der h3{font-size:20px;margin:10px 0 4px}
+.breaks{margin:4px 0;padding-left:1.2em}.breaks li{margin:6px 0}
+.der ol{padding-left:1.4em;margin:6px 0}.der li{margin:8px 0}
+.links li{margin:8px 0}.links button{font-size:13px;min-height:32px;padding:3px 10px;margin-left:6px}
+.myth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 22px;padding:14px 0 6px;border-top:1px solid var(--line)}
+.myth:first-of-type{border-top:0;padding-top:4px}
+.myth .wrong{grid-column:1/-1;font-weight:700;font-size:18px;margin:0 0 4px}
+.myth .wrong .wl{color:var(--red)}
+.myth p{margin:2px 0}
+details.chk{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+details.chk summary{cursor:pointer;font-weight:700;list-style-position:outside;margin-left:1em}
+details.chk[open]{background:var(--tint)}
+details.chk .ans{margin-top:8px}
+details.chk button{font-size:14px;min-height:36px;padding:4px 12px;margin-top:6px}
+.viz{margin:10px 0 4px}.cap{margin:6px 0 18px}
+.vzfig{position:relative;height:clamp(260px,42vw,360px);background:var(--card);border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.vzfig.tall{height:clamp(320px,56vw,440px)}
+.vzfig svg{position:absolute;inset:0;width:100%;height:100%;font-family:inherit}
+.vzc{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin-top:10px}
+.vzs{display:flex;flex-direction:column;gap:2px;font-size:14px;flex:1 1 200px}
+.vzs b{font-variant-numeric:tabular-nums;font-weight:700}
+.vzs input[type=range]{width:100%;height:32px;accent-color:var(--pen);margin:0}
+.vzs select{min-height:40px;font-size:15px}
+.vzk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}.vzk input{width:20px;height:20px;accent-color:var(--pen)}
+.vzr{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;margin:8px 0 0}
+.vz-ax{stroke:var(--soft);stroke-width:1}.vz-t{fill:var(--soft);font-size:12px}
+.vz-lab{fill:var(--ink);font-size:14px;font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.vz-f{fill:none;stroke:var(--pen);stroke-width:2.6;stroke-linejoin:round}
+.vz-poly{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-dasharray:7 5}
+.vz-g{fill:none;stroke:var(--soft);stroke-width:1.6;stroke-dasharray:6 5}
+.vz-s{stroke:var(--ink);stroke-width:2.2}
+.vz-hl{fill:var(--hl);fill-opacity:.5;stroke:var(--ink);stroke-width:.8;stroke-opacity:.55}
+.vz-band{fill:var(--pen);fill-opacity:.12}
+.vz-pt{fill:var(--pen)}.vz-pt2{fill:var(--ink)}.vz-hole{fill:var(--card);stroke:var(--pen);stroke-width:2.5}
+.vz-okl{stroke:var(--ok);stroke-width:3}.vz-okp{fill:var(--ok)}
+.vz-fld{stroke:var(--soft);stroke-width:1.4;stroke-linecap:round}
+.vz-eul{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:3 3}
+.vz-wall{stroke:var(--ink);stroke-width:4}.vz-ladder{stroke:var(--pen);stroke-width:6;stroke-linecap:round}
+.vz-vel{stroke:var(--ink);stroke-width:2.5}.vz-arw{fill:var(--ink)}
+.vz-disk{fill:var(--hl);fill-opacity:.35;stroke:var(--pen);stroke-width:1.2}
+.vz-thin{fill:none;stroke:var(--pen);stroke-width:1;stroke-opacity:.5}
+.sheet td.w{width:1%;white-space:nowrap;text-align:right}
+.sheet td.w button{font-size:14px;min-height:36px;padding:4px 12px}
+.whyrow td{background:var(--tint);font-weight:400!important;border-top:0}
+.whytxt{background:var(--tint);border-radius:10px;padding:10px 14px;font-size:16px;text-align:left;max-width:640px}
+@media(max-width:600px){.myth{grid-template-columns:minmax(0,1fr)}.sheet td:first-child{width:auto}}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 6em}.bar .t{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease-out}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="brand"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 26C10 26 14 4 22 4S34 18 38 22" fill="none" stroke="var(--pen)" stroke-width="2.5" stroke-linecap="round"/><path d="M8 13L36 1" stroke="var(--hl)" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="4" r="3" fill="var(--ink)"/></svg>Calc BC Lab</div>
+<a class="where" id="where" href="#course" title="Where you are in the course"></a>
+<nav id="nav"><a href="#today">Today</a><a href="#learn">Learn</a><a href="#formulas">Formulas</a><a href="#practice">Practice</a><a href="#tutor">Tutor</a></nav>
+</div></header>
+<main id="app"><p class="muted">Loading your notebook…</p></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="lessons.js"></script>
+<script src="why.js"></script>
+<script src="viz.js"></script>
+<script>
+{
+/* ---------- CONTENT ---------- */
+const TITLES=['Limits and Continuity','Differentiation: Definition and Basic Rules','Composite, Implicit and Inverse Functions','Contextual Applications of Differentiation','Analytical Applications of Differentiation','Integration and Accumulation of Change','Differential Equations','Applications of Integration','Parametric, Polar and Vector-Valued Functions','Infinite Sequences and Series'];
+
+const FORM_SRC = String.raw`
+1c :: Continuity at $x=a$ (3 conditions) :: $f(a)$ defined, $\lim_{x\to a}f(x)$ exists, and $\lim_{x\to a}f(x)=f(a)$
+1b :: $\displaystyle\lim_{x\to0}\frac{\sin x}{x}$ :: $1$
+1b :: $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x}$ :: $0$
+1e :: Intermediate Value Theorem :: If $f$ is continuous on $[a,b]$ and $k$ is between $f(a)$ and $f(b)$, then $f(c)=k$ for some $c$ in $[a,b]$
+1d :: Limits at infinity of rational functions :: Compare degrees: top smaller $\to0$; equal $\to$ ratio of leading coefficients; top bigger $\to\pm\infty$
+2a :: Limit definition of $f'(a)$ :: $\displaystyle f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}$
+2e :: Product rule :: $(fg)'=f'g+fg'$
+2e :: Quotient rule :: $\displaystyle\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}$
+2f :: $\frac{d}{dx}\tan x$ :: $\sec^2x$
+2f :: $\frac{d}{dx}\sec x$ :: $\sec x\tan x$
+2f :: $\frac{d}{dx}\csc x$ :: $-\csc x\cot x$
+2f :: $\frac{d}{dx}\cot x$ :: $-\csc^2x$
+2f :: $\frac{d}{dx}a^x$ :: $a^x\ln a$
+2d :: $\frac{d}{dx}\ln x$ :: $\frac1x$
+2f :: $\frac{d}{dx}\log_a x$ :: $\frac{1}{x\ln a}$
+3a :: Chain rule :: $\frac{d}{dx}f(g(x))=f'(g(x))\,g'(x)$
+3c :: Derivative of an inverse function :: $\displaystyle(f^{-1})'(a)=\frac{1}{f'\!\left(f^{-1}(a)\right)}$
+3c :: $\frac{d}{dx}\arcsin x$ :: $\displaystyle\frac{1}{\sqrt{1-x^2}}$
+3c :: $\frac{d}{dx}\arccos x$ :: $\displaystyle-\frac{1}{\sqrt{1-x^2}}$
+3c :: $\frac{d}{dx}\arctan x$ :: $\displaystyle\frac{1}{1+x^2}$
+4d :: Linearization of $f$ at $x=a$ :: $L(x)=f(a)+f'(a)(x-a)$
+4e :: L'Hôpital's Rule :: If $\frac{f}{g}\to\frac00$ or $\frac{\infty}{\infty}$, then $\displaystyle\lim\frac{f}{g}=\lim\frac{f'}{g'}$
+4b :: When is a particle speeding up? :: When velocity and acceleration have the same sign
+4b :: Velocity, acceleration from position :: $v(t)=x'(t)$, $a(t)=v'(t)=x''(t)$
+5a :: Mean Value Theorem :: $f$ continuous on $[a,b]$, differentiable on $(a,b)$ $\Rightarrow$ $f'(c)=\dfrac{f(b)-f(a)}{b-a}$ for some $c$ in $(a,b)$
+5a :: Extreme Value Theorem :: $f$ continuous on $[a,b]$ $\Rightarrow$ $f$ has an absolute max and min on $[a,b]$
+5b :: First derivative test (relative max) :: $f'$ changes from positive to negative at $c$
+5c :: Second derivative test :: $f'(c)=0$ and $f''(c)<0\Rightarrow$ rel. max; $f''(c)>0\Rightarrow$ rel. min
+5c :: Point of inflection :: Where $f''$ changes sign (equivalently, $f'$ changes from increasing to decreasing or back)
+6b :: Fundamental Theorem, part 2 :: $\displaystyle\int_a^bf(x)\,dx=F(b)-F(a)$ where $F'=f$
+6b :: $\displaystyle\frac{d}{dx}\int_a^{g(x)}f(t)\,dt$ :: $f(g(x))\,g'(x)$
+6c :: $\int\frac1x\,dx$ :: $\ln|x|+C$
+6c :: $\int\sec^2x\,dx$ :: $\tan x+C$
+6c :: $\int\sec x\tan x\,dx$ :: $\sec x+C$
+6c :: $\int\frac{1}{1+x^2}\,dx$ :: $\arctan x+C$
+6c :: $\int\frac{1}{\sqrt{1-x^2}}\,dx$ :: $\arcsin x+C$
+6c :: $\int a^x\,dx$ :: $\dfrac{a^x}{\ln a}+C$
+6e :: Integration by parts :: $\int u\,dv=uv-\int v\,du$
+6a :: Trapezoidal sum, one interval :: $\dfrac{f(x_0)+f(x_1)}{2}\cdot\Delta x$
+6g :: Improper integral $\int_a^\infty f(x)\,dx$ :: $\displaystyle\lim_{b\to\infty}\int_a^bf(x)\,dx$
+7c :: Solving a separable equation :: Separate $\frac{1}{g(y)}dy=h(x)dx$, integrate both sides, add $+C$, use the initial condition, solve for $y$
+7d :: Solution of $\frac{dy}{dt}=ky$ :: $y=y_0e^{kt}$
+7d :: Logistic equation :: $\dfrac{dP}{dt}=kP\left(1-\dfrac PL\right)$; $P\to L$, fastest growth at $P=\frac L2$
+7b :: Euler's method step :: $y_{new}=y_{old}+\left(\frac{dy}{dx}\right)_{old}\cdot\Delta x$
+8a :: Average value of $f$ on $[a,b]$ :: $\dfrac{1}{b-a}\displaystyle\int_a^bf(x)\,dx$
+8c :: Area between curves :: $\int_a^b(\text{top}-\text{bottom})\,dx$
+8d :: Disk method (about $x$-axis) :: $V=\pi\int_a^b[R(x)]^2dx$
+8d :: Washer method :: $V=\pi\int_a^b\left([R(x)]^2-[r(x)]^2\right)dx$
+8d :: Volume by known cross-sections :: $V=\int_a^bA(x)\,dx$
+8e :: Arc length of $y=f(x)$ :: $\displaystyle\int_a^b\sqrt{1+[f'(x)]^2}\,dx$
+8b :: Total distance traveled :: $\int_a^b|v(t)|\,dt$ (displacement is $\int_a^bv(t)\,dt$)
+9a :: Parametric $\frac{dy}{dx}$ :: $\dfrac{dy/dt}{dx/dt}$
+9a :: Parametric $\frac{d^2y}{dx^2}$ :: $\dfrac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{dx/dt}$
+9b :: Speed of a particle $\langle x(t),y(t)\rangle$ :: $\sqrt{(x')^2+(y')^2}$
+9b :: Parametric arc length :: $\displaystyle\int_a^b\sqrt{(x')^2+(y')^2}\,dt$
+9c :: Polar to rectangular :: $x=r\cos\theta$, $y=r\sin\theta$
+9d :: Polar area :: $\dfrac12\displaystyle\int_\alpha^\beta r^2\,d\theta$
+9c :: Polar slope $\frac{dy}{dx}$ :: $\dfrac{dy/d\theta}{dx/d\theta}$ with $x=r\cos\theta,\ y=r\sin\theta$
+10a :: Geometric series $\sum_{n=0}^\infty ar^n$ :: Converges to $\dfrac{a}{1-r}$ if $|r|<1$; diverges otherwise
+10a :: $n$th term test :: If $\lim a_n\neq0$, the series diverges (can never prove convergence)
+10b :: $p$-series $\sum\frac{1}{n^p}$ :: Converges if $p>1$, diverges if $p\le1$
+10d :: Alternating series test :: $\sum(-1)^nb_n$ converges if $b_n$ decreases and $b_n\to0$
+10d :: Alternating series error bound :: $|S-S_n|\le b_{n+1}$ (the first omitted term)
+10e :: Ratio test :: $L=\lim\left|\frac{a_{n+1}}{a_n}\right|$: $L<1$ converges abs.; $L>1$ diverges; $L=1$ inconclusive
+10e :: Absolute vs conditional convergence :: Absolute: $\sum|a_n|$ converges. Conditional: $\sum a_n$ converges but $\sum|a_n|$ diverges
+10f :: Taylor series of $f$ about $x=a$ :: $\displaystyle\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n$
+10f :: Lagrange error bound :: $|R_n(x)|\le\dfrac{\max|f^{(n+1)}|}{(n+1)!}|x-a|^{n+1}$
+10h :: Maclaurin series for $e^x$ :: $1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots$
+10h :: Maclaurin series for $\sin x$ :: $x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots$
+10h :: Maclaurin series for $\cos x$ :: $1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\cdots$
+10h :: Maclaurin series for $\frac{1}{1-x}$ :: $1+x+x^2+x^3+\cdots$ for $|x|<1$
+10h :: Maclaurin series for $\ln(1+x)$ :: $x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\cdots$ for $-1<x\le1$
+`;
+
+const PROB_SRC = String.raw`
+u: 1
+t: 1b
+q: $\displaystyle\lim_{x\to3}\frac{x^2-9}{x-3}=$
+c: $0$ || $3$ || $6$ || does not exist
+a: 2
+h: Factor the top: it's a difference of squares.
+s: $\frac{(x-3)(x+3)}{x-3}=x+3$ for $x\neq3$, so the limit is $3+3=6$.
+---
+u: 1
+t: 1d
+q: $\displaystyle\lim_{x\to\infty}\frac{3x^2-5x}{7-2x^2}=$
+c: $\frac32$ || $-\frac32$ || $0$ || $\infty$
+a: 1
+h: Same degree on top and bottom — compare leading coefficients.
+s: Degrees are equal, so the limit is the ratio of leading coefficients: $\frac{3}{-2}=-\frac32$.
+---
+u: 1
+t: 1c
+q: $f(x)=\begin{cases}kx+1 & x<2\\ x^2-k & x\ge2\end{cases}$ is continuous for all $x$. What is $k$?
+c: $1$ || $3$ || $\frac53$ || $-1$
+a: 0
+h: The two pieces must agree at $x=2$.
+s: $2k+1=4-k\Rightarrow3k=3\Rightarrow k=1$.
+---
+u: 2
+t: 2e,2d
+q: If $f(x)=x^3\ln x$, then $f'(e)=$
+c: $3e^2$ || $4e^2$ || $e^2$ || $4e$
+a: 1
+h: Product rule.
+s: $f'(x)=3x^2\ln x+x^3\cdot\frac1x=3x^2\ln x+x^2$. At $x=e$: $3e^2+e^2=4e^2$.
+---
+u: 2
+t: 2a,2d
+q: $\displaystyle\lim_{h\to0}\frac{\cos\left(\frac\pi3+h\right)-\cos\frac\pi3}{h}=$
+c: $\frac12$ || $-\frac12$ || $\frac{\sqrt3}{2}$ || $-\frac{\sqrt3}{2}$
+a: 3
+h: This is the definition of a derivative. Of which function, at which point?
+s: It is $\frac{d}{dx}\cos x$ at $x=\frac\pi3$: $-\sin\frac\pi3=-\frac{\sqrt3}{2}$.
+---
+u: 2
+t: 2e
+q: If $y=\dfrac{x}{x^2+1}$, what is $\frac{dy}{dx}$ at $x=1$?
+c: $0$ || $\frac12$ || $-\frac12$ || $\frac14$
+a: 0
+h: Quotient rule: low d-high minus high d-low, over low squared.
+s: $y'=\frac{(x^2+1)-x(2x)}{(x^2+1)^2}=\frac{1-x^2}{(x^2+1)^2}$, which is $0$ at $x=1$.
+---
+u: 3
+t: 3a
+q: $\dfrac{d}{dx}\sin^2(3x)=$
+c: $2\sin(3x)\cos(3x)$ || $6\sin(3x)\cos(3x)$ || $6\sin(3x)$ || $2\cos(3x)$
+a: 1
+h: Three layers: squaring, sine, and $3x$.
+s: $2\sin(3x)\cdot\cos(3x)\cdot3=6\sin(3x)\cos(3x)$.
+---
+u: 3
+t: 3b
+q: For $x^2+xy+y^2=7$, what is $\frac{dy}{dx}$ at $(1,2)$?
+c: $-\frac45$ || $\frac45$ || $-\frac54$ || $-\frac12$
+a: 0
+h: Differentiate every term; $xy$ needs the product rule.
+s: $2x+y+xy'+2yy'=0$. At $(1,2)$: $4+y'(1+4)=0$, so $y'=-\frac45$.
+---
+u: 3
+t: 3c
+q: Let $f(x)=x^3+x$ and $g=f^{-1}$. What is $g'(2)$?
+c: $\frac14$ || $\frac1{13}$ || $4$ || $13$
+a: 0
+h: First find which $x$ gives $f(x)=2$.
+s: $f(1)=2$, so $g(2)=1$. $f'(x)=3x^2+1$, $f'(1)=4$, so $g'(2)=\frac{1}{f'(1)}=\frac14$.
+---
+u: 3
+t: 3c,3a
+q: $\dfrac{d}{dx}\arctan(2x)=$
+c: $\dfrac{1}{1+4x^2}$ || $\dfrac{2}{1+4x^2}$ || $\dfrac{2}{1+2x^2}$ || $\dfrac{2}{\sqrt{1-4x^2}}$
+a: 1
+h: $\frac{d}{dx}\arctan u=\frac{u'}{1+u^2}$.
+s: $\frac{2}{1+(2x)^2}=\frac{2}{1+4x^2}$.
+---
+u: 4
+t: 4c
+q: The radius of a circle grows at $3$ cm/s. How fast is the area growing when $r=5$ cm?
+c: $10\pi$ cm²/s || $15\pi$ cm²/s || $25\pi$ cm²/s || $30\pi$ cm²/s
+a: 3
+h: Differentiate $A=\pi r^2$ with respect to $t$ before plugging in.
+s: $\frac{dA}{dt}=2\pi r\frac{dr}{dt}=2\pi(5)(3)=30\pi$ cm²/s.
+---
+u: 4
+t: 4e
+q: $\displaystyle\lim_{x\to0}\frac{e^{2x}-1}{\sin x}=$
+c: $0$ || $1$ || $2$ || does not exist
+a: 2
+h: $\frac00$ form — L'Hôpital.
+s: $\lim\frac{2e^{2x}}{\cos x}=\frac{2}{1}=2$.
+---
+u: 4
+t: 4b
+q: A particle has $v(t)=t^2-4t+3$ for $t\ge0$. On which intervals is it speeding up?
+c: $(1,2)$ and $(3,\infty)$ || $(2,\infty)$ only || $(1,3)$ only || $(0,1)$ and $(2,3)$
+a: 0
+h: Find where $v$ and $a=v'$ have the same sign.
+s: $v=(t-1)(t-3)$: positive on $(0,1)$, negative on $(1,3)$, positive after 3. $a=2t-4$: negative before 2, positive after. Same sign on $(1,2)$ (both $-$) and $(3,\infty)$ (both $+$).
+---
+u: 4
+t: 4d
+q: Using the tangent line to $y=\sqrt x$ at $x=4$, the approximation of $\sqrt{4.1}$ is
+c: $2.010$ || $2.025$ || $2.050$ || $2.100$
+a: 1
+h: $L(x)=f(4)+f'(4)(x-4)$.
+s: $f'(x)=\frac{1}{2\sqrt x}$, $f'(4)=\frac14$. $L(4.1)=2+\frac14(0.1)=2.025$.
+---
+u: 5
+t: 5b
+q: $f(x)=x^3-3x^2$ has a relative maximum at
+c: $x=0$ || $x=2$ || $x=1$ || no $x$-value
+a: 0
+h: Find critical points, then use the second derivative.
+s: $f'=3x^2-6x=3x(x-2)$, critical at $0$ and $2$. $f''=6x-6$; $f''(0)=-6<0$, so relative max at $x=0$.
+---
+u: 5
+t: 5a
+q: For $f(x)=x^2$ on $[1,3]$, the value $c$ guaranteed by the Mean Value Theorem is
+c: $1.5$ || $2$ || $\sqrt5$ || $2.5$
+a: 1
+h: Set $f'(c)$ equal to the average rate of change.
+s: Average rate $=\frac{9-1}{3-1}=4$. $f'(c)=2c=4\Rightarrow c=2$.
+---
+u: 5
+t: 5c
+q: If $f''(x)=x(x-2)^2$, where does $f$ have a point of inflection?
+c: $x=0$ only || $x=2$ only || $x=0$ and $x=2$ || nowhere
+a: 0
+h: $f''$ must change sign, not just equal zero.
+s: $(x-2)^2\ge0$, so the sign of $f''$ is the sign of $x$: it changes at $0$ but not at $2$.
+---
+u: 5
+t: 5d
+q: The absolute maximum value of $f(x)=x^3-3x$ on $[0,2]$ is
+c: $0$ || $-2$ || $2$ || $4$
+a: 2
+h: Candidates test: critical points and endpoints.
+s: $f'=3x^2-3=0$ at $x=1$. $f(0)=0$, $f(1)=-2$, $f(2)=2$. Max is $2$.
+---
+u: 6
+t: 6b,6c
+q: $\displaystyle\int_0^{\pi/2}\cos x\,dx=$
+c: $0$ || $1$ || $-1$ || $\frac\pi2$
+a: 1
+h: Antiderivative of $\cos x$ is $\sin x$.
+s: $\sin\frac\pi2-\sin0=1$.
+---
+u: 6
+t: 6b
+q: $\displaystyle\frac{d}{dx}\int_1^{x^2}\sqrt{1+t^3}\,dt=$
+c: $\sqrt{1+x^6}$ || $2x\sqrt{1+x^6}$ || $2x\sqrt{1+x^3}$ || $\sqrt{1+x^6}-\sqrt2$
+a: 1
+h: FTC plus the chain rule on the upper limit.
+s: Plug the upper limit into the integrand and multiply by its derivative: $\sqrt{1+(x^2)^3}\cdot2x$.
+---
+u: 6
+t: 6e
+q: $\int xe^x\,dx=$
+c: $xe^x+C$ || $\frac{x^2}{2}e^x+C$ || $xe^x-e^x+C$ || $xe^x+e^x+C$
+a: 2
+h: Parts with $u=x$, $dv=e^xdx$.
+s: $uv-\int v\,du=xe^x-\int e^xdx=xe^x-e^x+C$.
+---
+u: 6
+t: 6f
+q: $\displaystyle\int\frac{1}{x(x+1)}\,dx=$
+c: $\ln|x|+\ln|x+1|+C$ || $\ln|x|-\ln|x+1|+C$ || $\ln|x^2+x|+C$ || $\frac{-(2x+1)}{(x^2+x)^2}+C$
+a: 1
+h: Partial fractions: $\frac{A}{x}+\frac{B}{x+1}$.
+s: $\frac{1}{x(x+1)}=\frac1x-\frac{1}{x+1}$, which integrates to $\ln|x|-\ln|x+1|+C$.
+---
+u: 6
+t: 6a
+q: $f(0)=1$, $f(1)=3$, $f(3)=4$. A trapezoidal sum with these subintervals approximates $\int_0^3f(x)\,dx$ as
+c: $8$ || $9$ || $10$ || $11$
+a: 1
+h: The subintervals have different widths.
+s: $1\cdot\frac{1+3}{2}+2\cdot\frac{3+4}{2}=2+7=9$.
+---
+u: 7
+t: 7c
+q: The solution to $\frac{dy}{dx}=xy$ with $y(0)=3$ is
+c: $y=3e^{x^2/2}$ || $y=e^{x^2/2}+2$ || $y=3e^{x^2}$ || $y=\frac{x^2}{2}+3$
+a: 0
+h: Separate: $\frac{dy}{y}=x\,dx$.
+s: $\ln|y|=\frac{x^2}{2}+C$, so $y=Ae^{x^2/2}$. $y(0)=3\Rightarrow A=3$.
+---
+u: 7
+t: 7d
+q: $\frac{dP}{dt}=0.2P\left(1-\frac{P}{500}\right)$, $P(0)=100$. At what population is $P$ growing fastest?
+c: $100$ || $250$ || $400$ || $500$
+a: 1
+h: Logistic growth peaks at half the carrying capacity.
+s: $L=500$; fastest growth at $\frac L2=250$.
+---
+u: 7
+t: 7b
+q: $\frac{dy}{dx}=x+y$, $y(0)=1$. Euler's method with step $0.5$ gives $y(1)\approx$
+c: $2$ || $2.5$ || $3$ || $3.5$
+a: 1
+h: Two steps. Recompute the slope at each new point.
+s: Slope at $(0,1)$ is $1$: $y(0.5)=1+0.5(1)=1.5$. Slope at $(0.5,1.5)$ is $2$: $y(1)=1.5+0.5(2)=2.5$.
+---
+u: 8
+t: 8c
+q: The area of the region between $y=x$ and $y=x^2$ is
+c: $\frac12$ || $\frac13$ || $\frac16$ || $\frac56$
+a: 2
+h: They meet at $0$ and $1$. Which is on top?
+s: $\int_0^1(x-x^2)\,dx=\frac12-\frac13=\frac16$.
+---
+u: 8
+t: 8d
+q: The region under $y=\sqrt x$ for $0\le x\le4$ is revolved about the $x$-axis. The volume is
+c: $4\pi$ || $8\pi$ || $16\pi$ || $\frac{16\pi}{3}$
+a: 1
+h: Disk method: $\pi\int R^2\,dx$.
+s: $\pi\int_0^4(\sqrt x)^2dx=\pi\cdot\frac{x^2}{2}\Big|_0^4=8\pi$.
+---
+u: 8
+t: 8b
+q: A particle moves with $v(t)=t-2$ for $0\le t\le4$. The total distance traveled is
+c: $0$ || $2$ || $4$ || $8$
+a: 2
+h: Velocity changes sign at $t=2$.
+s: $\int_0^4|t-2|\,dt=2+2=4$. (Displacement is $0$ — a common trap answer.)
+---
+u: 8
+t: 8a
+q: The average value of $f(x)=x^2$ on $[0,3]$ is
+c: $3$ || $9$ || $\frac92$ || $1$
+a: 0
+h: $\frac{1}{b-a}\int_a^bf$.
+s: $\frac13\int_0^3x^2dx=\frac13\cdot9=3$.
+---
+u: 8
+t: 8e
+q: Which integral gives the arc length of $y=x^{3/2}$ from $x=0$ to $x=1$?
+c: $\int_0^1\sqrt{1+\frac32x^{1/2}}\,dx$ || $\int_0^1\sqrt{1+\frac94x}\,dx$ || $\int_0^1\left(1+\frac94x\right)dx$ || $\int_0^1\sqrt{1+x^3}\,dx$
+a: 1
+h: $\sqrt{1+(y')^2}$ — square the derivative.
+s: $y'=\frac32x^{1/2}$, $(y')^2=\frac94x$, so $L=\int_0^1\sqrt{1+\frac94x}\,dx$.
+---
+u: 9
+t: 9a
+q: For $x=t^2$, $y=t^3$, what is $\frac{dy}{dx}$ at $t=2$?
+c: $3$ || $6$ || $\frac34$ || $12$
+a: 0
+h: $\frac{dy/dt}{dx/dt}$.
+s: $\frac{3t^2}{2t}=\frac{3t}{2}=3$ at $t=2$.
+---
+u: 9
+t: 9a
+q: For $x=t^2$, $y=t^3$, what is $\frac{d^2y}{dx^2}$ at $t=2$?
+c: $\frac32$ || $\frac38$ || $\frac34$ || $3$
+a: 1
+h: Differentiate $\frac{dy}{dx}=\frac{3t}{2}$ with respect to $t$, then divide by $\frac{dx}{dt}$.
+s: $\frac{d}{dt}\left(\frac{3t}{2}\right)=\frac32$; divide by $2t=4$: $\frac38$.
+---
+u: 9
+t: 9d
+q: The area enclosed by the polar curve $r=3\sin\theta$ is
+c: $\frac{9\pi}{4}$ || $\frac{9\pi}{2}$ || $\frac{3\pi}{2}$ || $9\pi$
+a: 0
+h: The curve traces once for $0\le\theta\le\pi$.
+s: $\frac12\int_0^\pi9\sin^2\theta\,d\theta=\frac92\cdot\frac\pi2=\frac{9\pi}{4}$ (a circle of radius $\frac32$).
+---
+u: 9
+t: 9b
+q: A particle has position $\langle 3t,\ t^2\rangle$. Its speed at $t=2$ is
+c: $4$ || $5$ || $7$ || $\sqrt{13}$
+a: 1
+h: Speed is the magnitude of the velocity vector.
+s: $v=\langle3,2t\rangle=\langle3,4\rangle$ at $t=2$; speed $=\sqrt{9+16}=5$.
+---
+u: 10
+t: 10a
+q: $\displaystyle\sum_{n=0}^\infty3\left(\frac25\right)^n=$
+c: $5$ || $\frac{15}{2}$ || $\frac65$ || diverges
+a: 0
+h: Geometric: $\frac{a}{1-r}$.
+s: $a=3$, $r=\frac25$: $\frac{3}{3/5}=5$.
+---
+u: 10
+t: 10a,10b
+q: Which series converges?
+c: $\sum\frac{1}{\sqrt n}$ || $\sum\frac{n}{n+1}$ || $\sum\frac{1}{n^{1.1}}$ || $\sum\frac1n$
+a: 2
+h: $p$-series: converges only when $p>1$.
+s: $\frac{1}{n^{1.1}}$ has $p=1.1>1$. $\frac{1}{\sqrt n}$ and $\frac1n$ have $p\le1$; $\frac{n}{n+1}\to1\ne0$ fails the $n$th term test.
+---
+u: 10
+t: 10g
+q: The interval of convergence of $\displaystyle\sum_{n=1}^\infty\frac{(x-2)^n}{n\,3^n}$ is
+c: $[-1,5)$ || $(-1,5)$ || $(-1,5]$ || $[-1,5]$
+a: 0
+h: Ratio test gives the radius; then check both endpoints by hand.
+s: Ratio test: $\frac{|x-2|}{3}<1$, so $-1<x<5$. At $x=5$: $\sum\frac1n$ diverges. At $x=-1$: $\sum\frac{(-1)^n}{n}$ converges (alternating). So $[-1,5)$.
+---
+u: 10
+t: 10h
+q: The coefficient of $x^3$ in the Maclaurin series for $e^{2x}$ is
+c: $\frac43$ || $\frac86$ || $\frac{2}{3}$ || $8$
+a: 0
+h: Substitute $2x$ into $\sum\frac{x^n}{n!}$.
+s: $\frac{(2x)^3}{3!}=\frac{8x^3}{6}$, so the coefficient is $\frac43$. ($\frac86$ is the same number, but unsimplified choices on the AP are never listed twice — pick the simplified one.)
+---
+u: 10
+t: 10d
+q: Using the first 4 terms of $\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}$, the alternating series error bound is
+c: $\frac1{16}$ || $\frac1{25}$ || $\frac15$ || $\frac1{36}$
+a: 1
+h: Error is at most the first omitted term.
+s: The 5th term has magnitude $\frac{1}{25}$.
+---
+u: 10
+t: 10h
+q: The first three nonzero terms of the Maclaurin series for $\sin(x^2)$ are
+c: $x^2-\frac{x^6}{6}+\frac{x^{10}}{120}$ || $x^2-\frac{x^4}{6}+\frac{x^6}{120}$ || $x-\frac{x^3}{6}+\frac{x^5}{120}$ || $1-\frac{x^4}{2}+\frac{x^8}{24}$
+a: 0
+h: Substitute $x^2$ into the series for $\sin x$.
+s: $x^2-\frac{(x^2)^3}{3!}+\frac{(x^2)^5}{5!}=x^2-\frac{x^6}{6}+\frac{x^{10}}{120}$.
+---
+u: 10
+t: 10f
+q: $|f^{(4)}(x)|\le6$ on $[0,1]$. The Lagrange error bound for the third-degree Maclaurin polynomial at $x=0.5$ is
+c: $\frac{1}{64}$ || $\frac1{16}$ || $\frac1{32}$ || $\frac38$
+a: 0
+h: $\frac{M}{(n+1)!}|x-a|^{n+1}$ with $n=3$.
+s: $\frac{6}{4!}(0.5)^4=\frac14\cdot\frac1{16}=\frac1{64}$.
+`;
+
+/* ---------- PARSE ---------- */
+const TOPICS={
+1:[['1a','What a limit means; limits from graphs and tables'],['1b','Computing limits: algebra and trig limits'],['1c','Continuity and types of discontinuity'],['1d','Limits at infinity and asymptotes'],['1e','Intermediate Value Theorem']],
+2:[['2a','Average vs instantaneous rate; definition of the derivative'],['2b','Differentiability and continuity'],['2c','Power, constant and sum rules'],['2d','Derivatives of sin, cos, eˣ and ln x'],['2e','Product and quotient rules'],['2f','Derivatives of tan, sec, csc, cot, aˣ and logₐx']],
+3:[['3a','Chain rule'],['3b','Implicit differentiation'],['3c','Inverse functions and inverse trig derivatives'],['3d','Higher-order derivatives']],
+4:[['4a','Derivatives in context, with units'],['4b','Straight-line motion'],['4c','Related rates'],['4d','Linearization (tangent-line approximation)'],['4e',"L'Hôpital's Rule"]],
+5:[['5a','Mean Value Theorem and Extreme Value Theorem'],['5b','Increasing/decreasing and the first derivative test'],['5c','Concavity, second derivative test, inflection points'],['5d','Absolute extrema and optimization'],['5e','Connecting graphs of f, f′ and f″']],
+6:[['6a','Riemann sums and trapezoidal sums'],['6b','Definite integrals, FTC and accumulation functions'],['6c','Antiderivatives and basic integrals'],['6d','u-substitution'],['6e','Integration by parts'],['6f','Partial fractions and long division'],['6g','Improper integrals']],
+7:[['7a','Slope fields and verifying solutions'],['7b',"Euler's method"],['7c','Separation of variables'],['7d','Exponential and logistic models']],
+8:[['8a','Average value of a function'],['8b','Motion and accumulation (displacement vs distance)'],['8c','Area between curves'],['8d','Volumes: disks, washers, cross-sections'],['8e','Arc length']],
+9:[['9a','Parametric derivatives'],['9b','Parametric arc length and vector motion'],['9c','Polar coordinates and polar slopes'],['9d','Polar area']],
+10:[['10a','Geometric series and the nth term test'],['10b','Integral test and p-series'],['10c','Comparison tests'],['10d','Alternating series and error bound'],['10e','Ratio test; absolute vs conditional'],['10f','Taylor polynomials and Lagrange error'],['10g','Radius and interval of convergence'],['10h','Known Maclaurin series and building new ones']]};
+const TNAME=Object.fromEntries(Object.values(TOPICS).flat());
+const lt=t=>String(t).replace(/</g,'&lt;');
+const UNITS = TITLES.map((title,i)=>({n:i+1,title}));
+const LESSONS = {};
+for(const blk of (window.LESSON_SRC||'').split(/\n## /).filter(x=>x.trim())){
+  const lines=blk.replace(/^## /,'').trim().split('\n');const n=parseInt(lines[0],10);
+  const L={q:'',core:'',viz:[],thm:[],der:[],link:[],myth:[],check:[]};let cur=null,ctx='';
+  for(const l of lines.slice(1)){const m=l.match(/^(\w+): (.*)$/);if(!m)continue;const k=m[1],v=lt(m[2]);
+    if(k==='viz')L.viz.push({name:v,cap:''});else if(k==='cap'&&L.viz.length)L.viz[L.viz.length-1].cap=v;
+    else if(k==='thm'){cur={name:v,breaks:[]};L.thm.push(cur);ctx='thm'}
+    else if(k==='der'){cur={name:v,steps:''};L.der.push(cur);ctx='der'}
+    else if(ctx==='thm'&&k==='break')cur.breaks.push(v);
+    else if(ctx==='thm'&&['says','why','proof','exam'].includes(k))cur[k]=v;
+    else if(ctx==='der'&&k==='steps')cur.steps=v;
+    else if(k==='link')L.link.push(v);else if(k==='myth')L.myth.push(v.split(' || '));else if(k==='check')L.check.push(v.split(' || '));
+    else if(k==='q'||k==='core')L[k]=v}
+  LESSONS[n]=L}
+const WHY = {};
+for(const l of (window.WHY_SRC||'').trim().split('\n')){const i=l.indexOf(' :: ');if(i>0)WHY[l.slice(0,i).trim()]=lt(l.slice(i+4))}
+const CARDS = FORM_SRC.trim().split('\n').map((l,i)=>{const [t,f,b]=l.split(' :: ').map(lt);return{id:'c'+i,u:parseInt(t,10),t:[t],f,b}});
+const PROBS = PROB_SRC.trim().split(/\n---\n/).map((b,i)=>{const o={id:'p'+i};
+  for(const l of b.trim().split('\n')){const k=l.slice(0,1),v=lt(l.slice(3));if(k==='u')o.u=+v;else if(k==='q')o.q=v;else if(k==='c')o.c=v.split(' || ');else if(k==='a')o.a=+v;else if(k==='h')o.h=v;else if(k==='s')o.s=v;else if(k==='t')o.t=v.split(',')}
+  return o});
+
+/* ---------- STATE ---------- */
+const DAY=864e5, BOXES=[0,1,3,7,14,30];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+let S={cards:{},att:[],days:[],through:10,updated:0};
+try{const r=JSON.parse(localStorage.getItem('calcbc')||'null');if(r&&r.cards)S=Object.assign(S,r)}catch(e){}
+let cloud=null,saveT=null,syncNote='';
+function save(){S.updated=Date.now();if(!S.days.includes(today()))S.days.push(today());S.days=S.days.slice(-120);
+  try{localStorage.setItem('calcbc',JSON.stringify(S))}catch(e){}
+  clearTimeout(saveT);saveT=setTimeout(()=>{if(cloud)cloud.set({json:JSON.stringify(S),updated:S.updated}).catch(()=>{})},1500)}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tex=el=>{try{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})}catch(e){}};
+/* Course position. S.plan[u] is 'done' | 'now' | 'not'; S.topicsDone lists learned topics in 'now' units.
+   Older saves without S.plan fall back to "units 1 through S.through are done". */
+function plan(u){return S.plan&&S.plan[u]?S.plan[u]:(u<=S.through?'done':'not')}
+const unitOn=u=>plan(u)!=='not';
+const inScope=unitOn;
+function topicOn(t){const p=plan(parseInt(t,10));return p==='done'||(p==='now'&&(S.topicsDone||[]).includes(t))}
+const itemOn=x=>(x.t||[]).every(topicOn);
+function setPlan(u,v){if(!S.plan)S.plan=Object.fromEntries(UNITS.map(x=>[x.n,plan(x.n)]));S.plan[u]=v;if(!S.topicsDone)S.topicsDone=[];save()}
+function setTopic(t,on){if(!S.plan)setPlan(parseInt(t,10),plan(parseInt(t,10)));const a=new Set(S.topicsDone||[]);on?a.add(t):a.delete(t);S.topicsDone=[...a];save()}
+const nowUnits=()=>UNITS.filter(u=>plan(u.n)==='now');
+const learned=u=>TOPICS[u].filter(([t])=>topicOn(t));
+function whereText(){const now=nowUnits(),done=UNITS.filter(u=>plan(u.n)==='done');
+  if(now.length)return now.map(u=>`Unit ${u.n} · ${learned(u.n).length} of ${TOPICS[u.n].length} topics`).join(' + ');
+  if(done.length===10)return 'All units';return done.length?`${done.length} unit${done.length>1?'s':''} learned`:'Not set'}
+const due=()=>CARDS.filter(c=>itemOn(c)&&(!S.cards[c.id]||S.cards[c.id].due<=Date.now()));
+function acc(u){const a=S.att.filter(x=>x.u===u).slice(-20);return a.length?{p:a.filter(x=>x.ok).length/a.length,n:a.length}:{p:null,n:0}}
+function cardPct(u){const cs=CARDS.filter(c=>c.u===u);return cs.reduce((s,c)=>s+Math.min((S.cards[c.id]?.box||0),3)/3,0)/cs.length}
+function weakest(){let best=null,bs=9;for(const u of UNITS){if(!unitOn(u.n)||!PROBS.some(p=>p.u===u.n&&itemOn(p)))continue;const a=acc(u.n);const sc=(a.p??0.4)*0.7+cardPct(u.n)*0.3;if(sc<bs){bs=sc;best=u}}return best||UNITS[0]}
+function streak(){let n=0;const d=new Date();for(;;){const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(S.days.includes(k)){n++;d.setDate(d.getDate()-1)}else if(n===0&&k===today()){d.setDate(d.getDate()-1)}else break}return n}
+
+/* ---------- AI ---------- */
+let sample=null;
+const aiReady=()=>!!sample;
+function fmt(t){return esc(t).split(/\n{2,}/).map(p=>'<p>'+p.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')+'</p>').join('')}
+
+/* ---------- VIEWS ---------- */
+const app=document.getElementById('app');
+const view={};
+let route='today';
+
+view.today=()=>{
+  const w=weakest(),d=due().length,todayN=S.att.filter(a=>a.d===today()).length,now=nowUnits()[0];
+  const next=now&&TOPICS[now.n].find(([t])=>!topicOn(t));
+  const nIn=CARDS.filter(itemOn).length,pIn=PROBS.filter(itemOn).length;
+  app.innerHTML=`<h1>Today's session</h1>
+  <div class="stats muted"><span><b>${streak()}</b>day streak</span><span><b>${d}</b>formulas due</span><span><b>${todayN}</b>problems today</span></div>
+  ${S.plan?'':`<div class="card setup"><h2>Tell the lab where you are in the course</h2><p>Right now everything from all 10 units is mixed in. Mark the unit and topics you've learned, and your formulas, practice and tutor will stick to those.</p><button class="hl" data-go="course">Set where I am</button></div>`}
+  <div class="steps">
+   ${now?`<div class="card step"><span class="n">1 · Understand</span><b>Unit ${now.n}: ${esc(now.title)}</b><p>You're learning this now${next?'. Next topic: '+esc(next[1])+'.':'.'} Learn why it works, play with the visual, then check your understanding.</p><button data-go="learn:${now.n}">Open lesson</button></div>`
+   :`<div class="card step"><span class="n">1 · Understand</span><b>Unit ${w.n}: ${esc(w.title)}</b><p>Your weakest area right now. Learn why it works, play with the visual, then check your understanding.</p><button data-go="learn:${w.n}">Open lesson</button></div>`}
+   <div class="card step ${d?'now':''}"><span class="n">2 · Memorize</span><b>${d?d+' formulas to recall':'Formulas all caught up'}</b><p>Only formulas from topics you've learned. Ones you miss come back sooner; ones you know get spaced out.</p><button class="${d?'hl':''}" data-go="formulas">${d?'Start review':'Cram anyway'}</button></div>
+   <div class="card step ${d?'':'now'}"><span class="n">3 · Practice</span><b>10-question mixed set</b><p>From what you've learned, weighted toward what you miss most, on an AP clock (2 min each).</p><button class="${d?'':'hl'}" data-go="practice:mix">Start set</button></div>
+  </div>
+  <h2>Where you stand</h2>
+  <p class="muted">Bar = practice accuracy (last 20 tries). Red under 60%. Formula column = how settled your flashcards are. Faded units are ones you haven't started.</p>
+  <div class="card bars">${UNITS.map(u=>{const a=acc(u.n),p=a.p==null?0:Math.round(a.p*100),off=!unitOn(u.n);
+    return `<div class="bar" style="${off?'opacity:.45':''}"><span>${u.n}. ${esc(u.title)}${plan(u.n)==='now'?' <span class="tag">now</span>':''}</span><span class="t"><i class="${a.n&&p<60?'lo':''}" style="width:${a.n?p:0}%"></i></span><span class="v">${a.n?p+'% · '+a.n+' tries':'not tried'} · ${Math.round(cardPct(u.n)*100)}% cards</span></div>`}).join('')}</div>
+  <h2>Where you are</h2>
+  <div class="card"><p style="margin-top:0"><b>${esc(whereText())}</b>. That covers ${nIn} of ${CARDS.length} formulas and ${pIn} of ${PROBS.length} practice problems.</p><button data-go="course">Update where I am</button>
+  <p class="muted">Progress ${syncNote||'is saved in this browser.'}</p></div>`;
+};
+
+view.course=()=>{
+  const nIn=CARDS.filter(itemOn).length,pIn=PROBS.filter(itemOn).length;
+  const qu=(nowUnits()[0]||UNITS.find(u=>plan(u.n)==='not')||UNITS[9]).n;
+  app.innerHTML=`<h1>My course</h1>
+  <p>Tell the lab what you've learned. Flashcards, mixed practice, AI problems and the tutor only use topics you've marked as learned, so nothing shows up before your class gets to it.</p>
+  <div class="card setup"><h2>Quick set</h2><p class="muted" style="margin-top:0">Pick the unit you're on and the last topic you've covered. Earlier units count as learned, later ones as not started. You can fine-tune below.</p>
+   <div class="quick"><label>I'm on<select id="qu">${UNITS.map(u=>`<option value="${u.n}" ${u.n===qu?'selected':''}>Unit ${u.n}: ${esc(u.title)}</option>`).join('')}</select></label>
+   <label>and I've learned up to<select id="qt"></select></label><button class="pri" id="qset">Set my place</button></div>
+   <p class="note" id="qmsg"></p></div>
+  <p class="scope">Right now: <b>${nIn}</b> of ${CARDS.length} formulas and <b>${pIn}</b> of ${PROBS.length} practice problems match what you've learned.</p>
+  <h2>Unit by unit</h2>
+  <p class="muted">Classes don't all follow the AP order. Mark each unit the way your class has gone. For the unit you're on, tick each topic once you've learned it.</p>
+  <div class="card">${UNITS.map(u=>{const p=plan(u.n);return `<div class="urow"><div class="urow-h"><b>Unit ${u.n}: ${esc(u.title)}</b>
+   <div class="seg" role="group" aria-label="Unit ${u.n} status">${[['done','Learned'],['now','Learning now'],['not','Not yet']].map(([v,l])=>`<button type="button" data-plan="${u.n}:${v}" aria-pressed="${p===v}">${l}</button>`).join('')}</div></div>
+   ${p==='now'?`<div class="tlist">${TOPICS[u.n].map(([t,name])=>`<label><input type="checkbox" data-topic="${t}" ${topicOn(t)?'checked':''}> ${esc(name)}</label>`).join('')}</div>`:''}</div>`}).join('')}</div>
+  <div class="row" style="margin-top:16px"><button data-go="today">Back to today</button><button data-go="formulas">Review my formulas</button><button data-go="practice:mix">Practice what I've learned</button></div>`;
+  const qsel=app.querySelector('#qu'),tsel=app.querySelector('#qt');
+  const fillT=()=>{const u=+qsel.value;const lastOn=[...TOPICS[u]].reverse().find(([t])=>topicOn(t)&&plan(u)==='now');
+    tsel.innerHTML=`<option value="">Nothing in this unit yet</option>`+TOPICS[u].map(([t,n])=>`<option value="${t}">${esc(n)}</option>`).join('')+`<option value="all">I've finished this unit</option>`;
+    tsel.value=plan(u)==='done'?'all':lastOn?lastOn[0]:''};
+  fillT();qsel.onchange=fillT;
+  app.querySelector('#qset').onclick=()=>{const u=+qsel.value,v=tsel.value;
+    S.plan=Object.fromEntries(UNITS.map(x=>[x.n,x.n<u?'done':x.n>u?'not':(v==='all'?'done':'now')]));
+    const ts=TOPICS[u].map(x=>x[0]),k=v===''?0:v==='all'?ts.length:ts.indexOf(v)+1;
+    S.topicsDone=(S.topicsDone||[]).filter(t=>parseInt(t,10)!==u).concat(ts.slice(0,k));
+    fq=[];fi=0;fdone=0;save();render();const m=document.getElementById('qmsg');if(m)m.textContent='Saved. Your formulas and practice now match where you are.'};
+  app.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{const [u,v]=b.dataset.plan.split(':');setPlan(+u,v);fq=[];fi=0;fdone=0;render();document.querySelector(`[data-plan="${u}:${v}"]`)?.focus()});
+  app.querySelectorAll('[data-topic]').forEach(c=>c.onchange=()=>{const t=c.dataset.topic;setTopic(t,c.checked);fq=[];fi=0;fdone=0;render();document.querySelector(`[data-topic="${t}"]`)?.focus()});
+};
+
+let learnU=0;
+const paras=t=>String(t||'').split(' ¶ ').map(x=>`<p>${x}</p>`).join('');
+const whyBtn=id=>WHY[id]?`<button type="button" data-why="${id}" aria-expanded="false">Why?</button>`:'';
+function sheetRows(cs){return cs.map(c=>`<tr><td>${c.f}</td><td>${c.b}</td><td class="w">${whyBtn(c.id)}</td></tr><tr class="whyrow" id="w-${c.id}" hidden><td colspan="3">${WHY[c.id]||''}</td></tr>`).join('')}
+function bindWhy(root){root.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>{const r=root.querySelector('#w-'+b.dataset.why);if(!r)return;r.hidden=!r.hidden;b.setAttribute('aria-expanded',String(!r.hidden));b.textContent=r.hidden?'Why?':'Hide'})}
+const SECS=[['ls-q','The question'],['ls-idea','Core idea'],['ls-see','See it'],['ls-thm','Why it’s true'],['ls-der','Where formulas come from'],['ls-link','Connections'],['ls-myth','Misconceptions'],['ls-chk','Check yourself'],['ls-form','Formula sheet']];
+view.learn=(arg)=>{if(arg)learnU=+arg;if(!learnU)learnU=(nowUnits()[0]||UNITS[0]).n;const u=UNITS[learnU-1],L=LESSONS[u.n];
+  if(!L){app.innerHTML=`<h1>Learn</h1><p class="muted">The lessons didn’t load. Reload the page to try again.</p>`;return}
+  const secs=SECS.filter(([id])=>!(id==='ls-see'&&!L.viz.length||id==='ls-thm'&&!L.thm.length||id==='ls-der'&&!L.der.length));
+  const linkHtml=t=>{const m=t.match(/^((?:Back|Ahead) to Units? )([\d and]+):/);const first=m&&parseInt(m[2],10);
+    return `<li>${m?`<b>${m[1]}${m[2]}:</b>`+t.slice(m[0].length):t}${first&&first!==u.n?` <button type="button" data-go="learn:${first}">Open Unit ${first}</button>`:''}</li>`};
+  app.innerHTML=`<h1>Learn</h1><div class="chips">${UNITS.map(x=>`<button aria-pressed="${x.n===learnU}" data-u="${x.n}" class="${plan(x.n)==='not'?'off':''}" title="${plan(x.n)==='done'?'Learned':plan(x.n)==='now'?'Learning now':'Not started'}">Unit ${x.n}${plan(x.n)==='now'?' · now':''}</button>`).join('')}</div>
+  <div class="lesson pop">
+   <div class="card" id="ls-q"><span class="tag">Unit ${u.n}</span><h2 style="margin:8px 0 0">${esc(u.title)}</h2>
+    <p class="lbl">The question this unit answers</p><p class="bigq">${L.q}</p>
+    ${plan(u.n)==='now'?`<p class="scope">You're learning this unit now: ${learned(u.n).length} of ${TOPICS[u.n].length} topics marked as learned. <a href="#course">Update</a></p>`:plan(u.n)==='not'?`<p class="scope">You haven't started this unit in class yet. Reading ahead is fine; it won't show up in your reviews until you mark it as learned. <a href="#course">Update</a></p>`:''}
+    <nav class="secnav" aria-label="Lesson sections">${secs.slice(1).map(([id,t])=>`<button type="button" data-sec="${id}">${t}</button>`).join('')}</nav></div>
+   <section class="card" id="ls-idea"><h2>The core idea</h2>${paras(L.core)}</section>
+   ${L.viz.length?`<section class="card" id="ls-see"><h2>See it</h2>${L.viz.map(v=>`<div class="viz" data-viz="${esc(v.name)}"></div><p class="muted cap">${v.cap}</p>`).join('')}</section>`:''}
+   ${L.thm.length?`<section class="card" id="ls-thm"><h2>Why the theorems are true</h2>${L.thm.map(t=>`<article class="thm"><h3>${t.name}</h3>
+     <p class="lbl">In plain words</p><p>${t.says}</p>
+     <p class="lbl">Why it must be true</p><p>${t.why}</p>
+     <p class="lbl">Proof sketch</p>${paras(t.proof)}
+     <p class="lbl">What breaks without each condition</p><ul class="breaks">${t.breaks.map(b=>`<li>${b}</li>`).join('')}</ul>
+     <p class="lbl">On the AP exam</p><p>${t.exam}</p></article>`).join('')}</section>`:''}
+   ${L.der.length?`<section class="card" id="ls-der"><h2>Where the formulas come from</h2>${L.der.map(d=>`<article class="der"><h3>${d.name}</h3><ol>${d.steps.split(' ¶ ').map(x=>`<li>${x}</li>`).join('')}</ol></article>`).join('')}</section>`:''}
+   <section class="card" id="ls-link"><h2>How it connects</h2><ul class="links">${L.link.map(linkHtml).join('')}</ul></section>
+   <section class="card" id="ls-myth"><h2>Misconceptions</h2>${L.myth.map(([w,f,r])=>`<div class="myth"><p class="wrong"><span class="wl">Wrong idea:</span> ${w}</p><div><p class="lbl">Why it feels right</p><p>${f}</p></div><div><p class="lbl">Why it’s wrong</p><p>${r}</p></div></div>`).join('')}</section>
+   <section class="card" id="ls-chk"><h2>Check your understanding</h2><p class="muted">Answer each one in your own words, out loud or on paper, before you open it.</p>
+    ${L.check.map(([q,a])=>`<details class="chk"><summary>${q}</summary><div class="ans">${a}</div><button type="button" data-ask="${esc('Here is a conceptual question from my AP Calc BC lesson on Unit '+u.n+' ('+u.title+'): '+q+' I want to answer it in my own words first. Ask me for my explanation, then tell me what I got right and what I missed.')}">Explain it back to the tutor</button></details>`).join('')}</section>
+   <div class="row" style="margin-top:16px"><button class="pri" data-go="practice:${u.n}">Practice Unit ${u.n}</button><button data-go="formulas:${u.n}">Drill its formulas</button><button data-ask="${esc('Help me understand the big idea of AP Calc BC Unit '+u.n+' ('+u.title+'). Start with the question it answers and the intuition, then check my understanding.')}">Ask the tutor</button></div>
+   <section class="card" id="ls-form"><h2>Formula sheet</h2><p class="muted">Tap Why? to see where a formula comes from.</p><table class="sheet"><tbody>${sheetRows(CARDS.filter(c=>c.u===u.n))}</tbody></table></section>
+  </div>`;
+  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{render(b.dataset.u);window.scrollTo(0,0)});
+  app.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.sec)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+  bindWhy(app);
+  app.querySelectorAll('[data-viz]').forEach(el=>{const f=window.VIZ&&window.VIZ[el.dataset.viz];if(!f){el.innerHTML='<p class="muted">This diagram didn’t load.</p>';return}try{f(el)}catch(e){el.innerHTML='<p class="muted">This diagram didn’t load.</p>'}});
+};
+
+let fq=[],fi=0,fshow=false,fdone=0,fUnit=null,fwhy=false,fOut=false;
+function startFlash(u){fUnit=u||null;fOut=false;let pool=u?CARDS.filter(c=>c.u===+u&&itemOn(c)):CARDS.filter(itemOn);
+  if(u&&!pool.length){pool=CARDS.filter(c=>c.u===+u);fOut=true}
+  let q=pool.filter(c=>!S.cards[c.id]||S.cards[c.id].due<=Date.now());if(!q.length&&u)q=pool.slice();
+  fq=q.sort(()=>Math.random()-.5).slice(0,20);fi=0;fshow=false;fdone=0}
+view.formulas=(arg)=>{if(arg!==undefined&&arg!==null)startFlash(arg);else if(fi>=fq.length&&!fdone)startFlash();
+  const c=fq[fi];
+  if(!c){const none=!CARDS.some(itemOn);const next=CARDS.filter(x=>itemOn(x)&&S.cards[x.id]).map(x=>S.cards[x.id].due).sort((a,b)=>a-b)[0];
+    app.innerHTML=`<h1>Formulas</h1><div class="card flash"><p class="note">${fdone?'Session done — '+fdone+' cards reviewed.':none?'You haven\u2019t marked any topics as learned yet.':'Nothing due right now.'}</p>${none?'<button class="hl" data-go="course">Set where I am</button>':''}<p class="muted">${next?'Next card due '+new Date(next).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})+'.':''}</p><div class="row" ${none?'hidden':''}><button class="pri" id="cram">Cram all learned formulas</button><button data-go="practice:mix">Go practice</button></div></div>`;
+    app.querySelector('#cram').onclick=()=>{fq=CARDS.filter(itemOn).sort(()=>Math.random()-.5).slice(0,20);fi=0;fdone=0;fshow=false;render()};return}
+  const st=S.cards[c.id]||{box:0};
+  app.innerHTML=`<h1>Formulas</h1><p class="muted">Card ${fi+1} of ${fq.length}${fUnit?' · Unit '+fUnit+' only':''} · Box ${st.box+1} of 6</p>
+  <p class="scope">${fOut?'You haven\u2019t marked any Unit '+fUnit+' topics as learned, so this drill uses the whole unit.':'Only formulas from what you\u2019ve learned ('+esc(whereText())+').'} <a href="#course">Change</a></p>
+  <div class="card flash pop"><span class="tag">Unit ${c.u} · ${esc(UNITS[c.u-1].title)}</span><div class="front">${c.f}</div>
+  ${fshow?`<div class="back">${c.b}</div>${fwhy&&WHY[c.id]?`<div class="whytxt" id="whytxt">${WHY[c.id]}</div>`:''}<div class="row">${WHY[c.id]?`<button id="whyb" aria-expanded="${fwhy}">${fwhy?'Hide why':'Why?'}</button>`:''}<button id="miss" style="border-color:var(--red);color:var(--red)">Missed it</button><button id="close">Almost</button><button class="pri" id="got">Got it</button></div>`
+  :`<p class="note">Say it or write it first. Then check.</p><button class="hl" id="show">Show answer</button>`}</div>
+  <p class="muted">Keys: space = show, W = why, 1 / 2 / 3 = missed / almost / got it.</p>`;
+  const grade=g=>{const s=S.cards[c.id]||{box:0};s.box=g===0?0:g===1?Math.max(0,s.box):Math.min(5,s.box+1);s.due=Date.now()+(g===0?0:BOXES[s.box]*DAY);S.cards[c.id]=s;
+    if(g===0)fq.push(c);fi++;fdone++;fshow=false;fwhy=false;save();render()};
+  const q=id=>app.querySelector(id);
+  if(q('#show'))q('#show').onclick=()=>{fshow=true;render()};
+  if(q('#whyb'))q('#whyb').onclick=()=>{fwhy=!fwhy;render()};
+  if(q('#miss')){q('#miss').onclick=()=>grade(0);q('#close').onclick=()=>grade(1);q('#got').onclick=()=>grade(2)}
+};
+
+let P={out:false,list:[],i:0,pick:null,checked:false,hint:false,score:0,mode:'mix',timed:true,t0:0,cur:null,order:[]};
+let tick=null;
+function nextProb(){const m=P.mode;let pool;P.out=false;
+  if(m==='mix'){const ws=UNITS.filter(u=>unitOn(u.n)&&PROBS.some(p=>p.u===u.n&&itemOn(p))).map(u=>{const a=acc(u.n);return{u:u.n,w:1+3*(1-(a.p??0.5))}});
+    if(!ws.length)return null;
+    let r=Math.random()*ws.reduce((s,x)=>s+x.w,0),pickU=ws[0].u;for(const x of ws){r-=x.w;if(r<=0){pickU=x.u;break}}pool=PROBS.filter(p=>p.u===pickU&&itemOn(p))}
+  else{pool=PROBS.filter(p=>p.u===+m&&itemOn(p));if(!pool.length){pool=PROBS.filter(p=>p.u===+m);P.out=true}}
+  const recent=S.att.slice(-12).map(a=>a.id);const fresh=pool.filter(p=>!recent.includes(p.id));
+  const src=fresh.length?fresh:pool;return src[Math.floor(Math.random()*src.length)]}
+function loadProb(p){P.cur=p;if(!p)return;P.pick=null;P.checked=false;P.hint=false;P.t0=Date.now();P.order=[0,1,2,3].slice(0,p.c.length).sort(()=>Math.random()-.5)}
+view.practice=(arg)=>{if(arg){P.mode=arg;P.i=0;P.score=0;loadProb(nextProb())}if(!P.cur)loadProb(nextProb());
+  const p=P.cur;const L='ABCD';
+  if(!p){app.innerHTML=`<h1>Practice</h1><div class="card"><p class="note" style="margin-top:0">No practice problems match what you\u2019ve learned yet.</p><p>Mark the topics you\u2019ve covered and practice will pull from those.</p><div class="row"><button class="hl" data-go="course">Set where I am</button><button data-go="practice:${UNITS.find(u=>plan(u.n)!=='not')?.n||1}">Practice a unit anyway</button></div></div>`;return}
+  app.innerHTML=`<h1>Practice</h1>
+  <div class="row"><select id="pm" aria-label="Problem set"><option value="mix">Mixed · weighted to weak units</option>${UNITS.map(u=>`<option value="${u.n}" ${P.mode==u.n?'selected':''}>Unit ${u.n}: ${esc(u.title)}${plan(u.n)==='not'?' (not started)':plan(u.n)==='now'?' (learning now)':''}</option>`).join('')}</select>
+  <label class="row" style="gap:6px"><input type="checkbox" id="tm" ${P.timed?'checked':''} style="width:20px;height:20px"> AP clock</label>
+  <span class="muted">Score ${P.score}/${P.i}${P.mode==='mix'?' of 10':''}</span><span class="timer" id="clock"></span></div>
+  <p class="scope">${P.out?'You haven\u2019t marked any of this unit\u2019s topics as learned, so these problems may use things you haven\u2019t covered.':'Only problems on topics you\u2019ve learned ('+esc(whereText())+').'} <a href="#course">Change</a></p>
+  <div class="card prob pop" style="margin-top:14px"><span class="tag">Unit ${p.u} · ${esc(UNITS[p.u-1].title)}${p.ai?' · AI-made':''}</span>
+   <div class="q">${p.ai?esc(p.q):p.q}</div>
+   <div class="choices">${P.order.map((ci,k)=>{const cls=P.checked?(ci===p.a?'right':ci===P.pick?'wrong':''):'';return `<button data-c="${ci}" aria-pressed="${P.pick===ci}" class="${cls}" ${P.checked?'disabled':''}><span class="l">${L[k]}</span><span>${p.ai?esc(p.c[ci]):p.c[ci]}</span></button>`}).join('')}</div>
+   ${P.hint&&!P.checked?`<div class="hint">Hint: ${p.ai?esc(p.h):p.h}</div>`:''}
+   ${P.checked?`<p class="verdict ${P.pick===p.a?'ok':'no'}">${P.pick===p.a?'Correct.':'Not quite — the answer is '+L[P.order.indexOf(p.a)]+'.'}</p><div class="sol"><b>Solution.</b> ${p.ai?esc(p.s):p.s}</div>`:''}
+   <div class="row" style="margin-top:14px">${P.checked?`<button class="pri" id="next">${P.mode==='mix'&&P.i>=10?'See results':'Next problem'}</button><button id="why">Explain it differently</button>`
+     :`<button class="pri" id="check" ${P.pick==null?'disabled':''}>Check</button><button id="hint" ${P.hint?'disabled':''}>Hint</button>`}
+   <button id="gen" ${aiReady()?'':'disabled title="AI is not available in this view"'}>New AI problem${P.mode==='mix'?'':' · Unit '+P.mode}</button></div>
+   <p class="muted" id="genmsg"></p>
+  </div>`;
+  const q=id=>app.querySelector(id);
+  q('#pm').value=String(P.mode);q('#pm').onchange=e=>render(e.target.value);
+  q('#tm').onchange=e=>{P.timed=e.target.checked;render()};
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{P.pick=+b.dataset.c;render()});
+  if(q('#hint'))q('#hint').onclick=()=>{P.hint=true;render()};
+  if(q('#check'))q('#check').onclick=()=>{P.checked=true;P.i++;const ok=P.pick===p.a;if(ok)P.score++;
+    S.att.push({id:p.id,u:p.u,ok:ok&&!P.hint,d:today(),s:Math.round((Date.now()-P.t0)/1000)});S.att=S.att.slice(-600);save();render()};
+  if(q('#next'))q('#next').onclick=()=>{if(P.mode==='mix'&&P.i>=10){showResults();return}loadProb(nextProb());render()};
+  if(q('#why'))q('#why').onclick=()=>askTutor('I just did this AP Calc BC problem and want to understand it better.\n\nProblem: '+p.q+'\nChoices: '+p.c.join(' | ')+'\nCorrect answer: '+p.c[p.a]+(P.pick!==p.a?'\nI picked: '+p.c[P.pick]:'')+'\nGiven solution: '+p.s+'\n\nExplain it a different way, and tell me what concept I should review.','explain');
+  q('#gen').onclick=genProb;
+  clearInterval(tick);tick=setInterval(()=>{const el=document.getElementById('clock');if(!el||!P.timed||P.checked){if(el)el.textContent='';return}
+    const s=Math.floor((Date.now()-P.t0)/1000),lim=120,left=lim-s;el.textContent=(left<0?'+':'')+Math.floor(Math.abs(left)/60)+':'+String(Math.abs(left)%60).padStart(2,'0');el.className='timer'+(left<0?' over':'')},500);
+};
+function showResults(){const per={};S.att.slice(-10).forEach(a=>{per[a.u]=per[a.u]||[0,0];per[a.u][1]++;if(a.ok)per[a.u][0]++});
+  const avg=Math.round(S.att.slice(-10).reduce((s,a)=>s+(a.s||0),0)/10);
+  app.innerHTML=`<h1>Set complete: ${P.score}/10</h1><p class="note">${P.score>=8?'Exam-ready pace on these. Keep the streak going.':P.score>=5?'Solid base. The misses below are your next study targets.':'Good — now you know exactly what to work on. Read the lesson, then retry.'}</p>
+  <div class="card"><p>Average time per question: <b>${avg}s</b> ${avg>120?'(AP pace is about 120s — speed comes with reps)':'(on AP pace)'}</p>
+  <table class="sheet"><tbody>${Object.entries(per).map(([u,[a,b]])=>`<tr><td>Unit ${u}: ${esc(UNITS[u-1].title)}</td><td>${a}/${b} ${a<b?`<button data-go="learn:${u}" style="margin-left:10px">Review lesson</button>`:''}</td></tr>`).join('')}</tbody></table>
+  <div class="row" style="margin-top:14px"><button class="pri" data-go="practice:mix">Another set</button><button data-go="today">Back to today</button></div></div>`}
+
+async function genProb(){const msg=document.getElementById('genmsg');const u=P.mode==='mix'?weakest().n:+P.mode;const unit=UNITS[u-1];
+  msg.textContent='Writing a new Unit '+u+' problem…';
+  const tl=learned(u),topics=(tl.length?tl:TOPICS[u]).map(x=>x[1]).join('; '),later=tl.length?TOPICS[u].filter(([t])=>!topicOn(t)).map(x=>x[1]).join('; '):'';
+  const prompt='Write ONE original AP Calculus BC multiple-choice question for Unit '+u+' ('+unit.title+'), at real exam difficulty, no calculator. It must only test these topics, which the student has learned: '+topics+'.'+(later?' Do NOT require any of these, which the student has not learned yet: '+later+'.':'')+' Earlier units may be used as background skills only if the student has learned them. Solve it yourself first and double-check that exactly one choice is correct and the distractors reflect common student mistakes.\nReturn ONLY a JSON object, no prose, no code fence: {"q":"question","c":["choice","choice","choice","choice"],"a":index_of_correct_0_to_3,"h":"one-sentence hint","s":"concise worked solution"}.\nUse $...$ around all math (LaTeX). In the JSON strings every LaTeX backslash must be written as a double backslash.';
+  try{const r=await sample(prompt,{modelTier:'default',cache:false});let t=r.text;t=t.slice(t.indexOf('{'),t.lastIndexOf('}')+1);
+    t=t.replace(/(\\+)([a-zA-Z])/g,(m,b,c,off,str)=>b.length%2&&!(c==='n'&&!/[a-zA-Z]/.test(str[off+m.length]||''))?'\\'+m:m);
+    const o=JSON.parse(t);if(!o.q||!Array.isArray(o.c)||o.c.length!==4||!(o.a>=0&&o.a<4))throw new Error('shape');
+    loadProb({id:'ai'+Date.now(),u,q:String(o.q),c:o.c.map(String),a:+o.a,h:String(o.h||''),s:String(o.s||''),ai:true});render()}
+  catch(e){msg.textContent=e&&e.code==='rate_limited'?'Too many requests — try again in a minute.':e&&e.code==='not_granted'?'AI access was not allowed.':'That one came back garbled — try again.'}}
+
+let T={mode:'understand',hist:[],busy:false,ctrl:null};
+const MODES={understand:['Help me understand','UNDERSTANDING MODE. Focus on why, not on procedures. Start from the question the idea answers and the intuition behind it, using an everyday analogy or a picture described in words; only then connect it to the formal statement or formula. Explain why things are true (a short, readable proof sketch is welcome) and how the idea connects to earlier and later units. Avoid long computations; a tiny example is fine if it builds intuition. End every explanation by asking the student to explain the idea back in their own words, with one focused prompt, and then stop and wait. When they answer, say specifically what they got right, gently correct any gap or misconception (and why the wrong idea is tempting), and ask one deeper "why" question.'],
+  explain:['Explain','Explain clearly with intuition first, then the math, then one short worked example. Check understanding with one question at the end.'],
+  socratic:['Guide me','Socratic mode: do NOT give the final answer. Ask one guiding question at a time and wait. Give a small hint only if the student is stuck twice.'],
+  check:['Check my work','The student will paste their work for a problem (often an FRQ). Find the first error, say exactly why it is wrong, and grade it like an AP FRQ reader: note missing justifications, units, notation, and what earns or loses each point.'],
+  quiz:['Quiz me','Quiz mode: ask one exam-style question at a time on the topic the student names (or their weak units), wait for the answer, grade it briefly, then ask the next.']};
+function sys(){const w=weakest();const done=UNITS.filter(u=>plan(u.n)==='done').map(u=>u.n+'. '+u.title).join('; ')||'none';
+  const now=nowUnits().map(u=>'Unit '+u.n+' ('+u.title+'): learned so far: '+(learned(u.n).map(x=>x[1]).join(', ')||'nothing yet')+'; not yet learned: '+(TOPICS[u.n].filter(([t])=>!topicOn(t)).map(x=>x[1]).join(', ')||'nothing')).join(' | ')||'none';
+  const notyet=UNITS.filter(u=>plan(u.n)==='not').map(u=>u.n).join(', ')||'none';
+  const covered='fully learned units: '+done+'. Currently learning: '+now+'. Not started: units '+notyet+'. Build on what they have learned; avoid relying on topics they have not learned yet, and if a question needs one, say so briefly and explain only what is needed';
+  return 'You are a patient, encouraging AP Calculus BC tutor for a high-school student. Their struggles: not fully understanding concepts, not having formulas memorized, and needing more exam practice. Where they are in the course — '+covered+'. Their weakest unit right now: '+w.n+'. '+w.title+'.\nMode — '+MODES[T.mode][1]+'\nFormat: short paragraphs separated by blank lines, numbered steps when solving, **bold** for key terms. Write ALL math in LaTeX inside $...$ (inline) or $$...$$ (display). Keep it under 250 words unless the student asks for more. Tie ideas to how they appear on the AP exam.'}
+function askTutor(text,mode){text=String(text).replace(/&lt;/g,'<');if(mode)T.mode=mode;location.hash='tutor';setTimeout(()=>{const ta=document.getElementById('ta');if(ta){ta.value=text;send()}},50)}
+view.tutor=()=>{
+  app.innerHTML=`<h1>Tutor</h1><p class="muted">Help me understand builds intuition and asks you to explain ideas back. Explain gives worked examples. Guide me asks questions instead of answering. Check my work grades FRQ answers. Quiz me drills you.</p>
+  <div class="chips" role="group" aria-label="Tutor mode">${Object.entries(MODES).map(([k,v])=>`<button data-m="${k}" aria-pressed="${T.mode===k}">${v[0]}</button>`).join('')}</div>
+  ${aiReady()?'':'<div class="card"><p>The AI tutor isn’t available in this view (it needs you signed in to Claude). Lessons, flashcards and practice all still work.</p></div>'}
+  <div class="log" id="log">${T.hist.length?'':`<div class="msg a"><p>Try one of these:</p><div class="chips">${(T.mode==='understand'?['What is a limit really saying?','Why does the Fundamental Theorem of Calculus work?','Why does the harmonic series diverge if its terms go to 0?','Why is the derivative of sin x equal to cos x?']:['Why does the chain rule work?','When do I use disks vs washers?','How do I pick a convergence test?','Walk me through a related-rates problem']).map(s=>`<button data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`}</div>
+  <textarea id="ta" placeholder="${T.mode==='check'?'Paste the problem and your work…':T.mode==='understand'?'Ask why something is true, or what an idea really means…':'Ask a question…'}" aria-label="Message"></textarea>
+  <div class="row" style="margin-top:8px"><button class="pri" id="send" ${aiReady()?'':'disabled'}>Send</button><button id="stop" hidden>Stop</button><button id="clear">New conversation</button><span class="muted">Ctrl + Enter to send</span></div>`;
+  const log=app.querySelector('#log');
+  T.hist.forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.role==='user'?'u':'a');d.innerHTML=fmt(m.content);log.appendChild(d)});
+  tex(log);log.scrollTop=log.scrollHeight;
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{T.mode=b.dataset.m;render()});
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{app.querySelector('#ta').value=b.dataset.s;send()});
+  app.querySelector('#send').onclick=send;app.querySelector('#clear').onclick=()=>{T.ctrl?.abort();T.hist=[];render()};
+  app.querySelector('#stop').onclick=()=>T.ctrl?.abort();
+  app.querySelector('#ta').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))send()};
+};
+async function send(){const ta=document.getElementById('ta');const text=ta.value.trim();if(!text||T.busy||!sample)return;
+  ta.value='';T.hist.push({role:'user',content:text});T.busy=true;render();
+  const log=document.getElementById('log');const d=document.createElement('div');d.className='msg a';d.textContent='Thinking…';log.appendChild(d);log.scrollTop=log.scrollHeight;
+  document.getElementById('stop').hidden=false;document.getElementById('send').disabled=true;
+  const msgs=T.hist.map((m,i)=>i===0?{role:'user',content:sys()+'\n\nStudent: '+m.content}:m);
+  T.ctrl=new AbortController();let out='';
+  try{const r=await sample(msgs,{cache:false,signal:T.ctrl.signal,onText:({text})=>{out=text;d.textContent=text;log.scrollTop=log.scrollHeight}});out=r.text}
+  catch(e){out=(e&&e.text)||'';if(!out)out=e&&e.code==='rate_limited'?'I’m getting too many requests — give it a minute.':e&&e.code==='not_granted'?'AI access wasn’t allowed for this page.':'Something went wrong. Try again.'}
+  T.hist.push({role:'assistant',content:out});T.busy=false;T.ctrl=null;if(route==='tutor')render()}
+
+/* ---------- ROUTER ---------- */
+function render(arg){const h=(location.hash||'#today').slice(1);route=view[h]?h:'today';
+  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+route?'page':'false'));
+  if(route!=='practice')clearInterval(tick);
+  const wh=document.getElementById('where');if(wh){wh.textContent=whereText()==='Not set'?'Set where I am':whereText();wh.setAttribute('aria-current',route==='course'?'page':'false')}
+  view[route](arg);tex(app);
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const [r,a]=b.dataset.go.split(':');if(location.hash==='#'+r)render(a??null);else{pendingArg=a??null;location.hash=r}});
+  app.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>askTutor(b.dataset.ask,'understand'))}
+let pendingArg=null;
+window.addEventListener('hashchange',()=>{const a=pendingArg;pendingArg=null;render(a);window.scrollTo(0,0)});
+document.addEventListener('keydown',e=>{if(route!=='formulas'||/TEXTAREA|SELECT|INPUT/.test(e.target.tagName))return;
+  const b=k=>document.getElementById(k);if(e.key===' '&&b('show')){e.preventDefault();b('show').click()}
+  else if((e.key==='w'||e.key==='W')&&b('whyb'))b('whyb').click();else if(e.key==='1'&&b('miss'))b('miss').click();else if(e.key==='2'&&b('close'))b('close').click();else if(e.key==='3'&&b('got'))b('got').click()});
+render();
+
+/* ---------- CAPABILITIES ---------- */
+(async()=>{const C=window.claude;if(!C||!C.use)return;
+  try{sample=await C.use('sample');if(sample&&(route==='tutor'||route==='practice'))render()}catch(e){}
+  try{const db=await C.use('db'),user=await C.use('user');if(!db||!user)return;const id=await user.id();if(!id)return;
+    const ref=db.collection('data/users/'+id).doc('progress');const snap=await ref.get();
+    const d=snap&&(typeof snap.data==='function'?snap.data():snap);
+    if(d&&d.json&&d.updated>S.updated){const r=JSON.parse(d.json);if(r&&r.cards){S=Object.assign(S,r);try{localStorage.setItem('calcbc',JSON.stringify(S))}catch(e){}}}
+    cloud=ref;syncNote='syncs to your Claude account, so it follows you across devices.';
+    if(!d||S.updated>(d.updated||0))ref.set({json:JSON.stringify(S),updated:S.updated}).catch(()=>{});
+    if(route!=='tutor')render()}catch(e){}})();
+}
+</script>
+</body>
+</html>
