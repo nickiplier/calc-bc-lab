@@ -353,5 +353,152 @@ window.VIZ = (() => {
     watch(svg, draw);
   }
 
-  return { limit, secant, chain, ladder, mvt, riemann, slope, disks, polar, taylor, partial };
+  /* Unit 1: Intermediate Value Theorem. Drag the line y = k; with a jump, some k are never hit. */
+  function ivt(host) {
+    const { svg, ctrl, out } = frame(host);
+    const F = x => 0.35 * (x - 0.6) * (x - 2.2) * (x - 3.3) + 1, G = x => (x < 2 ? 0.4 * x - 0.5 : 0.4 * x + 1);
+    let k = 1.1, jump = false, S;
+    const draw = () => {
+      const f = jump ? G : F; S = scale(svg, [-0.3, 4.3], [-1, 3]);
+      let s = axes(S);
+      s += `<rect class="vz-band" x="${S.X(-0.3)}" width="${S.X(4.3) - S.X(-0.3)}" y="${S.Y(Math.max(f(0), f(4)))}" height="${Math.abs(S.Y(f(0)) - S.Y(f(4)))}"/>`;
+      if (jump) s += `<path class="vz-f" d="${path(S, G, 0, 1.999)}"/><path class="vz-f" d="${path(S, G, 2, 4)}"/>` + `<circle class="vz-hole" cx="${S.X(2)}" cy="${S.Y(0.3)}" r="5"/>` + dot(S, 2, 1.8);
+      else s += `<path class="vz-f" d="${path(S, F, 0, 4)}"/>`;
+      s += dot(S, 0, f(0), 'vz-pt2') + dot(S, 4, f(4), 'vz-pt2') + lab(S.X(0) + 8, S.Y(f(0)) + 18, 'f(a)') + lab(S.X(4) - 8, S.Y(f(4)) - 10, 'f(b)', 'end');
+      const cs = []; for (let i = 0; i < 800; i++) { const a = 4 * i / 800, b = 4 * (i + 1) / 800; if (jump && a < 2 && b >= 2) continue; if ((f(a) - k) * (f(b) - k) <= 0) cs.push((a + b) / 2); }
+      s += `<line class="vz-s" x1="${S.X(-0.3)}" x2="${S.X(4.3)}" y1="${S.Y(k)}" y2="${S.Y(k)}" style="cursor:ns-resize"/>` + lab(S.X(4.3) - 4, S.Y(k) - 6, 'y = k', 'end');
+      cs.forEach(c => { s += line(S, c, 0, c, k, 'vz-g') + dot(S, c, k, 'vz-okp', 6); });
+      svg.innerHTML = s;
+      const lo = Math.min(f(0), f(4)), hi = Math.max(f(0), f(4)), inside = k > lo && k < hi;
+      sl.show('= ' + k.toFixed(2));
+      out.textContent = cs.length
+        ? `k = ${k.toFixed(2)}: f(c) = k at c ≈ ${cs.map(c => c.toFixed(2)).join(', ')}.` + (inside ? ' The IVT promised at least one.' : ' k is outside the shaded band between f(a) and f(b), so the IVT promised nothing; this crossing is a bonus.')
+        : inside ? `k = ${k.toFixed(2)} is between f(a) and f(b), yet nothing hits it: the jump skips over it. Without continuity the IVT fails.`
+        : `k = ${k.toFixed(2)} is outside the band between f(a) and f(b), so the IVT promises nothing, and here no c works.`;
+    };
+    const sl = slider(ctrl, 'Height k', -0.9, 2.9, 0.01, k, v => { k = v; draw(); });
+    check(ctrl, 'Put a jump in f', v => { jump = v; draw(); });
+    let drag = false;
+    const setK = ev => { const r = svg.getBoundingClientRect(); sl.set(Math.max(-0.9, Math.min(2.9, +S.iy(ev.clientY - r.top).toFixed(2)))); };
+    svg.style.touchAction = 'none';
+    svg.addEventListener('pointerdown', ev => { drag = true; svg.setPointerCapture(ev.pointerId); setK(ev); });
+    svg.addEventListener('pointermove', ev => { if (drag) setK(ev); });
+    svg.addEventListener('pointerup', () => { drag = false; });
+    watch(svg, draw);
+  }
+
+  /* Unit 6: FTC part 1. The area A(x) grows at the rate f(x). */
+  function ftc1(host) {
+    const { svg, ctrl, out } = frame(host, true);
+    const f = t => 0.5 + 2 * Math.sin(t), A = x => 0.5 * x + 2 * (1 - Math.cos(x));
+    let x = 2;
+    const mk = (W, top, h, xr, yr) => { const pad = 30, sx = (W - 2 * pad) / (xr[1] - xr[0]), sy = (h - 2 * pad + 10) / (yr[1] - yr[0]);
+      return { W, H: h, xr, yr, sx, sy, X: v => pad + (v - xr[0]) * sx, Y: v => top + h - pad + 5 - (v - yr[0]) * sy, narrow: W < 520 }; };
+    const draw = () => {
+      const W = svg.clientWidth || 600, H = svg.clientHeight || 440, h = H / 2;
+      const T = mk(W, 0, h, [-0.2, 6.4], [-2, 3]), B = mk(W, h, h, [-0.2, 6.4], [-0.5, 7.5]);
+      const ax = (S) => `<line class="vz-ax" x1="${S.X(S.xr[0])}" x2="${S.X(S.xr[1])}" y1="${S.Y(0)}" y2="${S.Y(0)}"/><line class="vz-ax" x1="${S.X(0)}" x2="${S.X(0)}" y1="${S.Y(S.yr[0])}" y2="${S.Y(S.yr[1])}"/>`;
+      let s = ax(T) + ax(B), pos = '', neg = '';
+      const n = 120; for (let i = 0; i < n; i++) { const a = x * i / n, b = x * (i + 1) / n, m = f((a + b) / 2);
+        const poly = `<polygon points="${T.X(a)},${T.Y(0)} ${T.X(a)},${T.Y(f(a))} ${T.X(b)},${T.Y(f(b))} ${T.X(b)},${T.Y(0)}"/>`; if (m >= 0) pos += poly; else neg += poly; }
+      s += `<g class="vz-hl" style="stroke:none">${pos}</g><g style="fill:var(--red);fill-opacity:.3">${neg}</g>`;
+      s += `<path class="vz-f" d="${path(T, f, 0, 6.3)}"/>` + line(T, x, 0, x, f(x), 'vz-s') + dot(T, x, f(x));
+      s += lab(T.X(6.3), T.Y(2.6), 'y = f(t)', 'end') + lab(B.X(6.3), B.Y(7), 'y = A(x)', 'end');
+      s += `<path class="vz-g" d="${path(B, A, 0, 6.3)}"/><path class="vz-f" d="${path(B, A, 0, x)}"/>`;
+      const m = f(x), d = 0.9; s += `<line class="vz-okl" x1="${B.X(x - d)}" y1="${B.Y(A(x) - m * d)}" x2="${B.X(x + d)}" y2="${B.Y(A(x) + m * d)}"/>` + dot(B, x, A(x));
+      svg.innerHTML = s;
+      sl.show('= ' + x.toFixed(2));
+      out.textContent = `A(${x.toFixed(2)}) = ∫₀ˣ f(t) dt = ${fmt(A(x), 3)}. Right now the area is ${m >= 0 ? 'growing' : 'shrinking'} at A′(x) = f(x) = ${fmt(m, 3)} per unit: the green tangent's slope is the height of f at the moving edge.` + (m < 0 ? ' (Area below the axis counts as negative.)' : '');
+    };
+    const sl = slider(ctrl, 'Right edge x', 0, 6.3, 0.01, x, v => { x = v; draw(); });
+    button(ctrl, 'Play', () => play(host, sl, 0, 6.3, 6000));
+    watch(svg, draw);
+  }
+
+  /* Unit 7: match a slope field to its equation. */
+  function slopematch(host) {
+    const { svg, ctrl, out } = frame(host);
+    const EQ = [
+      { n: 'dy/dx = x', f: (x, y) => x, why: 'Slopes depend only on x: every vertical column is parallel, flat along the y-axis.' },
+      { n: 'dy/dx = y', f: (x, y) => y, why: 'Slopes depend only on y: every horizontal row is parallel, flat along the x-axis.' },
+      { n: 'dy/dx = x + y', f: (x, y) => x + y, why: 'Flat along the line y = −x, steeper toward the upper right.' },
+      { n: 'dy/dx = x − y', f: (x, y) => x - y, why: 'Flat along the line y = x.' },
+      { n: 'dy/dx = xy', f: (x, y) => x * y, why: 'Flat on both axes; positive in quadrants I and III.' },
+      { n: 'dy/dx = −x/y', f: (x, y) => -x / y, why: 'Segments circle around the origin (vertical on the x-axis).' },
+      { n: 'dy/dx = y − 1', f: (x, y) => y - 1, why: 'Rows are parallel; flat along y = 1, which is an equilibrium solution.' },
+      { n: 'dy/dx = x²', f: (x, y) => x * x, why: 'Columns are parallel and never negative: flat only at x = 0.' }];
+    let cur = 0, opts = [], score = 0, tries = 0, answered = false;
+    const box = document.createElement('div'); box.className = 'vzm'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Which equation matches this slope field?'); ctrl.appendChild(box);
+    const draw = () => {
+      const S = scale(svg, [-3, 3], [-3, 3]); let s = axes(S); const E = EQ[cur];
+      const cols = S.narrow ? 12 : 16, rows = Math.max(8, Math.round(cols * (S.H / S.W))), cw = (S.W - 60) / cols;
+      for (let i = 0; i <= cols; i++) for (let j = 0; j <= rows; j++) {
+        const x = -3 + 6 * i / cols, y = -3 + 6 * j / rows; let m = E.f(x, y); if (!isFinite(m)) m = 1e6;
+        let vx = S.sx, vy = -m * S.sy; const L = Math.hypot(vx, vy), r = cw * 0.32; vx *= r / L; vy *= r / L;
+        s += `<line class="vz-fld" style="stroke:var(--ink)" x1="${S.X(x) - vx}" y1="${S.Y(y) - vy}" x2="${S.X(x) + vx}" y2="${S.Y(y) + vy}"/>`;
+      }
+      svg.innerHTML = s;
+    };
+    const ask = () => {
+      cur = Math.floor(Math.random() * EQ.length); answered = false;
+      const others = EQ.map((_, i) => i).filter(i => i !== cur).sort(() => Math.random() - 0.5).slice(0, 3);
+      opts = [cur, ...others].sort(() => Math.random() - 0.5);
+      box.innerHTML = opts.map(i => `<button type="button" data-i="${i}">${EQ[i].n}</button>`).join('');
+      box.querySelectorAll('button').forEach(b => b.onclick = () => pick(+b.dataset.i, b));
+      out.textContent = `Which equation made this slope field? Score ${score}/${tries}.`; draw();
+    };
+    const pick = (i, b) => {
+      if (answered) return; answered = true; tries++; const ok = i === cur; if (ok) score++;
+      box.querySelectorAll('button').forEach(x => { x.disabled = true; if (+x.dataset.i === cur) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      out.textContent = (ok ? 'Yes! ' : `Not quite: it's ${EQ[cur].n}. `) + EQ[cur].why + ` Score ${score}/${tries}.`;
+      nx.focus();
+    };
+    const nx = button(ctrl, 'Next field', ask);
+    watch(svg, draw); ask();
+  }
+
+  /* Unit 10: which convergence test? A decision path, step by step, or walked for an example. */
+  function seriesflow(host) {
+    const Q = [
+      { q: 'Do the terms aₙ go to 0?', no: ['nth term test', 'If aₙ does not go to 0, the series diverges. Done.'] },
+      { q: 'Is it geometric, a·rⁿ?', yes: ['Geometric series', 'Converges exactly when |r| < 1, to a/(1 − r).'] },
+      { q: 'Is it a p-series, 1/nᵖ?', yes: ['p-series', 'Converges exactly when p > 1.'] },
+      { q: 'Do the signs alternate?', yes: ['Alternating series test', 'Converges if |aₙ| decreases to 0. Then test Σ|aₙ| to decide absolute vs conditional.'] },
+      { q: 'Are there factorials or nth powers (n!, 3ⁿ)?', yes: ['Ratio test', 'L = lim |aₙ₊₁/aₙ|: L < 1 converges, L > 1 diverges, L = 1 decide another way.'] },
+      { q: 'For large n, does it look like a p-series or geometric series?', yes: ['Comparison or limit comparison', 'Compare with the simpler series it resembles, e.g. 1/(n²+5) with 1/n².'] },
+      { q: 'Is aₙ = f(n) with f positive, decreasing and easy to integrate?', yes: ['Integral test', 'Σaₙ and ∫₁^∞ f(x) dx converge or diverge together.'], no: ['Rewrite it, or ask the tutor', 'Try simplifying, splitting it into known series, or combining tests.'] }];
+    const EX = [
+      { n: 'Pick an example to walk through…', a: null },
+      { n: 'Σ n/(n+1)', a: [0], why: 'n/(n+1) → 1, not 0.' },
+      { n: 'Σ 5(2/3)ⁿ', a: [1, 1], why: 'Geometric with r = 2/3: converges to 5/(1 − 2/3) = 15.' },
+      { n: 'Σ 1/n³', a: [1, 0, 1], why: 'p = 3 > 1: converges.' },
+      { n: 'Σ (−1)ⁿ/√n', a: [1, 0, 0, 1], why: '1/√n decreases to 0, so it converges; Σ1/√n diverges (p = 1/2), so only conditionally.' },
+      { n: 'Σ n!/5ⁿ', a: [0], why: 'n!/5ⁿ grows without bound, so even the first question settles it.' },
+      { n: 'Σ n²/3ⁿ', a: [1, 0, 0, 0, 1], why: 'Ratio: ((n+1)²/n²)·(1/3) → 1/3 < 1: converges.' },
+      { n: 'Σ 1/(n²+5)', a: [1, 0, 0, 0, 0, 1], why: 'Behaves like 1/n², which converges.' },
+      { n: 'Σ 1/(n ln n)', a: [1, 0, 0, 0, 0, 0, 1], why: '∫ dx/(x ln x) = ln(ln x) → ∞: diverges.' }];
+    host.innerHTML = '<div class="vzflow"></div><div class="vzc"></div><p class="vzr" aria-live="polite"></p>';
+    const fl = host.querySelector('.vzflow'), ctrl = host.querySelector('.vzc'), out = host.querySelector('.vzr');
+    let ans = [], note = '';
+    const draw = () => {
+      let h = '', i = 0, end = null;
+      for (; i < Q.length; i++) {
+        const a = ans[i], q = Q[i];
+        h += `<div class="fq ${a == null ? 'cur' : ''}"><span class="fn">${i + 1}</span><span class="ft">${q.q}</span>`;
+        if (a == null) { h += `<span class="fb2"><button type="button" data-a="1">Yes</button><button type="button" data-a="0">No</button></span></div>`; break; }
+        h += `<span class="fa">${a ? 'Yes' : 'No'}</span></div>`;
+        const r = a ? q.yes : q.no; if (r) { end = r; break; }
+      }
+      if (end) h += `<div class="fend" tabindex="-1"><b>Use: ${end[0]}</b><span>${end[1]}</span></div>`;
+      fl.innerHTML = h;
+      fl.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { ans.push(+b.dataset.a); note = ''; draw(); fl.querySelector('.fq.cur button, .fend')?.focus?.(); });
+      out.textContent = end ? (note || `Test chosen: ${end[0]}.`) : `Question ${i + 1}: ${Q[i] ? Q[i].q : ''}`;
+    };
+    const sel = select(ctrl, 'Example', EX.map(e => e.n), v => { const e = EX[v]; ans = e.a ? e.a.slice() : []; note = e.a ? `${e.n}: ${e.why}` : ''; draw(); });
+    button(ctrl, 'Start over', () => { ans = []; note = ''; sel.value = '0'; draw(); });
+    draw();
+  }
+
+  return { limit, secant, chain, ladder, mvt, riemann, slope, disks, polar, taylor, partial, ivt, ftc1, slopematch, seriesflow };
 })();

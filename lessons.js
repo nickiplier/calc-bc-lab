@@ -7,6 +7,8 @@ q: How can you talk about where a function is "heading" at a point where you can
 core: Calculus is built on one move: when you can't compute something directly at a point, look at what happens near it and see which value the outputs close in on. That target is the limit. It ignores what happens exactly at the point. The function could be undefined there, or have some other value. ¶ Continuity is the common case where nothing surprising happens: the value the function heads toward is exactly the value it has. Over an interval where it is continuous, the graph has no holes, jumps or blow-ups. You can draw it without lifting your pencil. ¶ Why it matters: every big idea later in the course is a limit. The derivative (Unit 2), the integral (Unit 6) and an infinite series (Unit 10) are all defined as limits. Limits are the language; the rest of the course is written in it.
 viz: limit
 cap: $f(x)=\frac{x^3-27}{x-3}$ has a hole at $x=3$, so you can't plug in. Shrink $h$ (or press Play) and watch the outputs on both sides close in on $27$. That's the limit, even though $f(3)$ doesn't exist.
+viz: ivt
+cap: Drag the line $y=k$ (or use the slider). For every $k$ in the shaded band between $f(a)$ and $f(b)$, the graph has to cross it: the green dots are the $c$ values with $f(c)=k$. Now put a jump in $f$ and find a $k$ that's never hit.
 thm: Intermediate Value Theorem (IVT)
 says: If you travel continuously from one height to another, you pass through every height in between. Formally: if $f$ is continuous on $[a,b]$ and $k$ is between $f(a)$ and $f(b)$, then $f(c)=k$ for at least one $c$ in $[a,b]$.
 why: Picture the graph starting below the line $y=k$ and ending above it. To get from one side to the other without lifting your pencil, the graph has to cross the line. The only way to avoid crossing is to jump, and continuity forbids jumping.
@@ -169,6 +171,8 @@ q: If you know how fast something is changing at every moment, how much does it 
 core: If the rate were constant, total change would be rate $\times$ time: the area of a rectangle under a flat graph. When the rate varies, chop the time into tiny pieces where it's almost constant, add up rate $\times$ (tiny time) for each piece, and let the pieces get infinitely thin. That limit of sums is the definite integral: the signed area under the rate graph. ¶ The Fundamental Theorem of Calculus links this to derivatives. To add up a rate, find a function whose derivative is that rate and subtract its values at the endpoints. Adding infinitely many tiny pieces, which sounds impossible, comes down to one subtraction. ¶ Accumulation and rate are two views of the same thing: integrate a rate to get the amount, differentiate the amount to get the rate back.
 viz: riemann
 cap: Rectangles approximate the area under $f(x)=2+\sin x$ on $[0,6]$. Increase $n$ and switch methods: every method closes in on the exact value, $13-\cos6\approx12.0398$.
+viz: ftc1
+cap: Top: the area under $f$ from $0$ to $x$, with area below the axis counted as negative. Bottom: that area as a function, $A(x)=\int_0^xf(t)\,dt$. Move $x$ and watch the slope of $A$ (green) always equal the height $f(x)$. That's FTC part 1.
 thm: Fundamental Theorem of Calculus, part 1
 says: If you build a function by accumulating area under $f$, the area grows at a rate equal to the height of $f$ at the moving edge: $\frac{d}{dx}\int_a^xf(t)\,dt=f(x)$.
 why: Push the right edge from $x$ to $x+h$. The extra area is a thin sliver, almost a rectangle of height $f(x)$ and width $h$. So area grows at about $f(x)$ per unit of $x$. Think of painting a fence left to right: the painted area grows at a rate equal to the height of the board you're on.
@@ -206,6 +210,8 @@ q: Many laws of nature describe how things change rather than what they are. "A 
 core: A differential equation is an equation about a rate, like $\frac{dy}{dt}=ky$. A solution is a whole function that obeys it at every instant. Usually there are infinitely many solutions, one for each starting value, and an initial condition picks out the one you want. ¶ A slope field draws the rule: at each point, a short segment with the slope the equation demands there. A solution curve follows the segments, like a leaf drifting on a current. ¶ Separable equations can be solved exactly: move all the $y$'s to one side and all the $x$'s to the other, integrate both sides, and use the initial condition. When you can't solve exactly, Euler's method follows the slope field in small straight steps.
 viz: slope
 cap: Click or tap anywhere to start a solution there. Turn on Euler's method to watch straight-line steps chase the true curve. Smaller steps follow it more closely.
+viz: slopematch
+cap: A matching game. Read the slope field: where are the segments flat? Are columns or rows parallel? Then pick the equation that made it.
 der: Why separation of variables works
 steps: Start with $\frac{dy}{dx}=g(x)h(y)$. Divide: $\frac{1}{h(y)}\frac{dy}{dx}=g(x)$. ¶ Integrate both sides with respect to $x$: $\int\frac{1}{h(y)}\frac{dy}{dx}\,dx=\int g(x)\,dx$. ¶ The left side is a $u$-substitution (the chain rule backwards) with $u=y$: it becomes $\int\frac{1}{h(y)}\,dy$. So "multiplying both sides by $dx$" is shorthand for this substitution, not illegal fraction magic.
 der: Exponential growth: $\frac{dy}{dt}=ky$ gives $y=y_0e^{kt}$
@@ -284,6 +290,8 @@ viz: taylor
 cap: Add terms one at a time and watch the Taylor polynomial hug the function over a wider and wider stretch. Then try $\frac{1}{1-x}$: however many terms you add, it never works outside $-1<x<1$. That boundary is the radius of convergence.
 viz: partial
 cap: Partial sums $S_n$ for $n=1$ to $N$. Convergent series settle onto their limit (dashed line). The harmonic series keeps creeping upward forever, even though its terms shrink to $0$.
+viz: seriesflow
+cap: Which convergence test should you use? Answer the questions in order, or pick an example to see the path walked for you. The order matters: the cheap checks come first.
 thm: $n$th term test for divergence
 says: If the terms don't shrink to $0$, the series can't converge.
 why: If you keep adding pieces that stay big (say, around $0.5$), the total grows by about $0.5$ each time and never settles.

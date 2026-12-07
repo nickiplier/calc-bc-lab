@@ -167,6 +167,50 @@ details.chk button{font-size:14px;min-height:36px;padding:4px 12px;margin-top:6p
  .sheet tr:not(.whyrow){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-top:1px solid var(--line)}.sheet tr:not(.whyrow) td{border-top:0}.sheet tr:not(.whyrow) td:first-child{grid-column:1/-1;padding-bottom:0}.whyrow td{display:block}}
 @media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.bar .v{font-size:13px}.bar .t{grid-column:1/-1;order:3}}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease-out}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
+
+.vzm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.vzm button{font-size:15px}.vzm button.right{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}.vzm button.wrong{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.vzflow{display:grid;gap:8px}
+.vzflow .fq{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+.vzflow .fq.cur{border-color:var(--pen);box-shadow:0 2px 0 var(--pen)}
+.vzflow .fn{font-family:Kalam,cursive;color:var(--pen);font-size:22px;line-height:1;width:1.2em}
+.vzflow .ft{flex:1 1 14em;font-weight:700}.vzflow .fa{font-family:Kalam,cursive;color:var(--pen);font-size:19px}
+.vzflow .fb2{display:flex;gap:8px}.vzflow .fb2 button{min-width:64px}
+.vzflow .fend{padding:12px 14px;border-radius:10px;background:var(--hl);color:var(--hlink);display:flex;flex-direction:column;gap:2px}
+/* Stage 2: distractors, journal, FRQ, mastery */
+.tempt{border-left:4px solid var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card));border-radius:0 10px 10px 0;padding:10px 14px;margin-top:10px}
+.alltempt{margin-top:10px}.alltempt summary,.mjc summary{cursor:pointer;font-weight:700;color:var(--pen);min-height:36px;display:flex;align-items:center}
+.alltempt ul{margin:6px 0 0;padding-left:20px}
+.linkish{background:none;border:0;padding:0;min-height:0;color:var(--pen);text-decoration:underline;font:inherit;font-weight:700;cursor:pointer}
+.golesson{display:inline;margin-left:4px}
+.mj{display:grid;gap:12px;margin-top:16px}.mjc .q{margin:8px 0}.mjc.fixed{opacity:.6}
+.frqlist{display:grid;gap:10px;margin-top:14px}
+.frqrow{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;padding:14px 16px;background:var(--card)}
+.frqrow.off{opacity:.65}
+.frq .stem{font-size:18px;margin-top:0}
+.fpart{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.fpart textarea{min-height:110px}
+.rubric ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}
+.rubric li{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+.rubric li.got{border-color:var(--ok)}.rubric li.miss{border-color:var(--red)}
+.rubric .mark{font-weight:700}.rubric li.got .mark{color:var(--ok)}.rubric li.miss .mark{color:var(--red)}
+.rubric label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.rubric input{width:20px;height:20px;margin-top:3px;flex:none}
+.earn{margin-top:4px;font-size:15.5px}.earn .lbl{display:inline;margin-right:4px}
+.fb{font-family:Kalam,cursive;color:var(--pen);font-size:17px;margin:6px 0 0}
+.frqscore{font-size:20px;margin-top:16px;padding:12px 16px;background:var(--tint);border-radius:10px}.frqscore p{font-size:16px;margin:6px 0 0}
+.card.next{border-color:var(--pen);margin:16px 0}.card.next .n{font-family:Kalam,cursive;font-size:24px;color:var(--pen);display:block;line-height:1.1}
+.card.next b{display:block;font-size:19px;margin-top:4px}.card.next p{margin:6px 0 12px}
+.mastery{display:grid;gap:12px}.mrow{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:start}
+.mtops{display:flex;flex-wrap:wrap;gap:6px}
+.mt{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;min-height:36px;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:left}
+.mt .dot{width:11px;height:11px;border-radius:50%;flex:none;border:2px solid var(--soft)}
+.mt.weak .dot{background:var(--red);border-color:var(--red)}.mt.mid .dot{background:var(--hl);border-color:#b39500}.mt.strong .dot{background:var(--ok);border-color:var(--ok)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0}.legend .mt{min-height:0;border:0;padding:0 8px 0 0;font-weight:400;background:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.card.empty{border-style:dashed}
+.thm,.der,.lesson section.card{scroll-margin-top:110px}
+.jumped{outline:3px solid var(--hl);outline-offset:4px;border-radius:8px}
+@media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -183,6 +227,7 @@ details.chk button{font-size:14px;min-height:36px;padding:4px 12px;margin-top:6p
 <script src="lessons.js"></script>
 <script src="why.js"></script>
 <script src="viz.js"></script>
+<script src="frq.js"></script>
 <script>
 {
 /* ---------- CONTENT ---------- */
@@ -271,6 +316,7 @@ c: $0$ || $3$ || $6$ || does not exist
 a: 2
 h: Factor the top: it's a difference of squares.
 s: $\frac{(x-3)(x+3)}{x-3}=x+3$ for $x\neq3$, so the limit is $3+3=6$.
+w: Plugging in gives $\frac00$, which signals "simplify", not the answer $0$. || That's the value of $x$, not of $x+3$ there. || - || The hole at $x=3$ doesn't stop the limit from existing.
 ---
 u: 1
 t: 1d
@@ -279,6 +325,7 @@ c: $\frac32$ || $-\frac32$ || $0$ || $\infty$
 a: 1
 h: Same degree on top and bottom — compare leading coefficients.
 s: Degrees are equal, so the limit is the ratio of leading coefficients: $\frac{3}{-2}=-\frac32$.
+w: Dropped the sign: the leading coefficient on the bottom is $-2$. || - || The degrees are equal, so the leading terms don't vanish. || That's for a bigger degree on top; here they're equal.
 ---
 u: 1
 t: 1c
@@ -287,6 +334,7 @@ c: $1$ || $3$ || $\frac53$ || $-1$
 a: 0
 h: The two pieces must agree at $x=2$.
 s: $2k+1=4-k\Rightarrow3k=3\Rightarrow k=1$.
+w: - || Check it: with $k=3$ the pieces give $7$ and $1$ at $x=2$, so there's a jump. || Check it: with $k=\frac53$ the pieces give $\frac{13}{3}$ and $\frac73$. || Check it: with $k=-1$ the pieces give $-1$ and $5$.
 ---
 u: 2
 t: 2e,2d
@@ -295,6 +343,7 @@ c: $3e^2$ || $4e^2$ || $e^2$ || $4e$
 a: 1
 h: Product rule.
 s: $f'(x)=3x^2\ln x+x^3\cdot\frac1x=3x^2\ln x+x^2$. At $x=e$: $3e^2+e^2=4e^2$.
+w: Forgot the second product-rule term $x^3\cdot\frac1x=x^2$. || - || Only kept the second term of the product rule. || $x^2$ at $x=e$ is $e^2$, not $e$.
 ---
 u: 2
 t: 2a,2d
@@ -303,6 +352,7 @@ c: $\frac12$ || $-\frac12$ || $\frac{\sqrt3}{2}$ || $-\frac{\sqrt3}{2}$
 a: 3
 h: This is the definition of a derivative. Of which function, at which point?
 s: It is $\frac{d}{dx}\cos x$ at $x=\frac\pi3$: $-\sin\frac\pi3=-\frac{\sqrt3}{2}$.
+w: That's $\cos\frac\pi3$, the function value, not its derivative. || Used $-\cos$ instead of $-\sin$. || Right size, wrong sign: $\frac{d}{dx}\cos x=-\sin x$. || -
 ---
 u: 2
 t: 2e
@@ -311,6 +361,7 @@ c: $0$ || $\frac12$ || $-\frac12$ || $\frac14$
 a: 0
 h: Quotient rule: low d-high minus high d-low, over low squared.
 s: $y'=\frac{(x^2+1)-x(2x)}{(x^2+1)^2}=\frac{1-x^2}{(x^2+1)^2}$, which is $0$ at $x=1$.
+w: - || That's $y(1)$, the value, not the slope. || Sign slip in $1-x^2$. || Kept only the bottom of the quotient rule, $\frac{1}{(x^2+1)^2}$.
 ---
 u: 3
 t: 3a
@@ -319,6 +370,7 @@ c: $2\sin(3x)\cos(3x)$ || $6\sin(3x)\cos(3x)$ || $6\sin(3x)$ || $2\cos(3x)$
 a: 1
 h: Three layers: squaring, sine, and $3x$.
 s: $2\sin(3x)\cdot\cos(3x)\cdot3=6\sin(3x)\cos(3x)$.
+w: Forgot the chain rule on the innermost $3x$. || - || Treated $\sin^2$ like $\sin$ and lost the outer layer. || Differentiated only the outer square.
 ---
 u: 3
 t: 3b
@@ -327,6 +379,7 @@ c: $-\frac45$ || $\frac45$ || $-\frac54$ || $-\frac12$
 a: 0
 h: Differentiate every term; $xy$ needs the product rule.
 s: $2x+y+xy'+2yy'=0$. At $(1,2)$: $4+y'(1+4)=0$, so $y'=-\frac45$.
+w: - || Lost the sign when moving terms across. || Flipped the fraction. || Dropped a term when differentiating $xy$ with the product rule.
 ---
 u: 3
 t: 3c
@@ -335,6 +388,7 @@ c: $\frac14$ || $\frac1{13}$ || $4$ || $13$
 a: 0
 h: First find which $x$ gives $f(x)=2$.
 s: $f(1)=2$, so $g(2)=1$. $f'(x)=3x^2+1$, $f'(1)=4$, so $g'(2)=\frac{1}{f'(1)}=\frac14$.
+w: - || That's $\frac1{f'(2)}$: used $x=2$ instead of the $x$ with $f(x)=2$. || That's $f'(1)$, not its reciprocal. || That's $f'(2)$: wrong point and no reciprocal.
 ---
 u: 3
 t: 3c,3a
@@ -343,6 +397,7 @@ c: $\dfrac{1}{1+4x^2}$ || $\dfrac{2}{1+4x^2}$ || $\dfrac{2}{1+2x^2}$ || $\dfrac{
 a: 1
 h: $\frac{d}{dx}\arctan u=\frac{u'}{1+u^2}$.
 s: $\frac{2}{1+(2x)^2}=\frac{2}{1+4x^2}$.
+w: Forgot the chain-rule factor $2$ from $u=2x$. || - || Forgot to square the $2$ inside: $(2x)^2=4x^2$. || That's the $\arcsin$ pattern, not $\arctan$.
 ---
 u: 4
 t: 4c
@@ -351,6 +406,7 @@ c: $10\pi$ cm²/s || $15\pi$ cm²/s || $25\pi$ cm²/s || $30\pi$ cm²/s
 a: 3
 h: Differentiate $A=\pi r^2$ with respect to $t$ before plugging in.
 s: $\frac{dA}{dt}=2\pi r\frac{dr}{dt}=2\pi(5)(3)=30\pi$ cm²/s.
+w: Forgot to multiply by $\frac{dr}{dt}=3$. || Used $\pi r\frac{dr}{dt}$ instead of $2\pi r\frac{dr}{dt}$. || That's the area $\pi r^2$, not its rate of change. || -
 ---
 u: 4
 t: 4e
@@ -359,6 +415,7 @@ c: $0$ || $1$ || $2$ || does not exist
 a: 2
 h: $\frac00$ form — L'Hôpital.
 s: $\lim\frac{2e^{2x}}{\cos x}=\frac{2}{1}=2$.
+w: Saw $e^0-1=0$ on top and stopped; the bottom is also $0$. || Forgot the chain-rule $2$ in $\frac{d}{dx}e^{2x}$. || - || It's a $\frac00$ form, which L'Hôpital resolves.
 ---
 u: 4
 t: 4b
@@ -367,6 +424,7 @@ c: $(1,2)$ and $(3,\infty)$ || $(2,\infty)$ only || $(1,3)$ only || $(0,1)$ and 
 a: 0
 h: Find where $v$ and $a=v'$ have the same sign.
 s: $v=(t-1)(t-3)$: positive on $(0,1)$, negative on $(1,3)$, positive after 3. $a=2t-4$: negative before 2, positive after. Same sign on $(1,2)$ (both $-$) and $(3,\infty)$ (both $+$).
+w: - || That's where $a>0$; speeding up needs $v$ and $a$ to share a sign. || That's where $v<0$, moving left, not speeding up. || That's where $v$ and $a$ have opposite signs: slowing down.
 ---
 u: 4
 t: 4d
@@ -375,6 +433,7 @@ c: $2.010$ || $2.025$ || $2.050$ || $2.100$
 a: 1
 h: $L(x)=f(4)+f'(4)(x-4)$.
 s: $f'(x)=\frac{1}{2\sqrt x}$, $f'(4)=\frac14$. $L(4.1)=2+\frac14(0.1)=2.025$.
+w: Used a slope of $\frac1{10}$; the slope is $f'(4)=\frac14$. || - || Forgot the $\frac12$ in $\frac{1}{2\sqrt x}$, using slope $\frac12$. || Used slope $1$.
 ---
 u: 5
 t: 5b
@@ -383,6 +442,7 @@ c: $x=0$ || $x=2$ || $x=1$ || no $x$-value
 a: 0
 h: Find critical points, then use the second derivative.
 s: $f'=3x^2-6x=3x(x-2)$, critical at $0$ and $2$. $f''=6x-6$; $f''(0)=-6<0$, so relative max at $x=0$.
+w: - || That's the relative minimum ($f''(2)>0$). || That's where $f''=0$, the inflection point. || There's a sign change of $f'$ at $0$.
 ---
 u: 5
 t: 5a
@@ -391,6 +451,7 @@ c: $1.5$ || $2$ || $\sqrt5$ || $2.5$
 a: 1
 h: Set $f'(c)$ equal to the average rate of change.
 s: Average rate $=\frac{9-1}{3-1}=4$. $f'(c)=2c=4\Rightarrow c=2$.
+w: Used an average rate of $3$ instead of $\frac{9-1}{2}=4$. || - || Set $f(c)$, not $f'(c)$, equal to the average of $f(1)$ and $f(3)$: $c^2=5$. || Used an average rate of $5$, the average of $f(1)$ and $f(3)$.
 ---
 u: 5
 t: 5c
@@ -399,6 +460,7 @@ c: $x=0$ only || $x=2$ only || $x=0$ and $x=2$ || nowhere
 a: 0
 h: $f''$ must change sign, not just equal zero.
 s: $(x-2)^2\ge0$, so the sign of $f''$ is the sign of $x$: it changes at $0$ but not at $2$.
+w: - || $f''(2)=0$, but $(x-2)^2$ keeps the sign the same on both sides. || A zero of $f''$ is only a candidate. || $f''$ does change sign at $0$.
 ---
 u: 5
 t: 5d
@@ -407,6 +469,7 @@ c: $0$ || $-2$ || $2$ || $4$
 a: 2
 h: Candidates test: critical points and endpoints.
 s: $f'=3x^2-3=0$ at $x=1$. $f(0)=0$, $f(1)=-2$, $f(2)=2$. Max is $2$.
+w: That's $f(0)$, an endpoint, but not the largest. || That's the minimum value, $f(1)$. || - || Arithmetic slip: $f(2)=8-6=2$.
 ---
 u: 6
 t: 6b,6c
@@ -415,6 +478,7 @@ c: $0$ || $1$ || $-1$ || $\frac\pi2$
 a: 1
 h: Antiderivative of $\cos x$ is $\sin x$.
 s: $\sin\frac\pi2-\sin0=1$.
+w: Thought of $\int_0^\pi\cos x\,dx$, where the areas cancel. || - || Sign slip: $\int\cos x\,dx=+\sin x$. || That's the length of the interval, not the area.
 ---
 u: 6
 t: 6b
@@ -423,6 +487,7 @@ c: $\sqrt{1+x^6}$ || $2x\sqrt{1+x^6}$ || $2x\sqrt{1+x^3}$ || $\sqrt{1+x^6}-\sqrt
 a: 1
 h: FTC plus the chain rule on the upper limit.
 s: Plug the upper limit into the integrand and multiply by its derivative: $\sqrt{1+(x^2)^3}\cdot2x$.
+w: Forgot the chain-rule factor from the upper limit $x^2$. || - || Plugged $x$, not $x^2$, into $t^3$. || The lower limit's constant disappears when you differentiate.
 ---
 u: 6
 t: 6e
@@ -431,6 +496,7 @@ c: $xe^x+C$ || $\frac{x^2}{2}e^x+C$ || $xe^x-e^x+C$ || $xe^x+e^x+C$
 a: 2
 h: Parts with $u=x$, $dv=e^xdx$.
 s: $uv-\int v\,du=xe^x-\int e^xdx=xe^x-e^x+C$.
+w: Its derivative is $xe^x+e^x$, one $e^x$ too many. || Integrated each factor separately; you can't do that with a product. || - || Sign slip in $uv-\int v\,du$.
 ---
 u: 6
 t: 6f
@@ -439,6 +505,7 @@ c: $\ln|x|+\ln|x+1|+C$ || $\ln|x|-\ln|x+1|+C$ || $\ln|x^2+x|+C$ || $\frac{-(2x+1
 a: 1
 h: Partial fractions: $\frac{A}{x}+\frac{B}{x+1}$.
 s: $\frac{1}{x(x+1)}=\frac1x-\frac{1}{x+1}$, which integrates to $\ln|x|-\ln|x+1|+C$.
+w: The second fraction has a minus sign: $\frac1x-\frac1{x+1}$. || - || $\ln|x^2+x|=\ln|x|+\ln|x+1|$, the wrong sign. || That's a derivative of $\frac1{x^2+x}$, not an antiderivative.
 ---
 u: 6
 t: 6a
@@ -447,6 +514,7 @@ c: $8$ || $9$ || $10$ || $11$
 a: 1
 h: The subintervals have different widths.
 s: $1\cdot\frac{1+3}{2}+2\cdot\frac{3+4}{2}=2+7=9$.
+w: Check the widths: the first interval is $1$ wide, the second is $2$. || - || Check the widths: the first interval is $1$ wide, the second is $2$. || That's the right Riemann sum, $1\cdot3+2\cdot4$.
 ---
 u: 7
 t: 7c
@@ -455,6 +523,7 @@ c: $y=3e^{x^2/2}$ || $y=e^{x^2/2}+2$ || $y=3e^{x^2}$ || $y=\frac{x^2}{2}+3$
 a: 0
 h: Separate: $\frac{dy}{y}=x\,dx$.
 s: $\ln|y|=\frac{x^2}{2}+C$, so $y=Ae^{x^2/2}$. $y(0)=3\Rightarrow A=3$.
+w: - || Added the constant after exponentiating; it should multiply. || Forgot the $\frac12$ from $\int x\,dx$. || That solves $y'=x$, ignoring the $y$.
 ---
 u: 7
 t: 7d
@@ -463,6 +532,7 @@ c: $100$ || $250$ || $400$ || $500$
 a: 1
 h: Logistic growth peaks at half the carrying capacity.
 s: $L=500$; fastest growth at $\frac L2=250$.
+w: That's the starting value, not the point of fastest growth. || - || Growth is fastest at half of $L$, not near it. || At $P=L$ growth stops.
 ---
 u: 7
 t: 7b
@@ -471,6 +541,7 @@ c: $2$ || $2.5$ || $3$ || $3.5$
 a: 1
 h: Two steps. Recompute the slope at each new point.
 s: Slope at $(0,1)$ is $1$: $y(0.5)=1+0.5(1)=1.5$. Slope at $(0.5,1.5)$ is $2$: $y(1)=1.5+0.5(2)=2.5$.
+w: Used one step of $1$ instead of two steps of $0.5$. || - || Used slope $2$ for both steps. || Took an extra step past $x=1$.
 ---
 u: 8
 t: 8c
@@ -479,6 +550,7 @@ c: $\frac12$ || $\frac13$ || $\frac16$ || $\frac56$
 a: 2
 h: They meet at $0$ and $1$. Which is on top?
 s: $\int_0^1(x-x^2)\,dx=\frac12-\frac13=\frac16$.
+w: That's $\int_0^1x\,dx$ only. || That's $\int_0^1x^2\,dx$ only. || - || Added the two integrals instead of subtracting.
 ---
 u: 8
 t: 8d
@@ -487,6 +559,7 @@ c: $4\pi$ || $8\pi$ || $16\pi$ || $\frac{16\pi}{3}$
 a: 1
 h: Disk method: $\pi\int R^2\,dx$.
 s: $\pi\int_0^4(\sqrt x)^2dx=\pi\cdot\frac{x^2}{2}\Big|_0^4=8\pi$.
+w: Lost a factor of $2$: $\pi\cdot\frac{4^2}{2}=8\pi$. || - || Forgot the $\frac12$ from $\int x\,dx=\frac{x^2}{2}$. || That's $\pi\int_0^4\sqrt x\,dx$: forgot to square the radius.
 ---
 u: 8
 t: 8b
@@ -495,6 +568,7 @@ c: $0$ || $2$ || $4$ || $8$
 a: 2
 h: Velocity changes sign at $t=2$.
 s: $\int_0^4|t-2|\,dt=2+2=4$. (Displacement is $0$ — a common trap answer.)
+w: That's the displacement: backward and forward cancel. || That's only one of the two pieces. || - || Doubled the total.
 ---
 u: 8
 t: 8a
@@ -503,6 +577,7 @@ c: $3$ || $9$ || $\frac92$ || $1$
 a: 0
 h: $\frac{1}{b-a}\int_a^bf$.
 s: $\frac13\int_0^3x^2dx=\frac13\cdot9=3$.
+w: - || That's the integral $\int_0^3x^2\,dx$; divide by $3$. || Averaged the endpoint values $f(0)=0$ and $f(3)=9$. || That's $f(1)$, just one sample.
 ---
 u: 8
 t: 8e
@@ -511,6 +586,7 @@ c: $\int_0^1\sqrt{1+\frac32x^{1/2}}\,dx$ || $\int_0^1\sqrt{1+\frac94x}\,dx$ || $
 a: 1
 h: $\sqrt{1+(y')^2}$ — square the derivative.
 s: $y'=\frac32x^{1/2}$, $(y')^2=\frac94x$, so $L=\int_0^1\sqrt{1+\frac94x}\,dx$.
+w: Forgot to square $f'$. || - || Lost the square root. || Put $f$, not $f'$, inside.
 ---
 u: 9
 t: 9a
@@ -519,6 +595,7 @@ c: $3$ || $6$ || $\frac34$ || $12$
 a: 0
 h: $\frac{dy/dt}{dx/dt}$.
 s: $\frac{3t^2}{2t}=\frac{3t}{2}=3$ at $t=2$.
+w: - || Used $\frac{dy}{dx}=3t$, dropping the $2$. || Simplified $\frac{3t^2}{2t}$ to $\frac{3}{2t}$. || That's $\frac{dy}{dt}$ alone.
 ---
 u: 9
 t: 9a
@@ -527,6 +604,7 @@ c: $\frac32$ || $\frac38$ || $\frac34$ || $3$
 a: 1
 h: Differentiate $\frac{dy}{dx}=\frac{3t}{2}$ with respect to $t$, then divide by $\frac{dx}{dt}$.
 s: $\frac{d}{dt}\left(\frac{3t}{2}\right)=\frac32$; divide by $2t=4$: $\frac38$.
+w: Forgot to divide by $\frac{dx}{dt}=4$. || - || Divided by $2$ instead of $2t=4$. || That's $\frac{dy}{dx}$ at $t=2$, the first derivative.
 ---
 u: 9
 t: 9d
@@ -535,6 +613,7 @@ c: $\frac{9\pi}{4}$ || $\frac{9\pi}{2}$ || $\frac{3\pi}{2}$ || $9\pi$
 a: 0
 h: The curve traces once for $0\le\theta\le\pi$.
 s: $\frac12\int_0^\pi9\sin^2\theta\,d\theta=\frac92\cdot\frac\pi2=\frac{9\pi}{4}$ (a circle of radius $\frac32$).
+w: - || Integrated from $0$ to $2\pi$: the circle got counted twice. || Forgot to square the radius: $\pi\cdot\frac32$. || Used radius $3$, but $3$ is the diameter.
 ---
 u: 9
 t: 9b
@@ -543,6 +622,7 @@ c: $4$ || $5$ || $7$ || $\sqrt{13}$
 a: 1
 h: Speed is the magnitude of the velocity vector.
 s: $v=\langle3,2t\rangle=\langle3,4\rangle$ at $t=2$; speed $=\sqrt{9+16}=5$.
+w: Used only $y'=4$. || - || Added the components; they combine with Pythagoras. || Used $y'=2$, the value at $t=1$.
 ---
 u: 10
 t: 10a
@@ -551,6 +631,7 @@ c: $5$ || $\frac{15}{2}$ || $\frac65$ || diverges
 a: 0
 h: Geometric: $\frac{a}{1-r}$.
 s: $a=3$, $r=\frac25$: $\frac{3}{3/5}=5$.
+w: - || Divided by $r=\frac25$ instead of $1-r=\frac35$. || That's $3\cdot\frac25$, just the second term. || $|r|=\frac25<1$, so it converges.
 ---
 u: 10
 t: 10a,10b
@@ -559,6 +640,7 @@ c: $\sum\frac{1}{\sqrt n}$ || $\sum\frac{n}{n+1}$ || $\sum\frac{1}{n^{1.1}}$ || 
 a: 2
 h: $p$-series: converges only when $p>1$.
 s: $\frac{1}{n^{1.1}}$ has $p=1.1>1$. $\frac{1}{\sqrt n}$ and $\frac1n$ have $p\le1$; $\frac{n}{n+1}\to1\ne0$ fails the $n$th term test.
+w: $p=\frac12\le1$: diverges. || Its terms go to $1$, not $0$. || - || The harmonic series diverges ($p=1$).
 ---
 u: 10
 t: 10g
@@ -567,6 +649,7 @@ c: $[-1,5)$ || $(-1,5)$ || $(-1,5]$ || $[-1,5]$
 a: 0
 h: Ratio test gives the radius; then check both endpoints by hand.
 s: Ratio test: $\frac{|x-2|}{3}<1$, so $-1<x<5$. At $x=5$: $\sum\frac1n$ diverges. At $x=-1$: $\sum\frac{(-1)^n}{n}$ converges (alternating). So $[-1,5)$.
+w: - || Skipped checking the endpoints. || Swapped which endpoint converges. || At $x=5$ it's the harmonic series, which diverges.
 ---
 u: 10
 t: 10h
@@ -575,6 +658,7 @@ c: $\frac43$ || $\frac83$ || $\frac{2}{3}$ || $8$
 a: 0
 h: Substitute $2x$ into $\sum\frac{x^n}{n!}$.
 s: $\frac{(2x)^3}{3!}=\frac{8x^3}{6}$, so the coefficient is $\frac86=\frac43$. Dividing by $3$ instead of $3!$ gives the trap answer $\frac83$.
+w: - || Divided by $3$ instead of $3!=6$. || Used $2^2$ instead of $2^3$. || Forgot to divide by $3!$.
 ---
 u: 10
 t: 10d
@@ -583,6 +667,7 @@ c: $\frac1{16}$ || $\frac1{25}$ || $\frac15$ || $\frac1{36}$
 a: 1
 h: Error is at most the first omitted term.
 s: The 5th term has magnitude $\frac{1}{25}$.
+w: That's the last term used (the 4th), not the first omitted. || - || Forgot to square: used $\frac1n$ with $n=5$. || That's the 6th term.
 ---
 u: 10
 t: 10h
@@ -591,6 +676,7 @@ c: $x^2-\frac{x^6}{6}+\frac{x^{10}}{120}$ || $x^2-\frac{x^4}{6}+\frac{x^6}{120}$
 a: 0
 h: Substitute $x^2$ into the series for $\sin x$.
 s: $x^2-\frac{(x^2)^3}{3!}+\frac{(x^2)^5}{5!}=x^2-\frac{x^6}{6}+\frac{x^{10}}{120}$.
+w: - || $(x^2)^3=x^6$, not $x^4$: substitute into the whole power. || That's the series for $\sin x$, before substituting. || That's the pattern for $\cos(x^2)$.
 ---
 u: 10
 t: 10f
@@ -599,6 +685,628 @@ c: $\frac{1}{64}$ || $\frac1{16}$ || $\frac1{32}$ || $\frac38$
 a: 0
 h: $\frac{M}{(n+1)!}|x-a|^{n+1}$ with $n=3$.
 s: $\frac{6}{4!}(0.5)^4=\frac14\cdot\frac1{16}=\frac1{64}$.
+w: - || Used $(0.5)^2$ instead of $(0.5)^4$. || Used $(0.5)^3$ instead of $(0.5)^4$. || Forgot to divide by $4!$.
+---
+u: 1
+t: 1a
+q: A table gives $f(1.9)=3.81$, $f(1.99)=3.98$, $f(2.01)=4.02$, $f(2.1)=4.21$, and $f(2)=7$. Which statement is best supported?
+c: $\lim_{x\to2}f(x)=4$ and $f$ is continuous at $2$ || $\lim_{x\to2}f(x)=4$, but $f$ is not continuous at $2$ || $\lim_{x\to2}f(x)=7$ || $\lim_{x\to2}f(x)$ does not exist, because $f(2)$ disagrees with nearby values
+a: 1
+h: The limit only looks at values near $2$. Continuity also asks about the value at $2$.
+s: Values on both sides close in on $4$, so the limit is $4$. But $f(2)=7\neq4$, so $f$ is not continuous at $2$.
+w: The limit is right, but continuity also needs $f(2)$ to equal it, and $f(2)=7$. || - || $f(2)$ is the value at the point, which the limit ignores. || A limit can exist even when the value at the point is different or missing.
+---
+u: 1
+t: 1a
+q: $\lim_{x\to3^-}f(x)=5$ and $\lim_{x\to3^+}f(x)=1$. Which is true?
+c: $\lim_{x\to3}f(x)=3$ || $\lim_{x\to3}f(x)$ does not exist || $\lim_{x\to3}f(x)=5$ || $f(3)$ must be undefined
+a: 1
+h: A two-sided limit needs both one-sided limits to agree.
+s: The one-sided limits are $5$ and $1$. They disagree, so the two-sided limit does not exist. Nothing is known about $f(3)$ itself.
+w: Averaging the two sides feels fair, but a limit is a single target, not a compromise. || - || That's only the left-hand limit. || The one-sided limits say nothing about the value at $3$; $f(3)$ could be anything.
+---
+u: 1
+t: 1b
+q: $\displaystyle\lim_{x\to0}\frac{\sin(5x)}{x}=$
+c: $1$ || $5$ || $\frac15$ || $0$
+a: 1
+h: Make the bottom match the inside of the sine: multiply and divide by $5$.
+s: $\frac{\sin5x}{x}=5\cdot\frac{\sin5x}{5x}\to5\cdot1=5$.
+w: That's $\lim\frac{\sin u}{u}$ with matching $u$; here the bottom is $x$, not $5x$. || - || The $5$ comes out on top, not the bottom: $\frac{\sin5x}{x}=5\cdot\frac{\sin5x}{5x}$. || Plugging in gives $\frac00$, which is a signal to simplify, not the answer $0$.
+---
+u: 1
+t: 1c
+q: $f(x)=\dfrac{x^2-1}{x-1}$ for $x\neq1$, and $f(1)=3$. At $x=1$, $f$ has
+c: a removable discontinuity || a jump discontinuity || an infinite discontinuity (vertical asymptote) || no discontinuity
+a: 0
+h: Find $\lim_{x\to1}f(x)$ and compare it with $f(1)$.
+s: For $x\neq1$, $f(x)=x+1$, so the limit is $2$. Since $f(1)=3\neq2$, there's a hole-type (removable) discontinuity: redefining $f(1)=2$ fixes it.
+w: - || A jump needs different left and right limits; here both are $2$. || The denominator is $0$ at $x=1$, but the factor $x-1$ cancels, so nothing blows up. || The limit exists, but it's $2$ and $f(1)=3$, so they don't match.
+---
+u: 1
+t: 1d
+q: $\displaystyle\lim_{x\to-\infty}\frac{\sqrt{4x^2+1}}{x+3}=$
+c: $2$ || $-2$ || $4$ || $0$
+a: 1
+h: For negative $x$, $\sqrt{x^2}=|x|=-x$.
+s: For large negative $x$, $\sqrt{4x^2+1}\approx2|x|=-2x$, so the ratio is about $\frac{-2x}{x}=-2$.
+w: That's the limit as $x\to+\infty$. Going left, $\sqrt{x^2}$ is $-x$, which flips the sign. || - || Forgot that $\sqrt{4x^2}=2|x|$, not $4|x|$. || The top behaves like degree $1$ (a square root of degree $2$), the same degree as the bottom.
+---
+u: 1
+t: 1e
+q: $f$ is continuous on $[1,4]$ with $f(1)=5$ and $f(4)=-2$. Which must be true?
+c: $f(c)=0$ for some $c$ in $(1,4)$ || $f(c)=6$ for some $c$ in $(1,4)$ || $f$ is decreasing on $[1,4]$ || $f'(c)=-\frac73$ for some $c$ in $(1,4)$
+a: 0
+h: The IVT guarantees every value between $f(1)$ and $f(4)$.
+s: $0$ is between $-2$ and $5$ and $f$ is continuous, so by the IVT $f(c)=0$ somewhere in $(1,4)$.
+w: - || $6$ isn't between $-2$ and $5$, so the IVT says nothing about it. || Going from $5$ to $-2$ overall doesn't stop $f$ from going up along the way. || That's the Mean Value Theorem, which also needs $f$ to be differentiable. We only know it's continuous.
+---
+u: 1
+t: 1e
+q: $g(x)=\dfrac{1}{x-2}$ on $[1,3]$ has $g(1)=-1$ and $g(3)=1$. Does the IVT guarantee a $c$ in $[1,3]$ with $g(c)=0$?
+c: Yes, because $0$ is between $-1$ and $1$ || No, because $g$ is not continuous on $[1,3]$ || Yes, because $g$ is differentiable wherever it is defined || No, because $g(1)$ and $g(3)$ have opposite signs
+a: 1
+h: Check the continuity hypothesis on the whole closed interval.
+s: $g$ is undefined at $x=2$, inside $[1,3]$, so the IVT doesn't apply. In fact $g$ never equals $0$.
+w: The value condition holds, but the IVT also needs continuity on all of $[1,3]$, and $g$ blows up at $x=2$. || - || Differentiable where defined doesn't help when a point of the interval is missing. || Opposite signs is exactly the situation where the IVT would help; that isn't the problem.
+---
+u: 2
+t: 2a
+q: The average rate of change of $f(x)=x^2+1$ on $[1,3]$ is
+c: $4$ || $8$ || $2$ || $6$
+a: 0
+h: $\frac{f(3)-f(1)}{3-1}$.
+s: $f(3)=10$ and $f(1)=2$, so $\frac{10-2}{2}=4$.
+w: - || That's the total change $f(3)-f(1)$; you still divide by the run, $2$. || That's the instantaneous rate $f'(1)$, at one end only. || That's $f'(3)$, the rate at the other end.
+---
+u: 2
+t: 2b
+q: At $x=2$, the function $f(x)=|x-2|$ is
+c: continuous and differentiable || continuous but not differentiable || differentiable but not continuous || neither continuous nor differentiable
+a: 1
+h: Picture the graph: a V with its tip at $x=2$.
+s: There's no break, so $f$ is continuous. The slope is $-1$ on the left and $1$ on the right, so there is no derivative at the corner.
+w: It's continuous, but a corner has two different one-sided slopes. || - || Impossible: differentiable always implies continuous. || The graph has no hole or jump at $2$, so it is continuous.
+---
+u: 2
+t: 2b
+q: $f(x)=\begin{cases}x^2 & x\le1\\ 2x-1 & x>1\end{cases}$. At $x=1$, $f$ is
+c: differentiable || continuous but not differentiable || not continuous || impossible to classify without a graph
+a: 0
+h: Check that the values match at $x=1$, then that the slopes match.
+s: Both pieces give $1$ at $x=1$, so $f$ is continuous. Slopes: $2x\to2$ from the left and $2$ from the right. They match, so $f$ is differentiable.
+w: - || Continuity holds, and the slopes also match: $2x=2$ at $x=1$, the same as the line's slope $2$. || Both pieces equal $1$ at $x=1$, so there's no jump. || Both checks can be done with algebra.
+---
+u: 2
+t: 2c
+q: $\dfrac{d}{dx}\left(4x^3-\dfrac2x+\sqrt x\right)=$
+c: $12x^2+\dfrac{2}{x^2}+\dfrac{1}{2\sqrt x}$ || $12x^2-\dfrac{2}{x^2}+\dfrac{1}{2\sqrt x}$ || $12x^2+\dfrac{2}{x^2}+2\sqrt x$ || $12x^2-2\ln x+\dfrac{1}{2\sqrt x}$
+a: 0
+h: Rewrite as powers: $-2x^{-1}$ and $x^{1/2}$.
+s: $\frac{d}{dx}(-2x^{-1})=2x^{-2}$ and $\frac{d}{dx}x^{1/2}=\frac12x^{-1/2}$.
+w: - || The power rule on $-2x^{-1}$ brings down $-1$, and two negatives make a positive. || $\frac{d}{dx}x^{1/2}$ lowers the power to $-\frac12$; it doesn't raise it. || $\ln x$ appears when integrating $\frac1x$, not when differentiating it.
+---
+u: 2
+t: 2c
+q: The line tangent to $y=x^3$ at $x=1$ is
+c: $y=3x-2$ || $y=3x-3$ || $y=3x+1$ || $y=x$
+a: 0
+h: Slope $3x^2$ at $x=1$; the line passes through $(1,1)$.
+s: Slope $=3$. Point-slope: $y-1=3(x-1)$, so $y=3x-2$.
+w: - || Forgot to add back the $y$-value $1$ of the point. || The slope is right, but this line doesn't pass through $(1,1)$. || That's the secant through $(0,0)$ and $(1,1)$, not the tangent.
+---
+u: 2
+t: 2f
+q: If $f(x)=\tan x$, then $f'\!\left(\frac\pi4\right)=$
+c: $1$ || $2$ || $\sqrt2$ || $\frac12$
+a: 1
+h: $\frac{d}{dx}\tan x=\sec^2x$.
+s: $\sec\frac\pi4=\sqrt2$, so $\sec^2\frac\pi4=2$.
+w: That's $\tan\frac\pi4$ itself, not its derivative. || - || That's $\sec\frac\pi4$; the derivative is its square. || That's $\cos^2\frac\pi4$, upside down from $\sec^2$.
+---
+u: 2
+t: 2f
+q: $\dfrac{d}{dx}\,2^x=$
+c: $2^x\ln2$ || $x\,2^{x-1}$ || $2^x$ || $\dfrac{2^x}{\ln2}$
+a: 0
+h: $2^x=e^{x\ln2}$.
+s: Chain rule: $\frac{d}{dx}e^{x\ln2}=e^{x\ln2}\ln2=2^x\ln2$.
+w: - || The power rule is for a variable base and constant exponent; here the exponent varies. || Only base $e$ is its own derivative; other bases pick up $\ln a$. || Dividing by $\ln2$ is the antiderivative, not the derivative.
+---
+u: 3
+t: 3b
+q: On the circle $x^2+y^2=25$, the slope at $(3,4)$ is
+c: $-\frac34$ || $\frac34$ || $-\frac43$ || $\frac43$
+a: 0
+h: Differentiate implicitly: $2x+2y\frac{dy}{dx}=0$.
+s: $\frac{dy}{dx}=-\frac xy=-\frac34$.
+w: - || Lost the minus sign when moving $2x$ across. || Flipped the fraction: it's $-\frac xy$, not $-\frac yx$. || That's the slope of the radius to $(3,4)$; the tangent is perpendicular to it.
+---
+u: 3
+t: 3d
+q: If $f(x)=x^4-3x^2$, then $f''(1)=$
+c: $6$ || $-2$ || $12$ || $0$
+a: 0
+h: Differentiate twice before plugging in.
+s: $f'=4x^3-6x$, $f''=12x^2-6$, so $f''(1)=6$.
+w: - || That's $f'(1)$, the first derivative. || Dropped the $-6$ from the second term. || Plugged in before the second differentiation.
+---
+u: 3
+t: 3d,3a
+q: If $y=\sin(2x)$, then $\dfrac{d^2y}{dx^2}=$
+c: $-4\sin(2x)$ || $-2\sin(2x)$ || $4\sin(2x)$ || $-\sin(2x)$
+a: 0
+h: Each derivative brings out a factor of $2$ (chain rule).
+s: $y'=2\cos2x$, $y''=-4\sin2x$.
+w: - || Each of the two derivatives multiplies by $2$, so the factor is $4$. || The derivative of $\cos$ is $-\sin$; the sign flips. || Forgot the chain rule both times.
+---
+u: 4
+t: 4a
+q: $V(t)$ is the number of gallons in a tank $t$ minutes after noon. What does $V'(5)=-3$ mean?
+c: At $t=5$, the volume is decreasing at $3$ gallons per minute || The tank lost $3$ gallons in the first $5$ minutes || At $t=5$, the tank holds $-3$ gallons || The volume decreases by $3$ gallons every minute after $t=5$
+a: 0
+h: A derivative is an instantaneous rate, in output units per input unit.
+s: $V'(5)$ is the rate of change of volume at the instant $t=5$: decreasing at $3$ gal/min.
+w: - || That would be $V(5)-V(0)=-3$, a total change over an interval, not a rate at one instant. || That's a value of $V$, not of $V'$. || The rate is only known at $t=5$; it could change right after.
+---
+u: 4
+t: 4a
+q: $T(h)$ is the temperature in °C at altitude $h$ km. The units of $T'(h)$ are
+c: °C per km || km per °C || °C || °C·km
+a: 0
+h: Output units divided by input units.
+s: $T'(h)$ is a rate: change in temperature per change in altitude, °C/km.
+w: - || Upside down: the output goes on top. || That's the unit of $T$ itself. || Units multiply like this for an integral, $\int T\,dh$, not a derivative.
+---
+u: 4
+t: 4b
+q: A particle has position $x(t)=t^3-6t^2$. Its acceleration at $t=1$ is
+c: $-6$ || $-9$ || $-5$ || $6$
+a: 0
+h: Acceleration is the second derivative of position.
+s: $v=3t^2-12t$, $a=6t-12$, so $a(1)=-6$.
+w: - || That's the velocity $v(1)$. || That's the position $x(1)$. || Sign slip: $6(1)-12=-6$.
+---
+u: 4
+t: 4c
+q: A $10$ ft ladder leans on a wall. Its base slides away at $2$ ft/s. How fast is the top sliding down when the base is $6$ ft from the wall?
+c: $1.5$ ft/s || $2$ ft/s || $0.75$ ft/s || $\frac83$ ft/s
+a: 0
+h: $x^2+y^2=100$. Find $y$ when $x=6$, then differentiate in $t$.
+s: $y=8$. $2x\frac{dx}{dt}+2y\frac{dy}{dt}=0\Rightarrow6(2)+8\frac{dy}{dt}=0\Rightarrow\frac{dy}{dt}=-1.5$. The top slides down at $1.5$ ft/s.
+w: - || The top and base are linked by $x^2+y^2=100$, not by equal speeds. || That's $\frac xy$; you still multiply by $\frac{dx}{dt}=2$. || Swapped $x$ and $y$: it's $\frac{x}{y}\cdot2$, not $\frac yx\cdot2$.
+---
+u: 4
+t: 4d
+q: $f$ is concave down near $x=2$. The tangent line at $x=2$ is used to estimate $f(2.3)$. The estimate is
+c: an overestimate || an underestimate || exact || impossible to classify without $f''(2)$'s exact value
+a: 0
+h: Where is a concave-down curve relative to its tangent lines?
+s: A concave-down graph bends below its tangent lines, so the tangent-line value is too high.
+w: - || That's the concave-up case, where the curve bends above the line. || Only exact for a straight line. || Only the sign of $f''$ matters, not its exact value.
+---
+u: 4
+t: 4e
+q: $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}=$
+c: $\frac12$ || $0$ || $1$ || does not exist
+a: 0
+h: L'Hôpital twice, checking $\frac00$ each time.
+s: $\frac00$: $\lim\frac{\sin x}{2x}$, still $\frac00$: $\lim\frac{\cos x}{2}=\frac12$.
+w: - || The top goes to $0$, but so does the bottom; you need to compare how fast. || Used $\frac{\sin x}{x}\to1$ but dropped the $2$ from differentiating $x^2$. || The limit exists; L'Hôpital just needs to be used twice.
+---
+u: 5
+t: 5a
+q: $f$ is differentiable with $f(0)=2$ and $f(4)=10$. Which must be true?
+c: $f'(c)=2$ for some $c$ in $(0,4)$ || $f'(c)=8$ for some $c$ in $(0,4)$ || $f'(c)=0$ for some $c$ in $(0,4)$ || $f(c)=2$ for some $c$ in $(0,4)$
+a: 0
+h: MVT: some instantaneous rate equals the average rate.
+s: Average rate $=\frac{10-2}{4-0}=2$, so by the MVT $f'(c)=2$ somewhere in $(0,4)$.
+w: - || $8$ is the total change; divide by the length $4$. || That's Rolle's Theorem, which needs $f(0)=f(4)$. || $f(0)=2$ is at the endpoint $0$, which isn't in the open interval, and nothing forces $f$ to come back to $2$.
+---
+u: 5
+t: 5b
+q: $f'(x)=(x-1)^2(x+3)$. Where does $f$ have a relative minimum?
+c: $x=-3$ only || $x=1$ only || $x=-3$ and $x=1$ || nowhere
+a: 0
+h: A relative min needs $f'$ to change from negative to positive.
+s: $(x-1)^2\ge0$, so $f'$ has the sign of $x+3$: negative before $-3$, positive after. At $x=1$, $f'$ touches $0$ but stays positive.
+w: - || $f'(1)=0$, but $f'$ doesn't change sign there because $(x-1)^2$ never goes negative. || Every zero of $f'$ is a candidate, but only sign changes count. || $f'$ does change from $-$ to $+$ at $x=-3$.
+---
+u: 5
+t: 5c
+q: $f(x)=x^3-6x^2$ is concave up for
+c: $x>2$ || $x<2$ || $x>0$ || $0<x<4$
+a: 0
+h: Concave up where $f''>0$.
+s: $f''=6x-12>0$ when $x>2$.
+w: - || That's where $f''<0$: concave down. || Mixed up a critical point with where $f''$ changes sign. || That's where $f'=3x^2-12x<0$, so $f$ is decreasing there; that's about $f'$, not $f''$.
+---
+u: 5
+t: 5d
+q: Two positive numbers add to $20$. The largest possible value of their product is
+c: $100$ || $96$ || $200$ || $400$
+a: 0
+h: Product $P(x)=x(20-x)$. Find its critical point.
+s: $P'=20-2x=0$ at $x=10$; $P''=-2<0$, so it's a max: $10\cdot10=100$.
+w: - || That's $12\cdot8$; uneven splits give less. || That's $10\cdot20$, using the sum instead of the other number. || That's $20^2$, squaring the sum.
+---
+u: 5
+t: 5e
+q: On an interval, $f'$ is positive and decreasing. On that interval, $f$ is
+c: increasing and concave down || increasing and concave up || decreasing and concave down || decreasing and concave up
+a: 0
+h: The sign of $f'$ tells direction; whether $f'$ rises or falls tells concavity.
+s: $f'>0$ means $f$ increases. $f'$ decreasing means $f''<0$, so $f$ is concave down.
+w: - || Concave up needs $f'$ increasing; here it's decreasing. || "Decreasing" describes $f'$, not $f$. Since $f'>0$, $f$ rises. || Both properties describe $f'$; translate each to $f$.
+---
+u: 5
+t: 5e
+q: You're given the graph of $f'$. Where does $f$ have a point of inflection?
+c: Where the graph of $f'$ has a relative max or min || Where the graph of $f'$ crosses the $x$-axis || Wherever the graph of $f'$ is above the $x$-axis || Where the graph of $f'$ is steepest
+a: 0
+h: Inflection means $f''$ changes sign, and $f''$ is the slope of the $f'$ graph.
+s: $f''$ changes sign where $f'$ switches between increasing and decreasing: at the peaks and valleys of the $f'$ graph.
+w: - || That's where $f$ has relative extrema. || That's where $f$ is increasing. || Where $f'$ is steepest, $f''$ is largest in size, but it doesn't change sign there.
+---
+u: 6
+t: 6a
+q: A left Riemann sum for $\int_0^2x^2\,dx$ with $2$ equal subintervals equals
+c: $1$ || $5$ || $\frac83$ || $2$
+a: 0
+h: Width $1$; use the left endpoints $0$ and $1$.
+s: $1\cdot f(0)+1\cdot f(1)=0+1=1$.
+w: - || That's the right sum, using $f(1)$ and $f(2)$. || That's the exact integral, not the Riemann sum. || That's the midpoint-style guess; the left sum uses $f(0)$ and $f(1)$ only.
+---
+u: 6
+t: 6c
+q: $\displaystyle\int\left(3x^2+e^x\right)dx=$
+c: $x^3+e^x+C$ || $6x+e^x+C$ || $x^3+xe^x+C$ || $3x^3+e^x+C$
+a: 0
+h: Undo each derivative: what has derivative $3x^2$?
+s: $\frac{d}{dx}x^3=3x^2$ and $\frac{d}{dx}e^x=e^x$.
+w: - || That differentiates $3x^2$ instead of integrating it. || $e^x$ is its own antiderivative; no extra $x$. || Raised the power but forgot to divide by $3$.
+---
+u: 6
+t: 6d
+q: $\displaystyle\int2x\cos(x^2)\,dx=$
+c: $\sin(x^2)+C$ || $x^2\sin(x^2)+C$ || $-\sin(x^2)+C$ || $2\sin(x^2)+C$
+a: 0
+h: Let $u=x^2$, so $du=2x\,dx$.
+s: $\int\cos u\,du=\sin u+C=\sin(x^2)+C$.
+w: - || The $2x$ is used up as $du$; it doesn't get integrated separately. || The antiderivative of $\cos$ is $+\sin$; the minus belongs to $\frac{d}{dx}\cos$. || $du=2x\,dx$ already contains the $2$.
+---
+u: 6
+t: 6d
+q: $\displaystyle\int_0^1x(1+x^2)^3\,dx=$
+c: $\frac{15}{8}$ || $\frac{15}{4}$ || $\frac18$ || $2$
+a: 0
+h: $u=1+x^2$, $du=2x\,dx$, and change the bounds to $u=1$ and $u=2$.
+s: $\frac12\int_1^2u^3\,du=\frac12\cdot\frac{16-1}{4}=\frac{15}{8}$.
+w: - || Forgot the $\frac12$ from $x\,dx=\frac12du$. || Kept the old bounds $0$ to $1$ after switching to $u$. || Plugged into $u^4$ without the $\frac14$ and $\frac12$ factors.
+---
+u: 6
+t: 6e
+q: $\displaystyle\int\ln x\,dx=$
+c: $x\ln x-x+C$ || $\frac1x+C$ || $x\ln x+C$ || $\frac{(\ln x)^2}{2}+C$
+a: 0
+h: Parts with $u=\ln x$ and $dv=dx$.
+s: $uv-\int v\,du=x\ln x-\int x\cdot\frac1x\,dx=x\ln x-x+C$.
+w: - || That's the derivative of $\ln x$, not an antiderivative. || That's $uv$; you still subtract $\int v\,du$. || That's $\int\frac{\ln x}{x}\,dx$, a $u$-substitution.
+---
+u: 6
+t: 6f
+q: $\displaystyle\int\frac{x^2+1}{x}\,dx=$
+c: $\frac{x^2}{2}+\ln|x|+C$ || $\left(\frac{x^3}{3}+x\right)\ln|x|+C$ || $\frac{x^2}{2}+C$ || $1-\frac{1}{x^2}+C$
+a: 0
+h: Divide first: $\frac{x^2+1}{x}=x+\frac1x$.
+s: $\int\left(x+\frac1x\right)dx=\frac{x^2}{2}+\ln|x|+C$.
+w: - || You can't integrate the top and bottom separately and multiply. || Dropped the $\frac1x$ term after dividing. || That differentiates $x+\frac1x$ instead of integrating it.
+---
+u: 6
+t: 6g
+q: $\displaystyle\int_1^\infty\frac{1}{x^2}\,dx=$
+c: $1$ || diverges || $0$ || $\frac12$
+a: 0
+h: $\lim_{b\to\infty}\left[-\frac1x\right]_1^b$.
+s: $\lim_{b\to\infty}\left(-\frac1b+1\right)=1$.
+w: - || An infinitely long region can still have finite area if the height shrinks fast enough. || The integrand goes to $0$, but the area up to that point is not $0$. || Used the antiderivative $\frac{x^{-1}}{2}$ or similar; check that $-\frac1x$ differentiates to $\frac1{x^2}$.
+---
+u: 6
+t: 6g
+q: Which improper integral diverges?
+c: $\displaystyle\int_1^\infty\frac1x\,dx$ || $\displaystyle\int_1^\infty\frac{1}{x^2}\,dx$ || $\displaystyle\int_0^1\frac{1}{\sqrt x}\,dx$ || $\displaystyle\int_0^\infty e^{-x}\,dx$
+a: 0
+h: Compute each limit, or recall which powers converge.
+s: $\int_1^b\frac1x\,dx=\ln b\to\infty$. The others equal $1$, $2$ and $1$.
+w: - || $p=2>1$ out to infinity converges (to $1$). || Near $0$, a power converges when $p<1$; here $p=\frac12$, giving $2$. || $e^{-x}$ shrinks very fast; the area is $1$.
+---
+u: 7
+t: 7a
+q: Which differential equation has a slope field with horizontal segments all along the line $y=x$?
+c: $\dfrac{dy}{dx}=y-x$ || $\dfrac{dy}{dx}=x+y$ || $\dfrac{dy}{dx}=xy$ || $\dfrac{dy}{dx}=\dfrac xy$
+a: 0
+h: Horizontal means slope $0$. Which one is $0$ whenever $y=x$?
+s: $y-x=0$ exactly on $y=x$.
+w: - || $x+y=0$ along $y=-x$, not $y=x$. || $xy=0$ only on the axes. || $\frac xy=0$ only where $x=0$.
+---
+u: 7
+t: 7a
+q: Which function is a solution of $\dfrac{dy}{dx}=2y$?
+c: $y=5e^{2x}$ || $y=e^{2x}+5$ || $y=2e^x$ || $y=x^2$
+a: 0
+h: Plug each one in: does $y'$ equal $2y$?
+s: $y=5e^{2x}$ gives $y'=10e^{2x}=2y$. ✓
+w: - || $y'=2e^{2x}$, but $2y=2e^{2x}+10$. A $+C$ outside the exponential breaks it. || $y'=2e^x=y$, not $2y$. || $y'=2x$, which isn't $2x^2$.
+---
+u: 7
+t: 7b
+q: $\dfrac{dy}{dx}=2x$ with $y(1)=3$. One Euler step with $\Delta x=0.5$ estimates $y(1.5)\approx$
+c: $4$ || $4.25$ || $3.5$ || $4.5$
+a: 0
+h: $y_1=y_0+(\text{slope at }(1,3))\cdot0.5$.
+s: Slope $2(1)=2$, so $y(1.5)\approx3+2(0.5)=4$. (The exact value is $4.25$; Euler underestimates because solutions are concave up.)
+w: - || That's the exact solution $y=x^2+2$; Euler uses only the starting slope. || Used slope $1$ instead of $2x=2$. || Used the slope at the end point, $2(1.5)=3$.
+---
+u: 7
+t: 7c
+q: The solution of $\dfrac{dy}{dx}=y^2$ with $y(0)=1$ is
+c: $y=\dfrac{1}{1-x}$ || $y=\dfrac{1}{1+x}$ || $y=e^x$ || $y=1-x$
+a: 0
+h: $\int y^{-2}dy=\int dx$ gives $-\frac1y=x+C$.
+s: $-\frac1y=x+C$, and $y(0)=1$ gives $C=-1$. So $-\frac1y=x-1$, $y=\frac{1}{1-x}$.
+w: - || Sign slip when solving $-\frac1y=x-1$. || That solves $y'=y$, not $y'=y^2$. || Its derivative is $-1$, not $y^2$.
+---
+u: 7
+t: 7d
+q: $\dfrac{dy}{dt}=-0.5y$ with $y(0)=40$. Then $y(2)=$
+c: $40e^{-1}$ || $40e^{-0.5}$ || $39$ || $20$
+a: 0
+h: $y=y_0e^{kt}$ with $k=-0.5$.
+s: $y=40e^{-0.5t}$, so $y(2)=40e^{-1}\approx14.7$.
+w: - || Forgot to multiply $k$ by $t=2$. || Treated the rate as constant, $40-0.5\cdot2$. || Halving is a different model ($k=-\ln2$ per unit), not $k=-0.5$.
+---
+u: 8
+t: 8a
+q: The average value of $f(x)=\sin x$ on $[0,\pi]$ is
+c: $\frac2\pi$ || $2$ || $0$ || $\frac12$
+a: 0
+h: $\frac{1}{\pi-0}\int_0^\pi\sin x\,dx$.
+s: $\int_0^\pi\sin x\,dx=2$, so the average is $\frac2\pi$.
+w: - || That's the integral; divide by the length $\pi$. || That's the average rate of change, $\frac{\sin\pi-\sin0}{\pi}$. || Averaged the max $1$ and min $0$ instead of integrating.
+---
+u: 8
+t: 8b
+q: A particle has $v(t)=3t^2-6t$ for $0\le t\le3$. The total distance traveled is
+c: $8$ || $0$ || $4$ || $12$
+a: 0
+h: $v<0$ on $(0,2)$ and $v>0$ on $(2,3)$. Split there.
+s: $\int_0^2|v|\,dt=4$ and $\int_2^3v\,dt=4$, so the distance is $8$.
+w: - || That's the displacement; backward and forward motion cancel. || Only counted one of the two pieces. || Added extra: check $\left[t^3-3t^2\right]$ on each piece.
+---
+u: 8
+t: 8c
+q: The total area of the regions between $y=x^3$ and $y=x$ for $-1\le x\le1$ is
+c: $\frac12$ || $0$ || $\frac14$ || $1$
+a: 0
+h: The curves cross at $x=0$, and they switch which one is on top.
+s: On $[0,1]$, $x$ is on top: $\int_0^1(x-x^3)\,dx=\frac14$. By symmetry the left region is also $\frac14$. Total $\frac12$.
+w: - || $\int_{-1}^1(x-x^3)\,dx=0$ because the two regions cancel; area can't be negative. || That's only one of the two regions. || Doubled once too often: each region is $\frac14$.
+---
+u: 8
+t: 8d
+q: The region between $y=x$ and $y=x^2$ is revolved about the $x$-axis. The volume is
+c: $\frac{2\pi}{15}$ || $\frac{\pi}{30}$ || $\frac\pi6$ || $\frac{4\pi}{15}$
+a: 0
+h: Washers: $\pi\int_0^1\left(R^2-r^2\right)dx$ with $R=x$ and $r=x^2$.
+s: $\pi\int_0^1(x^2-x^4)\,dx=\pi\left(\frac13-\frac15\right)=\frac{2\pi}{15}$.
+w: - || That's $\pi\int(R-r)^2\,dx$: subtracting radii before squaring. || That's $\pi$ times the area of the region, not a volume of revolution. || Doubled the correct answer; check the $\frac13-\frac15$.
+---
+u: 8
+t: 8e
+q: The arc length of $y=3x+1$ from $x=0$ to $x=2$ is
+c: $2\sqrt{10}$ || $6$ || $2$ || $\sqrt{10}$
+a: 0
+h: $\int_0^2\sqrt{1+3^2}\,dx$. Or just use the distance formula.
+s: The segment goes from $(0,1)$ to $(2,7)$: length $\sqrt{2^2+6^2}=\sqrt{40}=2\sqrt{10}$.
+w: - || That's only the rise. || That's only the run. || Forgot to multiply by the interval length $2$.
+---
+u: 9
+t: 9b
+q: A particle moves on $x=3\cos t$, $y=3\sin t$ for $0\le t\le2\pi$. The distance it travels is
+c: $6\pi$ || $3\pi$ || $9\pi$ || $2\pi$
+a: 0
+h: Speed $=\sqrt{(x')^2+(y')^2}$.
+s: Speed $=\sqrt{9\sin^2t+9\cos^2t}=3$, for time $2\pi$: distance $6\pi$ (one circumference).
+w: - || That's half a lap. || That's the area of the circle. || That's the time elapsed, not the distance.
+---
+u: 9
+t: 9c
+q: The polar point $\left(r,\theta\right)=\left(2,\frac\pi3\right)$ in rectangular coordinates is
+c: $(1,\sqrt3)$ || $(\sqrt3,1)$ || $\left(\frac12,\frac{\sqrt3}{2}\right)$ || $(2,\sqrt3)$
+a: 0
+h: $x=r\cos\theta$, $y=r\sin\theta$.
+s: $x=2\cdot\frac12=1$, $y=2\cdot\frac{\sqrt3}{2}=\sqrt3$.
+w: - || Swapped $\cos$ and $\sin$. || Forgot to multiply by $r=2$. || Used $r$ itself as $x$.
+---
+u: 9
+t: 9c
+q: For the polar curve $r=1$, what is $\dfrac{dy}{dx}$ at $\theta=\frac\pi4$?
+c: $-1$ || $1$ || $0$ || undefined
+a: 0
+h: $x=\cos\theta$, $y=\sin\theta$; $\frac{dy}{dx}=\frac{dy/d\theta}{dx/d\theta}$.
+s: $\frac{\cos\theta}{-\sin\theta}=-1$ at $\frac\pi4$. (The tangent to the unit circle there slopes down.)
+w: - || Lost the minus from $\frac{d}{d\theta}\cos\theta$. || That's $\frac{dr}{d\theta}$, which isn't the slope in the $xy$-plane. || Vertical tangents are at $\theta=0$ and $\pi$, not $\frac\pi4$.
+---
+u: 9
+t: 9d
+q: The area of one petal of the rose $r=\sin(2\theta)$ is
+c: $\frac\pi8$ || $\frac\pi4$ || $\frac\pi2$ || $\frac12$
+a: 0
+h: One petal traces for $0\le\theta\le\frac\pi2$.
+s: $\frac12\int_0^{\pi/2}\sin^2(2\theta)\,d\theta=\frac12\cdot\frac\pi4=\frac\pi8$.
+w: - || Dropped the $\frac12$ from the sector formula. || That's the area of all four petals. || Integrated $r$ instead of $r^2$ and dropped $\pi$.
+---
+u: 10
+t: 10b
+q: $f$ is positive and decreasing, and $\displaystyle\int_1^\infty f(x)\,dx=5$. What can you conclude about $\displaystyle\sum_{n=1}^\infty f(n)$?
+c: It converges, but not necessarily to $5$ || It converges to $5$ || It diverges || Nothing
+a: 0
+h: The integral test tells you about convergence, not the sum's value.
+s: By the integral test the series converges. Its sum is between $5$ and $5+f(1)$, not equal to the integral in general.
+w: - || The integral and the sum are related areas, but rectangles and the curve don't enclose the same area. || A finite integral means convergence. || The integral test applies because $f$ is positive and decreasing.
+---
+u: 10
+t: 10c
+q: Which is true of $\displaystyle\sum_{n=1}^\infty\frac{1}{n^2+5}$?
+c: Converges, by comparison with $\sum\frac{1}{n^2}$ || Diverges, by comparison with $\sum\frac1n$ || Converges, by comparison with $\sum\frac1n$ || Diverges by the $n$th term test
+a: 0
+h: For each $n$, $\frac{1}{n^2+5}<\frac{1}{n^2}$.
+s: $0<\frac{1}{n^2+5}<\frac{1}{n^2}$ and $\sum\frac1{n^2}$ converges ($p=2$), so the series converges.
+w: - || Being smaller than a divergent series proves nothing. || Smaller than divergent proves nothing, in either direction. || $\frac{1}{n^2+5}\to0$, so the $n$th term test is inconclusive.
+---
+u: 10
+t: 10c
+q: Which is true of $\displaystyle\sum_{n=1}^\infty\frac{n+1}{n^3+2}$?
+c: Converges, by limit comparison with $\sum\frac{1}{n^2}$ || Diverges, by limit comparison with $\sum\frac1n$ || Diverges by the $n$th term test || Converges because it's geometric
+a: 0
+h: For large $n$, keep the leading terms: $\frac{n}{n^3}$.
+s: $\frac{(n+1)/(n^3+2)}{1/n^2}\to1$, a positive finite number, and $\sum\frac1{n^2}$ converges.
+w: - || The leading terms give $\frac{n}{n^3}=\frac1{n^2}$, not $\frac1n$. || The terms go to $0$, so this test says nothing. || There's no constant ratio between terms.
+---
+u: 10
+t: 10d
+q: Which is true of $\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n}$?
+c: It converges by the alternating series test || It diverges because $\sum\frac1n$ diverges || It diverges by the $n$th term test || It converges absolutely
+a: 0
+h: Check: alternating, decreasing in size, terms to $0$.
+s: $\frac1n$ decreases to $0$ and the signs alternate, so it converges (to $\ln2$).
+w: - || That's about $\sum|a_n|$, which only rules out absolute convergence. || $\frac1n\to0$, so the $n$th term test can't show divergence. || $\sum\left|\frac{(-1)^{n+1}}{n}\right|=\sum\frac1n$ diverges, so the convergence is only conditional.
+---
+u: 10
+t: 10e
+q: $\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{n^2}$
+c: converges absolutely || converges conditionally || diverges || can't be classified
+a: 0
+h: Test $\sum\left|a_n\right|$ first.
+s: $\sum\frac1{n^2}$ converges ($p=2$), so the series converges absolutely.
+w: - || Conditional means $\sum|a_n|$ diverges, but here it converges. || The terms shrink fast and alternate. || Absolute convergence settles it.
+---
+u: 10
+t: 10e
+q: For $\displaystyle\sum_{n=1}^\infty\frac{n}{2^n}$, the ratio test limit $\displaystyle\lim\left|\frac{a_{n+1}}{a_n}\right|$ is
+c: $\frac12$ || $2$ || $1$ || $0$
+a: 0
+h: $\frac{(n+1)/2^{n+1}}{n/2^n}=\frac{n+1}{2n}$.
+s: $\frac{n+1}{2n}\to\frac12<1$, so the series converges.
+w: - || Flipped the ratio: it's $\frac{a_{n+1}}{a_n}$, not $\frac{a_n}{a_{n+1}}$. || $\frac{n+1}{n}\to1$, but you also have the $\frac12$ from the powers of $2$. || The ratio doesn't shrink to $0$; it settles at a positive number.
+---
+u: 10
+t: 10f
+q: $f(1)=2$, $f'(1)=3$, $f''(1)=4$. The second-degree Taylor polynomial for $f$ about $x=1$ is
+c: $2+3(x-1)+2(x-1)^2$ || $2+3(x-1)+4(x-1)^2$ || $2+3x+2x^2$ || $2+3(x-1)+(x-1)^2$
+a: 0
+h: The $(x-1)^2$ coefficient is $\frac{f''(1)}{2!}$.
+s: $\frac42=2$, so $P_2=2+3(x-1)+2(x-1)^2$.
+w: - || Forgot to divide by $2!$. || The polynomial is centered at $1$, so it uses powers of $(x-1)$. || Divided by $4$ instead of $2!$.
+---
+u: 10
+t: 10g
+q: The radius of convergence of $\displaystyle\sum_{n=0}^\infty(2x)^n$ is
+c: $\frac12$ || $2$ || $1$ || $\infty$
+a: 0
+h: Geometric with ratio $2x$: needs $|2x|<1$.
+s: $|2x|<1\iff|x|<\frac12$.
+w: - || That's the coefficient, not the radius: $|2x|<1$ means $|x|<\frac12$. || That's the radius of $\sum x^n$, before the $2$. || Only series with factorials in the denominator, like $e^x$, converge everywhere.
+---
+u: 2
+t: 2a
+q: Without expanding, $\displaystyle\lim_{h\to0}\frac{(2+h)^2-4}{h}=$
+c: $4$ || $0$ || $2$ || does not exist
+a: 0
+h: It's the definition of the derivative of some function at some point.
+s: It is $f'(2)$ for $f(x)=x^2$: $2\cdot2=4$.
+w: - || Top and bottom both go to $0$; the ratio doesn't have to. || That's $f(x)=x^2$'s input, not the slope there. || It's a $\frac00$ form, and this one has a value.
+---
+u: 2
+t: 2d
+q: $\dfrac{d}{dx}\left(3e^x-2\cos x+\ln x\right)=$
+c: $3e^x+2\sin x+\dfrac1x$ || $3e^x-2\sin x+\dfrac1x$ || $3xe^{x-1}+2\sin x+\dfrac1x$ || $3e^x+2\sin x+x\ln x-x$
+a: 0
+h: $\frac{d}{dx}\cos x=-\sin x$, so $-2\cos x$ gives $+2\sin x$.
+s: $3e^x-2(-\sin x)+\frac1x=3e^x+2\sin x+\frac1x$.
+w: - || $-2\cdot(-\sin x)$ is positive. || $e^x$ isn't a power of $x$; it's its own derivative. || $x\ln x-x$ is an antiderivative of $\ln x$, not its derivative.
+---
+u: 2
+t: 2e
+q: $f(2)=5$, $f'(2)=4$, $g(2)=6$, $g'(2)=11$. If $h=fg$, then $h'(2)=$
+c: $79$ || $44$ || $24$ || $55$
+a: 0
+h: $h'=f'g+fg'$.
+s: $4\cdot6+5\cdot11=24+55=79$.
+w: - || That's $f'(2)g'(2)$: the product of the derivatives. || That's only the $f'g$ term. || That's only the $fg'$ term.
+---
+u: 3
+t: 3a
+q: $\dfrac{d}{dx}\left(x^2+1\right)^5=$
+c: $10x\left(x^2+1\right)^4$ || $5\left(x^2+1\right)^4$ || $10x\left(x^2+1\right)^5$ || $5(2x)^4$
+a: 0
+h: Outside: $5u^4$. Inside: $2x$.
+s: $5(x^2+1)^4\cdot2x=10x(x^2+1)^4$.
+w: - || Forgot to multiply by the inside's derivative, $2x$. || The power goes down by one. || Differentiated the inside and then raised that to the power.
+---
+u: 3
+t: 3c
+q: $f(2)=5$, $f'(2)=3$ and $f'(5)=7$. If $g=f^{-1}$, then $g'(5)=$
+c: $\frac13$ || $\frac17$ || $3$ || $\frac15$
+a: 0
+h: $g(5)=2$, so use $f'$ at $2$.
+s: $g'(5)=\frac{1}{f'(g(5))}=\frac{1}{f'(2)}=\frac13$.
+w: - || Used $f'(5)$; the matching point on $f$ is $x=2$. || Forgot the reciprocal. || That's $\frac{1}{f(2)}$, a value, not a slope.
+---
+u: 3
+t: 3d
+q: If $f''(x)>0$ for all $x$, then $f'$ is
+c: increasing || decreasing || always positive || constant
+a: 0
+h: $f''$ is the derivative of $f'$.
+s: A positive derivative means the function is increasing, so $f'$ increases.
+w: - || That would need $f''<0$. || $f'$ can be negative and still increasing, like $f'(x)=x$. || Constant would need $f''=0$.
+---
+u: 6
+t: 6b
+q: $f$ has a continuous derivative, $f(1)=4$ and $f(3)=10$. Then $\displaystyle\int_1^3f'(x)\,dx=$
+c: $6$ || $14$ || $10$ || $3$
+a: 0
+h: The integral of a rate of change is the net change.
+s: FTC: $\int_1^3f'(x)\,dx=f(3)-f(1)=6$.
+w: - || Added instead of subtracting. || That's just $f(3)$. || Divided by the interval length; that's the average rate.
+---
+u: 6
+t: 6c
+q: $\displaystyle\int\sec^2x\,dx=$
+c: $\tan x+C$ || $\sec x\tan x+C$ || $\dfrac{\sec^3x}{3}+C$ || $2\sec x+C$
+a: 0
+h: Which function has derivative $\sec^2x$?
+s: $\frac{d}{dx}\tan x=\sec^2x$, so the antiderivative is $\tan x+C$.
+w: - || That's the derivative of $\sec x$. || The power rule doesn't work on a function of $x$ like $\sec x$ without its derivative present. || That's the chain-rule derivative pattern run the wrong way.
+---
+u: 10
+t: 10a
+q: Which is true of $\displaystyle\sum_{n=1}^\infty\frac{2n}{n+1}$?
+c: It diverges by the $n$th term test || It converges to $2$ || It converges because it's a $p$-series || The $n$th term test is inconclusive
+a: 0
+h: What do the terms approach?
+s: $\frac{2n}{n+1}\to2\neq0$, so the series diverges.
+w: - || $2$ is the limit of the terms, not the sum; adding numbers near $2$ forever grows without bound. || It isn't of the form $\frac1{n^p}$. || The test is only inconclusive when the terms go to $0$.
+---
+u: 10
+t: 10b
+q: Which is true of $\displaystyle\sum_{n=1}^\infty\frac{1}{\sqrt[3]{n^4}}$?
+c: Converges: $p=\frac43>1$ || Diverges: $p=\frac34\le1$ || Diverges: $p=\frac43$ || Converges: it's geometric
+a: 0
+h: $\sqrt[3]{n^4}=n^{4/3}$.
+s: It's a $p$-series with $p=\frac43>1$, so it converges.
+w: - || Flipped the exponent: $\sqrt[3]{n^4}=n^{4/3}$. || Right $p$, wrong rule: $p>1$ converges. || The ratio between terms isn't constant.
 `;
 
 /* ---------- PARSE ---------- */
@@ -634,7 +1342,7 @@ const WHY = {};
 for(const l of (window.WHY_SRC||'').trim().split('\n')){const i=l.indexOf(' :: ');if(i>0)WHY[l.slice(0,i).trim()]=lt(l.slice(i+4))}
 const CARDS = FORM_SRC.trim().split('\n').map((l,i)=>{const [t,f,b]=l.split(' :: ').map(lt);return{id:'c'+i,u:parseInt(t,10),t:[t],f,b}});
 const PROBS = PROB_SRC.trim().split(/\n---\n/).map((b,i)=>{const o={id:'p'+i};
-  for(const l of b.trim().split('\n')){const k=l.slice(0,1),v=lt(l.slice(3));if(k==='u')o.u=+v;else if(k==='q')o.q=v;else if(k==='c')o.c=v.split(' || ');else if(k==='a')o.a=+v;else if(k==='h')o.h=v;else if(k==='s')o.s=v;else if(k==='t')o.t=v.split(',')}
+  for(const l of b.trim().split('\n')){const k=l.slice(0,1),v=lt(l.slice(3));if(k==='u')o.u=+v;else if(k==='q')o.q=v;else if(k==='c')o.c=v.split(' || ');else if(k==='a')o.a=+v;else if(k==='h')o.h=v;else if(k==='s')o.s=v;else if(k==='t')o.t=v.split(',');else if(k==='w')o.w=v.split(' || ')}
   return o});
 
 /* ---------- STATE ---------- */
@@ -677,6 +1385,23 @@ const due=()=>CARDS.filter(c=>itemOn(c)&&(!S.cards[c.id]||S.cards[c.id].due<=Dat
 function acc(u){const a=S.att.filter(x=>x.u===u).slice(-20);return a.length?{p:a.filter(x=>x.ok).length/a.length,n:a.length}:{p:null,n:0}}
 function cardPct(u){const cs=CARDS.filter(c=>c.u===u);return cs.reduce((s,c)=>s+Math.min((S.cards[c.id]?.box||0),3)/3,0)/cs.length}
 function weakest(){let best=null,bs=9;for(const u of UNITS){if(!unitOn(u.n)||!PROBS.some(p=>p.u===u.n&&itemOn(p)))continue;const a=acc(u.n);const sc=(a.p??0.4)*0.7+cardPct(u.n)*0.3;if(sc<bs){bs=sc;best=u}}return best}
+/* Topic mastery: recent unaided accuracy on the topic's problems (last 6), blended with how settled its flashcards are. */
+function mastery(t){const ids=new Set(PROBS.filter(p=>(p.t||[]).includes(t)).map(p=>p.id));const at=S.att.filter(a=>ids.has(a.id)).slice(-6);
+  const cs=CARDS.filter(c=>c.t.includes(t)),seen=cs.filter(c=>S.cards[c.id]);const cp=cs.length?cs.reduce((n,c)=>n+Math.min(S.cards[c.id]?.box||0,3)/3,0)/cs.length:null;
+  if(!at.length&&!seen.length)return{lvl:'new',m:null,n:0,ok:0};const ap=at.length?at.filter(a=>a.ok).length/at.length:null;
+  const m=ap==null?cp*0.6:cp==null?ap:ap*0.7+cp*0.3;return{m,n:at.length,ok:at.filter(a=>a.ok).length,lvl:m<0.5?'weak':m<0.8||at.length<3?'mid':'strong'}}
+const LVL={new:'Not practiced',weak:'Shaky',mid:'Getting there',strong:'Solid'};
+function recNext(){const md=mjDue().length;if(md)return{h:`Re-try ${md} mistake${md>1?'s':''} from your journal`,p:'They’re due today. Fixing a mistake while it’s fresh is the fastest way to stop repeating it.',go:'practice:review',b:'Review mistakes'};
+  const on=UNITS.flatMap(u=>TOPICS[u.n].filter(([t])=>topicOn(t)).map(([t,n])=>({t,name:n,u:u.n,...mastery(t)})));
+  const weak=on.filter(x=>x.n>=2&&x.lvl==='weak').sort((a,b)=>a.m-b.m)[0];
+  if(weak)return{h:`Unit ${weak.u}: ${weak.name}`,p:`You got ${weak.ok} of your last ${weak.n} right on this topic. Reread the lesson, then practice just this topic.`,go:'practice:T'+weak.t,b:'Practice this topic',l:'learn:'+weak.u};
+  const fresh=on.find(x=>x.lvl==='new'&&PROBS.some(p=>(p.t||[]).includes(x.t)&&itemOn(p)));
+  if(fresh)return{h:`Unit ${fresh.u}: ${fresh.name}`,p:'You’ve marked this as learned but haven’t practiced it here yet. A few problems will show whether it stuck.',go:'practice:T'+fresh.t,b:'Practice this topic',l:'learn:'+fresh.u};
+  const d=due().length;if(d)return{h:`Review ${d} formula${d>1?'s':''}`,p:'Your practice looks solid. Keep the formulas fresh.',go:'formulas',b:'Start review'};
+  const now=nowUnits()[0],next=now&&TOPICS[now.n].find(([t])=>!topicOn(t));
+  if(next)return{h:`Read ahead: ${next[1]}`,p:`It’s the next topic in Unit ${now.n}. Seeing why it works before class makes the class easier.`,go:'learn:'+now.n,b:'Open lesson'};
+  if(!on.length)return null;
+  return{h:'Try a free-response question',p:'Your multiple choice is in good shape. FRQs test the justification wording that earns points.',go:'practice:frq',b:'Open free response'}}
 function streak(){let n=0;const d=new Date();for(;;){const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(S.days.includes(k)){n++;d.setDate(d.getDate()-1)}else if(n===0&&k===today()){d.setDate(d.getDate()-1)}else break}return n}
 
 /* ---------- AI ---------- */
@@ -696,6 +1421,7 @@ view.today=()=>{
   app.innerHTML=`<h1>Today's session</h1>
   <div class="stats muted"><span><b>${streak()}</b>day streak</span><span><b>${d}</b>formulas due</span><span><b>${todayN}</b>problems today</span></div>
   ${S.plan?'':`<div class="card setup"><h2>Tell the lab where you are in the course</h2><p>Right now everything from all 10 units is mixed in. Mark the unit and topics you've learned, and your formulas, practice and tutor will stick to those.</p><button class="hl" data-go="course">Set where I am</button></div>`}
+  ${(()=>{const r=recNext();return r?`<div class="card next"><span class="n">Study next</span><b>${esc(r.h)}</b><p>${r.p}</p><div class="row"><button class="pri" data-go="${r.go}">${r.b}</button>${r.l?`<button data-go="${r.l}">Read the lesson</button>`:''}</div></div>`:''})()}
   <div class="steps">
    ${now?`<div class="card step"><span class="n">1 · Understand</span><b>Unit ${now.n}: ${esc(now.title)}</b><p>You're learning this now${next?'. Next topic: '+esc(next[1])+'.':'.'} Learn why it works, play with the visual, then check your understanding.</p><button data-go="learn:${now.n}">Open lesson</button></div>`
    :w?`<div class="card step"><span class="n">1 · Understand</span><b>Unit ${w.n}: ${esc(w.title)}</b><p>Your weakest area right now. Learn why it works, play with the visual, then check your understanding.</p><button data-go="learn:${w.n}">Open lesson</button></div>`
@@ -707,6 +1433,10 @@ view.today=()=>{
   <p class="muted">Bar = practice accuracy (last 20 tries). Red under 60%. Formula column = how settled your flashcards are. Faded units are ones you haven't started.</p>
   <div class="card bars">${UNITS.map(u=>{const a=acc(u.n),p=a.p==null?0:Math.round(a.p*100),off=!unitOn(u.n);
     return `<div class="bar" style="${off?'opacity:.45':''}"><span>${u.n}. ${esc(u.title)}${plan(u.n)==='now'?' <span class="tag">now</span>':''}</span><span class="t"><i class="${a.n&&p<60?'lo':''}" style="width:${a.n?p:0}%"></i></span><span class="v">${a.n?p+'% · '+a.n+' tries':'not tried'} · ${Math.round(cardPct(u.n)*100)}% cards</span></div>`}).join('')}</div>
+  <h2>Topic mastery</h2>
+  <p class="muted">Each learned topic, from your last 6 tries on it plus its flashcards. Tap a topic to practice just that.</p>
+  ${UNITS.some(u=>plan(u.n)!=='not')?`<div class="card mastery">${UNITS.filter(u=>TOPICS[u.n].some(([t])=>topicOn(t))).map(u=>`<div class="mrow"><b>Unit ${u.n}</b><div class="mtops">${TOPICS[u.n].filter(([t])=>topicOn(t)).map(([t,n])=>{const m=mastery(t);return `<button type="button" class="mt ${m.lvl}" data-go="practice:T${t}" title="${esc(n)}: ${LVL[m.lvl]}${m.n?' ('+m.ok+'/'+m.n+')':''}"><span class="dot" aria-hidden="true"></span>${esc(n)}<span class="sr"> · ${LVL[m.lvl]}${m.n?', '+m.ok+' of '+m.n+' right':''}</span></button>`}).join('')}</div></div>`).join('')||'<p class="muted" style="margin:0">Mark some topics as learned to see them here.</p>'}
+  <p class="legend muted">${Object.entries(LVL).map(([k,v])=>`<span class="mt ${k}"><span class="dot" aria-hidden="true"></span>${v}</span>`).join('')}</p></div>`:`<div class="card empty"><p style="margin:0">Nothing marked as learned yet. <button class="linkish" data-go="course">Set where I am</button></p></div>`}
   <h2>Where you are</h2>
   <div class="card"><p style="margin-top:0"><b>${esc(whereText())}</b>. That covers ${nIn} of ${CARDS.length} formulas and ${pIn} of ${PROBS.length} practice problems.</p><button data-go="course">Update where I am</button>
   <p class="muted">Progress ${syncNote||'is saved in this browser.'}</p></div>`;
@@ -742,13 +1472,17 @@ view.course=()=>{
   app.querySelectorAll('[data-topic]').forEach(c=>c.onchange=()=>{const t=c.dataset.topic;setTopic(t,c.checked);fq=[];fi=0;fdone=0;render();document.querySelector(`[data-topic="${t}"]`)?.focus()});
 };
 
-let learnU=0;
+let learnU=0,learnJump=null;
 const paras=t=>String(t||'').split(' ¶ ').map(x=>`<p>${x}</p>`).join('');
+const WL=window.WHY_LINK||{};
+function whyGo(id){const l=WL[id];if(!l)return '';const [u,sec]=l.split(':');const L=LESSONS[u];let what='the Unit '+u+' lesson';
+  if(sec.startsWith('der-')&&L&&L.der[+sec.slice(4)])what='the derivation in Unit '+u;else if(sec.startsWith('thm-')&&L&&L.thm[+sec.slice(4)])what='the proof in Unit '+u;else if(sec==='see')what='the visual in Unit '+u;
+  return `<button type="button" class="linkish golesson" data-go="learn:${u}:${sec}">See ${what} →</button>`}
 const whyBtn=id=>WHY[id]?`<button type="button" data-why="${id}" aria-expanded="false">Why?</button>`:'';
-function sheetRows(cs){return cs.map(c=>`<tr><td>${c.f}</td><td>${c.b}</td><td class="w">${whyBtn(c.id)}</td></tr><tr class="whyrow" id="w-${c.id}" hidden><td colspan="3">${WHY[c.id]||''}</td></tr>`).join('')}
+function sheetRows(cs){return cs.map(c=>`<tr><td>${c.f}</td><td>${c.b}</td><td class="w">${whyBtn(c.id)}</td></tr><tr class="whyrow" id="w-${c.id}" hidden><td colspan="3">${WHY[c.id]||''} ${whyGo(c.id)}</td></tr>`).join('')}
 function bindWhy(root){root.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>{const r=root.querySelector('#w-'+b.dataset.why);if(!r)return;r.hidden=!r.hidden;b.setAttribute('aria-expanded',String(!r.hidden));b.textContent=r.hidden?'Why?':'Hide'})}
 const SECS=[['ls-q','The question'],['ls-idea','Core idea'],['ls-see','See it'],['ls-thm','Why it’s true'],['ls-der','Where formulas come from'],['ls-link','Connections'],['ls-myth','Misconceptions'],['ls-chk','Check yourself'],['ls-form','Formula sheet']];
-view.learn=(arg)=>{if(arg)learnU=+arg;if(!learnU)learnU=(nowUnits()[0]||UNITS[0]).n;const u=UNITS[learnU-1],L=LESSONS[u.n];
+view.learn=(arg)=>{let jump=null;if(arg){const [a1,a2]=String(arg).split(':');if(UNITS[+a1-1])learnU=+a1;jump=a2||null}if(!learnU)learnU=(nowUnits()[0]||UNITS[0]).n;const u=UNITS[learnU-1],L=LESSONS[u.n];
   if(!L){app.innerHTML=`<h1>Learn</h1><p class="muted">The lessons didn’t load. Reload the page to try again.</p>`;return}
   const secs=SECS.filter(([id])=>!(id==='ls-see'&&!L.viz.length||id==='ls-thm'&&!L.thm.length||id==='ls-der'&&!L.der.length));
   const linkHtml=t=>{const m=t.match(/^((?:Back|Ahead) to Units? )([\d and]+):/);const first=m&&parseInt(m[2],10);
@@ -761,13 +1495,13 @@ view.learn=(arg)=>{if(arg)learnU=+arg;if(!learnU)learnU=(nowUnits()[0]||UNITS[0]
     <nav class="secnav" aria-label="Lesson sections">${secs.slice(1).map(([id,t])=>`<button type="button" data-sec="${id}">${t}</button>`).join('')}</nav></div>
    <section class="card" id="ls-idea"><h2>The core idea</h2>${paras(L.core)}</section>
    ${L.viz.length?`<section class="card" id="ls-see"><h2>See it</h2>${L.viz.map(v=>`<div class="viz" data-viz="${esc(v.name)}"></div><p class="muted cap">${v.cap}</p>`).join('')}</section>`:''}
-   ${L.thm.length?`<section class="card" id="ls-thm"><h2>Why the theorems are true</h2>${L.thm.map(t=>`<article class="thm"><h3>${t.name}</h3>
+   ${L.thm.length?`<section class="card" id="ls-thm"><h2>Why the theorems are true</h2>${L.thm.map((t,k)=>`<article class="thm" id="thm-${k}" tabindex="-1"><h3>${t.name}</h3>
      <p class="lbl">In plain words</p><p>${t.says}</p>
      <p class="lbl">Why it must be true</p><p>${t.why}</p>
      <p class="lbl">Proof sketch</p>${paras(t.proof)}
      <p class="lbl">What breaks without each condition</p><ul class="breaks">${t.breaks.map(b=>`<li>${b}</li>`).join('')}</ul>
      <p class="lbl">On the AP exam</p><p>${t.exam}</p></article>`).join('')}</section>`:''}
-   ${L.der.length?`<section class="card" id="ls-der"><h2>Where the formulas come from</h2>${L.der.map(d=>`<article class="der"><h3>${d.name}</h3><ol>${d.steps.split(' ¶ ').map(x=>`<li>${x}</li>`).join('')}</ol></article>`).join('')}</section>`:''}
+   ${L.der.length?`<section class="card" id="ls-der"><h2>Where the formulas come from</h2>${L.der.map((d,k)=>`<article class="der" id="der-${k}" tabindex="-1"><h3>${d.name}</h3><ol>${d.steps.split(' ¶ ').map(x=>`<li>${x}</li>`).join('')}</ol></article>`).join('')}</section>`:''}
    <section class="card" id="ls-link"><h2>How it connects</h2><ul class="links">${L.link.map(linkHtml).join('')}</ul></section>
    <section class="card" id="ls-myth"><h2>Misconceptions</h2>${L.myth.map(([w,f,r])=>`<div class="myth"><p class="wrong"><span class="wl">Wrong idea:</span> ${w}</p><div><p class="lbl">Why it feels right</p><p>${f}</p></div><div><p class="lbl">Why it’s wrong</p><p>${r}</p></div></div>`).join('')}</section>
    <section class="card" id="ls-chk"><h2>Check your understanding</h2><p class="muted">Answer each one in your own words, out loud or on paper, before you open it.</p>
@@ -780,6 +1514,7 @@ view.learn=(arg)=>{if(arg)learnU=+arg;if(!learnU)learnU=(nowUnits()[0]||UNITS[0]
   bindWhy(app);
   app.querySelectorAll('[data-viz]').forEach((el,i)=>{const f=window.VIZ&&window.VIZ[el.dataset.viz];if(!f){el.innerHTML='<p class="muted">This diagram didn’t load.</p>';return}try{f(el)}catch(e){el.innerHTML='<p class="muted">This diagram didn’t load.</p>';return}
     const cap=el.nextElementSibling,svg=el.querySelector('svg');if(cap&&svg){cap.id='vcap'+i;svg.setAttribute('aria-label','Interactive diagram');svg.setAttribute('aria-describedby',cap.id)}});
+  if(jump){const id={idea:'ls-idea',see:'ls-see'}[jump]||jump;learnJump=id}
 };
 
 let fq=[],fi=0,fshow=false,fdone=0,fUnit=null,fwhy=false,fOut=false;
@@ -796,7 +1531,7 @@ view.formulas=(arg)=>{if(arg!==undefined&&arg!==null)startFlash(arg);else if(fi>
   app.innerHTML=`<h1>Formulas</h1><p class="muted">Card ${fi+1} of ${fq.length}${fUnit?' · Unit '+fUnit+' only':''} · Box ${st.box+1} of 6</p>
   <p class="scope">${fOut?'You haven\u2019t marked any Unit '+fUnit+' topics as learned, so this drill uses the whole unit.':'Only formulas from what you\u2019ve learned ('+esc(whereText())+').'} <a href="#course">Change</a></p>
   <div class="card flash pop"><span class="tag">Unit ${c.u} · ${esc(UNITS[c.u-1].title)}</span><div class="front">${c.f}</div>
-  ${fshow?`<div class="back">${c.b}</div>${fwhy&&WHY[c.id]?`<div class="whytxt" id="whytxt">${WHY[c.id]}</div>`:''}<div class="row">${WHY[c.id]?`<button id="whyb" aria-expanded="${fwhy}">${fwhy?'Hide why':'Why?'}</button>`:''}<button id="miss" style="border-color:var(--red);color:var(--red)">Missed it</button><button id="close">Almost</button><button class="pri" id="got">Got it</button></div>`
+  ${fshow?`<div class="back">${c.b}</div>${fwhy&&WHY[c.id]?`<div class="whytxt" id="whytxt">${WHY[c.id]} ${whyGo(c.id)}</div>`:''}<div class="row">${WHY[c.id]?`<button id="whyb" aria-expanded="${fwhy}">${fwhy?'Hide why':'Why?'}</button>`:''}<button id="miss" style="border-color:var(--red);color:var(--red)">Missed it</button><button id="close">Almost</button><button class="pri" id="got">Got it</button></div>`
   :`<p class="note">Say it or write it first. Then check.</p><button class="hl" id="show">Show answer</button>`}</div>
   <p class="muted">Keys: space = show, W = why, 1 / 2 / 3 = missed / almost / got it.</p>`;
   const grade=g=>{const s=S.cards[c.id]||{box:0};s.box=g===0?0:g===1?Math.max(0,s.box):Math.min(5,s.box+1);s.due=Date.now()+(g===0?0:BOXES[s.box]*DAY);s.r=Date.now();S.cards[c.id]=s;
@@ -822,24 +1557,43 @@ function nextProb(){const m=P.mode;let pool;P.out=false;
     if(!us.length)return null;
     const ws=us.map(u=>{const a=acc(u.n);return{u:u.n,w:1+3*(1-(a.p??0.5))}});
     let r=Math.random()*ws.reduce((s,x)=>s+x.w,0),pickU=ws[0].u;for(const x of ws){r-=x.w;if(r<=0){pickU=x.u;break}}pool=PROBS.filter(p=>p.u===pickU&&itemOn(p))}
+  else if(m==='review'){const ids=mjDue().map(e=>e.id).filter(id=>!used.has(id));if(!ids.length)return null;const id=ids[0];return probById(id)}
+  else if(m[0]==='T'){const t=m.slice(1);pool=PROBS.filter(p=>(p.t||[]).includes(t)&&itemOn(p));if(!pool.length){pool=PROBS.filter(p=>(p.t||[]).includes(t));P.out=true}}
   else{pool=PROBS.filter(p=>p.u===+m&&itemOn(p));if(!pool.length){pool=PROBS.filter(p=>p.u===+m);P.out=true}}
   const tiers=[pool.filter(p=>!used.has(p.id)&&!recent.has(p.id)),pool.filter(p=>!used.has(p.id)),pool.filter(p=>p.id!==P.cur?.id),pool];
   const src=tiers.find(t=>t.length);return src[Math.floor(Math.random()*src.length)]}
 function loadProb(p){P.cur=p;if(!p)return;P.pick=null;P.checked=false;P.hint=false;P.el=0;P.run=route==='practice'&&!document.hidden?Date.now():null;P.order=[0,1,2,3].slice(0,p.c.length).sort(()=>Math.random()-.5)}
-function startSet(mode){P.results=false;P.mode=mode;P.i=0;P.score=0;P.set=[];P.genMsg='';P.cur=null;P.size=mode==='mix'?Math.min(10,PROBS.filter(itemOn).length):Infinity;loadProb(nextProb())}
-view.practice=(arg)=>{if(arg)startSet(arg);else if(!P.cur)startSet(P.mode);if(P.results){clearInterval(tick);showResults();return}resumeClock();
-  const p=P.cur;const L='ABCD',mix=P.mode==='mix',done=mix&&P.i>=P.size;
+function startSet(mode){P.results=false;P.mode=mode;P.i=0;P.score=0;P.set=[];P.genMsg='';P.cur=null;P.size=mode==='mix'?Math.min(10,PROBS.filter(itemOn).length):mode==='review'?mjDue().length:Infinity;loadProb(nextProb())}
+/* Mistake journal: S.mj[id]={box,due,n,pick,t[,p]}. Wrong answers enter at box 0 (due tomorrow).
+   Each unaided correct retry moves it up a box (1, 3, 7 days); after the last box it's marked fixed. */
+const MJ=[1,3,7];
+const probById=id=>PROBS.find(p=>p.id===id)||(S.mj&&S.mj[id]&&S.mj[id].p)||null;
+const mjList=()=>Object.entries(S.mj||{}).map(([id,e])=>Object.assign({id},e)).filter(e=>probById(e.id));
+const mjDue=()=>mjList().filter(e=>!e.fixed&&e.due<=Date.now()).sort((a,b)=>a.due-b.due);
+function journal(p,ok,pick){if(!S.mj)S.mj={};const e=S.mj[p.id];const now=Date.now();
+  if(!ok){S.mj[p.id]={box:0,due:now+DAY*MJ[0],n:(e?e.n:0)+1,pick,t:now,...(p.ai?{p}:{})};return}
+  if(!e||e.fixed)return;if(P.mode!=='review'&&e.due>now)return;
+  const box=e.box+1;S.mj[p.id]=Object.assign({},e,box>=MJ.length?{box,fixed:true,due:0}:{box,due:now+DAY*MJ[box]})}
+view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false;if(P.showJ){clearInterval(tick);pauseClock();journalView();return}
+  if(arg==='frq'||(!arg&&P.mode==='frq')){P.mode='frq';clearInterval(tick);pauseClock();frqView();return}
+  if(arg)startSet(arg);else if(!P.cur)startSet(P.mode);if(P.results){clearInterval(tick);showResults();return}resumeClock();
+  const p=P.cur;const L='ABCD',mix=P.mode==='mix'||P.mode==='review',done=mix&&P.i>=P.size;
+  if(!p&&P.mode==='review'){app.innerHTML=`<h1>Practice</h1><div class="card empty"><p class="note" style="margin-top:0">No mistakes are due for review right now.</p><p>Missed problems come back the day after, then 3 and 7 days later.</p><div class="row"><button class="pri" data-go="practice:mix">Start a mixed set</button><button data-go="practice:journal">Open the journal</button></div></div>`;return}
   if(!p){app.innerHTML=`<h1>Practice</h1><div class="card"><p class="note" style="margin-top:0">No practice problems match what you’ve learned yet.</p><p>Mark the topics you’ve covered and practice will pull from those.</p><div class="row"><button class="hl" data-go="course">Set where I am</button><button data-go="practice:${UNITS.find(u=>plan(u.n)!=='not')?.n||1}">Practice a unit anyway</button></div></div>`;return}
   app.innerHTML=`<h1>Practice</h1>
-  <div class="row"><select id="pm" aria-label="Problem set"><option value="mix">Mixed · weighted to weak units</option>${UNITS.map(u=>`<option value="${u.n}" ${P.mode==u.n?'selected':''}>Unit ${u.n}: ${esc(u.title)}${plan(u.n)==='not'?' (not started)':plan(u.n)==='now'?' (learning now)':''}</option>`).join('')}</select>
+  <div class="row"><select id="pm" aria-label="Problem set"><option value="mix">Mixed · weighted to weak units</option><option value="review">Mistake review · ${mjDue().length} due</option><option value="frq">Free response (AP-style, graded)</option>${P.mode[0]==='T'?`<option value="${P.mode}">Topic: ${esc(TNAME[P.mode.slice(1)]||'')}</option>`:''}${UNITS.map(u=>`<option value="${u.n}" ${P.mode==u.n?'selected':''}>Unit ${u.n}: ${esc(u.title)}${plan(u.n)==='not'?' (not started)':plan(u.n)==='now'?' (learning now)':''}</option>`).join('')}</select>
   <label class="row" style="gap:6px"><input type="checkbox" id="tm" ${P.timed?'checked':''} style="width:20px;height:20px"> AP clock</label>
-  <span class="muted" aria-live="polite">Score ${P.score}/${P.i}${mix?' · question '+Math.min(P.i+(P.checked?0:1),P.size)+' of '+P.size:''}</span><span class="timer" id="clock" role="timer" aria-label="Time left on this question"></span></div>
+  <span class="muted" aria-live="polite">Score ${P.score}/${P.i}${mix?' · question '+Math.min(P.i+(P.checked?0:1),P.size)+' of '+P.size:''}</span><span class="timer" id="clock" role="timer" aria-label="Time left on this question"></span><button type="button" data-go="practice:journal">Mistake journal${mjList().filter(e=>!e.fixed).length?' · '+mjList().filter(e=>!e.fixed).length:''}</button></div>
   <p class="scope">${P.out?'You haven’t marked any of this unit’s topics as learned, so these problems may use things you haven’t covered.':'Only problems on topics you’ve learned ('+esc(whereText())+').'}${mix&&P.size<10?' Only '+P.size+' problem'+(P.size>1?'s match':' matches')+' so far, so this set has '+P.size+'.':''} <a href="#course">Change</a></p>
   <div class="card prob pop" style="margin-top:14px"><span class="tag">Unit ${p.u} · ${esc(UNITS[p.u-1].title)}${p.ai?' · AI-made':''}</span>
    <div class="q" id="pq">${p.ai?esc(p.q):p.q}</div>
    <div class="choices" role="group" aria-labelledby="pq">${P.order.map((ci,k)=>{const cls=P.checked?(ci===p.a?'right':ci===P.pick?'wrong':''):'';return `<button data-c="${ci}" aria-pressed="${P.pick===ci}" class="${cls}" ${P.checked?'disabled':''}><span class="l">${L[k]}</span><span>${p.ai?esc(p.c[ci]):p.c[ci]}</span></button>`}).join('')}</div>
    ${P.hint&&!P.checked?`<div class="hint">Hint: ${p.ai?esc(p.h):p.h}</div>`:''}
-   <div aria-live="polite">${P.checked?`<p class="verdict ${P.pick===p.a?'ok':'no'}">${P.pick===p.a?'Correct.':'Not quite — the answer is '+L[P.order.indexOf(p.a)]+'.'}</p><div class="sol"><b>Solution.</b> ${p.ai?esc(p.s):p.s}</div>`:''}</div>
+   <div aria-live="polite">${P.checked?`<p class="verdict ${P.pick===p.a?'ok':'no'}">${P.pick===p.a?'Correct.':'Not quite — the answer is '+L[P.order.indexOf(p.a)]+'.'}</p>
+     ${P.pick!==p.a&&p.w&&p.w[P.pick]?`<div class="tempt"><b>Why ${L[P.order.indexOf(P.pick)]} is tempting:</b> ${p.w[P.pick]}</div>`:''}
+     <div class="sol"><b>Solution.</b> ${p.ai?esc(p.s):p.s}</div>
+     ${p.w?`<details class="alltempt"><summary>Why each wrong answer is tempting</summary><ul>${P.order.filter(ci=>ci!==p.a&&p.w[ci]).map(ci=>`<li><b>${L[P.order.indexOf(ci)]}.</b> ${p.w[ci]}</li>`).join('')}</ul></details>`:''}
+     ${P.pick!==p.a?`<p class="muted">Saved to your <button type="button" class="linkish" data-go="practice:journal">mistake journal</button>. It comes back tomorrow, then at growing gaps until you get it right three times.</p>`:''}`:''}</div>
    <div class="row" style="margin-top:14px">${P.checked?`<button class="pri" id="next">${done?'See results':'Next problem'}</button><button id="why">Explain it differently</button>`
      :`<button class="pri" id="check" ${P.pick==null?'disabled':''}>Check</button><button id="hint" ${P.hint?'disabled':''}>Hint</button>`}
    ${done?'':`<button id="gen" ${aiReady()&&!P.gen?'':'disabled'} ${aiReady()?'':'title="AI is not available in this view"'}>${P.gen?'Writing a problem…':'New AI problem'+(mix?'':' · Unit '+P.mode)}</button>`}</div>
@@ -851,7 +1605,7 @@ view.practice=(arg)=>{if(arg)startSet(arg);else if(!P.cur)startSet(P.mode);if(P.
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{P.pick=+b.dataset.c;render()});
   if(q('#hint'))q('#hint').onclick=()=>{P.hint=true;render()};
   if(q('#check'))q('#check').onclick=()=>{pauseClock();P.checked=true;P.i++;const ok=P.pick===p.a;if(ok)P.score++;const sec=Math.round(elapsed()/1000);
-    P.set.push({id:p.id,u:p.u,ok,hint:P.hint,s:sec});
+    P.set.push({id:p.id,u:p.u,ok,hint:P.hint,s:sec});journal(p,ok&&!P.hint,P.pick);
     S.att.push({id:p.id,u:p.u,ok:ok&&!P.hint,d:today(),s:sec,t:Date.now()});S.att=S.att.slice(-600);save();render()};
   if(q('#next'))q('#next').onclick=()=>{if(done){P.results=true;render();window.scrollTo(0,0);return}P.genMsg='';loadProb(nextProb());render()};
   if(q('#why'))q('#why').onclick=()=>askTutor('I just did this AP Calc BC problem and want to understand it better.\n\nProblem: '+p.q+'\nChoices: '+p.c.join(' | ')+'\nCorrect answer: '+p.c[p.a]+(P.pick!==p.a?'\nI picked: '+p.c[P.pick]:'')+'\nGiven solution: '+p.s+'\n\nExplain it a different way, and tell me what concept I should review.','explain');
@@ -860,9 +1614,77 @@ view.practice=(arg)=>{if(arg)startSet(arg);else if(!P.cur)startSet(P.mode);if(P.
     const s=Math.floor(elapsed()/1000),lim=120,left=lim-s;el.textContent=(left<0?'+':'')+Math.floor(Math.abs(left)/60)+':'+String(Math.abs(left)%60).padStart(2,'0');el.className='timer'+(left<0?' over':'')};
   clearInterval(tick);draw();tick=setInterval(draw,500);
 };
+/* Free response. FR holds the open question, typed answers and the latest grading. S.frq[id]={best,last,d} keeps scores. */
+const FRQS=(window.FRQS||[]).map(q=>Object.assign({},q,{stem:lt(q.stem),parts:q.parts.map(p=>({q:lt(p.q),model:lt(p.model),pts:p.pts.map(x=>x.map(lt))}))}));
+let FR={id:null,ans:{},res:null,self:false,busy:false,err:'',ctrl:null};
+const frqPts=q=>q.parts.reduce((n,p)=>n+p.pts.length,0);
+const frqOn=q=>q.t.every(topicOn);
+function frqView(){const q=FRQS.find(x=>x.id===FR.id);const sel=`<select id="pm" aria-label="Problem set"><option value="mix">Mixed · weighted to weak units</option><option value="review">Mistake review · ${mjDue().length} due</option><option value="frq" selected>Free response (AP-style, graded)</option>${UNITS.map(u=>`<option value="${u.n}">Unit ${u.n}: ${esc(u.title)}</option>`).join('')}</select>`;
+  const bind=()=>{const pm=app.querySelector('#pm');if(pm)pm.onchange=e=>render(e.target.value)};
+  if(!FRQS.length){app.innerHTML=`<h1>Free response</h1><div class="card empty"><p class="note" style="margin-top:0">The free-response questions didn’t load.</p><p>Reload the page to try again. Multiple-choice practice still works.</p><button data-go="practice:mix">Multiple choice</button></div>`;return}
+  if(!q){const rows=FRQS.map(x=>{const on=frqOn(x),r=(S.frq||{})[x.id];return `<button type="button" class="frqrow ${on?'':'off'}" data-frq="${x.id}"><b>${esc(x.title)}</b><span class="muted">Unit ${x.u} · ${frqPts(x)} points${r?' · best '+r.best+'/'+frqPts(x):''}${on?'':' · uses topics you haven’t marked yet'}</span></button>`}).join('');
+    app.innerHTML=`<h1>Free response</h1><div class="row">${sel}</div>
+    <p>Real AP free-response questions are graded point by point, and many points are for <b>justification</b>: naming the theorem, stating its conditions, and giving the reason in a sentence. Write a full answer to each part, then let the tutor grade it against the rubric, or grade it yourself.</p>
+    <div class="frqlist">${rows}</div>`;bind();
+    app.querySelectorAll('[data-frq]').forEach(b=>b.onclick=()=>{FR={id:b.dataset.frq,ans:{},res:null,self:false,busy:false,err:'',ctrl:null};render();window.scrollTo(0,0)});return}
+  const total=frqPts(q),graded=FR.res||FR.self;
+  const score=FR.res?FR.res.parts.reduce((n,p)=>n+p.points.filter(x=>x.earned).length,0):FR.self?Object.values(FR.selfPts||{}).filter(Boolean).length:0;
+  app.innerHTML=`<h1>${esc(q.title)}</h1><div class="row"><button type="button" id="frqback">All free-response questions</button><span class="tag">Unit ${q.u} · ${total} points · no calculator</span></div>
+  ${frqOn(q)?'':`<p class="scope">This one uses topics you haven’t marked as learned yet. <a href="#course">Update</a></p>`}
+  <div class="card frq"><p class="stem">${q.stem}</p>
+  ${q.parts.map((p,i)=>{const L='abcdef'[i],gr=FR.res&&FR.res.parts[i];return `<section class="fpart"><p><b>(${L})</b> ${p.q}</p>
+    <textarea id="fa${i}" aria-label="Your answer to part ${L}" placeholder="Show your work and write your reason in a sentence." ${graded?'readonly':''}>${esc(FR.ans[i]||'')}</textarea>
+    ${graded?`<div class="rubric"><p class="lbl">Rubric · ${p.pts.length} point${p.pts.length>1?'s':''}</p><ul>${p.pts.map(([d,ex],j)=>{const g=gr&&gr.points[j];return `<li class="${g?(g.earned?'got':'miss'):''}">${FR.self?`<label><input type="checkbox" data-pt="${i}-${j}" ${(FR.selfPts||{})[i+'-'+j]?'checked':''}> `:g?`<span class="mark" aria-label="${g.earned?'Earned':'Not earned'}">${g.earned?'✓':'✗'}</span> `:''}<b>${d}</b>${FR.self?'</label>':''}<div class="earn"><span class="lbl">Wording that earns it</span> ${ex}</div>${g&&g.feedback?`<div class="fb">${esc(g.feedback)}</div>`:''}</li>`}).join('')}</ul>${gr&&gr.comment?`<p class="fb">${esc(gr.comment)}</p>`:''}</div>`:''}
+  </section>`}).join('')}
+  ${graded?`<div class="frqscore" aria-live="polite"><b id="fscore">${score}</b> / ${total} points${FR.res&&FR.res.summary?`<p>${esc(FR.res.summary)}</p>`:''}</div>`:''}
+  <div class="row" style="margin-top:12px">${graded?`<button id="fretry">Try it again</button><button data-go="practice:frq">Another question</button>`
+    :`<button class="pri" id="fgrade" ${aiReady()&&!FR.busy?'':'disabled'}>${FR.busy?'Grading…':'Grade with the tutor'}</button><button id="fself" ${FR.busy?'disabled':''}>Grade it myself</button>${FR.busy?'<button id="fstop">Stop</button>':''}`}</div>
+  <p class="muted" aria-live="polite">${FR.err?esc(FR.err):aiReady()||graded?'':'The AI grader isn’t available in this view, so use the rubric to grade yourself.'}</p></div>`;
+  bind();
+  app.querySelectorAll('textarea[id^="fa"]').forEach(t=>t.oninput=()=>{FR.ans[+t.id.slice(2)]=t.value});
+  app.querySelector('#frqback').onclick=()=>{FR.ctrl?.abort();FR={id:null,ans:{},res:null,self:false,busy:false,err:'',ctrl:null};render()};
+  const g=app.querySelector('#fgrade');if(g)g.onclick=()=>gradeFRQ(q);
+  const sf=app.querySelector('#fself');if(sf)sf.onclick=()=>{FR.self=true;FR.selfPts={};render()};
+  const st=app.querySelector('#fstop');if(st)st.onclick=()=>FR.ctrl?.abort();
+  const rt=app.querySelector('#fretry');if(rt)rt.onclick=()=>{FR={id:q.id,ans:{},res:null,self:false,busy:false,err:'',ctrl:null};render();window.scrollTo(0,0)};
+  const upd=()=>{const n=Object.values(FR.selfPts).filter(Boolean).length;const el=app.querySelector('#fscore');if(el)el.textContent=n;app.__selfScore=n;frqSave(q,n)};
+  app.querySelectorAll('[data-pt]').forEach(c=>c.onchange=()=>{FR.selfPts[c.dataset.pt]=c.checked;upd()});
+  if(FR.self){app.__selfScore=Object.values(FR.selfPts||{}).filter(Boolean).length}}
+function frqSave(q,n){if(!S.frq)S.frq={};const r=S.frq[q.id]||{best:0};S.frq[q.id]={best:Math.max(r.best||0,n),last:n,d:today()};save()}
+async function gradeFRQ(q){if(FR.busy||!sample)return;const ans=q.parts.map((p,i)=>(FR.ans[i]||'').trim());
+  if(ans.every(a=>!a)){FR.err='Write an answer to at least one part first.';render();return}
+  FR.busy=true;FR.err='';render();
+  const rub=q.parts.map((p,i)=>`Part (${'abcdef'[i]}): ${p.q}
+Rubric points:
+`+p.pts.map(([d,ex],j)=>`  ${j+1}. ${d}. Sample wording that earns it: ${ex}`).join('\n')+`
+Model answer: ${p.model}
+Student answer: ${ans[i]||'(blank)'}`).join('\n\n');
+  const prompt=`You are an experienced AP Calculus BC exam reader. Grade this student's free-response answer strictly against the rubric, the way the AP reading does: award a point only when the student's work clearly earns it, accept equivalent correct work and wording, give no credit for unsupported answers where a reason is required, and don't penalize a later part for an earlier arithmetic slip if the method is right ("consistent with previous work").
+
+Question: ${q.stem}
+
+${rub}
+
+Return ONLY JSON, no prose, no code fence: {"parts":[{"points":[{"earned":true,"feedback":"one short sentence"}],"comment":"one sentence on what to add next time"}],"summary":"two sentences: overall, and the single most important habit to fix"}. There must be exactly ${q.parts.length} parts, with ${q.parts.map(p=>p.pts.length).join(', ')} points respectively. Write math in LaTeX inside $...$ with double backslashes.`.replace(/&lt;/g,'<');
+  FR.ctrl=new AbortController();
+  try{const r=await sample(prompt,{cache:false,signal:FR.ctrl.signal});let t=r.text;t=t.slice(t.indexOf('{'),t.lastIndexOf('}')+1);
+    t=t.replace(/(\\+)([a-zA-Z])/g,(m,b,c,off,str)=>b.length%2&&!(c==='n'&&!/[a-zA-Z]/.test(str[off+m.length]||''))?'\\'+m:m);
+    const o=JSON.parse(t);if(!o||!Array.isArray(o.parts)||o.parts.length!==q.parts.length||o.parts.some((p,i)=>!Array.isArray(p.points)||p.points.length!==q.parts[i].pts.length))throw new Error('shape');
+    o.parts.forEach(p=>p.points.forEach(x=>{x.earned=x.earned===true;x.feedback=String(x.feedback||'')}));
+    FR.res=o;frqSave(q,o.parts.reduce((n,p)=>n+p.points.filter(x=>x.earned).length,0))}
+  catch(e){FR.err=e&&e.name==='AbortError'?'Grading stopped.':e&&e.code==='rate_limited'?'Too many requests. Try again in a minute, or grade it yourself.':e&&e.code==='not_granted'?'AI access wasn’t allowed. You can grade it yourself with the rubric.':'The grade came back garbled. Try again, or grade it yourself.'}
+  FR.busy=false;FR.ctrl=null;if(route==='practice')render()}
+function journalView(){const all=mjList().sort((a,b)=>(a.fixed?1:0)-(b.fixed?1:0)||a.due-b.due),due=mjDue().length,L='ABCD';
+  const when=e=>e.fixed?'Fixed ✓':e.due<=Date.now()?'Due now':'Next try '+new Date(e.due).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+  app.innerHTML=`<h1>Mistake journal</h1><p>Every problem you miss lands here with the wrong answer you picked and why it was tempting. Retry it the next day, then after 3 and 7 days. Three unaided wins and it's fixed.</p>
+  <div class="row"><button class="pri" data-go="practice:review" ${due?'':'disabled'}>Review ${due} due mistake${due===1?'':'s'}</button><button data-go="practice:mix">Back to practice</button></div>
+  ${all.length?`<div class="mj">${all.map(e=>{const p=probById(e.id);const w=p.w&&p.w[e.pick];return `<article class="card mjc ${e.fixed?'fixed':''}"><span class="tag">Unit ${p.u}${p.ai?' · AI-made':''}</span> <span class="muted">${when(e)}${e.n>1?' · missed '+e.n+' times':''}</span>
+    <div class="q">${p.ai?esc(p.q):p.q}</div><p><b>You picked:</b> ${p.ai?esc(p.c[e.pick]??''):p.c[e.pick]??''} · <b>Answer:</b> ${p.ai?esc(p.c[p.a]):p.c[p.a]}</p>${w?`<p class="tempt"><b>Why it was tempting:</b> ${w}</p>`:''}
+    <details><summary>Solution</summary><div class="sol">${p.ai?esc(p.s):p.s}</div></details></article>`}).join('')}</div>`
+  :`<div class="card empty"><p class="note" style="margin-top:0">Your journal is empty.</p><p>When you miss a practice problem, it's saved here so you can come back to it.</p></div>`}`}
 function showResults(){const set=P.set,n=set.length||1,per={};set.forEach(a=>{per[a.u]=per[a.u]||[0,0];per[a.u][1]++;if(a.ok)per[a.u][0]++});
   const avg=Math.round(set.reduce((s,a)=>s+(a.s||0),0)/n),hints=set.filter(a=>a.ok&&a.hint).length,pct=P.score/n;
-  app.innerHTML=`<h1>Set complete: ${P.score}/${set.length}</h1><p class="note">${pct>=.8?'Exam-ready pace on these. Keep the streak going.':pct>=.5?'Solid base. The misses below are your next study targets.':'Good — now you know exactly what to work on. Read the lesson, then retry.'}</p>
+  app.innerHTML=`<h1>${P.mode==='review'?'Mistake review done':'Set complete'}: ${P.score}/${set.length}</h1><p class="note">${pct>=.8?'Exam-ready pace on these. Keep the streak going.':pct>=.5?'Solid base. The misses below are your next study targets.':'Good — now you know exactly what to work on. Read the lesson, then retry.'}</p>
   <div class="card"><p>Average time per question: <b>${avg}s</b> ${avg>120?'(AP pace is about 120s — speed comes with reps)':'(on AP pace)'}</p>
   ${hints?`<p class="muted">${hints} of your correct answers used a hint. They count here, but your unit accuracy only counts unaided answers.</p>`:''}
   <table class="sheet"><tbody>${Object.entries(per).map(([u,[a,b]])=>`<tr><td>Unit ${u}: ${esc(UNITS[u-1].title)}</td><td>${a}/${b} ${a<b?`<button data-go="learn:${u}" style="margin-left:10px">Review lesson</button>`:''}</td></tr>`).join('')}</tbody></table>
@@ -925,7 +1747,9 @@ function render(arg){const h=(location.hash||'#today').slice(1);route=view[h]?h:
   const ae=document.activeElement,fk=ae&&app.contains(ae)?focusKey(ae):null;
   const wh=document.getElementById('where');if(wh){wh.textContent=whereText()==='Not set'?'Set where I am':whereText();wh.setAttribute('aria-current',route==='course'?'page':'false')}
   view[route](arg);tex(app);restoreFocus(fk);
-  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const [r,a]=b.dataset.go.split(':');goTo(r,a??null)});
+  if(learnJump&&route==='learn'){const id=learnJump;learnJump=null;setTimeout(()=>{const el=document.getElementById(id);if(!el)return;
+    el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});el.focus({preventScroll:true});el.classList.add('jumped');setTimeout(()=>el.classList.remove('jumped'),2400)},0)}
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go,i=g.indexOf(':');goTo(i<0?g:g.slice(0,i),i<0?null:g.slice(i+1))});
   app.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>askTutor(b.dataset.ask,'understand'))}
 /* Keep keyboard focus in place when a view redraws (otherwise it falls back to the page body). */
 const FKEYS=['c','plan','topic','u','m','why','sec','s'];

@@ -73,3 +73,14 @@ c69 :: Differentiate the $\sin x$ series term by term: $1-\frac{3x^2}{3!}+\cdots
 c70 :: It's the geometric series with first term $1$ and ratio $x$, which converges exactly when $|x|<1$.
 c71 :: Integrate $\frac{1}{1+x}=1-x+x^2-\cdots$ (geometric with ratio $-x$) term by term from $0$ to $x$.
 `;
+/* Where each card's idea is worked out in a lesson: "unit:section", section = der-k (k-th derivation), thm-k (k-th theorem), idea or see. */
+window.WHY_LINK = {
+  c0:'1:idea', c1:'1:thm-1', c2:'1:der-0', c3:'1:thm-0', c4:'1:der-1', c5:'2:idea', c6:'2:der-1', c7:'2:der-2', c8:'2:der-3', c9:'2:der-3',
+  c10:'2:der-3', c11:'2:der-3', c12:'2:der-4', c13:'3:der-1', c14:'3:der-1', c15:'3:der-0', c16:'3:thm-0', c17:'3:der-2', c18:'3:der-2', c19:'3:der-2',
+  c20:'4:der-0', c21:'4:thm-0', c22:'4:idea', c23:'4:idea', c24:'5:thm-1', c25:'5:thm-0', c26:'5:thm-2', c27:'5:der-0', c28:'5:idea', c29:'6:thm-1',
+  c30:'6:thm-0', c31:'6:der-2', c32:'2:der-3', c33:'2:der-3', c34:'3:der-2', c35:'3:der-2', c36:'2:der-4', c37:'6:der-0', c38:'6:see', c39:'6:idea',
+  c40:'7:der-0', c41:'7:der-1', c42:'7:der-2', c43:'7:der-3', c44:'8:der-0', c45:'8:idea', c46:'8:der-1', c47:'8:der-1', c48:'8:der-1', c49:'8:der-2',
+  c50:'8:idea', c51:'9:der-0', c52:'9:der-1', c53:'9:der-2', c54:'9:der-2', c55:'9:idea', c56:'9:der-3', c57:'9:der-0', c58:'10:thm-1', c59:'10:thm-0',
+  c60:'10:thm-2', c61:'10:thm-4', c62:'10:thm-4', c63:'10:thm-5', c64:'10:thm-4', c65:'10:der-0', c66:'10:thm-6', c67:'10:der-2', c68:'10:der-2', c69:'10:der-2',
+  c70:'10:der-1', c71:'10:der-2'
+};
