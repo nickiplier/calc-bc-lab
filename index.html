@@ -91,7 +91,7 @@ textarea{width:100%;min-height:96px;resize:vertical}
 .katex{font-size:1.06em}
 .lesson .katex,.whytxt .katex,.whyrow .katex{white-space:normal}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
-html{scroll-padding-top:84px}
+html{scroll-padding-top:calc(var(--hdr,64px) + 16px)}
 .where{font-size:14px;font-weight:700;color:var(--pen);background:var(--tint);border-radius:999px;padding:8px 14px;text-decoration:none;min-height:36px;display:flex;align-items:center;white-space:nowrap}
 .where:hover{text-decoration:underline}
 .setup{border-color:var(--ink);box-shadow:6px 6px 0 var(--hl);margin-top:16px}
@@ -208,10 +208,54 @@ details.chk button{font-size:14px;min-height:36px;padding:4px 12px;margin-top:6p
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:0}.legend .mt{min-height:0;border:0;padding:0 8px 0 0;font-weight:400;background:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .card.empty{border-style:dashed}
-.thm,.der,.lesson section.card{scroll-margin-top:110px}
+.thm,.der,details.deep,.lesson > .card{scroll-margin-top:56px}
 .jumped{outline:3px solid var(--hl);outline-offset:4px;border-radius:8px}
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}}
 
+/* Topic-by-topic lessons */
+.book{font-size:13px;font-weight:700;color:var(--soft);line-height:1.35}
+.tmeta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:12px 0 0}
+.tsteps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tsteps button{min-width:40px;min-height:40px;padding:4px 10px;border-radius:999px;border-color:var(--line);font-size:15px}
+.tsteps button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tsteps .tmap{font-size:14px;margin-right:4px}
+.topic #ls-q h2{margin:6px 0 0}
+.tline{font-size:18px;margin:6px 0 0;color:var(--soft)}
+.tstat{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
+.rc{font-size:14px;color:var(--soft);font-weight:700}
+.goals{margin:4px 0 0;padding-left:1.2em}.goals li{margin:5px 0}
+.keybox{border:2px solid var(--pen);box-shadow:5px 5px 0 color-mix(in srgb,var(--pen) 22%,transparent)}
+.keybox p{margin:9px 0}
+.wex{padding:16px 0 4px;border-top:1px dashed var(--line)}.wex:first-of-type{border-top:0;padding-top:2px}
+.wex h3{font-size:19px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.exn{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--pen);font-size:15px}
+.exq{background:var(--tint);border-radius:10px;padding:10px 14px;margin:0 0 6px}
+.wsteps{padding-left:1.4em;margin:6px 0}.wsteps li{margin:8px 0}.wsteps li::marker{color:var(--pen);font-weight:700}
+.apsay{border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card));border-radius:0 10px 10px 0;padding:4px 14px 8px;margin:12px 0 6px}
+.apsay .lbl{margin-top:6px;color:var(--ok)}
+.qzout:not(:empty){margin-top:12px}.qzout .verdict{margin:0}
+.choices button[aria-disabled=true]{cursor:default}
+details.deep{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+details.deep>summary{cursor:pointer;font-weight:700;min-height:28px}
+details.deep[open]>summary{margin-bottom:6px}
+.sumlist{margin:4px 0;padding-left:1.2em}.sumlist li{margin:6px 0}
+.acts button{font-size:15px}
+.tpnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.tpnav button{text-align:left;max-width:100%}
+.grp{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:20px 0 8px}
+.road{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.road-b{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;text-align:left;font-weight:400;border-color:var(--line);padding:12px 14px}
+.road-i.start .road-b{border-color:var(--ink);box-shadow:5px 5px 0 var(--hl)}
+.rn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--pen);font-weight:700}
+.rt{display:flex;flex-direction:column;gap:2px}.rt b{font-size:17px}.rl{font-size:15px;color:var(--soft)}
+.rbk{font-size:13px;color:var(--soft);font-weight:700}
+.rs{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.startlbl{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--hl);color:var(--hlink);border-radius:6px;padding:1px 8px;margin-bottom:2px}
+.notap{font-size:14px;color:var(--soft);border-top:1px dashed var(--line);padding-top:10px;margin:18px 0 0}
+@media(max-width:600px){
+ .learnchips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;margin-bottom:10px}.learnchips button{flex:none}
+ .road-b{grid-template-columns:auto minmax(0,1fr)}.rs{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center}
+ .tpnav button{width:100%}}
 /* Stage 3: hand-drawn touches, rewards, focus mode, lesson navigation */
 h1::after{content:'';display:block;width:150px;height:12px;margin-top:6px;background:var(--pen);opacity:.75;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 12'%3E%3Cpath d='M2 8 C 20 2, 30 12, 48 6 S 78 2, 96 7 S 128 11, 158 4' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 12'%3E%3Cpath d='M2 8 C 20 2, 30 12, 48 6 S 78 2, 96 7 S 128 11, 158 4' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
 .mk{background-image:linear-gradient(100deg,transparent 0 1%,color-mix(in srgb,var(--hl) 70%,transparent) 2% 97%,transparent 99%);background-size:100% 46%;background-repeat:no-repeat;background-position:0 88%;padding:0 4px;margin:0 -4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -258,6 +302,7 @@ body.focusmode main{max-width:760px;padding-top:28px}
 .flash{touch-action:pan-y;user-select:none;-webkit-user-select:none;position:relative}
 .flash[data-sw=got]{box-shadow:inset 0 0 0 3px var(--ok)}.flash[data-sw=miss]{box-shadow:inset 0 0 0 3px var(--red)}
 .swipehint{font-size:14px}
+.nokatex main{overflow-wrap:anywhere}
 .banner{max-width:980px;margin:12px auto 0;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--red) 12%,var(--card));border:1.5px solid var(--red);font-size:15px}
 @media(prefers-reduced-motion:no-preference){
  .ring .fg{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
@@ -279,13 +324,14 @@ body.focusmode main{max-width:760px;padding-top:28px}
 <h3>Anywhere</h3><dl><dt><kbd>?</kbd></dt><dd>Show this list</dd><dt><kbd>Esc</kbd></dt><dd>Close it, or leave focus mode</dd></dl>
 <h3>Practice</h3><dl><dt><kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd></dt><dd>Pick an answer</dd><dt><kbd>Enter</kbd></dt><dd>Check, then next problem</dd><dt><kbd>H</kbd></dt><dd>Hint</dd><dt><kbd>F</kbd></dt><dd>Focus mode on or off</dd></dl>
 <h3>Flashcards</h3><dl><dt><kbd>Space</kbd></dt><dd>Show the answer</dd><dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Missed it / Almost / Got it</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Missed it / Got it (or swipe the card)</dd><dt><kbd>W</kbd></dt><dd>Why?</dd></dl>
-<h3>Lessons</h3><dl><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next / previous section</dd></dl>
+<h3>Lessons</h3><dl><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next / previous section</dd><dt><kbd>N</kbd> <kbd>P</kbd></dt><dd>Next / previous topic</dd></dl>
 <form method="dialog" class="row" style="margin-top:16px"><button class="pri">Close</button></form></dialog>
 <main id="app"><p class="muted">Loading your notebook…</p></main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="lessons.js"></script>
+<script src="topics.js"></script>
 <script src="why.js"></script>
 <script src="viz.js"></script>
 <script src="frq.js"></script>
@@ -1399,6 +1445,31 @@ for(const blk of (window.LESSON_SRC||'').split(/\n## /).filter(x=>x.trim())){
     else if(k==='link')L.link.push(v);else if(k==='myth')L.myth.push(v.split(' || '));else if(k==='check')L.check.push(v.split(' || '));
     else if(k==='q'||k==='core')L[k]=v}
   LESSONS[n]=L}
+/* Topic-by-topic units (topics.js): TL[unit] = {book,q,map,groups,notap,link,order,t:{id:topic},anchor:{thm-0:topicId}} */
+const TL={};
+for(const blk of (window.TOPIC_SRC||'').split(/\n## /).filter(x=>x.trim())){
+  const parts=blk.replace(/^## /,'').split(/\n### /),head=parts[0].trim().split('\n'),n=parseInt(head[0],10);
+  const U={n,book:'',q:'',map:'',groups:[],notap:'',link:[],order:[],t:{},anchor:{}};
+  for(const l of head.slice(1)){const m=l.match(/^(\w+): (.*)$/);if(!m)continue;const k=m[1],v=lt(m[2]);
+    if(k==='group'){const [g,ids]=v.split(' || ');U.groups.push({name:g,ids:ids.trim().split(/\s+/)})}else if(k==='link')U.link.push(v);else if(['book','q','map','notap'].includes(k))U[k]=v}
+  for(const tb of parts.slice(1)){const lines=tb.trim().split('\n'),id=lines[0].trim();
+    const T={id,book:'',line:'',goal:'',idea:'',viz:[],box:null,ex:[],quiz:null,myth:[],sum:'',thm:[],der:[],check:[]};let cur=null,ctx='';
+    for(const l of lines.slice(1)){const m=l.match(/^(\w+): (.*)$/);if(!m)continue;const k=m[1],v=lt(m[2]);
+      if(k==='viz')T.viz.push({name:v,cap:''});else if(k==='cap'&&T.viz.length)T.viz[T.viz.length-1].cap=v;
+      else if(k==='box'){const [h,b]=v.split(' || ');T.box={h,b}}
+      else if(k==='ex'){const [h,q,st]=v.split(' || ');T.ex.push({h,q,s:st,ap:''})}
+      else if(k==='ap'&&T.ex.length)T.ex[T.ex.length-1].ap=v;
+      else if(k==='quiz'){const a=v.split(' || '),ch=a.slice(1,-1);T.quiz={q:a[0],c:ch.map(x=>x.replace(/^\*/,'')),a:ch.findIndex(x=>x.startsWith('*')),why:a[a.length-1]}}
+      else if(k==='myth')T.myth.push(v.split(' || '));else if(k==='check')T.check.push(v.split(' || '));
+      else if(k==='thm'){cur={name:v,breaks:[]};T.thm.push(cur);ctx='thm'}
+      else if(k==='der'){cur={name:v,steps:''};T.der.push(cur);ctx='der'}
+      else if(k==='id'&&cur){cur.id=v;U.anchor[v]=id}
+      else if(ctx==='thm'&&k==='break')cur.breaks.push(v);
+      else if(ctx==='thm'&&['says','why','proof','exam'].includes(k))cur[k]=v;
+      else if(ctx==='der'&&k==='steps')cur.steps=v;
+      else if(['book','line','goal','idea','sum'].includes(k))T[k]=v}
+    U.t[id]=T;U.order.push(id)}
+  TL[n]=U}
 const WHY = {};
 for(const l of (window.WHY_SRC||'').trim().split('\n')){const i=l.indexOf(' :: ');if(i>0)WHY[l.slice(0,i).trim()]=lt(l.slice(i+4))}
 const CARDS = FORM_SRC.trim().split('\n').map((l,i)=>{const [t,f,b]=l.split(' :: ').map(lt);return{id:'c'+i,u:parseInt(t,10),t:[t],f,b}});
@@ -1458,12 +1529,12 @@ const LVL={new:'Not practiced',weak:'Shaky',mid:'Getting there',strong:'Solid'};
 function recNext(){const md=mjDue().length;if(md)return{h:`Re-try ${md} mistake${md>1?'s':''} from your journal`,p:'They’re due today. Fixing a mistake while it’s fresh is the fastest way to stop repeating it.',go:'practice:review',b:'Review mistakes'};
   const on=UNITS.flatMap(u=>TOPICS[u.n].filter(([t])=>topicOn(t)).map(([t,n])=>({t,name:n,u:u.n,...mastery(t)})));
   const weak=on.filter(x=>x.n>=2&&x.lvl==='weak').sort((a,b)=>a.m-b.m)[0];
-  if(weak)return{h:`Unit ${weak.u}: ${weak.name}`,p:`You got ${weak.ok} of your last ${weak.n} right on this topic. Reread the lesson, then practice just this topic.`,go:'practice:T'+weak.t,b:'Practice this topic',l:'learn:'+weak.u};
+  if(weak)return{h:`Unit ${weak.u}: ${weak.name}`,p:`You got ${weak.ok} of your last ${weak.n} right on this topic. Reread the lesson, then practice just this topic.`,go:'practice:T'+weak.t,b:'Practice this topic',l:'learn:'+weak.u+':'+weak.t};
   const fresh=on.find(x=>x.lvl==='new'&&PROBS.some(p=>(p.t||[]).includes(x.t)&&itemOn(p)));
-  if(fresh)return{h:`Unit ${fresh.u}: ${fresh.name}`,p:'You’ve marked this as learned but haven’t practiced it here yet. A few problems will show whether it stuck.',go:'practice:T'+fresh.t,b:'Practice this topic',l:'learn:'+fresh.u};
+  if(fresh)return{h:`Unit ${fresh.u}: ${fresh.name}`,p:'You’ve marked this as learned but haven’t practiced it here yet. A few problems will show whether it stuck.',go:'practice:T'+fresh.t,b:'Practice this topic',l:'learn:'+fresh.u+':'+fresh.t};
   const d=due().length;if(d)return{h:`Review ${d} formula${d>1?'s':''}`,p:'Your practice looks solid. Keep the formulas fresh.',go:'formulas',b:'Start review'};
   const now=nowUnits()[0],next=now&&TOPICS[now.n].find(([t])=>!topicOn(t));
-  if(next)return{h:`Read ahead: ${next[1]}`,p:`It’s the next topic in Unit ${now.n}. Seeing why it works before class makes the class easier.`,go:'learn:'+now.n,b:'Open lesson'};
+  if(next)return{h:`Read ahead: ${next[1]}`,p:`It’s the next topic in Unit ${now.n}. Seeing why it works before class makes the class easier.`,go:'learn:'+now.n+':'+next[0],b:'Open lesson'};
   if(!on.length)return null;
   return{h:'Try a free-response question',p:'Your multiple choice is in good shape. FRQs test the justification wording that earns points.',go:'practice:frq',b:'Open free response'}}
 function streak(){let n=0;const d=new Date();for(;;){const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(S.days.includes(k)){n++;d.setDate(d.getDate()-1)}else if(n===0&&k===today()){d.setDate(d.getDate()-1)}else break}return n}
@@ -1544,21 +1615,25 @@ view.course=()=>{
 };
 
 let learnU=S.last&&S.last.r==='learn'&&UNITS[parseInt(S.last.a,10)-1]?parseInt(S.last.a,10):0,learnJump=null;
+/* learnT: the open topic in a topic-by-topic unit (null = the unit's roadmap). */
+let learnT=(()=>{if(!S.last||S.last.r!=='learn')return null;const a=String(S.last.a).split(':');return TL[a[0]]&&TL[a[0]].t[a[1]]?a[1]:null})();
 const paras=t=>String(t||'').split(' ¶ ').map(x=>`<p>${x}</p>`).join('');
 const WL=window.WHY_LINK||{};
-function whyGo(id){const l=WL[id];if(!l)return '';const [u,sec]=l.split(':');const L=LESSONS[u];let what='the Unit '+u+' lesson';
+function whyGo(id){const l=WL[id];if(!l)return '';const [u,sec]=l.split(':');const TU=TL[u];
+  if(TU){const tid=TU.t[sec]?sec:TU.anchor[sec];if(tid){const what=sec.startsWith('der-')?'the derivation':sec.startsWith('thm-')?'the proof':'it';return `<button type="button" class="linkish golesson" data-go="learn:${l}">See ${what} in Unit ${u}, Topic ${TU.order.indexOf(tid)+1} →</button>`}}
+  const L=LESSONS[u];let what='the Unit '+u+' lesson';
   if(sec.startsWith('der-')&&L&&L.der[+sec.slice(4)])what='the derivation in Unit '+u;else if(sec.startsWith('thm-')&&L&&L.thm[+sec.slice(4)])what='the proof in Unit '+u;else if(sec==='see')what='the visual in Unit '+u;
   return `<button type="button" class="linkish golesson" data-go="learn:${u}:${sec}">See ${what} →</button>`}
 const whyBtn=id=>WHY[id]?`<button type="button" data-why="${id}" aria-expanded="false">Why?</button>`:'';
 function sheetRows(cs){return cs.map(c=>`<tr><td>${c.f}</td><td>${c.b}</td><td class="w">${whyBtn(c.id)}</td></tr><tr class="whyrow" id="w-${c.id}" hidden><td colspan="3">${WHY[c.id]||''} ${whyGo(c.id)}</td></tr>`).join('')}
 function bindWhy(root){root.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>{const r=root.querySelector('#w-'+b.dataset.why);if(!r)return;r.hidden=!r.hidden;b.setAttribute('aria-expanded',String(!r.hidden));b.textContent=r.hidden?'Why?':'Hide'})}
 const SECS=[['ls-q','The question'],['ls-idea','Core idea'],['ls-see','See it'],['ls-thm','Why it’s true'],['ls-der','Where formulas come from'],['ls-link','Connections'],['ls-myth','Misconceptions'],['ls-chk','Check yourself'],['ls-form','Formula sheet']];
-view.learn=(arg)=>{let jump=null;if(arg){const [a1,a2]=String(arg).split(':');if(UNITS[+a1-1])learnU=+a1;jump=a2||null}if(!learnU)learnU=(nowUnits()[0]||UNITS[0]).n;const u=UNITS[learnU-1],L=LESSONS[u.n];
+function oldLearn(jump){const u=UNITS[learnU-1],L=LESSONS[u.n];
   if(!L){app.innerHTML=`<h1>Learn</h1><p class="muted">The lessons didn’t load. Reload the page to try again.</p>`;return}
   const secs=SECS.filter(([id])=>!(id==='ls-see'&&!L.viz.length||id==='ls-thm'&&!L.thm.length||id==='ls-der'&&!L.der.length));
   const linkHtml=t=>{const m=t.match(/^((?:Back|Ahead) to Units? )([\d and]+):/);const first=m&&parseInt(m[2],10);
     return `<li>${m?`<b>${m[1]}${m[2]}:</b>`+t.slice(m[0].length):t}${first&&first!==u.n?` <button type="button" data-go="learn:${first}">Open Unit ${first}</button>`:''}</li>`};
-  app.innerHTML=`<h1>Learn</h1><div class="chips">${UNITS.map(x=>`<button aria-pressed="${x.n===learnU}" data-u="${x.n}" class="${plan(x.n)==='not'?'off':''}" title="${plan(x.n)==='done'?'Learned':plan(x.n)==='now'?'Learning now':'Not started'}">Unit ${x.n}${plan(x.n)==='now'?' · now':''}</button>`).join('')}</div>
+  app.innerHTML=`<h1>Learn</h1><div class="chips learnchips">${UNITS.map(x=>`<button aria-pressed="${x.n===learnU}" data-u="${x.n}" class="${plan(x.n)==='not'?'off':''}" title="${plan(x.n)==='done'?'Learned':plan(x.n)==='now'?'Learning now':'Not started'}">Unit ${x.n}${plan(x.n)==='now'?' · now':''}</button>`).join('')}</div>
   <div class="secbar" id="secbar" aria-hidden="true"><span class="sb-u">Unit ${u.n}</span><span class="sb-s" id="sbs">The question</span><span class="sb-p"><i id="readp"></i></span></div>
   <div class="lesson pop">
    <div class="card" id="ls-q"><span class="tag">Unit ${u.n}</span><h2 style="margin:8px 0 0">${esc(u.title)}</h2>
@@ -1587,11 +1662,102 @@ view.learn=(arg)=>{let jump=null;if(arg){const [a1,a2]=String(arg).split(':');if
   app.querySelectorAll('[data-viz]').forEach((el,i)=>{const f=window.VIZ&&window.VIZ[el.dataset.viz];if(!f){el.innerHTML='<p class="muted">This diagram didn’t load.</p>';return}try{f(el)}catch(e){el.innerHTML='<p class="muted">This diagram didn’t load.</p>';return}
     const cap=el.nextElementSibling,svg=el.querySelector('svg');if(cap&&svg){cap.id='vcap'+i;svg.setAttribute('aria-label','Interactive diagram');svg.setAttribute('aria-describedby',cap.id)}});
   if(jump){const id={idea:'ls-idea',see:'ls-see'}[jump]||jump;learnJump=id}
-};
+}
+/* Learn routes: "u", "u:anchor" (old units), "u:topic", "u:topic:anchor", "u:thm-k" (topic units). */
+view.learn=(arg)=>{let jump=null;
+  if(arg){const a=String(arg).split(':');if(UNITS[+a[0]-1]){if(+a[0]!==learnU)learnT=null;learnU=+a[0]}
+    const TU=TL[learnU],r0=a[1];
+    if(TU){if(r0&&TU.t[r0]){learnT=r0;jump=a[2]||null}else if(r0&&TU.anchor[r0]){learnT=TU.anchor[r0];jump=r0}else{learnT=null;jump=r0||null}}
+    else jump=r0||null}
+  if(!learnU)learnU=(nowUnits()[0]||UNITS[0]).n;
+  const TU=TL[learnU];if(!TU){oldLearn(jump);return}
+  if(learnT&&!TU.t[learnT])learnT=null;
+  learnT?topicView(TU,learnT):unitMapView(TU);
+  if(jump)learnJump=jump};
+const learnChips=()=>`<div class="chips learnchips">${UNITS.map(x=>`<button aria-pressed="${x.n===learnU}" data-u="${x.n}" class="${plan(x.n)==='not'?'off':''}" title="${plan(x.n)==='done'?'Learned':plan(x.n)==='now'?'Learning now':'Not started'}">Unit ${x.n}${plan(x.n)==='now'?' · now':''}</button>`).join('')}</div>`;
+const bookNums=b=>(String(b).match(/\d+\.\d+/g)||[]).join(', ');
+const mythHtml=ms=>ms.map(([w,f,r])=>`<div class="myth"><p class="wrong"><span class="wl">Wrong idea:</span> ${w}</p><div><p class="lbl">Why it feels right</p><p>${f}</p></div><div><p class="lbl">Why it’s wrong</p><p>${r}</p></div></div>`).join('');
+const vizHtml=vs=>vs.map(v=>`<div class="viz" data-viz="${esc(v.name)}"></div><p class="muted cap">${v.cap}</p>`).join('');
+function bindLearnCommon(){
+  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{render(b.dataset.u);window.scrollTo(0,0)});
+  const lc=app.querySelector('.learnchips'),on=lc&&lc.querySelector('[aria-pressed=true]');if(lc&&on&&lc.scrollWidth>lc.clientWidth)lc.scrollLeft=on.offsetLeft-lc.clientWidth/2+on.offsetWidth/2;
+  bindWhy(app);
+  app.querySelectorAll('[data-viz]').forEach((el,i)=>{const f=window.VIZ&&window.VIZ[el.dataset.viz];if(!f){el.innerHTML='<p class="muted">This diagram didn’t load.</p>';return}try{f(el)}catch(e){el.innerHTML='<p class="muted">This diagram didn’t load.</p>';return}
+    const cap=el.nextElementSibling,svg=el.querySelector('svg');if(cap&&svg){cap.id='vcap'+i;svg.setAttribute('aria-label','Interactive diagram');svg.setAttribute('aria-describedby',cap.id)}});
+  app.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{setTopic(b.dataset.mark,true);render();toast('Marked as covered in class. It now counts in your formulas and practice.')})}
+/* Where to start in a unit: the first topic that matters now and isn't solid yet. */
+function startTopic(TU){const ord=TU.order,p=plan(TU.n),lv=t=>mastery(t).lvl;
+  if(p==='now'){const a=ord.find(t=>topicOn(t)&&lv(t)!=='strong');if(a)return[a,'the first topic you’ve covered in class that isn’t solid yet'];const b=ord.find(t=>!topicOn(t));if(b)return[b,'the next topic your class will reach'];}
+  if(p==='done'){const a=ord.find(t=>lv(t)!=='strong');if(a)return[a,'the first topic that isn’t solid yet']}
+  return[ord[0],p==='not'?'the start of the unit':'the start of the unit']}
+function unitMapView(TU){const u=UNITS[TU.n-1],[st,why]=startTopic(TU),k0=TU.order.indexOf(st)+1;
+  const linkHtml=t=>{const m=t.match(/^((?:Back|Ahead) to Units? )([\d and]+):/);const first=m&&parseInt(m[2],10);
+    return `<li>${m?`<b>${m[1]}${m[2]}:</b>`+t.slice(m[0].length):t}${first&&first!==u.n?` <button type="button" data-go="learn:${first}">Open Unit ${first}</button>`:''}</li>`};
+  let num=0;
+  const item=t=>{num++;const T=TU.t[t],ms=mastery(t),on=topicOn(t);return `<li class="road-i${t===st?' start':''}"><button type="button" class="road-b" data-go="learn:${u.n}:${t}"><span class="rn" aria-hidden="true">${num}</span><span class="rt">${t===st?'<span class="startlbl">Start here</span>':''}<b>Topic ${num}: ${TNAME[t]}</b><span class="rl">${T.line}</span><span class="rbk">Textbook ${bookNums(T.book)}</span></span><span class="rs"><span class="mt ${ms.lvl}"><span class="dot" aria-hidden="true"></span>${LVL[ms.lvl]}</span>${plan(u.n)==='now'?`<span class="rc">${on?'Covered in class':'Not covered yet'}</span>`:''}</span></button></li>`};
+  app.innerHTML=`<h1>Learn</h1>${learnChips()}
+  <div class="secbar" id="secbar" aria-hidden="true"><span class="sb-u">Unit ${u.n}</span><span class="sb-s" id="sbs">Roadmap</span><span class="sb-p"><i id="readp"></i></span></div>
+  <div class="lesson pop">
+   <div class="card" id="ls-q" data-name="The question"><p class="tmeta"><span class="tag">Unit ${u.n} · ${TU.order.length} topics</span><span class="book">Textbook: ${TU.book}</span></p><h2 style="margin:8px 0 0">${esc(u.title)}</h2>
+    <p class="bigq">${TU.q}</p>
+    ${plan(u.n)==='now'?`<p class="scope">You’re learning this unit now: ${learned(u.n).length} of ${TOPICS[u.n].length} topics covered in class. <a href="#course">Update</a></p>`:plan(u.n)==='not'?`<p class="scope">You haven’t started this unit in class yet. Reading ahead is fine; it won’t show up in your reviews until you mark it as learned. <a href="#course">Update</a></p>`:''}
+    <div class="row" style="margin-top:14px"><button class="pri" data-go="learn:${u.n}:${st}">Start here: Topic ${k0} →</button></div><p class="muted" style="margin:6px 0 0;font-size:15px">Topic ${k0} is ${why}.</p></div>
+   <section class="card" id="ls-map"><h2>Roadmap</h2><p>${TU.map}</p>
+    ${TU.groups.map(g=>`<h3 class="grp">${g.name}</h3><ol class="road">${g.ids.filter(t=>TU.t[t]).map(item).join('')}</ol>`).join('')}
+    ${TU.notap?`<p class="notap">${TU.notap}</p>`:''}</section>
+   <section class="card" id="ls-form"><h2>Formula sheet</h2><p class="muted">Every formula in this unit. Tap Why? to see where one comes from.</p><table class="sheet"><tbody>${sheetRows(CARDS.filter(c=>c.u===u.n))}</tbody></table>
+    <div class="row" style="margin-top:12px"><button data-go="formulas:${u.n}">Drill Unit ${u.n} formulas</button><button data-go="practice:${u.n}">Practice all of Unit ${u.n}</button></div></section>
+   <section class="card" id="ls-link"><h2>How this unit connects</h2><ul class="links">${TU.link.map(linkHtml).join('')}</ul></section>
+  </div>`;
+  bindLearnCommon()}
+function topicView(TU,t){const u=UNITS[TU.n-1],T=TU.t[t],ord=TU.order,k=ord.indexOf(t),prev=ord[k-1],next=ord[k+1],ms=mastery(t),pl=plan(u.n);
+  const cards=CARDS.filter(c=>c.t.includes(t)),frqs=FRQS.filter(q=>q.t.includes(t));
+  const ask=`Help me understand the AP Calc BC topic "${TNAME[t]}" (Unit ${u.n}: ${u.title}). Start with the intuition and one tiny example, then check my understanding.`;
+  const deep=[...T.thm.map(x=>`<details class="deep" id="${x.id||''}" tabindex="-1"><summary>Want the proof? ${x.name}</summary><div class="thm">
+     <p class="lbl">In plain words</p><p>${x.says}</p><p class="lbl">Why it must be true</p><p>${x.why}</p>
+     <p class="lbl">Proof sketch</p>${paras(x.proof)}<p class="lbl">What breaks without each condition</p><ul class="breaks">${x.breaks.map(b=>`<li>${b}</li>`).join('')}</ul>
+     ${x.exam?`<p class="lbl">On the AP exam</p><p>${x.exam}</p>`:''}</div></details>`),
+    ...T.der.map(d=>`<details class="deep" id="${d.id||''}" tabindex="-1"><summary>Where it comes from: ${d.name}</summary><ol class="wsteps">${d.steps.split(' ¶ ').map(x=>`<li>${x}</li>`).join('')}</ol></details>`),
+    T.check.length?`<details class="deep"><summary>Explain it in your own words (${T.check.length} question${T.check.length>1?'s':''})</summary><p class="muted">Answer each one out loud or on paper before you open it.</p>${T.check.map(([q,a])=>`<details class="chk"><summary>${q}</summary><div class="ans">${a}</div><button type="button" data-ask="${esc('Here is a conceptual question from my AP Calc BC lesson on '+TNAME[t]+': '+q+' I want to answer it in my own words first. Ask me for my explanation, then tell me what I got right and what I missed.')}">Explain it back to the tutor</button></details>`).join('')}</details>`:''].join('');
+  const status=pl==='now'?(topicOn(t)?'<span class="rc">Covered in class</span>':'<span class="rc">Not marked as covered in class</span>'):pl==='not'?'<span class="rc">Unit not started in class</span>':'';
+  app.innerHTML=`<h1>Learn</h1>${learnChips()}
+  <div class="secbar" id="secbar" aria-hidden="true"><span class="sb-u">Unit ${u.n} · ${k+1}/${ord.length}</span><span class="sb-s" id="sbs">What you’ll learn</span><span class="sb-p"><i id="readp"></i></span></div>
+  <div class="lesson pop topic">
+   <div class="card" id="ls-q" data-name="What you’ll learn">
+    <nav class="tsteps" aria-label="Topics in Unit ${u.n}"><button type="button" class="tmap" data-go="learn:${u.n}">Unit ${u.n} roadmap</button>${ord.map((x,i)=>`<button type="button" data-go="learn:${u.n}:${x}" ${x===t?'aria-current="step"':''} title="Topic ${i+1}: ${esc(TNAME[x])}" aria-label="Topic ${i+1}: ${esc(TNAME[x])}">${i+1}</button>`).join('')}</nav>
+    <p class="tmeta"><span class="tag">Unit ${u.n} · Topic ${k+1} of ${ord.length}</span><span class="book">Textbook: ${T.book}</span></p>
+    <h2 data-head tabindex="-1">${TNAME[t]}</h2><p class="tline">${T.line}</p>
+    <div class="tstat"><span class="mt ${ms.lvl}"><span class="dot" aria-hidden="true"></span>${LVL[ms.lvl]}</span>${status}</div>
+    <p class="lbl">What you’ll learn</p><ul class="goals">${T.goal.split(' ¶ ').map(g=>`<li>${g}</li>`).join('')}</ul></div>
+   <section class="card" id="tp-idea"><h2>The idea</h2>${paras(T.idea)}${vizHtml(T.viz)}</section>
+   ${T.box?`<section class="card keybox" id="tp-key"><h2>${T.box.h}</h2>${T.box.b.split(' ¶ ').map(x=>`<p>${x}</p>`).join('')}</section>`:''}
+   ${T.ex.length?`<section class="card" id="tp-ex"><h2>Worked example${T.ex.length>1?'s':''}</h2>${T.ex.map((e,i)=>`<article class="wex"><h3><span class="exn" aria-hidden="true">${i+1}</span><span>${e.h}</span></h3><p class="exq">${e.q}</p><ol class="wsteps">${e.s.split(' ¶ ').map(x=>`<li>${x}</li>`).join('')}</ol>${e.ap?`<div class="apsay"><p class="lbl">Say it like this on the AP exam</p><p>${e.ap}</p></div>`:''}</article>`).join('')}</section>`:''}
+   ${T.quiz?`<section class="card" id="tp-quiz"><h2>Quick check</h2><p id="qzq">${T.quiz.q}</p><div class="choices" role="group" aria-labelledby="qzq">${T.quiz.c.map((c,i)=>`<button type="button" data-qz="${i}" aria-pressed="false"><span class="l">${'ABCD'[i]}</span><span>${c}</span></button>`).join('')}</div><div class="qzout" aria-live="polite" tabindex="-1"></div></section>`:''}
+   ${T.myth.length?`<section class="card" id="ls-myth"><h2>Common mistakes</h2>${mythHtml(T.myth)}</section>`:''}
+   ${deep?`<section class="card" id="tp-deep"><h2>Go deeper</h2><p class="muted">Optional. Open these when you want the proof, or the reason a rule works.</p>${deep}</section>`:''}
+   <section class="card" id="tp-sum"><h2>Summary</h2><ul class="sumlist">${T.sum.split(' ¶ ').map(x=>`<li>${x}</li>`).join('')}</ul>
+    <p class="lbl">Now study it</p><div class="row acts">
+     <button class="pri" data-go="practice:T${t}">Practice this topic</button>
+     ${cards.length?`<button data-go="formulas:T${t}">Review its flashcards (${cards.length})</button>`:`<button data-go="formulas:${u.n}">Drill Unit ${u.n} formulas</button>`}
+     <button data-ask="${esc(ask)}">Ask the tutor to explain</button>
+     ${frqs.map(q=>`<button data-go="practice:frq:${q.id}">Free response: ${esc(q.title)}</button>`).join('')}
+     ${pl==='now'&&!topicOn(t)?`<button data-mark="${t}">I’ve covered this in class</button>`:''}</div>
+    <div class="tpnav">${prev?`<button type="button" id="tpprev" data-go="learn:${u.n}:${prev}">← Topic ${k}: ${TNAME[prev]}</button>`:`<button type="button" id="tpprev" data-go="learn:${u.n}">← Unit ${u.n} roadmap</button>`}${next?`<button type="button" class="pri" id="tpnext" data-go="learn:${u.n}:${next}">Topic ${k+2}: ${TNAME[next]} →</button>`:`<button type="button" class="pri" id="tpnext" data-go="learn:${u.n}">Done: back to the roadmap →</button>`}</div></section>
+  </div>`;
+  bindLearnCommon();
+  const q=T.quiz,out=app.querySelector('.qzout');
+  app.querySelectorAll('[data-qz]').forEach(b=>b.onclick=()=>{if(out.dataset.done)return;const i=+b.dataset.qz,ok=i===q.a;out.dataset.done='1';
+    app.querySelectorAll('[data-qz]').forEach(x=>{const j=+x.dataset.qz;x.classList.toggle('right',j===q.a);x.classList.toggle('wrong',j===i&&!ok);x.setAttribute('aria-pressed',String(j===i));x.setAttribute('aria-disabled','true')});
+    out.innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?'Right.':'Not quite. The answer is '+'ABCD'[q.a]+'.'}</p><p>${q.why}</p><div class="row"><button type="button" id="qzagain">Try again</button><button type="button" data-go="practice:T${t}">More like this in Practice</button></div>`;tex(out);
+    out.querySelector('#qzagain').onclick=()=>{delete out.dataset.done;out.innerHTML='';app.querySelectorAll('[data-qz]').forEach(x=>{x.classList.remove('right','wrong');x.setAttribute('aria-pressed','false');x.removeAttribute('aria-disabled')});app.querySelector('[data-qz]').focus()};
+    out.querySelector('[data-go]').onclick=()=>goTo('practice','T'+t);
+    out.focus({preventScroll:false})})}
 
 let fq=[],fi=0,fshow=false,fdone=0,fUnit=null,fwhy=false,fOut=false;
-function startFlash(u){fUnit=u||null;fOut=false;let pool=u?CARDS.filter(c=>c.u===+u&&itemOn(c)):CARDS.filter(itemOn);
-  if(u&&!pool.length){pool=CARDS.filter(c=>c.u===+u);fOut=true}
+const fTopic=()=>typeof fUnit==='string'&&fUnit[0]==='T'?fUnit.slice(1):null;
+const fLabel=()=>fTopic()?'Topic: '+TNAME[fTopic()]:'Unit '+fUnit;
+function startFlash(u){fUnit=u||null;fOut=false;const tp=fTopic(),inU=c=>tp?c.t.includes(tp):c.u===+u;let pool=u?CARDS.filter(c=>inU(c)&&itemOn(c)):CARDS.filter(itemOn);
+  if(u&&!pool.length){pool=CARDS.filter(inU);fOut=true}
   let q=pool.filter(c=>!S.cards[c.id]||S.cards[c.id].due<=Date.now());if(!q.length&&u)q=pool.slice();
   fq=q.sort(()=>Math.random()-.5).slice(0,20);fi=0;fshow=false;fdone=0}
 view.formulas=(arg)=>{if(arg!==undefined&&arg!==null)startFlash(arg);else if(fi>=fq.length&&!fdone)startFlash();
@@ -1600,8 +1766,8 @@ view.formulas=(arg)=>{if(arg!==undefined&&arg!==null)startFlash(arg);else if(fi>
     app.innerHTML=`<h1>Formulas</h1><div class="card flash ${fdone?'stamped':''}">${fdone?'<span class="stamp" aria-hidden="true">ALL<br>DONE</span>':''}<p class="note" ${fdone?'style="padding-right:90px"':''}>${fdone?'Session done — '+fdone+' cards reviewed.':none?'You haven\u2019t marked any topics as learned yet.':'Nothing due right now.'}</p>${none?'<button class="hl" data-go="course">Set where I am</button>':''}<p class="muted">${next?'Next card due '+new Date(next).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})+'.':''}</p><div class="row" ${none?'hidden':''}><button class="pri" id="cram">Cram all learned formulas</button><button data-go="practice:mix">Go practice</button></div></div>`;
     app.querySelector('#cram').onclick=()=>{fq=CARDS.filter(itemOn).sort(()=>Math.random()-.5).slice(0,20);fi=0;fdone=0;fshow=false;render()};return}
   const st=S.cards[c.id]||{box:0};
-  app.innerHTML=`<h1>Formulas</h1><p class="muted">Card ${fi+1} of ${fq.length}${fUnit?' · Unit '+fUnit+' only':''} · Box ${st.box+1} of 6</p>
-  <p class="scope">${fOut?'You haven\u2019t marked any Unit '+fUnit+' topics as learned, so this drill uses the whole unit.':'Only formulas from what you\u2019ve learned ('+esc(whereText())+').'} <a href="#course">Change</a></p>
+  app.innerHTML=`<h1>Formulas</h1><p class="muted">Card ${fi+1} of ${fq.length}${fUnit?' · '+fLabel()+' only':''} · Box ${st.box+1} of 6</p>
+  <p class="scope">${fOut?(fTopic()?'You haven\u2019t marked this topic as learned, so this drill uses its cards anyway.':'You haven\u2019t marked any Unit '+fUnit+' topics as learned, so this drill uses the whole unit.'):'Only formulas from what you\u2019ve learned ('+esc(whereText())+').'} <a href="#course">Change</a></p>
   <div class="card flash pop"><span class="tag">Unit ${c.u} · ${esc(UNITS[c.u-1].title)}</span><div class="front">${c.f}</div>
   ${fshow?`<div class="back">${c.b}</div>${fwhy&&WHY[c.id]?`<div class="whytxt" id="whytxt">${WHY[c.id]} ${whyGo(c.id)}</div>`:''}<div class="row">${WHY[c.id]?`<button id="whyb" aria-expanded="${fwhy}">${fwhy?'Hide why':'Why?'}</button>`:''}<button id="miss" style="border-color:var(--red);color:var(--red)">Missed it</button><button id="close">Almost</button><button class="pri" id="got">Got it</button></div>`
   :`<p class="note">Say it or write it first. Then check.</p><button class="hl" id="show">Show answer</button>`}</div>
@@ -1656,6 +1822,7 @@ function journal(p,ok,pick){if(!S.mj)S.mj={};const e=S.mj[p.id];const now=Date.n
   if(!e||e.fixed)return;if(P.mode!=='review'&&e.due>now)return;
   const box=e.box+1;S.mj[p.id]=Object.assign({},e,box>=MJ.length?{box,fixed:true,due:0}:{box,due:now+DAY*MJ[box]});if(box>=MJ.length)setTimeout(()=>toast('✓ Mistake fixed: you\u2019ve now got it right three times.'),200)}
 view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false;if(P.showJ){clearInterval(tick);pauseClock();journalView();return}
+  if(arg&&arg.startsWith('frq:')){const id=arg.slice(4);P.mode='frq';if(FR.id!==id)FR={id:FRQS.some(q=>q.id===id)?id:null,ans:{},res:null,self:false,busy:false,err:'',ctrl:null};clearInterval(tick);pauseClock();frqView();return}
   if(arg==='frq'||(!arg&&P.mode==='frq')){P.mode='frq';clearInterval(tick);pauseClock();frqView();return}
   if(arg)startSet(arg);else if(!P.cur)startSet(P.mode);if(P.results){clearInterval(tick);showResults();return}resumeClock();
   const p=P.cur;const L='ABCD',mix=P.mode==='mix'||P.mode==='review',done=mix&&P.i>=P.size;
@@ -1836,14 +2003,15 @@ function render(arg){const h=(location.hash||'#today').slice(1);route=view[h]?h:
   app.querySelectorAll('h2').forEach(h=>{if(h.querySelector('.mk')||!h.firstChild)return;const sp=document.createElement('span');sp.className='mk';while(h.firstChild&&!(h.firstChild.nodeType===1&&h.firstChild.classList.contains('fold')))sp.appendChild(h.firstChild);h.prepend(sp)});
   requestAnimationFrame(()=>app.querySelectorAll('.ring .fg').forEach(c=>c.style.strokeDashoffset=c.dataset.off));
   trackLast();if(route==='learn')initLessonNav();
-  if(learnJump&&route==='learn'){const id=learnJump;learnJump=null;setTimeout(()=>{const el=document.getElementById(id);if(!el)return;const sc=el.closest('section.collapsed');if(sc)sc.querySelector('.fold')?.click();
+  if(learnJump&&route==='learn'){const id=learnJump;learnJump=null;setTimeout(()=>{const el=document.getElementById(id);if(!el)return;const sc=el.closest('section.collapsed');if(sc)sc.querySelector('.fold')?.click();for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;
     el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});el.focus({preventScroll:true});el.classList.add('jumped');setTimeout(()=>el.classList.remove('jumped'),2400)},0)}
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go,i=g.indexOf(':');goTo(i<0?g:g.slice(0,i),i<0?null:g.slice(i+1))});
   app.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>askTutor(b.dataset.ask,'understand'))}
 /* "Continue where you left off": S.last={r,a,l,t}, kept in this browser (and synced with the rest of S). */
 function trackLast(sec,secName){let L=null;
-  if(route==='learn')L={r:'learn',a:learnU+(sec?':'+sec:''),l:`Unit ${learnU} lesson: ${UNITS[learnU-1].title}`+(secName?` · ${secName}`:'')};
-  else if(route==='formulas'&&fq.length&&fi<fq.length)L={r:'formulas',a:fUnit?String(fUnit):'',l:`Flashcards${fUnit?' · Unit '+fUnit:''}`};
+  if(route==='learn'&&TL[learnU]&&learnT){const k=TL[learnU].order.indexOf(learnT)+1;L={r:'learn',a:learnU+':'+learnT+(sec?':'+sec:''),l:`Unit ${learnU}, Topic ${k}: ${TNAME[learnT]}`+(secName?` · ${secName}`:'')}}
+  else if(route==='learn')L={r:'learn',a:learnU+(sec?':'+sec:''),l:`Unit ${learnU} ${TL[learnU]?'roadmap':'lesson'}: ${UNITS[learnU-1].title}`+(secName?` · ${secName}`:'')};
+  else if(route==='formulas'&&fq.length&&fi<fq.length)L={r:'formulas',a:fUnit?String(fUnit):'',l:`Flashcards${fUnit?' · '+fLabel():''}`};
   else if(route==='practice'&&!P.showJ){const m=P.mode;L={r:'practice',a:m,l:m==='frq'?'Free response'+(FR.id?': '+(FRQS.find(x=>x.id===FR.id)||{}).title:''):m==='mix'?'Mixed practice set'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m==='review'?'Mistake review':m[0]==='T'?'Practice: '+(TNAME[m.slice(1)]||''):'Unit '+m+' practice'}}
   if(!L)return;L.t=Date.now();const o=S.last;if(o&&o.r===L.r&&o.a===L.a&&o.l===L.l&&L.t-o.t<6e4)return;S.last=L;saveLocal()}
 /* Lesson navigation: sticky section bar with reading progress, foldable sections, J/K keys. */
@@ -1852,11 +2020,13 @@ function initLessonNav(){const les=app.querySelector('.lesson');if(!les)return;
   lessonSecs=[...les.querySelectorAll(':scope > .card[id]')];
   les.querySelectorAll('section.card').forEach(sec=>{const h=sec.querySelector('h2');if(!h||h.querySelector('.fold'))return;const name=h.textContent.trim();const b=document.createElement('button');b.type='button';b.className='fold';
     const set=c=>{sec.classList.toggle('collapsed',c);b.setAttribute('aria-expanded',String(!c));b.setAttribute('aria-label',(c?'Expand: ':'Collapse: ')+name)};
-    b.onclick=()=>{const c=!sec.classList.contains('collapsed');set(c);FOLD[learnU+sec.id]=c;onLessonScroll()};set(!!FOLD[learnU+sec.id]);h.appendChild(b)});
+    const fk=learnU+(TL[learnU]&&learnT?':'+learnT:'')+sec.id;b.onclick=()=>{const c=!sec.classList.contains('collapsed');set(c);FOLD[fk]=c;onLessonScroll()};set(!!FOLD[fk]);h.appendChild(b)});
   onLessonScroll()}
-function secNameOf(el){const h=el.querySelector('h2,.lbl');return el.id==='ls-q'?'The question':(h?h.textContent.trim():'')}
+/* A section counts as current once its top passes this line (header + section bar + scroll margin, with slack). */
+const secLine=()=>(document.querySelector('header')?.offsetHeight||64)+(document.getElementById('secbar')?.offsetHeight||40)+48;
+function secNameOf(el){if(el.dataset.name)return el.dataset.name;const h=el.querySelector('h2,.lbl');return el.id==='ls-q'?'The question':(h?h.textContent.trim():'')}
 function onLessonScroll(){if(route!=='learn')return;const bar=document.getElementById('secbar');if(!bar||!lessonSecs.length)return;
-  const hdr=document.querySelector('header').offsetHeight+bar.offsetHeight+16;let cur=lessonSecs[0];for(const s of lessonSecs)if(s.getBoundingClientRect().top<=hdr)cur=s;
+  const hdr=secLine();let cur=lessonSecs[0];for(const s of lessonSecs)if(s.getBoundingClientRect().top<=hdr)cur=s;
   const nm=secNameOf(cur);const sb=document.getElementById('sbs');if(sb&&sb.textContent!==nm)sb.textContent=nm;
   const les=app.querySelector('.lesson'),r=les.getBoundingClientRect(),tot=r.height-innerHeight+hdr,p=Math.max(0,Math.min(1,(hdr-r.top)/Math.max(1,tot)));
   const pi=document.getElementById('readp');if(pi)pi.style.width=(p*100).toFixed(1)+'%';
@@ -1870,7 +2040,7 @@ function restoreFocus(k){if(!k)return;const ok=e=>e&&!e.disabled&&e.offsetParent
   if(!ok(el))el=['#next','#check:not([disabled])','#got','#show','[data-c]:not([disabled])','#cram','button'].map(x=>app.querySelector(x)).find(ok);
   if(el)el.focus({preventScroll:true})}
 function goTo(r,a){if(location.hash==='#'+r){render(a);window.scrollTo(0,0);focusHead()}else{pendingArg=a;location.hash=r}}
-function focusHead(){const h=app.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function focusHead(){const h=app.querySelector('[data-head]')||app.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 let pendingArg=null;
 window.addEventListener('hashchange',()=>{const a=pendingArg;pendingArg=null;render(a);window.scrollTo(0,0);if(!document.getElementById('ta')||document.activeElement!==document.getElementById('ta'))focusHead()});
 document.addEventListener('keydown',e=>{const t=e.target,typing=/TEXTAREA|SELECT|INPUT/.test(t.tagName)||t.isContentEditable;
@@ -1884,14 +2054,15 @@ document.addEventListener('keydown',e=>{const t=e.target,typing=/TEXTAREA|SELECT
     else if(k==='Enter'&&!onBtn){const c=b('check'),x=b('next');if(c&&!c.disabled){e.preventDefault();c.click()}else if(x){e.preventDefault();x.click()}}
     else if((k==='h'||k==='H')&&b('hint')&&!b('hint').disabled)b('hint').click();
     else if(k==='f'||k==='F')b('focusb')?.click()}
-  else if(route==='learn'&&(k==='j'||k==='k'||k==='J'||k==='K')&&lessonSecs.length){const hdr=document.querySelector('header').offsetHeight+60;
+  else if(route==='learn'&&/^[nNpP]$/.test(k)&&!onBtn&&b(k.toLowerCase()==='n'?'tpnext':'tpprev')){e.preventDefault();b(k.toLowerCase()==='n'?'tpnext':'tpprev').click()}
+  else if(route==='learn'&&(k==='j'||k==='k'||k==='J'||k==='K')&&lessonSecs.length){const hdr=secLine();
     let idx=0;lessonSecs.forEach((s,n)=>{if(s.getBoundingClientRect().top<=hdr)idx=n});const nx=lessonSecs[Math.max(0,Math.min(lessonSecs.length-1,idx+(k.toLowerCase()==='j'?1:-1)))];
     nx.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});(nx.querySelector('h2')||nx).setAttribute('tabindex','-1');(nx.querySelector('h2')||nx).focus({preventScroll:true})}});
 function openKeys(){const d=document.getElementById('keys');if(d&&!d.open){keysFrom=document.activeElement;d.showModal()}}
 let keysFrom=null;document.getElementById('keys').addEventListener('close',()=>{keysFrom?.focus?.()});
 document.getElementById('keysbtn').onclick=openKeys;
 document.addEventListener('click',e=>{if(e.target.closest('[data-keys]'))openKeys()});
-addEventListener('load',()=>{if(!window.katex||!window.renderMathInElement){const d=document.createElement('div');d.className='banner';d.setAttribute('role','status');d.textContent='Math formatting couldn’t load (check your connection), so formulas show as plain text like $x^2$. Everything else works. Reload to try again.';document.querySelector('main').before(d)}});
+addEventListener('load',()=>{if(!window.katex||!window.renderMathInElement){document.body.classList.add('nokatex');const d=document.createElement('div');d.className='banner';d.setAttribute('role','status');d.textContent='Math formatting couldn’t load (check your connection), so formulas show as plain text like $x^2$. Everything else works. Reload to try again.';document.querySelector('main').before(d)}});
 render();
 
 /* ---------- CAPABILITIES ---------- */

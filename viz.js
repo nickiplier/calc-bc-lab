@@ -415,6 +415,31 @@ window.VIZ = (() => {
     watch(svg, draw);
   }
 
+  /* Unit 6: improper integrals. Area under 1/x^p from 1 to b as b grows. */
+  function improper(host) {
+    const { svg, ctrl, out } = frame(host);
+    let p = 2, b = 4;
+    const F = (p, b) => Math.abs(p - 1) < 1e-9 ? Math.log(b) : (Math.pow(b, 1 - p) - 1) / (1 - p);
+    const n2 = v => v >= 1e4 ? v.toExponential(1).replace('e+', '×10^') : (Math.abs(v) < 100 ? v.toFixed(3) : v.toFixed(0));
+    const draw = () => {
+      const S = scale(svg, [0, 10.4], [0, 2.2]), f = x => Math.pow(x, -p);
+      let pts = `${S.X(1)},${S.Y(0)}`; const n = 160;
+      for (let i = 0; i <= n; i++) { const x = 1 + (b - 1) * i / n; pts += ` ${S.X(x)},${S.Y(Math.min(f(x), 2.2))}`; }
+      pts += ` ${S.X(b)},${S.Y(0)}`;
+      svg.innerHTML = axes(S) + `<polygon class="vz-hl" points="${pts}"/>` + `<path class="vz-f" d="${path(S, x => Math.min(f(x), 2.6), 0.15, 10.4)}"/>`
+        + line(S, b, 0, b, f(b), 'vz-s') + lab(S.X(b) + 6, S.Y(Math.min(f(b), 2) + 0.12), 'b', 'start')
+        + lab(S.X(10.2), S.Y(1.9), 'y = 1/x^' + p.toFixed(1), 'end');
+      ps.show('= ' + p.toFixed(1)); bs.show('= ' + b.toFixed(1));
+      const conv = p > 1 + 1e-9;
+      out.textContent = `Shaded area ∫₁ᵇ dx/x^${p.toFixed(1)} = ${n2(F(p, b))}. Keep going: b = 100 gives ${n2(F(p, 100))}, b = 10,000 gives ${n2(F(p, 1e4))}. `
+        + (conv ? `The area levels off at 1/(p − 1) = ${n2(1 / (p - 1))}: the integral converges.` : `It never levels off: the integral diverges${Math.abs(p - 1) < 1e-9 ? ' (the area is ln b, which grows without bound)' : ''}.`);
+    };
+    const ps = slider(ctrl, 'Power p', 0.5, 3, 0.1, p, v => { p = v; draw(); });
+    const bs = slider(ctrl, 'Right edge b', 1, 10, 0.1, b, v => { b = v; draw(); });
+    button(ctrl, 'Play', () => play(host, bs, 1, 10, 4000));
+    watch(svg, draw);
+  }
+
   /* Unit 7: match a slope field to its equation. */
   function slopematch(host) {
     const { svg, ctrl, out } = frame(host);
@@ -500,5 +525,5 @@ window.VIZ = (() => {
     draw();
   }
 
-  return { limit, secant, chain, ladder, mvt, riemann, slope, disks, polar, taylor, partial, ivt, ftc1, slopematch, seriesflow };
+  return { limit, secant, chain, ladder, mvt, riemann, slope, disks, polar, taylor, partial, ivt, ftc1, slopematch, seriesflow, improper };
 })();
