@@ -440,6 +440,50 @@ window.VIZ = (() => {
     watch(svg, draw);
   }
 
+  /* Unit 6, Topic 3: a family of antiderivatives F(x) + C all have the same slope at each x. */
+  function family(host) {
+    const { svg, ctrl, out } = frame(host);
+    let x = 1.5, C = 0;
+    const F = t => t * t * t / 3 - t, f = t => t * t - 1;
+    const draw = () => {
+      const S = scale(svg, [-2.6, 2.6], [-3.4, 3.4]); let s = axes(S);
+      for (let c = -2; c <= 2; c++) if (c !== C) s += `<path class="vz-thin" d="${path(S, t => F(t) + c, -2.6, 2.6)}"/>`;
+      s += `<path class="vz-f" d="${path(S, t => F(t) + C, -2.6, 2.6)}"/>`;
+      for (let c = -2; c <= 2; c++) { const y = F(x) + c, m = f(x), h = 0.55;
+        s += line(S, x - h, y - m * h, x + h, y + m * h, 'vz-s') + dot(S, x, y, c === C ? 'vz-pt' : 'vz-pt2', c === C ? 5 : 3.5); }
+      s += lab(S.X(-2.5), S.Y(3.05), 'y = x³/3 − x + C', 'start');
+      svg.innerHTML = s; svg.setAttribute('aria-label', `Five curves y = x³/3 − x + C, shifted up and down. At x = ${x.toFixed(2)} their tangent lines are parallel.`);
+      xs.show('= ' + x.toFixed(2)); cs.show('= ' + C);
+      out.textContent = `At x = ${x.toFixed(2)}, every curve in the family has slope f(x) = x² − 1 = ${fmt(f(x), 2)}. The tangent lines are parallel. Changing C slides the graph up or down; it never changes a slope. So all of these are antiderivatives of x² − 1.`;
+    };
+    const xs = slider(ctrl, 'x', -2.2, 2.2, 0.01, x, v => { x = v; draw(); });
+    const cs = slider(ctrl, 'Highlight C', -2, 2, 1, C, v => { C = v; draw(); });
+    watch(svg, draw);
+  }
+
+  /* Unit 6, Topic 5: integration by parts as areas. On v = ln u, the two shaded regions fill the u·v rectangle. */
+  function parts(host) {
+    const { svg, ctrl, out } = frame(host);
+    let b = 4;
+    const draw = () => {
+      const S = scale(svg, [-0.3, 6.6], [-0.35, 2.15]), lb = Math.log(b), n = 120;
+      let under = `${S.X(1)},${S.Y(0)}`, left = `${S.X(0)},${S.Y(0)} ${S.X(1)},${S.Y(0)}`;
+      for (let i = 0; i <= n; i++) { const u = 1 + (b - 1) * i / n; under += ` ${S.X(u)},${S.Y(Math.log(u))}`; left += ` ${S.X(u)},${S.Y(Math.log(u))}`; }
+      under += ` ${S.X(b)},${S.Y(0)}`; left += ` ${S.X(0)},${S.Y(lb)}`;
+      let s = axes(S) + `<polygon class="vz-hl" points="${under}"/><polygon class="vz-band vz-band2" points="${left}"/>`;
+      s += `<rect class="vz-rect" x="${S.X(0)}" y="${S.Y(lb)}" width="${S.X(b) - S.X(0)}" height="${S.Y(0) - S.Y(lb)}" fill="none"/>`;
+      s += `<path class="vz-f" d="${path(S, u => Math.log(u), 0.2, 6.6)}"/>` + dot(S, b, lb);
+      s += lab(S.X(6.5), S.Y(2.0), 'v = ln u', 'end') + lab(S.X(b) + 6, S.Y(lb) - 6, '(b, ln b)', b > 5.2 ? 'end' : 'start');
+      svg.innerHTML = s; svg.setAttribute('aria-label', `The curve v = ln u from u = 1 to u = ${b.toFixed(1)}. The region under it and the region to its left together fill a rectangle of width ${b.toFixed(1)} and height ln ${b.toFixed(1)}.`);
+      bs.show('= ' + b.toFixed(1));
+      const A = b * lb - b + 1, B = b - 1;
+      out.textContent = `Under the curve: ∫ v du = ∫₁ᵇ ln u du = ${fmt(A, 3)}. Left of the curve: ∫ u dv = ${fmt(B, 3)}. Together: ${fmt(A + B, 3)} = b · ln b, the rectangle u·v. So ∫ v du = uv − ∫ u dv: that's integration by parts.`;
+    };
+    const bs = slider(ctrl, 'Right edge b', 1.2, 6.2, 0.1, b, v => { b = v; draw(); });
+    button(ctrl, 'Play', () => play(host, bs, 1.2, 6.2, 4000));
+    watch(svg, draw);
+  }
+
   /* Unit 7: match a slope field to its equation. */
   function slopematch(host) {
     const { svg, ctrl, out } = frame(host);
@@ -525,5 +569,5 @@ window.VIZ = (() => {
     draw();
   }
 
-  return { limit, secant, chain, ladder, mvt, riemann, slope, disks, polar, taylor, partial, ivt, ftc1, slopematch, seriesflow, improper };
+  return { limit, secant, chain, ladder, mvt, riemann, slope, disks, polar, taylor, partial, ivt, ftc1, slopematch, seriesflow, improper, family, parts };
 })();

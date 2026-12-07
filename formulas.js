@@ -1,0 +1,250 @@
+/* Formula bank additions and categories for Calc BC Lab.
+   FORM_MORE: new cards, numbered after the original 72 (first line = c72). Append only: never reorder or remove lines.
+   WHY_MORE / WHY_LINK_MORE: "Why?" text and lesson links for the new cards.
+   FORM_CATS: display groups per unit, in class order. "id || title || textbook sections || card ids in display order". */
+window.FORM_MORE = String.raw`
+1a :: One-sided limits and the two-sided limit :: $\lim_{x\to a}f(x)=L$ exactly when $\lim_{x\to a^-}f(x)=L$ and $\lim_{x\to a^+}f(x)=L$
+1b :: Limit laws :: If $\lim f=A$ and $\lim g=B$: $\lim(f\pm g)=A\pm B$, $\;\lim fg=AB$, $\;\lim\frac fg=\frac AB$ (if $B\ne0$), $\;\lim kf=kA$
+1b :: Squeeze Theorem :: If $g(x)\le f(x)\le h(x)$ near $a$ and $\lim_{x\to a}g(x)=\lim_{x\to a}h(x)=L$, then $\lim_{x\to a}f(x)=L$
+1c :: Types of discontinuity :: Removable (a hole: the limit exists but isn't $f(a)$); jump (the one-sided limits differ); infinite (a vertical asymptote)
+1d :: Vertical asymptote $x=a$ :: $\lim_{x\to a^-}f(x)$ or $\lim_{x\to a^+}f(x)$ is $\infty$ or $-\infty$
+1d :: Horizontal asymptote $y=L$ :: $\lim_{x\to\infty}f(x)=L$ or $\lim_{x\to-\infty}f(x)=L$
+2a :: Average rate of change of $f$ on $[a,b]$ :: $\dfrac{f(b)-f(a)}{b-a}$, the slope of the secant line
+2a :: Alternative form of $f'(a)$ :: $\displaystyle f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}$
+2b :: Differentiable and continuous :: Differentiable at $a$ $\Rightarrow$ continuous at $a$. Not the reverse: $|x|$ is continuous at $0$ but has a corner there
+2c :: Power rule :: $\frac{d}{dx}x^n=nx^{n-1}$ for any real $n$
+2c :: Constant, constant multiple and sum rules :: $\frac{d}{dx}c=0$, $\;(kf)'=kf'$, $\;(f\pm g)'=f'\pm g'$
+2d :: $\frac{d}{dx}\sin x$ :: $\cos x$
+2d :: $\frac{d}{dx}\cos x$ :: $-\sin x$
+2d :: $\frac{d}{dx}e^x$ :: $e^x$
+3b :: Implicit differentiation :: Differentiate both sides with respect to $x$, writing $\frac{d}{dx}[g(y)]=g'(y)\frac{dy}{dx}$; then solve for $\frac{dy}{dx}$
+3c :: $\frac{d}{dx}\operatorname{arccot}x$ :: $\displaystyle-\frac{1}{1+x^2}$
+3c :: $\frac{d}{dx}\operatorname{arcsec}x$ :: $\displaystyle\frac{1}{|x|\sqrt{x^2-1}}$
+3c :: $\frac{d}{dx}\operatorname{arccsc}x$ :: $\displaystyle-\frac{1}{|x|\sqrt{x^2-1}}$
+3d :: Second derivative :: $f''(x)=\frac{d}{dx}f'(x)$, also written $\frac{d^2y}{dx^2}$. With implicit differentiation, substitute $\frac{dy}{dx}$ back in
+4a :: Units of $f'(x)$ :: (units of $f$) per (unit of $x$), for example liters per minute
+4b :: Speed :: $|v(t)|$
+4b :: Direction of motion :: Moving right (or up) when $v(t)>0$, left when $v(t)<0$; it changes direction where $v$ changes sign
+4c :: Related rates, step by step :: Write an equation linking the quantities, differentiate both sides with respect to $t$ (chain rule), then substitute the known values
+4d :: Is the tangent-line estimate too big or too small? :: Overestimate where $f$ is concave down ($f''<0$); underestimate where $f$ is concave up ($f''>0$)
+5b :: Critical point :: $x=c$ in the domain where $f'(c)=0$ or $f'(c)$ doesn't exist
+5b :: Increasing/decreasing test :: $f'>0$ on an interval $\Rightarrow$ $f$ is increasing there; $f'<0\Rightarrow f$ is decreasing
+5b :: First derivative test (relative min) :: $f'$ changes from negative to positive at $c$
+5c :: Concavity test :: $f''>0\Rightarrow$ concave up ($f'$ increasing); $f''<0\Rightarrow$ concave down ($f'$ decreasing)
+5d :: Candidates test (absolute extrema on $[a,b]$) :: Evaluate $f$ at the critical points in $(a,b)$ and at $a$ and $b$. The largest value is the absolute max; the smallest is the absolute min
+6a :: Left Riemann sum :: $\Delta x\,[f(x_0)+f(x_1)+\dots+f(x_{n-1})]$, with $\Delta x=\frac{b-a}{n}$
+6a :: Right Riemann sum :: $\Delta x\,[f(x_1)+f(x_2)+\dots+f(x_n)]$
+6a :: Midpoint Riemann sum :: $\Delta x\,[f(m_1)+f(m_2)+\dots+f(m_n)]$, where $m_i$ is the middle of the $i$th piece
+6a :: Trapezoidal sum, $n$ equal pieces :: $\dfrac{\Delta x}{2}\,[f(x_0)+2f(x_1)+\dots+2f(x_{n-1})+f(x_n)]$
+6a :: Over- or underestimate? :: Left and right sums: if $f$ is increasing, left is under and right is over (swap if decreasing). Trapezoid: concave up $\Rightarrow$ over; concave down $\Rightarrow$ under
+6b :: Definite integral as a limit :: $\displaystyle\int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^nf(x_i^*)\,\Delta x$
+6b :: Zero width and reversed limits :: $\int_a^af(x)\,dx=0$, $\;\int_b^af(x)\,dx=-\int_a^bf(x)\,dx$
+6b :: Adding intervals :: $\int_a^bf(x)\,dx+\int_b^cf(x)\,dx=\int_a^cf(x)\,dx$
+6b :: Sums and constant multiples :: $\int_a^b[kf(x)+g(x)]\,dx=k\int_a^bf(x)\,dx+\int_a^bg(x)\,dx$
+6b :: Fundamental Theorem, part 1 :: $\displaystyle\frac{d}{dx}\int_a^xf(t)\,dt=f(x)$ for continuous $f$
+6c :: Power rule for integrals :: $\int x^n\,dx=\dfrac{x^{n+1}}{n+1}+C$ for $n\ne-1$
+6c :: $\int e^x\,dx$ :: $e^x+C$
+6c :: $\int\cos x\,dx$ :: $\sin x+C$
+6c :: $\int\sin x\,dx$ :: $-\cos x+C$
+6c :: $\int\csc^2x\,dx$ :: $-\cot x+C$
+6c :: $\int\csc x\cot x\,dx$ :: $-\csc x+C$
+6c :: $\int\frac{dx}{x\sqrt{x^2-1}}$ :: $\operatorname{arcsec}|x|+C$
+6d :: $\int\frac{dx}{\sqrt{a^2-x^2}}$ $(a>0)$ :: $\arcsin\dfrac xa+C$
+6d :: $\int\frac{dx}{a^2+x^2}$ $(a>0)$ :: $\dfrac1a\arctan\dfrac xa+C$
+6d :: $u$-substitution :: If $u=g(x)$ and $du=g'(x)\,dx$: $\int f(g(x))\,g'(x)\,dx=\int f(u)\,du$
+6d :: Substitution with limits :: $\displaystyle\int_a^bf(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du$
+6d :: $\int\frac{f'(x)}{f(x)}\,dx$ :: $\ln|f(x)|+C$
+6d :: $\int\tan x\,dx$ :: $-\ln|\cos x|+C$
+6d :: $\int\cot x\,dx$ :: $\ln|\sin x|+C$
+6e :: Integration by parts with limits :: $\displaystyle\int_a^bu\,dv=\Big[uv\Big]_a^b-\int_a^bv\,du$
+6f :: Partial fractions (two different linear factors) :: $\dfrac{px+q}{(x-a)(x-b)}=\dfrac{A}{x-a}+\dfrac{B}{x-b}$. Find $A$ and $B$ by clearing denominators, then plugging in $x=a$ and $x=b$
+6f :: $\int\frac{A}{x-a}\,dx$ :: $A\ln|x-a|+C$
+6f :: When to divide first :: If the top's degree is at least the bottom's, use long division: $\frac ND=Q+\frac RD$, with the degree of $R$ less than the degree of $D$
+6f :: Completing the square :: $x^2+bx+c=\left(x+\frac b2\right)^2+\left(c-\frac{b^2}{4}\right)$; then aim for $\int\frac{du}{u^2+k^2}=\frac1k\arctan\frac uk+C$
+6g :: Blow-up at an endpoint :: If $f$ blows up at $x=a$: $\displaystyle\int_a^cf(x)\,dx=\lim_{t\to a^+}\int_t^cf(x)\,dx$
+6g :: $p$-integral $\int_1^\infty\frac{dx}{x^p}$ :: Converges to $\frac{1}{p-1}$ if $p>1$; diverges if $p\le1$
+7a :: Verifying a solution :: Substitute $y$ and $\frac{dy}{dx}$ into the equation. It's a solution if both sides agree for every $x$ (and it meets any initial condition)
+7a :: Slope field :: At each point $(x,y)$, draw a short segment whose slope is $\frac{dy}{dx}$ computed from the equation
+7a :: Equilibrium solution :: A constant solution $y=c$: the value where $\frac{dy}{dx}=0$ for every $x$
+7d :: Exponential model in words :: $\frac{dy}{dt}=ky$: the rate of change is proportional to the amount. $k>0$ is growth, $k<0$ is decay
+8b :: Position from velocity :: $x(t)=x(a)+\int_a^tv(s)\,ds$
+8b :: Amount from a rate :: Amount at time $t$ = amount at time $a$ + $\int_a^t$(rate in $-$ rate out)$\,ds$
+8c :: Area with respect to $y$ :: $\int_c^d(\text{right}-\text{left})\,dy$
+8c :: Curves that cross :: Split at the crossing points, or use $\int_a^b|f(x)-g(x)|\,dx$
+8d :: Rotating about another line :: Measure $R$ and $r$ from the axis of rotation. About $y=k$: $R=|f(x)-k|$
+8d :: Disk method about the $y$-axis :: $V=\pi\int_c^d[R(y)]^2\,dy$
+9b :: Velocity and acceleration vectors :: $\vec v(t)=\langle x'(t),y'(t)\rangle$, $\;\vec a(t)=\langle x''(t),y''(t)\rangle$
+9b :: Position from velocity (vectors) :: $\langle x(b),y(b)\rangle=\left\langle x(a)+\int_a^bx'(t)\,dt,\;y(a)+\int_a^by'(t)\,dt\right\rangle$
+9c :: Rectangular to polar :: $r^2=x^2+y^2$, $\;\tan\theta=\frac yx$
+9d :: Area between two polar curves :: $\dfrac12\displaystyle\int_\alpha^\beta\left(R^2-r^2\right)d\theta$ (outer curve $R$, inner curve $r$)
+9c :: $\frac{dx}{d\theta}$ and $\frac{dy}{d\theta}$ for $r=f(\theta)$ :: $\frac{dx}{d\theta}=f'(\theta)\cos\theta-f(\theta)\sin\theta$, $\;\frac{dy}{d\theta}=f'(\theta)\sin\theta+f(\theta)\cos\theta$
+10a :: Convergence of a series :: $\sum a_n$ converges to $S$ if its partial sums $S_n=a_1+\dots+a_n$ approach $S$
+10b :: Integral test :: If $f$ is positive, continuous and decreasing with $f(n)=a_n$, then $\sum a_n$ and $\int_1^\infty f(x)\,dx$ both converge or both diverge
+10c :: Direct comparison test :: If $0\le a_n\le b_n$: $\sum b_n$ converges $\Rightarrow\sum a_n$ converges; $\sum a_n$ diverges $\Rightarrow\sum b_n$ diverges
+10c :: Limit comparison test :: If $a_n,b_n>0$ and $\lim\frac{a_n}{b_n}=c$ with $0<c<\infty$, the two series both converge or both diverge
+10e :: Absolute convergence implies convergence :: If $\sum|a_n|$ converges, then $\sum a_n$ converges
+10f :: Taylor polynomial of degree $n$ about $x=a$ :: $P_n(x)=\displaystyle\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k$
+10g :: Radius and interval of convergence :: Use the ratio test to get $|x-a|<R$; then test each endpoint separately
+10h :: Building new series :: Substitute into a known series, or differentiate or integrate term by term. The radius stays the same; the endpoints may change
+`;
+window.WHY_MORE = String.raw`
+c72 :: "The limit is $L$" means the outputs close in on $L$ from both sides. If the left side heads to one value and the right side to another, there's no single target, so the two-sided limit doesn't exist.
+c73 :: If $f$ is close to $A$ and $g$ is close to $B$, then $f+g$ is close to $A+B$, $fg$ is close to $AB$, and so on. Closeness carries through ordinary arithmetic, as long as you never divide by something heading to $0$.
+c74 :: $f$ is trapped between two functions that close in on the same value. There's no room left for $f$ to go anywhere else.
+c75 :: Each type breaks a different continuity condition: a hole has a limit but the wrong (or no) value; a jump has no two-sided limit; an asymptote has outputs that run off to infinity.
+c76 :: Near $x=a$ the outputs grow without bound, so the graph shoots up or down along the line $x=a$ and never settles.
+c77 :: Far to the right (or left) the outputs settle on $L$, so the graph flattens out along the line $y=L$.
+c78 :: It's rise over run between the two endpoints: the total change in $f$ divided by the change in $x$. That's exactly the slope of the line through the two points.
+c79 :: Same idea as the $h$ form: the slope from $(a,f(a))$ to a nearby point $(x,f(x))$. Here the nearby point is called $x$ instead of $a+h$, and you let $x\to a$.
+c80 :: $f(a+h)-f(a)=\frac{f(a+h)-f(a)}{h}\cdot h\to f'(a)\cdot0=0$, so $f(a+h)\to f(a)$: that's continuity. The reverse fails at corners and cusps, where the graph is unbroken but has no single tangent slope.
+c81 :: For a whole number $n$, expand $(x+h)^n=x^n+nx^{n-1}h+(\text{terms with }h^2)$. Subtract $x^n$, divide by $h$, let $h\to0$: only $nx^{n-1}$ survives. It also holds for other powers (shown with logs or implicit differentiation).
+c82 :: A constant's graph is flat, so its slope is $0$. Stretching a graph by $k$ stretches every slope by $k$. And the change in $f+g$ is the change in $f$ plus the change in $g$, so the slopes add.
+c83 :: On the unit circle, $\sin x$ is the height. As the angle grows, the height changes at the rate $\cos x$: fastest at $x=0$, zero at the top. The limit proof uses $\frac{\sin h}{h}\to1$ and $\frac{1-\cos h}{h}\to0$.
+c84 :: $\cos x$ is the horizontal coordinate on the unit circle. As the angle grows past $0$, it starts to shrink, at the rate $\sin x$. Hence the minus sign.
+c85 :: $e$ is the base chosen so that the slope of $b^x$ at $x=0$ is exactly $1$. Since $\frac{e^{x+h}-e^x}{h}=e^x\cdot\frac{e^h-1}{h}\to e^x\cdot1$, the slope everywhere equals the height.
+c86 :: $y$ is secretly a function of $x$. So differentiating anything with $y$ in it needs the chain rule: the derivative of $y^3$ is $3y^2\frac{dy}{dx}$, not just $3y^2$.
+c87 :: $\operatorname{arccot}x=\frac\pi2-\arctan x$, and the constant $\frac\pi2$ has derivative $0$. So the derivative is the negative of $\arctan$'s.
+c88 :: Let $y=\operatorname{arcsec}x$, so $\sec y=x$. Differentiate: $\sec y\tan y\,\frac{dy}{dx}=1$. Then $\sec y=x$ and $|\tan y|=\sqrt{x^2-1}$, which gives $\frac{1}{|x|\sqrt{x^2-1}}$.
+c89 :: $\operatorname{arccsc}x=\frac\pi2-\operatorname{arcsec}x$, so its derivative is the negative of $\operatorname{arcsec}$'s.
+c90 :: The second derivative is the rate of change of the slope. In implicit problems, $\frac{dy}{dx}$ still contains $y$; differentiate it again (quotient rule) and replace the $\frac{dy}{dx}$ that appears with what you found the first time.
+c91 :: $f'(x)$ is a ratio of a tiny change in $f$ to a tiny change in $x$, so its units are a ratio too.
+c92 :: Velocity has a sign for direction; speed is how fast regardless of direction, so it's the size of the velocity.
+c93 :: $v=x'$ is the slope of the position graph. Positive slope means position is increasing (moving right); negative means decreasing. The particle turns around only where $v$ switches sign.
+c94 :: Every quantity changes with time, so differentiating the equation that links them with respect to $t$ links their rates (chain rule). Plug in numbers only after differentiating, or the changing quantities turn into constants.
+c95 :: The tangent line hugs the curve near $a$. If the curve bends down (concave down), it falls below its tangent, so the tangent overestimates. If it bends up, the tangent sits below the curve and underestimates.
+c96 :: Smooth peaks and valleys have flat tangents ($f'=0$), and sharp ones have no tangent ($f'$ undefined). So relative extremes can only happen at these points.
+c97 :: By the Mean Value Theorem, $f(x_2)-f(x_1)=f'(c)(x_2-x_1)$ for some $c$. If $f'>0$ everywhere, the right side is positive whenever $x_2>x_1$, so $f$ goes up.
+c98 :: Negative then positive slope means falling, then rising. The point where it switches is the bottom of a valley.
+c99 :: $f''$ is the slope of $f'$. If $f''>0$, the slopes increase, so the graph keeps turning upward like a cup.
+c100 :: By the Extreme Value Theorem, a continuous $f$ on $[a,b]$ has an absolute max and min. Each one happens either at an endpoint or at a relative extreme inside, which must be a critical point. So checking that short list is enough.
+c101 :: Each rectangle uses the height at its left edge. There are $n$ pieces, starting at $x_0=a$ and stopping just before $x_n=b$.
+c102 :: Each rectangle uses the height at its right edge, so the list starts at $x_1$ and ends at $x_n=b$.
+c103 :: Using the middle height lets each rectangle's overshoot on one side roughly cancel its undershoot on the other, so midpoint sums are usually closer than left or right sums.
+c104 :: Add up the single trapezoids $\frac{\Delta x}{2}[f(x_{i-1})+f(x_i)]$. Every inside point is the right end of one trapezoid and the left end of the next, so it's counted twice. That's the $2$s.
+c105 :: For increasing $f$, the left edge is the lowest point of each piece, so each rectangle fits under the curve. For trapezoids, the slanted top is a chord: above the curve when it's concave up, below when it's concave down.
+c106 :: Riemann sums get closer to the true signed area as the pieces get thinner. The integral is defined as the number they close in on, no matter which sample points $x_i^*$ you use.
+c107 :: An interval with no width has no area. Going from $b$ back to $a$ makes every $\Delta x$ negative, which flips the sign of the whole sum.
+c108 :: The region from $a$ to $c$ is the region from $a$ to $b$ followed by the region from $b$ to $c$. Their areas add.
+c109 :: In a Riemann sum, $\sum[kf+g]\Delta x=k\sum f\Delta x+\sum g\Delta x$. Taking the limit keeps that split.
+c110 :: Move the right edge from $x$ to $x+h$. The new sliver is almost a rectangle of height $f(x)$ and width $h$, so the area grows at rate $f(x)$.
+c111 :: Differentiate the answer: $\frac{d}{dx}\frac{x^{n+1}}{n+1}=\frac{(n+1)x^n}{n+1}=x^n$. At $n=-1$ you'd divide by $0$, which is why $\ln|x|$ takes over there.
+c112 :: $e^x$ is its own derivative, so it's also its own antiderivative.
+c113 :: $\frac{d}{dx}\sin x=\cos x$, read backwards.
+c114 :: $\frac{d}{dx}(-\cos x)=-(-\sin x)=\sin x$. The minus sign is there to cancel the minus in the derivative of $\cos x$.
+c115 :: $\frac{d}{dx}\cot x=-\csc^2x$, so $\frac{d}{dx}(-\cot x)=\csc^2x$.
+c116 :: $\frac{d}{dx}\csc x=-\csc x\cot x$, so $\frac{d}{dx}(-\csc x)=\csc x\cot x$.
+c117 :: $\frac{d}{dx}\operatorname{arcsec}x=\frac{1}{|x|\sqrt{x^2-1}}$. Using $|x|$ inside the arcsec makes the formula work for negative $x$ too.
+c118 :: Substitute $x=au$, so $dx=a\,du$ and $\sqrt{a^2-x^2}=a\sqrt{1-u^2}$. The $a$s cancel, leaving $\int\frac{du}{\sqrt{1-u^2}}=\arcsin u$.
+c119 :: Substitute $x=au$, so $dx=a\,du$ and $a^2+x^2=a^2(1+u^2)$. You get $\frac1a\int\frac{du}{1+u^2}=\frac1a\arctan u$.
+c120 :: It's the chain rule read backwards: $\frac{d}{dx}F(g(x))=f(g(x))\,g'(x)$ when $F'=f$. Writing $u=g(x)$ is bookkeeping for spotting that pattern.
+c121 :: By FTC part 2, the left side is $F(g(b))-F(g(a))$, and so is the right side. Changing the limits just saves converting back to $x$.
+c122 :: Use $u=f(x)$, $du=f'(x)\,dx$: it becomes $\int\frac{du}{u}=\ln|u|+C$.
+c123 :: Write $\tan x=\frac{\sin x}{\cos x}$. The top is minus the derivative of the bottom, so with $u=\cos x$ it's $-\int\frac{du}{u}=-\ln|\cos x|+C$.
+c124 :: Write $\cot x=\frac{\cos x}{\sin x}$. The top is the derivative of the bottom, so it's $\ln|\sin x|+C$.
+c125 :: The product rule gives $\int_a^b(uv)'\,dx=\int_a^bu'v\,dx+\int_a^buv'\,dx$, and by FTC part 2 the left side is $\big[uv\big]_a^b$. Rearrange.
+c126 :: Adding $\frac{A}{x-a}+\frac{B}{x-b}$ over the common denominator gives $\frac{A(x-b)+B(x-a)}{(x-a)(x-b)}$. Matching the tops gives the equation for $A$ and $B$; plugging in $x=a$ wipes out the $B$ term, and $x=b$ wipes out the $A$ term.
+c127 :: Use $u=x-a$, $du=dx$: $A\int\frac{du}{u}=A\ln|u|+C$.
+c128 :: Partial fractions only works when the top's degree is lower. Division peels off the polynomial part $Q$, which you can integrate directly, and leaves a proper fraction.
+c129 :: Expand $\left(x+\frac b2\right)^2=x^2+bx+\frac{b^2}{4}$, so you need to add $c-\frac{b^2}{4}$ to get back the original. When that constant is positive, the bottom has the arctan form $u^2+k^2$.
+c130 :: You can't use the value at the blow-up point, so integrate up to a safe point $t$ and let $t$ slide toward $a$. If those areas level off, that's the value.
+c131 :: For $p\ne1$: $\int_1^bx^{-p}\,dx=\frac{b^{1-p}-1}{1-p}$. If $p>1$, $b^{1-p}\to0$ and the answer is $\frac{1}{p-1}$. If $p<1$, $b^{1-p}\to\infty$. For $p=1$ it's $\ln b\to\infty$.
+c132 :: A differential equation is a claim about $y$ and its derivative. Plugging in tests the claim directly.
+c133 :: The equation tells you the slope at every point without solving it. Drawing those slopes shows the shape of every solution at once.
+c134 :: If $\frac{dy}{dx}=0$ whenever $y=c$, a solution that starts at $c$ never moves: a horizontal line in the slope field.
+c135 :: "Proportional to the amount" means more stuff changes faster: money with interest, bacteria, radioactive material. The only functions whose derivative is a constant times themselves are $y=y_0e^{kt}$.
+c136 :: By FTC part 2, $\int_a^tv(s)\,ds=x(t)-x(a)$: the integral is the change in position. Add it to where you started.
+c137 :: The integral of the net rate is the net change. Add that change to the starting amount.
+c138 :: Slice horizontally: each thin strip has length right $-$ left and thickness $dy$. Use this when the curves are easier to write as $x$ in terms of $y$.
+c139 :: Top minus bottom must be positive. Where the curves cross, which one is on top switches, so split there or use the absolute value.
+c140 :: Each slice spins into a disk or washer around the axis, so its radius is the distance to that axis, not to the $x$-axis.
+c141 :: Same slicing idea, but the slices are horizontal (thickness $dy$) and the radius is a horizontal distance $R(y)$.
+c142 :: Each coordinate moves on its own, so the velocity has the rate of change of each coordinate as its components. Acceleration is the rate of change of velocity, component by component.
+c143 :: It's position from velocity (FTC part 2) done separately for $x$ and for $y$.
+c144 :: $r$ is the distance from the origin, so Pythagoras gives $r^2=x^2+y^2$. The angle's tangent is rise over run, $\frac yx$.
+c145 :: Take the area out to the outer curve and subtract the area out to the inner curve, both as wedges from the origin.
+c146 :: $x=f(\theta)\cos\theta$ and $y=f(\theta)\sin\theta$ are products, so differentiate each with the product rule.
+c147 :: An infinite sum is defined by its partial sums: add more and more terms and see whether the totals settle on one number.
+c148 :: The terms are the heights of rectangles of width $1$ that fit just above or just below the curve $y=f(x)$. So the sum and the area under the curve are within a fixed amount of each other: both finite or both infinite.
+c149 :: Positive terms only add up. If the bigger series has a finite total, the smaller can't exceed it. If the smaller one is already infinite, the bigger one is too.
+c150 :: If $\frac{a_n}{b_n}\to c$, then eventually $a_n$ is between $\frac c2b_n$ and $2cb_n$. So the two series are compared both ways, and they behave the same.
+c151 :: Signs can only help: some negative terms cancel part of the total. If even the all-positive version $\sum|a_n|$ is finite, the original must converge.
+c152 :: Match the function's value and first $n$ derivatives at $x=a$. Differentiating $(x-a)^k$ $k$ times gives $k!$, which is why each coefficient is divided by $k!$.
+c153 :: The ratio test gives a limit that depends on $|x-a|$; it's less than $1$ exactly inside a radius. At the endpoints that limit is exactly $1$, so the test can't decide and you check them another way.
+c154 :: A known series is just an equation between functions. Replace $x$ by something, or differentiate or integrate both sides, and you get a new true equation. Those operations don't change where the terms shrink fast enough, so the radius stays.
+`;
+window.WHY_LINK_MORE = {
+  c72:'1:idea',c73:'1:idea',c74:'1:thm-1',c75:'1:idea',c76:'1:idea',c77:'1:der-1',
+  c78:'2:idea',c79:'2:idea',c80:'2:thm-0',c81:'2:der-0',c82:'2:der-0',c83:'2:der-3',c84:'2:der-3',c85:'2:der-4',
+  c86:'3:idea',c87:'3:der-2',c88:'3:der-2',c89:'3:der-2',c90:'3:idea',
+  c91:'4:idea',c92:'4:idea',c93:'4:idea',c94:'4:der-1',c95:'4:der-0',
+  c96:'5:thm-2',c97:'5:thm-2',c98:'5:thm-2',c99:'5:der-0',c100:'5:thm-0',
+  c101:'6:6a:pf-sums',c102:'6:6a:pf-sums',c103:'6:6a:pf-sums',c104:'6:6a:pf-trap',c105:'6:6a:pf-over',
+  c106:'6:6b:pf-def',c107:'6:6b:pf-props',c108:'6:6b:pf-props',c109:'6:6b:pf-props',c110:'6:thm-0',
+  c111:'6:6c:pf-power',c112:'6:6c:pf-exp',c113:'6:6c:pf-trig',c114:'6:6c:pf-trig',c115:'6:6c:pf-trig',c116:'6:6c:pf-trig',c117:'6:6c:pf-invtrig',
+  c118:'6:6d:pf-aform',c119:'6:6d:pf-aform',c120:'6:der-1',c121:'6:6d:pf-subdef',c122:'6:6d:pf-logderiv',c123:'6:6d:pf-logderiv',c124:'6:6d:pf-logderiv',
+  c125:'6:6e:pf-ibpdef',c126:'6:6f:pf-pf',c127:'6:6f:pf-pf',c128:'6:6f:pf-div',c129:'6:6f:pf-sq',c130:'6:6g:pf-impdef',c131:'6:6g:pf-pint',
+  c132:'7:idea',c133:'7:see',c134:'7:see',c135:'7:der-1',
+  c136:'8:idea',c137:'8:idea',c138:'8:idea',c139:'8:idea',c140:'8:der-1',c141:'8:der-1',
+  c142:'9:der-2',c143:'9:der-2',c144:'9:idea',c145:'9:der-3',c146:'9:der-0',
+  c147:'10:idea',c148:'10:thm-2',c149:'10:thm-3',c150:'10:thm-3',c151:'10:thm-4',c152:'10:der-0',c153:'10:thm-5',c154:'10:der-2'
+};
+window.FORM_CATS = String.raw`
+1-lim || What a limit means || 2.1, 2.2 || c72
+1-rules || Limit rules || 2.3 || c73 c74
+1-trig || Special trig limits || 2.3, 3.5 || c1 c2
+1-cont || Continuity || 2.6 || c0 c75
+1-asym || Asymptotes and limits at infinity || 2.4, 2.5 || c76 c77 c4
+1-ivt || Intermediate Value Theorem || 2.6 || c3
+2-def || Definition of the derivative || 3.1 || c78 c5 c79
+2-diff || Differentiability and continuity || 3.2 || c80
+2-basic || Basic rules: power, constant, sum || 3.3 || c81 c82
+2-sce || Derivatives of sin, cos, eˣ and ln x || 3.3, 3.5, 3.9 || c83 c84 c85 c13
+2-pq || Product and quotient rules || 3.4 || c6 c7
+2-trig || Derivatives of tan, sec, csc and cot || 3.5 || c8 c9 c10 c11
+2-exp || Exponentials and logs with any base || 3.9 || c12 c14
+3-chain || Chain rule || 3.7 || c15
+3-imp || Implicit differentiation || 3.8 || c86
+3-inv || Inverse functions || 3.10 || c16
+3-invtrig || Inverse trig derivatives || 3.10 || c17 c18 c19 c87 c88 c89
+3-high || Higher-order derivatives || 3.3 || c90
+4-ctx || Rates in context || 3.6 || c91
+4-motion || Straight-line motion || 3.6 || c23 c92 c93 c22
+4-rr || Related rates || 3.11 || c94
+4-lin || Linearization || 4.5 || c20 c95
+4-lh || L'Hôpital's Rule || 4.7 || c21
+5-thm || Mean Value and Extreme Value Theorems || 4.6, 4.1 || c24 c25
+5-inc || Increasing, decreasing and the first derivative test || 4.2 || c96 c97 c26 c98
+5-conc || Concavity and the second derivative test || 4.2 || c99 c27 c28
+5-abs || Absolute extrema and optimization || 4.1, 4.4 || c100
+6-sum || Riemann and trapezoidal sums || 5.2, 5.7 || c101 c102 c103 c38 c104 c105
+6-def || Definite integrals and their properties || 5.3, 5.5 || c106 c107 c108 c109
+6-ftc || Fundamental Theorem of Calculus || 5.4 || c110 c30 c29
+6-basic || Basic antiderivatives: powers, exponentials, logs || 5.1 || c111 c31 c112 c36
+6-trig || Trig integrals || 5.1 || c113 c114 c32 c115 c33 c116
+6-invtrig || Integrals that give inverse trig functions || 3.10, 5.6 || c35 c34 c117 c118 c119
+6-sub || Substitution || 5.6, 7.1 || c120 c121 c122 c123 c124
+6-ibp || Integration by parts || 7.2 || c37 c125
+6-pf || Partial fractions, long division, completing the square || 7.3, 7.1 || c126 c127 c128 c129
+6-imp || Improper integrals || 7.4 || c39 c130 c131
+7-sf || Slope fields and verifying solutions || 8.1, 8.2 || c132 c133 c134
+7-euler || Euler's method || 8.2 || c43
+7-sep || Separation of variables || 8.3 || c40
+7-models || Exponential and logistic models || 8.4 || c135 c41 c42
+8-avg || Average value || 5.5 || c44
+8-motion || Motion and accumulation || 6.1 || c136 c50 c137
+8-area || Area between curves || 6.2 || c45 c138 c139
+8-vol || Volumes: disks, washers, cross-sections || 6.3 || c48 c46 c141 c47 c140
+8-arc || Arc length || 6.5 || c49
+9-par || Parametric derivatives || 11.1, 11.2 || c51 c52
+9-vec || Parametric arc length and vector motion || 11.2, 11.6, 11.7 || c142 c53 c54 c143
+9-polar || Polar coordinates and slopes || 11.3, 11.4 || c55 c144 c57 c146
+9-parea || Polar area || 11.4 || c56 c145
+10-geo || Geometric series and the nth term test || 9.3, 9.4 || c147 c58 c59
+10-int || Integral test and p-series || 9.4 || c148 c60
+10-comp || Comparison tests || 9.5 || c149 c150
+10-alt || Alternating series || 9.6 || c61 c62
+10-ratio || Ratio test; absolute vs conditional convergence || 9.5, 9.6 || c63 c64 c151
+10-taylor || Taylor polynomials and error || 10.1 || c152 c65 c66
+10-roc || Radius and interval of convergence || 10.2 || c153
+10-mac || Known Maclaurin series || 10.3, 10.4 || c67 c68 c69 c70 c71 c154
+`;
