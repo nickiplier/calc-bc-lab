@@ -29,7 +29,9 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
 nav{display:flex;flex-wrap:wrap;gap:4px}
 nav a{padding:10px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
 nav a[aria-current=page]{background:var(--pen);color:var(--bg)}
-nav a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+h1:focus{outline:none}
+.skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--card);padding:8px 12px;border-radius:8px}.skip:focus{left:8px}
 main{max-width:980px;margin:auto;padding:24px max(4vw,14px) 64px}
 h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
 h2{font-size:24px;line-height:1.15;margin:28px 0 10px}
@@ -161,12 +163,14 @@ details.chk button{font-size:14px;min-height:36px;padding:4px 12px;margin-top:6p
 .sheet td.w button{font-size:14px;min-height:36px;padding:4px 12px}
 .whyrow td{background:var(--tint);font-weight:400!important;border-top:0}
 .whytxt{background:var(--tint);border-radius:10px;padding:10px 14px;font-size:16px;text-align:left;max-width:640px}
-@media(max-width:600px){.myth{grid-template-columns:minmax(0,1fr)}.sheet td:first-child{width:auto}}
-@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 6em}.bar .t{grid-column:1/-1;order:3}}
+@media(max-width:600px){.myth{grid-template-columns:minmax(0,1fr)}.sheet td:first-child{width:auto}
+ .sheet tr:not(.whyrow){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-top:1px solid var(--line)}.sheet tr:not(.whyrow) td{border-top:0}.sheet tr:not(.whyrow) td:first-child{grid-column:1/-1;padding-bottom:0}.whyrow td{display:block}}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.bar .v{font-size:13px}.bar .t{grid-column:1/-1;order:3}}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease-out}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
 </style>
 </head>
 <body>
+<a class="skip" href="#app" onclick="event.preventDefault();var h=document.querySelector('#app h1');if(h){h.tabIndex=-1;h.focus()}">Skip to content</a>
 <header><div class="top">
 <div class="brand"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 26C10 26 14 4 22 4S34 18 38 22" fill="none" stroke="var(--pen)" stroke-width="2.5" stroke-linecap="round"/><path d="M8 13L36 1" stroke="var(--hl)" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="4" r="3" fill="var(--ink)"/></svg>Calc BC Lab</div>
 <a class="where" id="where" href="#course" title="Where you are in the course"></a>
@@ -567,10 +571,10 @@ s: Ratio test: $\frac{|x-2|}{3}<1$, so $-1<x<5$. At $x=5$: $\sum\frac1n$ diverge
 u: 10
 t: 10h
 q: The coefficient of $x^3$ in the Maclaurin series for $e^{2x}$ is
-c: $\frac43$ || $\frac86$ || $\frac{2}{3}$ || $8$
+c: $\frac43$ || $\frac83$ || $\frac{2}{3}$ || $8$
 a: 0
 h: Substitute $2x$ into $\sum\frac{x^n}{n!}$.
-s: $\frac{(2x)^3}{3!}=\frac{8x^3}{6}$, so the coefficient is $\frac43$. ($\frac86$ is the same number, but unsimplified choices on the AP are never listed twice — pick the simplified one.)
+s: $\frac{(2x)^3}{3!}=\frac{8x^3}{6}$, so the coefficient is $\frac86=\frac43$. Dividing by $3$ instead of $3!$ gives the trap answer $\frac83$.
 ---
 u: 10
 t: 10d
@@ -639,9 +643,20 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 let S={cards:{},att:[],days:[],through:10,updated:0};
 try{const r=JSON.parse(localStorage.getItem('calcbc')||'null');if(r&&r.cards)S=Object.assign(S,r)}catch(e){}
 let cloud=null,saveT=null,syncNote='';
+function pushCloud(){clearTimeout(saveT);saveT=null;if(cloud)cloud.set({json:JSON.stringify(S),updated:S.updated}).catch(()=>{syncNote='is saved in this browser. (The last sync to your account failed; it will retry on your next change.)'})}
 function save(){S.updated=Date.now();if(!S.days.includes(today()))S.days.push(today());S.days=S.days.slice(-120);
   try{localStorage.setItem('calcbc',JSON.stringify(S))}catch(e){}
-  clearTimeout(saveT);saveT=setTimeout(()=>{if(cloud)cloud.set({json:JSON.stringify(S),updated:S.updated}).catch(()=>{})},1500)}
+  clearTimeout(saveT);saveT=setTimeout(pushCloud,1500)}
+/* Two copies of progress (this browser and the account) are merged, never overwritten wholesale.
+   Cards: the more recently reviewed copy wins (r = review time; older saves without r fall back to the newer copy).
+   Attempts and study days: union. Course position: the newer copy's. */
+function merge(a,b){const [o,n]=(a.updated||0)>(b.updated||0)?[b,a]:[a,b];const m=Object.assign({},o,n);
+  m.cards=Object.assign({},o.cards||{});for(const [id,c] of Object.entries(n.cards||{})){const k=m.cards[id];if(!k||(c.r||0)>=(k.r||0))m.cards[id]=c}
+  const key=x=>[x.id,x.d,x.s,x.ok,x.t||''].join('|'),seen=new Set((o.att||[]).map(key));
+  m.att=(o.att||[]).concat((n.att||[]).filter(x=>!seen.has(key(x))));if(m.att.some(x=>x.t))m.att.sort((x,y)=>(x.t||0)-(y.t||0));m.att=m.att.slice(-600);
+  m.days=[...new Set([...(o.days||[]),...(n.days||[])])].slice(-120);m.updated=Math.max(a.updated||0,b.updated||0);return m}
+addEventListener('pagehide',()=>{if(saveT)pushCloud()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)pushCloud()});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tex=el=>{try{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})}catch(e){}};
 /* Course position. S.plan[u] is 'done' | 'now' | 'not'; S.topicsDone lists learned topics in 'now' units.
@@ -657,11 +672,11 @@ const nowUnits=()=>UNITS.filter(u=>plan(u.n)==='now');
 const learned=u=>TOPICS[u].filter(([t])=>topicOn(t));
 function whereText(){const now=nowUnits(),done=UNITS.filter(u=>plan(u.n)==='done');
   if(now.length)return now.map(u=>`Unit ${u.n} · ${learned(u.n).length} of ${TOPICS[u.n].length} topics`).join(' + ');
-  if(done.length===10)return 'All units';return done.length?`${done.length} unit${done.length>1?'s':''} learned`:'Not set'}
+  if(done.length===10)return 'All units';return done.length?`${done.length} unit${done.length>1?'s':''} learned`:S.plan?'Nothing learned yet':'Not set'}
 const due=()=>CARDS.filter(c=>itemOn(c)&&(!S.cards[c.id]||S.cards[c.id].due<=Date.now()));
 function acc(u){const a=S.att.filter(x=>x.u===u).slice(-20);return a.length?{p:a.filter(x=>x.ok).length/a.length,n:a.length}:{p:null,n:0}}
 function cardPct(u){const cs=CARDS.filter(c=>c.u===u);return cs.reduce((s,c)=>s+Math.min((S.cards[c.id]?.box||0),3)/3,0)/cs.length}
-function weakest(){let best=null,bs=9;for(const u of UNITS){if(!unitOn(u.n)||!PROBS.some(p=>p.u===u.n&&itemOn(p)))continue;const a=acc(u.n);const sc=(a.p??0.4)*0.7+cardPct(u.n)*0.3;if(sc<bs){bs=sc;best=u}}return best||UNITS[0]}
+function weakest(){let best=null,bs=9;for(const u of UNITS){if(!unitOn(u.n)||!PROBS.some(p=>p.u===u.n&&itemOn(p)))continue;const a=acc(u.n);const sc=(a.p??0.4)*0.7+cardPct(u.n)*0.3;if(sc<bs){bs=sc;best=u}}return best}
 function streak(){let n=0;const d=new Date();for(;;){const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(S.days.includes(k)){n++;d.setDate(d.getDate()-1)}else if(n===0&&k===today()){d.setDate(d.getDate()-1)}else break}return n}
 
 /* ---------- AI ---------- */
@@ -683,7 +698,8 @@ view.today=()=>{
   ${S.plan?'':`<div class="card setup"><h2>Tell the lab where you are in the course</h2><p>Right now everything from all 10 units is mixed in. Mark the unit and topics you've learned, and your formulas, practice and tutor will stick to those.</p><button class="hl" data-go="course">Set where I am</button></div>`}
   <div class="steps">
    ${now?`<div class="card step"><span class="n">1 · Understand</span><b>Unit ${now.n}: ${esc(now.title)}</b><p>You're learning this now${next?'. Next topic: '+esc(next[1])+'.':'.'} Learn why it works, play with the visual, then check your understanding.</p><button data-go="learn:${now.n}">Open lesson</button></div>`
-   :`<div class="card step"><span class="n">1 · Understand</span><b>Unit ${w.n}: ${esc(w.title)}</b><p>Your weakest area right now. Learn why it works, play with the visual, then check your understanding.</p><button data-go="learn:${w.n}">Open lesson</button></div>`}
+   :w?`<div class="card step"><span class="n">1 · Understand</span><b>Unit ${w.n}: ${esc(w.title)}</b><p>Your weakest area right now. Learn why it works, play with the visual, then check your understanding.</p><button data-go="learn:${w.n}">Open lesson</button></div>`
+   :`<div class="card step"><span class="n">1 · Understand</span><b>Unit 1: ${esc(UNITS[0].title)}</b><p>You haven\u2019t marked anything as learned yet, so start at the beginning, or tell the lab where your class is.</p><button data-go="learn:1">Open lesson</button></div>`}
    <div class="card step ${d?'now':''}"><span class="n">2 · Memorize</span><b>${d?d+' formulas to recall':'Formulas all caught up'}</b><p>Only formulas from topics you've learned. Ones you miss come back sooner; ones you know get spaced out.</p><button class="${d?'hl':''}" data-go="formulas">${d?'Start review':'Cram anyway'}</button></div>
    <div class="card step ${d?'':'now'}"><span class="n">3 · Practice</span><b>10-question mixed set</b><p>From what you've learned, weighted toward what you miss most, on an AP clock (2 min each).</p><button class="${d?'':'hl'}" data-go="practice:mix">Start set</button></div>
   </div>
@@ -762,7 +778,8 @@ view.learn=(arg)=>{if(arg)learnU=+arg;if(!learnU)learnU=(nowUnits()[0]||UNITS[0]
   app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{render(b.dataset.u);window.scrollTo(0,0)});
   app.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.sec)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
   bindWhy(app);
-  app.querySelectorAll('[data-viz]').forEach(el=>{const f=window.VIZ&&window.VIZ[el.dataset.viz];if(!f){el.innerHTML='<p class="muted">This diagram didn’t load.</p>';return}try{f(el)}catch(e){el.innerHTML='<p class="muted">This diagram didn’t load.</p>'}});
+  app.querySelectorAll('[data-viz]').forEach((el,i)=>{const f=window.VIZ&&window.VIZ[el.dataset.viz];if(!f){el.innerHTML='<p class="muted">This diagram didn’t load.</p>';return}try{f(el)}catch(e){el.innerHTML='<p class="muted">This diagram didn’t load.</p>';return}
+    const cap=el.nextElementSibling,svg=el.querySelector('svg');if(cap&&svg){cap.id='vcap'+i;svg.setAttribute('aria-label','Interactive diagram');svg.setAttribute('aria-describedby',cap.id)}});
 };
 
 let fq=[],fi=0,fshow=false,fdone=0,fUnit=null,fwhy=false,fOut=false;
@@ -782,7 +799,7 @@ view.formulas=(arg)=>{if(arg!==undefined&&arg!==null)startFlash(arg);else if(fi>
   ${fshow?`<div class="back">${c.b}</div>${fwhy&&WHY[c.id]?`<div class="whytxt" id="whytxt">${WHY[c.id]}</div>`:''}<div class="row">${WHY[c.id]?`<button id="whyb" aria-expanded="${fwhy}">${fwhy?'Hide why':'Why?'}</button>`:''}<button id="miss" style="border-color:var(--red);color:var(--red)">Missed it</button><button id="close">Almost</button><button class="pri" id="got">Got it</button></div>`
   :`<p class="note">Say it or write it first. Then check.</p><button class="hl" id="show">Show answer</button>`}</div>
   <p class="muted">Keys: space = show, W = why, 1 / 2 / 3 = missed / almost / got it.</p>`;
-  const grade=g=>{const s=S.cards[c.id]||{box:0};s.box=g===0?0:g===1?Math.max(0,s.box):Math.min(5,s.box+1);s.due=Date.now()+(g===0?0:BOXES[s.box]*DAY);S.cards[c.id]=s;
+  const grade=g=>{const s=S.cards[c.id]||{box:0};s.box=g===0?0:g===1?Math.max(0,s.box):Math.min(5,s.box+1);s.due=Date.now()+(g===0?0:BOXES[s.box]*DAY);s.r=Date.now();S.cards[c.id]=s;
     if(g===0)fq.push(c);fi++;fdone++;fshow=false;fwhy=false;save();render()};
   const q=id=>app.querySelector(id);
   if(q('#show'))q('#show').onclick=()=>{fshow=true;render()};
@@ -790,63 +807,78 @@ view.formulas=(arg)=>{if(arg!==undefined&&arg!==null)startFlash(arg);else if(fi>
   if(q('#miss')){q('#miss').onclick=()=>grade(0);q('#close').onclick=()=>grade(1);q('#got').onclick=()=>grade(2)}
 };
 
-let P={out:false,list:[],i:0,pick:null,checked:false,hint:false,score:0,mode:'mix',timed:true,t0:0,cur:null,order:[]};
+/* Practice. The clock only runs while the practice tab is open and the page is visible.
+   A mixed set is P.size questions (10, or fewer when fewer problems match what you've learned), tracked in P.set. */
+let P={out:false,i:0,pick:null,checked:false,hint:false,score:0,mode:'mix',timed:true,cur:null,order:[],el:0,run:null,set:[],size:10,gen:false,genMsg:'',results:false};
 let tick=null;
+const elapsed=()=>P.el+(P.run?Date.now()-P.run:0);
+function pauseClock(){if(P.run){P.el+=Date.now()-P.run;P.run=null}}
+function resumeClock(){if(!P.run&&P.cur&&!P.checked)P.run=Date.now()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseClock();else if(route==='practice')resumeClock()});
 function nextProb(){const m=P.mode;let pool;P.out=false;
-  if(m==='mix'){const ws=UNITS.filter(u=>unitOn(u.n)&&PROBS.some(p=>p.u===u.n&&itemOn(p))).map(u=>{const a=acc(u.n);return{u:u.n,w:1+3*(1-(a.p??0.5))}});
-    if(!ws.length)return null;
+  const used=new Set(P.set.map(a=>a.id)),recent=new Set(S.att.slice(-12).map(a=>a.id));
+  if(m==='mix'){const avail=u=>PROBS.some(p=>p.u===u&&itemOn(p)&&!used.has(p.id));
+    let us=UNITS.filter(u=>unitOn(u.n)&&avail(u.n));if(!us.length)us=UNITS.filter(u=>PROBS.some(p=>p.u===u.n&&itemOn(p)));
+    if(!us.length)return null;
+    const ws=us.map(u=>{const a=acc(u.n);return{u:u.n,w:1+3*(1-(a.p??0.5))}});
     let r=Math.random()*ws.reduce((s,x)=>s+x.w,0),pickU=ws[0].u;for(const x of ws){r-=x.w;if(r<=0){pickU=x.u;break}}pool=PROBS.filter(p=>p.u===pickU&&itemOn(p))}
   else{pool=PROBS.filter(p=>p.u===+m&&itemOn(p));if(!pool.length){pool=PROBS.filter(p=>p.u===+m);P.out=true}}
-  const recent=S.att.slice(-12).map(a=>a.id);const fresh=pool.filter(p=>!recent.includes(p.id));
-  const src=fresh.length?fresh:pool;return src[Math.floor(Math.random()*src.length)]}
-function loadProb(p){P.cur=p;if(!p)return;P.pick=null;P.checked=false;P.hint=false;P.t0=Date.now();P.order=[0,1,2,3].slice(0,p.c.length).sort(()=>Math.random()-.5)}
-view.practice=(arg)=>{if(arg){P.mode=arg;P.i=0;P.score=0;loadProb(nextProb())}if(!P.cur)loadProb(nextProb());
-  const p=P.cur;const L='ABCD';
-  if(!p){app.innerHTML=`<h1>Practice</h1><div class="card"><p class="note" style="margin-top:0">No practice problems match what you\u2019ve learned yet.</p><p>Mark the topics you\u2019ve covered and practice will pull from those.</p><div class="row"><button class="hl" data-go="course">Set where I am</button><button data-go="practice:${UNITS.find(u=>plan(u.n)!=='not')?.n||1}">Practice a unit anyway</button></div></div>`;return}
+  const tiers=[pool.filter(p=>!used.has(p.id)&&!recent.has(p.id)),pool.filter(p=>!used.has(p.id)),pool.filter(p=>p.id!==P.cur?.id),pool];
+  const src=tiers.find(t=>t.length);return src[Math.floor(Math.random()*src.length)]}
+function loadProb(p){P.cur=p;if(!p)return;P.pick=null;P.checked=false;P.hint=false;P.el=0;P.run=route==='practice'&&!document.hidden?Date.now():null;P.order=[0,1,2,3].slice(0,p.c.length).sort(()=>Math.random()-.5)}
+function startSet(mode){P.results=false;P.mode=mode;P.i=0;P.score=0;P.set=[];P.genMsg='';P.cur=null;P.size=mode==='mix'?Math.min(10,PROBS.filter(itemOn).length):Infinity;loadProb(nextProb())}
+view.practice=(arg)=>{if(arg)startSet(arg);else if(!P.cur)startSet(P.mode);if(P.results){clearInterval(tick);showResults();return}resumeClock();
+  const p=P.cur;const L='ABCD',mix=P.mode==='mix',done=mix&&P.i>=P.size;
+  if(!p){app.innerHTML=`<h1>Practice</h1><div class="card"><p class="note" style="margin-top:0">No practice problems match what you’ve learned yet.</p><p>Mark the topics you’ve covered and practice will pull from those.</p><div class="row"><button class="hl" data-go="course">Set where I am</button><button data-go="practice:${UNITS.find(u=>plan(u.n)!=='not')?.n||1}">Practice a unit anyway</button></div></div>`;return}
   app.innerHTML=`<h1>Practice</h1>
   <div class="row"><select id="pm" aria-label="Problem set"><option value="mix">Mixed · weighted to weak units</option>${UNITS.map(u=>`<option value="${u.n}" ${P.mode==u.n?'selected':''}>Unit ${u.n}: ${esc(u.title)}${plan(u.n)==='not'?' (not started)':plan(u.n)==='now'?' (learning now)':''}</option>`).join('')}</select>
   <label class="row" style="gap:6px"><input type="checkbox" id="tm" ${P.timed?'checked':''} style="width:20px;height:20px"> AP clock</label>
-  <span class="muted">Score ${P.score}/${P.i}${P.mode==='mix'?' of 10':''}</span><span class="timer" id="clock"></span></div>
-  <p class="scope">${P.out?'You haven\u2019t marked any of this unit\u2019s topics as learned, so these problems may use things you haven\u2019t covered.':'Only problems on topics you\u2019ve learned ('+esc(whereText())+').'} <a href="#course">Change</a></p>
+  <span class="muted" aria-live="polite">Score ${P.score}/${P.i}${mix?' · question '+Math.min(P.i+(P.checked?0:1),P.size)+' of '+P.size:''}</span><span class="timer" id="clock" role="timer" aria-label="Time left on this question"></span></div>
+  <p class="scope">${P.out?'You haven’t marked any of this unit’s topics as learned, so these problems may use things you haven’t covered.':'Only problems on topics you’ve learned ('+esc(whereText())+').'}${mix&&P.size<10?' Only '+P.size+' problem'+(P.size>1?'s match':' matches')+' so far, so this set has '+P.size+'.':''} <a href="#course">Change</a></p>
   <div class="card prob pop" style="margin-top:14px"><span class="tag">Unit ${p.u} · ${esc(UNITS[p.u-1].title)}${p.ai?' · AI-made':''}</span>
-   <div class="q">${p.ai?esc(p.q):p.q}</div>
-   <div class="choices">${P.order.map((ci,k)=>{const cls=P.checked?(ci===p.a?'right':ci===P.pick?'wrong':''):'';return `<button data-c="${ci}" aria-pressed="${P.pick===ci}" class="${cls}" ${P.checked?'disabled':''}><span class="l">${L[k]}</span><span>${p.ai?esc(p.c[ci]):p.c[ci]}</span></button>`}).join('')}</div>
+   <div class="q" id="pq">${p.ai?esc(p.q):p.q}</div>
+   <div class="choices" role="group" aria-labelledby="pq">${P.order.map((ci,k)=>{const cls=P.checked?(ci===p.a?'right':ci===P.pick?'wrong':''):'';return `<button data-c="${ci}" aria-pressed="${P.pick===ci}" class="${cls}" ${P.checked?'disabled':''}><span class="l">${L[k]}</span><span>${p.ai?esc(p.c[ci]):p.c[ci]}</span></button>`}).join('')}</div>
    ${P.hint&&!P.checked?`<div class="hint">Hint: ${p.ai?esc(p.h):p.h}</div>`:''}
-   ${P.checked?`<p class="verdict ${P.pick===p.a?'ok':'no'}">${P.pick===p.a?'Correct.':'Not quite — the answer is '+L[P.order.indexOf(p.a)]+'.'}</p><div class="sol"><b>Solution.</b> ${p.ai?esc(p.s):p.s}</div>`:''}
-   <div class="row" style="margin-top:14px">${P.checked?`<button class="pri" id="next">${P.mode==='mix'&&P.i>=10?'See results':'Next problem'}</button><button id="why">Explain it differently</button>`
+   <div aria-live="polite">${P.checked?`<p class="verdict ${P.pick===p.a?'ok':'no'}">${P.pick===p.a?'Correct.':'Not quite — the answer is '+L[P.order.indexOf(p.a)]+'.'}</p><div class="sol"><b>Solution.</b> ${p.ai?esc(p.s):p.s}</div>`:''}</div>
+   <div class="row" style="margin-top:14px">${P.checked?`<button class="pri" id="next">${done?'See results':'Next problem'}</button><button id="why">Explain it differently</button>`
      :`<button class="pri" id="check" ${P.pick==null?'disabled':''}>Check</button><button id="hint" ${P.hint?'disabled':''}>Hint</button>`}
-   <button id="gen" ${aiReady()?'':'disabled title="AI is not available in this view"'}>New AI problem${P.mode==='mix'?'':' · Unit '+P.mode}</button></div>
-   <p class="muted" id="genmsg"></p>
+   ${done?'':`<button id="gen" ${aiReady()&&!P.gen?'':'disabled'} ${aiReady()?'':'title="AI is not available in this view"'}>${P.gen?'Writing a problem…':'New AI problem'+(mix?'':' · Unit '+P.mode)}</button>`}</div>
+   <p class="muted" id="genmsg" aria-live="polite">${esc(P.genMsg)}</p>
   </div>`;
   const q=id=>app.querySelector(id);
   q('#pm').value=String(P.mode);q('#pm').onchange=e=>render(e.target.value);
   q('#tm').onchange=e=>{P.timed=e.target.checked;render()};
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{P.pick=+b.dataset.c;render()});
   if(q('#hint'))q('#hint').onclick=()=>{P.hint=true;render()};
-  if(q('#check'))q('#check').onclick=()=>{P.checked=true;P.i++;const ok=P.pick===p.a;if(ok)P.score++;
-    S.att.push({id:p.id,u:p.u,ok:ok&&!P.hint,d:today(),s:Math.round((Date.now()-P.t0)/1000)});S.att=S.att.slice(-600);save();render()};
-  if(q('#next'))q('#next').onclick=()=>{if(P.mode==='mix'&&P.i>=10){showResults();return}loadProb(nextProb());render()};
+  if(q('#check'))q('#check').onclick=()=>{pauseClock();P.checked=true;P.i++;const ok=P.pick===p.a;if(ok)P.score++;const sec=Math.round(elapsed()/1000);
+    P.set.push({id:p.id,u:p.u,ok,hint:P.hint,s:sec});
+    S.att.push({id:p.id,u:p.u,ok:ok&&!P.hint,d:today(),s:sec,t:Date.now()});S.att=S.att.slice(-600);save();render()};
+  if(q('#next'))q('#next').onclick=()=>{if(done){P.results=true;render();window.scrollTo(0,0);return}P.genMsg='';loadProb(nextProb());render()};
   if(q('#why'))q('#why').onclick=()=>askTutor('I just did this AP Calc BC problem and want to understand it better.\n\nProblem: '+p.q+'\nChoices: '+p.c.join(' | ')+'\nCorrect answer: '+p.c[p.a]+(P.pick!==p.a?'\nI picked: '+p.c[P.pick]:'')+'\nGiven solution: '+p.s+'\n\nExplain it a different way, and tell me what concept I should review.','explain');
-  q('#gen').onclick=genProb;
-  clearInterval(tick);tick=setInterval(()=>{const el=document.getElementById('clock');if(!el||!P.timed||P.checked){if(el)el.textContent='';return}
-    const s=Math.floor((Date.now()-P.t0)/1000),lim=120,left=lim-s;el.textContent=(left<0?'+':'')+Math.floor(Math.abs(left)/60)+':'+String(Math.abs(left)%60).padStart(2,'0');el.className='timer'+(left<0?' over':'')},500);
+  if(q('#gen'))q('#gen').onclick=genProb;
+  const draw=()=>{const el=document.getElementById('clock');if(!el)return;if(!P.timed||P.checked){el.textContent='';return}
+    const s=Math.floor(elapsed()/1000),lim=120,left=lim-s;el.textContent=(left<0?'+':'')+Math.floor(Math.abs(left)/60)+':'+String(Math.abs(left)%60).padStart(2,'0');el.className='timer'+(left<0?' over':'')};
+  clearInterval(tick);draw();tick=setInterval(draw,500);
 };
-function showResults(){const per={};S.att.slice(-10).forEach(a=>{per[a.u]=per[a.u]||[0,0];per[a.u][1]++;if(a.ok)per[a.u][0]++});
-  const avg=Math.round(S.att.slice(-10).reduce((s,a)=>s+(a.s||0),0)/10);
-  app.innerHTML=`<h1>Set complete: ${P.score}/10</h1><p class="note">${P.score>=8?'Exam-ready pace on these. Keep the streak going.':P.score>=5?'Solid base. The misses below are your next study targets.':'Good — now you know exactly what to work on. Read the lesson, then retry.'}</p>
+function showResults(){const set=P.set,n=set.length||1,per={};set.forEach(a=>{per[a.u]=per[a.u]||[0,0];per[a.u][1]++;if(a.ok)per[a.u][0]++});
+  const avg=Math.round(set.reduce((s,a)=>s+(a.s||0),0)/n),hints=set.filter(a=>a.ok&&a.hint).length,pct=P.score/n;
+  app.innerHTML=`<h1>Set complete: ${P.score}/${set.length}</h1><p class="note">${pct>=.8?'Exam-ready pace on these. Keep the streak going.':pct>=.5?'Solid base. The misses below are your next study targets.':'Good — now you know exactly what to work on. Read the lesson, then retry.'}</p>
   <div class="card"><p>Average time per question: <b>${avg}s</b> ${avg>120?'(AP pace is about 120s — speed comes with reps)':'(on AP pace)'}</p>
+  ${hints?`<p class="muted">${hints} of your correct answers used a hint. They count here, but your unit accuracy only counts unaided answers.</p>`:''}
   <table class="sheet"><tbody>${Object.entries(per).map(([u,[a,b]])=>`<tr><td>Unit ${u}: ${esc(UNITS[u-1].title)}</td><td>${a}/${b} ${a<b?`<button data-go="learn:${u}" style="margin-left:10px">Review lesson</button>`:''}</td></tr>`).join('')}</tbody></table>
   <div class="row" style="margin-top:14px"><button class="pri" data-go="practice:mix">Another set</button><button data-go="today">Back to today</button></div></div>`}
 
-async function genProb(){const msg=document.getElementById('genmsg');const u=P.mode==='mix'?weakest().n:+P.mode;const unit=UNITS[u-1];
-  msg.textContent='Writing a new Unit '+u+' problem…';
+async function genProb(){if(P.gen||!sample)return;const w=P.mode==='mix'?weakest():UNITS[+P.mode-1];
+  if(!w){P.genMsg='Mark some topics as learned first, so the AI knows what to ask about.';render();return}
+  const u=w.n,unit=UNITS[u-1];P.gen=true;P.genMsg='Writing a new Unit '+u+' problem…';render();
   const tl=learned(u),topics=(tl.length?tl:TOPICS[u]).map(x=>x[1]).join('; '),later=tl.length?TOPICS[u].filter(([t])=>!topicOn(t)).map(x=>x[1]).join('; '):'';
-  const prompt='Write ONE original AP Calculus BC multiple-choice question for Unit '+u+' ('+unit.title+'), at real exam difficulty, no calculator. It must only test these topics, which the student has learned: '+topics+'.'+(later?' Do NOT require any of these, which the student has not learned yet: '+later+'.':'')+' Earlier units may be used as background skills only if the student has learned them. Solve it yourself first and double-check that exactly one choice is correct and the distractors reflect common student mistakes.\nReturn ONLY a JSON object, no prose, no code fence: {"q":"question","c":["choice","choice","choice","choice"],"a":index_of_correct_0_to_3,"h":"one-sentence hint","s":"concise worked solution"}.\nUse $...$ around all math (LaTeX). In the JSON strings every LaTeX backslash must be written as a double backslash.';
+  const prompt='Write ONE original AP Calculus BC multiple-choice question for Unit '+u+' ('+unit.title+'), at real exam difficulty, no calculator. It must only test these topics'+(tl.length?', which the student has learned':'')+': '+topics+'.'+(later?' Do NOT require any of these, which the student has not learned yet: '+later+'.':'')+' Earlier units may be used as background skills only if the student has learned them. Solve it yourself first and double-check that exactly one choice is correct and the distractors reflect common student mistakes.\nReturn ONLY a JSON object, no prose, no code fence: {"q":"question","c":["choice","choice","choice","choice"],"a":index_of_correct_0_to_3,"h":"one-sentence hint","s":"concise worked solution"}.\nUse $...$ around all math (LaTeX). In the JSON strings every LaTeX backslash must be written as a double backslash.';
   try{const r=await sample(prompt,{modelTier:'default',cache:false});let t=r.text;t=t.slice(t.indexOf('{'),t.lastIndexOf('}')+1);
     t=t.replace(/(\\+)([a-zA-Z])/g,(m,b,c,off,str)=>b.length%2&&!(c==='n'&&!/[a-zA-Z]/.test(str[off+m.length]||''))?'\\'+m:m);
     const o=JSON.parse(t);if(!o.q||!Array.isArray(o.c)||o.c.length!==4||!(o.a>=0&&o.a<4))throw new Error('shape');
-    loadProb({id:'ai'+Date.now(),u,q:String(o.q),c:o.c.map(String),a:+o.a,h:String(o.h||''),s:String(o.s||''),ai:true});render()}
-  catch(e){msg.textContent=e&&e.code==='rate_limited'?'Too many requests — try again in a minute.':e&&e.code==='not_granted'?'AI access was not allowed.':'That one came back garbled — try again.'}}
+    P.genMsg='';loadProb({id:'ai'+Date.now(),u,t:tl.map(x=>x[0]),q:String(o.q),c:o.c.map(String),a:+o.a,h:String(o.h||''),s:String(o.s||''),ai:true})}
+  catch(e){P.genMsg=e&&e.code==='rate_limited'?'Too many requests — try again in a minute.':e&&e.code==='not_granted'?'AI access was not allowed.':'That one came back garbled — try again.'}
+  P.gen=false;if(route==='practice')render()}
 
 let T={mode:'understand',hist:[],busy:false,ctrl:null};
 const MODES={understand:['Help me understand','UNDERSTANDING MODE. Focus on why, not on procedures. Start from the question the idea answers and the intuition behind it, using an everyday analogy or a picture described in words; only then connect it to the formal statement or formula. Explain why things are true (a short, readable proof sketch is welcome) and how the idea connects to earlier and later units. Avoid long computations; a tiny example is fine if it builds intuition. End every explanation by asking the student to explain the idea back in their own words, with one focused prompt, and then stop and wait. When they answer, say specifically what they got right, gently correct any gap or misconception (and why the wrong idea is tempting), and ask one deeper "why" question.'],
@@ -858,7 +890,7 @@ function sys(){const w=weakest();const done=UNITS.filter(u=>plan(u.n)==='done').
   const now=nowUnits().map(u=>'Unit '+u.n+' ('+u.title+'): learned so far: '+(learned(u.n).map(x=>x[1]).join(', ')||'nothing yet')+'; not yet learned: '+(TOPICS[u.n].filter(([t])=>!topicOn(t)).map(x=>x[1]).join(', ')||'nothing')).join(' | ')||'none';
   const notyet=UNITS.filter(u=>plan(u.n)==='not').map(u=>u.n).join(', ')||'none';
   const covered='fully learned units: '+done+'. Currently learning: '+now+'. Not started: units '+notyet+'. Build on what they have learned; avoid relying on topics they have not learned yet, and if a question needs one, say so briefly and explain only what is needed';
-  return 'You are a patient, encouraging AP Calculus BC tutor for a high-school student. Their struggles: not fully understanding concepts, not having formulas memorized, and needing more exam practice. Where they are in the course — '+covered+'. Their weakest unit right now: '+w.n+'. '+w.title+'.\nMode — '+MODES[T.mode][1]+'\nFormat: short paragraphs separated by blank lines, numbered steps when solving, **bold** for key terms. Write ALL math in LaTeX inside $...$ (inline) or $$...$$ (display). Keep it under 250 words unless the student asks for more. Tie ideas to how they appear on the AP exam.'}
+  return 'You are a patient, encouraging AP Calculus BC tutor for a high-school student. Their struggles: not fully understanding concepts, not having formulas memorized, and needing more exam practice. Where they are in the course — '+covered+'. '+(w?'Their weakest unit right now: '+w.n+'. '+w.title+'.':'They have not marked any unit as learned yet.')+'\nMode — '+MODES[T.mode][1]+'\nFormat: short paragraphs separated by blank lines, numbered steps when solving, **bold** for key terms. Write ALL math in LaTeX inside $...$ (inline) or $$...$$ (display). Keep it under 250 words unless the student asks for more. Tie ideas to how they appear on the AP exam.'}
 function askTutor(text,mode){text=String(text).replace(/&lt;/g,'<');if(mode)T.mode=mode;location.hash='tutor';setTimeout(()=>{const ta=document.getElementById('ta');if(ta){ta.value=text;send()}},50)}
 view.tutor=()=>{
   app.innerHTML=`<h1>Tutor</h1><p class="muted">Help me understand builds intuition and asks you to explain ideas back. Explain gives worked examples. Guide me asks questions instead of answering. Check my work grades FRQ answers. Quiz me drills you.</p>
@@ -889,13 +921,22 @@ async function send(){const ta=document.getElementById('ta');const text=ta.value
 /* ---------- ROUTER ---------- */
 function render(arg){const h=(location.hash||'#today').slice(1);route=view[h]?h:'today';
   document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+route?'page':'false'));
-  if(route!=='practice')clearInterval(tick);
+  if(route!=='practice'){clearInterval(tick);pauseClock()}
+  const ae=document.activeElement,fk=ae&&app.contains(ae)?focusKey(ae):null;
   const wh=document.getElementById('where');if(wh){wh.textContent=whereText()==='Not set'?'Set where I am':whereText();wh.setAttribute('aria-current',route==='course'?'page':'false')}
-  view[route](arg);tex(app);
-  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const [r,a]=b.dataset.go.split(':');if(location.hash==='#'+r)render(a??null);else{pendingArg=a??null;location.hash=r}});
+  view[route](arg);tex(app);restoreFocus(fk);
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const [r,a]=b.dataset.go.split(':');goTo(r,a??null)});
   app.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>askTutor(b.dataset.ask,'understand'))}
+/* Keep keyboard focus in place when a view redraws (otherwise it falls back to the page body). */
+const FKEYS=['c','plan','topic','u','m','why','sec','s'];
+function focusKey(el){if(el.id)return '#'+CSS.escape(el.id);for(const k of FKEYS)if(el.dataset[k]!=null)return `[data-${k}="${CSS.escape(el.dataset[k])}"]`;if(el.dataset.go)return `[data-go="${CSS.escape(el.dataset.go)}"]`;return null}
+function restoreFocus(k){if(!k)return;const ok=e=>e&&!e.disabled&&e.offsetParent!==null;let el=app.querySelector(k);
+  if(!ok(el))el=['#next','#check:not([disabled])','#got','#show','[data-c]:not([disabled])','#cram','button'].map(x=>app.querySelector(x)).find(ok);
+  if(el)el.focus({preventScroll:true})}
+function goTo(r,a){if(location.hash==='#'+r){render(a);window.scrollTo(0,0);focusHead()}else{pendingArg=a;location.hash=r}}
+function focusHead(){const h=app.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 let pendingArg=null;
-window.addEventListener('hashchange',()=>{const a=pendingArg;pendingArg=null;render(a);window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{const a=pendingArg;pendingArg=null;render(a);window.scrollTo(0,0);if(!document.getElementById('ta')||document.activeElement!==document.getElementById('ta'))focusHead()});
 document.addEventListener('keydown',e=>{if(route!=='formulas'||/TEXTAREA|SELECT|INPUT/.test(e.target.tagName))return;
   const b=k=>document.getElementById(k);if(e.key===' '&&b('show')){e.preventDefault();b('show').click()}
   else if((e.key==='w'||e.key==='W')&&b('whyb'))b('whyb').click();else if(e.key==='1'&&b('miss'))b('miss').click();else if(e.key==='2'&&b('close'))b('close').click();else if(e.key==='3'&&b('got'))b('got').click()});
@@ -907,10 +948,11 @@ render();
   try{const db=await C.use('db'),user=await C.use('user');if(!db||!user)return;const id=await user.id();if(!id)return;
     const ref=db.collection('data/users/'+id).doc('progress');const snap=await ref.get();
     const d=snap&&(typeof snap.data==='function'?snap.data():snap);
-    if(d&&d.json&&d.updated>S.updated){const r=JSON.parse(d.json);if(r&&r.cards){S=Object.assign(S,r);try{localStorage.setItem('calcbc',JSON.stringify(S))}catch(e){}}}
+    let r=null;try{r=d&&d.json?JSON.parse(d.json):null}catch(e){}
+    const before=JSON.stringify(S);if(r&&r.cards){S=merge(S,r);try{localStorage.setItem('calcbc',JSON.stringify(S))}catch(e){}}
     cloud=ref;syncNote='syncs to your Claude account, so it follows you across devices.';
-    if(!d||S.updated>(d.updated||0))ref.set({json:JSON.stringify(S),updated:S.updated}).catch(()=>{});
-    if(route!=='tutor')render()}catch(e){}})();
+    if(!r||JSON.stringify(S)!==d.json)pushCloud();
+    if(route!=='tutor'&&(route==='today'||JSON.stringify(S)!==before))render()}catch(e){}})();
 }
 </script>
 </body>

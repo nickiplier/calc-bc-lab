@@ -49,7 +49,7 @@ window.VIZ = (() => {
     const inp = w.querySelector('input'), b = w.querySelector('b');
     inp.addEventListener('input', () => fn(+inp.value));
     ctrl.appendChild(w);
-    return { inp, show: t => (b.textContent = t), set: v => { inp.value = v; fn(+v); } };
+    return { inp, show: t => { b.textContent = t; inp.setAttribute('aria-valuetext', String(t).replace(/^=\s*/, '')); }, set: v => { inp.value = v; fn(+v); } };
   }
   function button(ctrl, label, fn) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = fn; ctrl.appendChild(b); return b; }
   function select(ctrl, label, opts, fn) {
