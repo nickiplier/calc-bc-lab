@@ -2024,21 +2024,21 @@ const PROBS = PROB_SRC.trim().split(/\n---\n/).map((b,i)=>{const o={id:'p'+i};
   for(const l of b.trim().split('\n')){const k=l.slice(0,1),v=lt(l.slice(3));if(k==='u')o.u=+v;else if(k==='q')o.q=v;else if(k==='c')o.c=v.split(' || ');else if(k==='a')o.a=+v;else if(k==='h')o.h=v;else if(k==='s')o.s=v;else if(k==='t')o.t=v.split(',');else if(k==='w')o.w=v.split(' || ');
     else if(k==='d')o.d=+v;else if(k==='k')o.k=v.trim()==='1';else if(k==='p')o.pl=ruleLinks(v);else if(k==='x')(o.x=o.x||[]).push(ruleLinks(v).split(' || '));else if(k==='e')o.e=ruleLinks(v);else if(k==='r')o.r=ruleLinks(v)}
   if(!o.d)o.d=2;return o});
-/* Levels: 1 Basic, 2 Standard, 3 Challenge. o.k marks calculator-active problems. Challenge sets (mode 'C<unit>') walk through a unit's Challenge problems once. */
+/* Levels: 1 Basic, 2 Standard, 3 Challenge. o.k marks calculator-active problems. A Challenge test (mode 'C<unit>') walks through a unit's Challenge problems on learned topics once. */
 const LEVEL={1:'Basic',2:'Standard',3:'Challenge'};
-const chalOf=u=>PROBS.filter(p=>p.u===+u&&p.d===3);
 const lvlOk=p=>(P.lvl==='all'||String(p.d)===P.lvl)&&(P.calc==='any'||(P.calc==='calc')===!!p.k);
 const LDESC={all:'All levels: a mix of Basic, Standard and Challenge. Each question shows its level.',
   1:'Basic: one rule, used directly, in one or two steps. Easier than most AP questions. Use it to check that you know a rule.',
   2:'Standard: like a typical AP exam question. You choose the method and do a few steps.',
   3:'Challenge: harder than most AP questions. It combines ideas from more than one topic, or it has a trap.'};
-/* Where the questions of a practice mode come from, before the level and calculator filters.
-   In a unit, Challenge means that unit's Challenge test, which uses all of its topics. */
+/* Where the questions of a practice mode come from, before the level and calculator filters: only topics marked as
+   learned (if none of a unit's topics are marked, all of them, with a note). In a unit, Challenge means that unit's
+   Challenge test: its Challenge questions on learned topics, each once. */
 function lvBase(mode){let m=String(mode);if(m[0]==='C')m=m.slice(1);
   const learned=a=>{const b=a.filter(itemOn);return b.length?b:a};
-  if(m==='mix'){const b=PROBS.filter(itemOn);return {base:b,ch:b.filter(p=>p.d===3)}}
-  if(m[0]==='T'){const t=m.slice(1),b=learned(PROBS.filter(p=>(p.t||[]).includes(t)));return {base:b,ch:b.filter(p=>p.d===3)}}
-  const a=PROBS.filter(p=>p.u===+m);return {base:learned(a),ch:a.filter(p=>p.d===3)}}
+  if(m==='mix'){const b=PROBS.filter(itemOn);return {base:b,ch:b.filter(p=>p.d===3),out:false}}
+  if(m[0]==='T'){const a=PROBS.filter(p=>(p.t||[]).includes(m.slice(1))),b=learned(a);return {base:b,ch:b.filter(p=>p.d===3),out:!a.some(itemOn)}}
+  const a=PROBS.filter(p=>p.u===+m),b=learned(a);return {base:b,ch:b.filter(p=>p.d===3),out:!a.some(itemOn)}}
 const calcOk=(p,c)=>c==='any'||(c==='calc')===!!p.k;
 function lvCounts(mode,calc=P.calc,lvl=P.lvl){const {base,ch}=lvBase(mode);
   const n={all:base.filter(p=>calcOk(p,calc)).length,1:0,2:0,3:ch.filter(p=>calcOk(p,calc)).length};
@@ -2236,7 +2236,7 @@ function oldLearn(jump){const u=UNITS[learnU-1],L=LESSONS[u.n];
    <section class="card" id="ls-form"><h2>Formula sheet</h2><p class="muted">Grouped in class order. Open a group, then tap Why? to see where a formula comes from.</p>${catSheet(u.n,true)}</section>
   </div>`;
   app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{render(b.dataset.u);window.scrollTo(0,0)});
-  app.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.sec)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+  app.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>jumpTo(document.getElementById(b.dataset.sec)));
   bindWhy(app);
   app.querySelectorAll('[data-viz]').forEach((el,i)=>{const f=window.VIZ&&window.VIZ[el.dataset.viz];if(!f){el.innerHTML='<p class="muted">This diagram didn’t load.</p>';return}try{f(el)}catch(e){el.innerHTML='<p class="muted">This diagram didn’t load.</p>';return}
     const cap=el.nextElementSibling,svg=el.querySelector('svg');if(cap&&svg){cap.id='vcap'+i;svg.setAttribute('aria-label','Interactive diagram');svg.setAttribute('aria-describedby',cap.id)}});
@@ -2398,7 +2398,7 @@ function resumeClock(){if(!P.run&&P.cur&&!P.checked)P.run=Date.now()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseClock();else if(route==='practice')resumeClock()});
 function nextProb(){const m=String(P.mode);let pool;P.out=false;P.lvlOut=false;
   const used=new Set(P.set.map(a=>a.id)),recent=new Set(S.att.slice(-12).map(a=>a.id));
-  if(m[0]==='C'){const left=chalOf(m.slice(1)).filter(p=>(P.calc==='any'||(P.calc==='calc')===!!p.k)&&!used.has(p.id));return left.length?left[Math.floor(Math.random()*left.length)]:null}
+  if(m[0]==='C'){const L0=lvBase(m);P.out=L0.out;const left=L0.ch.filter(p=>(P.calc==='any'||(P.calc==='calc')===!!p.k)&&!used.has(p.id));return left.length?left[Math.floor(Math.random()*left.length)]:null}
   const lv=a=>{if(m==='review')return a;const f=a.filter(lvlOk);if(!f.length&&a.length)P.lvlOut=true;return f.length?f:a};
   if(m==='mix'){const avail=u=>PROBS.some(p=>p.u===u&&itemOn(p)&&lvlOk(p)&&!used.has(p.id));
     let us=UNITS.filter(u=>unitOn(u.n)&&avail(u.n));if(!us.length)us=UNITS.filter(u=>PROBS.some(p=>p.u===u.n&&itemOn(p)));
@@ -2413,15 +2413,15 @@ function nextProb(){const m=String(P.mode);let pool;P.out=false;P.lvlOut=false;
 function loadProb(p){P.cur=p;if(!p)return;P.pick=null;P.checked=false;P.hint=false;P.el=0;P.run=route==='practice'&&!document.hidden?Date.now():null;P.order=[0,1,2,3].slice(0,p.c.length).sort(()=>Math.random()-.5)}
 function startSet(mode){P.lvlNote='';let m0=String(mode);
   if(m0!=='review'&&m0!=='frq'){
-    if(m0[0]==='C'){P.lvl='3';if(!chalOf(m0.slice(1)).length)m0=m0.slice(1)}
+    if(m0[0]==='C'){P.lvl='3';if(!lvBase(m0).ch.length)m0=m0.slice(1)}
     let n=lvCounts(m0);
     if(P.lvl!=='all'&&!n[P.lvl]){P.lvlNote=`${modeName(m0)} has no ${LEVEL[P.lvl]} questions${P.calc==='any'?'':P.calc==='calc'?' that use a calculator':' without a calculator'} yet, so you’re seeing all levels.`;P.lvl='all';if(m0[0]==='C')m0=m0.slice(1);n=lvCounts(m0)}
     if(P.calc!=='any'&&!n.calc[P.calc]){P.lvlNote+=(P.lvlNote?' ':'')+`No ${P.calc==='calc'?'calculator-active':'no-calculator'} questions here yet, so the calculator filter is off.`;P.calc='any'}
-    if(/^\d+$/.test(m0)&&P.lvl==='3'&&chalOf(m0).length)m0='C'+m0;
+    if(/^\d+$/.test(m0)&&P.lvl==='3'&&n[3])m0='C'+m0;
     if(m0[0]==='C'&&P.lvl!=='3')m0=m0.slice(1);
     mode=m0}
   P.results=false;P.mode=mode;P.i=0;P.score=0;P.set=[];P.genMsg='';P.cur=null;const m=String(mode);
-  P.size=m==='mix'?Math.min(10,PROBS.filter(p=>itemOn(p)&&lvlOk(p)).length||PROBS.filter(itemOn).length):m==='review'?mjDue().length:m[0]==='C'?chalOf(m.slice(1)).filter(p=>P.calc==='any'||(P.calc==='calc')===!!p.k).length:Infinity;loadProb(nextProb())}
+  P.size=m==='mix'?Math.min(10,PROBS.filter(p=>itemOn(p)&&lvlOk(p)).length||PROBS.filter(itemOn).length):m==='review'?mjDue().length:m[0]==='C'?lvBase(m).ch.filter(p=>P.calc==='any'||(P.calc==='calc')===!!p.k).length:Infinity;loadProb(nextProb())}
 /* Mistake journal: S.mj[id]={box,due,n,pick,t[,p]}. Wrong answers enter at box 0 (due tomorrow).
    Each unaided correct retry moves it up a box (1, 3, 7 days); after the last box it's marked fixed. */
 const MJ=[1,3,7];
@@ -2444,13 +2444,13 @@ view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false
   <label class="row" style="gap:6px"><input type="checkbox" id="tm" ${P.timed?'checked':''} style="width:20px;height:20px"> AP clock</label>
   <span class="muted" aria-live="polite">Score ${P.score}/${P.i}${mix?' · question '+Math.min(P.i+(P.checked?0:1),P.size)+' of '+P.size:''}</span><span class="timer" id="clock" role="timer" aria-label="Time left on this question"></span><button type="button" id="focusb" aria-pressed="${document.body.classList.contains('focusmode')}">Focus mode</button><button type="button" data-go="practice:journal">Mistake journal${mjList().filter(e=>!e.fixed).length?' · '+mjList().filter(e=>!e.fixed).length:''}</button></div>
   ${P.mode==='review'?'':(()=>{const n=lvCounts(P.mode),u=String(P.mode).replace(/^C/,'');const chTest=/^\d+$/.test(u)&&n[3];
-  return `<div class="lvbox"><div class="row lvlrow"><span class="lvh" id="lvh">Level</span><div class="seg lvseg" role="group" aria-labelledby="lvh">${['all','1','2','3'].map(l=>`<button type="button" data-lv="${l}" aria-pressed="${P.lvl===l}" ${n[l]?'':'disabled'} aria-label="${l==='all'?'All levels, mixed':LEVEL[l]+', '+(n[l]?n[l]+' question'+(n[l]>1?'s':''):'none yet')}">${l==='all'?'All':LEVEL[l]}<small>${l==='all'?'mix':n[l]?n[l]:'none yet'}</small></button>`).join('')}</div>
+  return `<div class="lvbox"><div class="row lvlrow"><span class="lvh" id="lvh">Level</span><div class="seg lvseg" role="group" aria-labelledby="lvh">${['all','1','2','3'].map(l=>`<button type="button" data-lv="${l}" aria-pressed="${P.lvl===l}" ${n[l]?'':'disabled'} aria-label="${l==='all'?'All levels':LEVEL[l]}, ${n[l]?n[l]+' question'+(n[l]>1?'s':''):'none yet'}">${l==='all'?'All':LEVEL[l]}<small>${n[l]?n[l]+(l==='all'?' total':''):'none yet'}</small></button>`).join('')}</div>
   <label>Calculator <select id="cv"><option value="any">Any</option><option value="calc" ${n.calc.calc?'':'disabled'}>Calculator active${n.calc.calc?'':' (none yet)'}</option><option value="nocalc" ${n.calc.nocalc?'':'disabled'}>No calculator${n.calc.nocalc?'':' (none yet)'}</option></select></label></div>
-  <p class="lvdesc">${LDESC[P.lvl]}${isC?` In a unit, Challenge is a test: all ${P.size} Unit ${u} Challenge questions, each once, in random order, then your score. It uses every Unit ${u} topic, even ones you haven’t marked as learned.`:P.lvl==='3'&&!chTest&&String(P.mode)==='mix'?' Only Unit 6 has Challenge questions so far.':''}</p>
-  <details class="lvhelp"><summary>What do the levels mean?</summary><ul><li>${LDESC[1]}</li><li>${LDESC[2]}</li><li>${LDESC[3]}</li></ul><p>The number under a level counts its questions here, on the topics you’ve marked as learned (the Challenge test uses all of the unit’s topics). So far only Unit 6 has Basic and Challenge questions. The other units get them when they are redone. Changing the level starts a new set.</p></details>
+  <p class="lvdesc">${LDESC[P.lvl]}${isC?` In a unit, Challenge is a test: all ${P.size} Unit ${u} Challenge question${P.size>1?'s':''} on the topics you’ve learned, each once, in random order, then your score.`:P.lvl==='3'&&!chTest&&String(P.mode)==='mix'?' Only Unit 6 has Challenge questions so far.':''}</p>
+  <details class="lvhelp"><summary>What do the levels mean?</summary><ul><li>${LDESC[1]}</li><li>${LDESC[2]}</li><li>${LDESC[3]}</li></ul><p>The number under a level counts its questions here, on the topics you’ve marked as learned. A Challenge question can also use an earlier unit (for example, total distance from Unit 8). It shows up once that unit is marked as learned too. So far only Unit 6 has Basic and Challenge questions. The other units get them when they are redone. Changing the level starts a new set.</p></details>
   ${P.lvlNote?`<p class="scope lvnote" role="status">${esc(P.lvlNote)}</p>`:''}</div>`})()}
   ${P.lvlOut?`<p class="scope">No ${P.lvl==='all'?'':esc(LEVEL[P.lvl]||'')+' '}problems${P.calc==='any'?'':P.calc==='calc'?' with a calculator':' without a calculator'} here yet, so this one is from all levels.</p>`:''}
-  ${isC?'':`<p class="scope">${P.out?'You haven’t marked any of this unit’s topics as learned, so these problems may use things you haven’t covered.':'Only problems on topics you’ve learned ('+esc(whereText())+').'}${mix&&P.size<10?' Only '+P.size+' problem'+(P.size>1?'s match':' matches')+' so far, so this set has '+P.size+'.':''} <a href="#course">Change</a></p>`}
+  ${`<p class="scope">${P.out?'You haven’t marked any of this unit’s topics as learned, so these problems may use things you haven’t covered.':'Only problems on topics you’ve learned ('+esc(whereText())+').'}${mix&&P.size<10?' Only '+P.size+' problem'+(P.size>1?'s match':' matches')+' so far, so this set has '+P.size+'.':''} <a href="#course">Change</a></p>`}
   <div class="card prob pop" style="margin-top:14px"><span class="tag">Unit ${p.u} · ${esc(UNITS[p.u-1].title)}${p.ai?' · AI-made':''}</span>${p.ai?'':` <span class="lvtag lv${p.d}" title="${esc(LDESC[p.d])}">${LEVEL[p.d]}</span>${p.k?' <span class="calctag">Calculator active</span>':' <span class="calctag no">No calculator</span>'}`}
    <div class="q" id="pq">${p.ai?esc(p.q):p.q}</div>
    <div class="choices" role="group" aria-labelledby="pq">${P.order.map((ci,k)=>{const cls=P.checked?(ci===p.a?'right':ci===P.pick?'wrong':''):'';return `<button data-c="${ci}" aria-pressed="${P.pick===ci}" class="${cls}" ${P.checked?'disabled':''}><span class="l">${L[k]}</span><span>${p.ai?esc(p.c[ci]):p.c[ci]}</span></button>`}).join('')}</div>
@@ -2627,7 +2627,7 @@ function render(arg){document.getElementById('backchip')?.remove();const h=(loca
   requestAnimationFrame(()=>app.querySelectorAll('.ring .fg').forEach(c=>c.style.strokeDashoffset=c.dataset.off));
   trackLast();if(route==='learn')initLessonNav();
   if(learnJump&&route==='learn'){const id=learnJump;learnJump=null;setTimeout(()=>{const el=document.getElementById(id);if(!el)return;const sc=el.closest('section.collapsed');if(sc)sc.querySelector('.fold')?.click();for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;el.querySelectorAll(':scope > details.proof').forEach(d=>d.open=true);
-    el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});el.focus({preventScroll:true});el.classList.add('jumped');setTimeout(()=>el.classList.remove('jumped'),2400)},0)}
+    jumpTo(el);el.focus({preventScroll:true});el.classList.add('jumped');setTimeout(()=>el.classList.remove('jumped'),2400)},0)}
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go,i=g.indexOf(':');goTo(i<0?g:g.slice(0,i),i<0?null:g.slice(i+1))});
   app.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>askTutor(b.dataset.ask,'understand'));
   app.querySelectorAll('[data-rule]').forEach(b=>b.onclick=()=>ruleGo(b))}
@@ -2639,7 +2639,7 @@ function ruleGo(b){const p=b.dataset.rule.split(':'),TU=TL[p[0]],tid=TU?(TU.t[p[
   const from=b,fromTop=b.getBoundingClientRect().top;document.getElementById('backchip')?.remove();
   const c=document.createElement('button');c.type='button';c.id='backchip';c.className='backchip';c.textContent='↩ Back to where you were';
   c.onclick=()=>{window.scrollTo({top:window.scrollY+from.getBoundingClientRect().top-fromTop,behavior:'auto'});from.focus({preventScroll:true});c.remove()};document.body.appendChild(c);
-  el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});el.focus({preventScroll:true});el.classList.add('jumped');setTimeout(()=>el.classList.remove('jumped'),2400)}
+  jumpTo(el);el.focus({preventScroll:true});el.classList.add('jumped');setTimeout(()=>el.classList.remove('jumped'),2400)}
 /* "Continue where you left off": S.last={r,a,l,t}, kept in this browser (and synced with the rest of S). */
 function trackLast(sec,secName){let L=null;
   if(route==='learn'&&TL[learnU]&&learnT){const k=TL[learnU].order.indexOf(learnT)+1;L={r:'learn',a:learnU+':'+learnT+(sec?':'+sec:''),l:`Unit ${learnU}, Topic ${k}: ${TNAME[learnT]}`+(secName?` · ${secName}`:'')}}
@@ -2658,13 +2658,24 @@ function initLessonNav(){const les=app.querySelector('.lesson');if(!les)return;
   onLessonScroll()}
 /* A section counts as current once its top passes this line (header + section bar + scroll margin, with slack). */
 const secLine=()=>(document.querySelector('header')?.offsetHeight||64)+(document.getElementById('secbar')?.offsetHeight||40)+48;
+/* Scroll so the element's top sits just above the section line, so the section bar and "Continue where you left off"
+   name the section you jumped to. Math and pictures above the target can finish drawing after the jump and push it
+   down, so the position is checked again as the page settles, unless the reader has scrolled, clicked or pressed a key.
+   If the view is redrawn meanwhile, the target is found again by its id. While the jump moves, the sections it passes
+   are not saved as your place: the target's section is saved at once, and the final one when the jump settles. */
+function jumpTo(el){if(!el)return;const sec=lessonSecs.find(x=>x.contains(el));if(sec&&route==='learn'){onLessonScroll.last=sec.id;trackLast(sec.id==='ls-q'?'':sec.id,sec.id==='ls-q'?'':secNameOf(sec))}
+  const eid=el.id,go=b=>{const e=el.isConnected?el:eid&&document.getElementById(eid);if(e)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-secLine()+8),behavior:b})};
+  go(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth');
+  const ev=['wheel','touchstart','keydown','mousedown'],id=++jumpTo.n,settle=()=>{if(jumpTo.busy===id){jumpTo.busy=0;onLessonScroll()}},cancel=()=>{if(jumpTo.n===id){jumpTo.n++;settle()}};jumpTo.busy=id;setTimeout(()=>ev.forEach(e=>addEventListener(e,cancel,{once:true,passive:true})),0);
+  [800,1600].forEach(t=>setTimeout(()=>{if(jumpTo.n===id)go('auto')},t));setTimeout(()=>{ev.forEach(e=>removeEventListener(e,cancel));settle()},1700)}
+jumpTo.n=0;jumpTo.busy=0;
 function secNameOf(el){if(el.dataset.name)return el.dataset.name;const h=el.querySelector('h2,.lbl');return el.id==='ls-q'?'The question':(h?h.textContent.trim():'')}
 function onLessonScroll(){if(route!=='learn')return;const bar=document.getElementById('secbar');if(!bar||!lessonSecs.length)return;
   const hdr=secLine();let cur=lessonSecs[0];for(const s of lessonSecs)if(s.getBoundingClientRect().top<=hdr)cur=s;
   const nm=secNameOf(cur);const sb=document.getElementById('sbs');if(sb&&sb.textContent!==nm)sb.textContent=nm;
   const les=app.querySelector('.lesson'),r=les.getBoundingClientRect(),tot=r.height-innerHeight+hdr,p=Math.max(0,Math.min(1,(hdr-r.top)/Math.max(1,tot)));
   const pi=document.getElementById('readp');if(pi)pi.style.width=(p*100).toFixed(1)+'%';
-  if(cur.id!==onLessonScroll.last){onLessonScroll.last=cur.id;trackLast(cur.id==='ls-q'?'':cur.id,cur.id==='ls-q'?'':nm)}}
+  if(!jumpTo.busy&&cur.id!==onLessonScroll.last){onLessonScroll.last=cur.id;trackLast(cur.id==='ls-q'?'':cur.id,cur.id==='ls-q'?'':nm)}}
 addEventListener('scroll',()=>{if(route!=='learn'||secRAF)return;secRAF=requestAnimationFrame(()=>{secRAF=0;onLessonScroll()})},{passive:true});
 const setHdr=()=>document.documentElement.style.setProperty('--hdr',(document.querySelector('header')?.offsetHeight||64)+'px');addEventListener('resize',setHdr);setHdr();
 /* Keep keyboard focus in place when a view redraws (otherwise it falls back to the page body). */
@@ -2691,12 +2702,16 @@ document.addEventListener('keydown',e=>{const t=e.target,typing=/TEXTAREA|SELECT
   else if(route==='learn'&&/^[nNpP]$/.test(k)&&!onBtn&&b(k.toLowerCase()==='n'?'tpnext':'tpprev')){e.preventDefault();b(k.toLowerCase()==='n'?'tpnext':'tpprev').click()}
   else if(route==='learn'&&(k==='j'||k==='k'||k==='J'||k==='K')&&lessonSecs.length){const hdr=secLine();
     let idx=0;lessonSecs.forEach((s,n)=>{if(s.getBoundingClientRect().top<=hdr)idx=n});const nx=lessonSecs[Math.max(0,Math.min(lessonSecs.length-1,idx+(k.toLowerCase()==='j'?1:-1)))];
-    nx.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});(nx.querySelector('h2')||nx).setAttribute('tabindex','-1');(nx.querySelector('h2')||nx).focus({preventScroll:true})}});
+    jumpTo(nx);(nx.querySelector('h2')||nx).setAttribute('tabindex','-1');(nx.querySelector('h2')||nx).focus({preventScroll:true})}});
 function openKeys(){const d=document.getElementById('keys');if(d&&!d.open){keysFrom=document.activeElement;d.showModal()}}
 let keysFrom=null;document.getElementById('keys').addEventListener('close',()=>{keysFrom?.focus?.()});
 document.getElementById('keysbtn').onclick=openKeys;
 document.addEventListener('click',e=>{if(e.target.closest('[data-keys]'))openKeys()});
 addEventListener('load',()=>{if(!window.katex||!window.renderMathInElement){document.body.classList.add('nokatex');const d=document.createElement('div');d.className='banner';d.setAttribute('role','status');d.textContent='Math formatting couldn’t load (check your connection), so formulas show as plain text like $x^2$. Everything else works. Reload to try again.';document.querySelector('main').before(d)}});
+/* On a reload the browser would restore the old scroll height even if the view is different, and the section
+   tracker would then save the wrong section. So the app restores the saved section itself. */
+try{history.scrollRestoration='manual'}catch(e){}
+if(location.hash==='#learn'&&S.last&&S.last.r==='learn'&&!learnJump){const a=String(S.last.a).split(':'),sec=TL[a[0]]&&TL[a[0]].t[a[1]]?a[2]:a[1];if(sec)learnJump=sec}
 render();
 
 /* ---------- CAPABILITIES ---------- */
