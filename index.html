@@ -315,6 +315,30 @@ main{position:relative;z-index:1}
 dialog.keys{border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:22px 24px;max-width:min(560px,calc(100vw - 24px));width:100%}
 dialog.keys::backdrop{background:rgba(10,14,24,.45)}
 dialog.keys h2{margin:0 0 6px}dialog.keys h3{margin:14px 0 4px;font-size:16px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sbtn{min-height:36px;padding:4px 12px;border-radius:999px;font-size:15px;border-color:var(--line);display:inline-flex;align-items:center;gap:6px}
+.sbtn svg{width:16px;height:16px}
+@media (max-width:700px){.top{gap:8px 10px}.sbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sbtn{padding:4px 9px}}
+dialog.srch{border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:18px 20px;max-width:min(720px,calc(100vw - 16px));width:100%;margin-top:6vh;max-height:86vh}
+dialog.srch::backdrop{background:rgba(10,14,24,.45)}
+dialog.srch .shead{display:flex;justify-content:space-between;align-items:center}dialog.srch h2{margin:0}
+dialog.srch #sq{width:100%;font-size:18px;padding:10px 12px;margin-top:8px;border:2px solid var(--pen);border-radius:10px;background:var(--bg);color:var(--ink)}
+.shelp{margin:6px 0 4px;font-size:14px}
+.sgrp h3{margin:14px 0 6px;font-size:16px}.sgrp ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sres{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:8px 12px;border-radius:10px;min-height:44px;font-weight:400}
+.sres .st{font-weight:700;max-width:100%;overflow-wrap:anywhere}.sres .sn{max-width:100%;overflow-x:auto;font-size:15px}.sres .ss{color:var(--soft);font-size:13.5px}
+.sres .katex-display{margin:2px 0}
+.gaplist{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}.gaplist>li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px}
+.gaplist .gm{font-size:20px;line-height:1.3;width:22px;text-align:center;flex:none}.gok .gm,.gok-i{color:var(--ok);font-weight:700}.gno .gm,.gno-i{color:#b36b00;font-weight:700}
+.gno{background:color-mix(in srgb,var(--hl) 12%,transparent)}.gwhy{margin:4px 0}.gfix{margin:2px 0 0;padding-left:20px}.gfix li{margin:3px 0}
+.gfix .linkish,.gapbox .linkish,.cmrules .linkish,.cml .linkish{text-align:left}
+.gapbox{border-left:4px solid var(--hl);padding:4px 12px;margin:8px 0}.tag.trk{background:var(--hl);color:#1b1b1b}
+.gtopics{padding-left:0;list-style:none;display:grid;gap:8px}.gtopics li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.gtopics li>div{display:flex;flex-direction:column;gap:2px}.gpat li{margin:6px 0}.gsum{font-size:18px}
+.cmleg{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}.cmleg li{display:flex;align-items:center;gap:6px}
+.cmt h3{display:flex;align-items:center;gap:8px;margin:0}.cml{margin:4px 0 8px}.cmrules{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.cmrules>li>.mt,.cmideas .mt{display:inline-flex;vertical-align:middle;margin-right:4px}.cmideas{list-style:none;padding-left:26px;margin:4px 0 2px;display:grid;gap:3px;font-size:15.5px}
+h2.cmg{margin:22px 0 6px}
 dialog.keys dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}dialog.keys dt{white-space:nowrap}dialog.keys dd{margin:0}
 kbd{font:700 13px/1 ui-monospace,monospace;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:3px 6px;background:var(--tint)}
 body.focusmode header,body.focusmode .scope,body.focusmode #pm,body.focusmode label:has(#tm),body.focusmode [data-go="practice:journal"],body.focusmode h1,body.focusmode .skip{display:none}
@@ -347,15 +371,19 @@ body.focusmode main{max-width:760px;padding-top:28px}
 <a class="skip" href="#app" onclick="event.preventDefault();var h=document.querySelector('#app h1');if(h){h.tabIndex=-1;h.focus()}">Skip to content</a>
 <header><div class="top">
 <div class="brand"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 26C10 26 14 4 22 4S34 18 38 22" fill="none" stroke="var(--pen)" stroke-width="2.5" stroke-linecap="round"/><path d="M8 13L36 1" stroke="var(--hl)" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="4" r="3" fill="var(--ink)"/></svg>Calc BC Lab</div>
-<a class="where" id="where" href="#course" title="Where you are in the course"></a><button type="button" class="kbtn" id="keysbtn" aria-haspopup="dialog" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+<a class="where" id="where" href="#course" title="Where you are in the course"></a><button type="button" class="sbtn" id="srchbtn" aria-haspopup="dialog" title="Search (/)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Search</span></button><button type="button" class="kbtn" id="keysbtn" aria-haspopup="dialog" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
 <nav id="nav"><a href="#today">Today</a><a href="#learn">Learn</a><a href="#formulas">Formulas</a><a href="#practice">Practice</a><a href="#tutor">Tutor</a></nav>
 </div></header>
 <dialog class="keys" id="keys" aria-labelledby="keysh"><h2 id="keysh">Keyboard shortcuts</h2>
-<h3>Anywhere</h3><dl><dt><kbd>?</kbd></dt><dd>Show this list</dd><dt><kbd>Esc</kbd></dt><dd>Close it, or leave focus mode</dd></dl>
+<h3>Anywhere</h3><dl><dt><kbd>/</kbd></dt><dd>Search all units</dd><dt><kbd>?</kbd></dt><dd>Show this list</dd><dt><kbd>Esc</kbd></dt><dd>Close it, or leave focus mode</dd></dl>
 <h3>Practice</h3><dl><dt><kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd></dt><dd>Pick an answer</dd><dt><kbd>Enter</kbd></dt><dd>Check, then next problem</dd><dt><kbd>H</kbd></dt><dd>Hint</dd><dt><kbd>F</kbd></dt><dd>Focus mode on or off</dd></dl>
 <h3>Flashcards</h3><dl><dt><kbd>Space</kbd></dt><dd>Show the answer</dd><dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Missed it / Almost / Got it</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Missed it / Got it (or swipe the card)</dd><dt><kbd>W</kbd></dt><dd>Why?</dd></dl>
 <h3>Lessons</h3><dl><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next / previous section</dd><dt><kbd>N</kbd> <kbd>P</kbd></dt><dd>Next / previous topic</dd></dl>
 <form method="dialog" class="row" style="margin-top:16px"><button class="pri">Close</button></form></dialog>
+<dialog class="srch" id="srch" aria-labelledby="srchh"><div class="shead"><h2 id="srchh">Search</h2><form method="dialog"><button class="linkish" aria-label="Close search">Close</button></form></div>
+<input type="search" id="sq" autocomplete="off" spellcheck="false" placeholder="Topics, rules, proofs, examples, formulas, problems…" aria-label="Search all units" aria-describedby="sstat">
+<p class="muted shelp">All units. Short names work too, like “u-sub”, “FTC” or “IBP”. Use <kbd>↓</kbd> <kbd>↑</kbd> to move through the results and <kbd>Enter</kbd> to open one.</p>
+<p class="sr-only" id="sstat" aria-live="polite"></p><div id="sres"></div></dialog>
 <main id="app"><p class="muted">Loading your notebook…</p></main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -366,6 +394,7 @@ body.focusmode main{max-width:760px;padding-top:28px}
 <script src="formulas.js"></script>
 <script src="viz.js"></script>
 <script src="frq.js"></script>
+<script src="gaps.js"></script>
 <script>
 {
 /* ---------- CONTENT ---------- */
@@ -2068,6 +2097,9 @@ function merge(a,b){const [o,n]=(a.updated||0)>(b.updated||0)?[b,a]:[a,b];const 
   const key=x=>[x.id,x.d,x.s,x.ok,x.t||''].join('|'),seen=new Set((o.att||[]).map(key));
   m.att=(o.att||[]).concat((n.att||[]).filter(x=>!seen.has(key(x))));if(m.att.some(x=>x.t))m.att.sort((x,y)=>(x.t||0)-(y.t||0));m.att=m.att.slice(-600);
   m.days=[...new Set([...(o.days||[]),...(n.days||[])])].slice(-120);m.updated=Math.max(a.updated||0,b.updated||0);
+  /* gap checks: the newer check of each topic wins */
+  if(a.gap||b.gap){m.gap=Object.assign({},o.gap||{});for(const [t,g] of Object.entries(n.gap||{}))if(!m.gap[t]||(g.t||0)>=(m.gap[t].t||0))m.gap[t]=g;
+    for(const [t,g] of Object.entries(o.gap||{}))if((g.t||0)>(m.gap[t].t||0))m.gap[t]=g}
   /* practice in progress: the copy where the learner acted last wins; FRQ drafts (and erased drafts) by their own time */
   if(a.ps||b.ps){const A=a.ps||{},B=b.ps||{},N=(A.t||0)>=(B.t||0)?A:B,q={};
     for(const x of [A,B])for(const [id,d] of Object.entries((x.frq&&x.frq.q)||{}))if(!q[id]||(d.t||0)>(q[id].t||0))q[id]=d;
@@ -2234,7 +2266,7 @@ function oldLearn(jump){const u=UNITS[learnU-1],L=LESSONS[u.n];
      <p class="lbl">On the AP exam</p><p>${t.exam}</p></article>`).join('')}</section>`:''}
    ${L.der.length?`<section class="card" id="ls-der"><h2>Where the formulas come from</h2>${L.der.map((d,k)=>`<article class="der" id="der-${k}" tabindex="-1"><h3>${d.name}</h3><ol>${d.steps.split(' ¶ ').map(x=>`<li>${x}</li>`).join('')}</ol></article>`).join('')}</section>`:''}
    <section class="card" id="ls-link"><h2>How it connects</h2><ul class="links">${L.link.map(linkHtml).join('')}</ul></section>
-   <section class="card" id="ls-myth"><h2>Misconceptions</h2>${L.myth.map(([w,f,r])=>`<div class="myth"><p class="wrong"><span class="wl">Wrong idea:</span> ${w}</p><div><p class="lbl">Why it feels right</p><p>${f}</p></div><div><p class="lbl">Why it’s wrong</p><p>${r}</p></div></div>`).join('')}</section>
+   <section class="card" id="ls-myth"><h2>Misconceptions</h2>${L.myth.map(([w,f,r],i)=>`<div class="myth" id="my-${i}" tabindex="-1"><p class="wrong"><span class="wl">Wrong idea:</span> ${w}</p><div><p class="lbl">Why it feels right</p><p>${f}</p></div><div><p class="lbl">Why it’s wrong</p><p>${r}</p></div></div>`).join('')}</section>
    <section class="card" id="ls-chk"><h2>Check your understanding</h2><p class="muted">Answer each one in your own words, out loud or on paper, before you open it.</p>
     ${L.check.map(([q,a])=>`<details class="chk"><summary>${q}</summary><div class="ans">${a}</div><button type="button" data-ask="${esc('Here is a conceptual question from my AP Calc BC lesson on Unit '+u.n+' ('+u.title+'): '+q+' I want to answer it in my own words first. Ask me for my explanation, then tell me what I got right and what I missed.')}">Explain it back to the tutor</button></details>`).join('')}</section>
    <div class="row" style="margin-top:16px"><button class="pri" data-go="practice:${u.n}">Practice Unit ${u.n}</button><button data-go="formulas:${u.n}">Drill its formulas</button><button data-ask="${esc('Help me understand the big idea of AP Calc BC Unit '+u.n+' ('+u.title+'). Start with the question it answers and the intuition, then check my understanding.')}">Ask the tutor</button></div>
@@ -2260,7 +2292,7 @@ view.learn=(arg)=>{let jump=null;
   if(jump)learnJump=jump};
 const learnChips=()=>`<div class="chips learnchips">${UNITS.map(x=>`<button aria-pressed="${x.n===learnU}" data-u="${x.n}" class="${plan(x.n)==='not'?'off':''}" title="${plan(x.n)==='done'?'Learned':plan(x.n)==='now'?'Learning now':'Not started'}">Unit ${x.n}${plan(x.n)==='now'?' · now':''}</button>`).join('')}</div>`;
 const bookNums=b=>(String(b).match(/\d+\.\d+/g)||[]).join(', ');
-const mythHtml=ms=>ms.map(([w,f,r])=>`<div class="myth"><p class="wrong"><span class="wl">Wrong idea:</span> ${w}</p><div><p class="lbl">Why it feels right</p><p>${f}</p></div><div><p class="lbl">Why it’s wrong</p><p>${r}</p></div></div>`).join('');
+const mythHtml=ms=>ms.map(([w,f,r],i)=>`<div class="myth" id="my-${i}" tabindex="-1"><p class="wrong"><span class="wl">Wrong idea:</span> ${w}</p><div><p class="lbl">Why it feels right</p><p>${f}</p></div><div><p class="lbl">Why it’s wrong</p><p>${r}</p></div></div>`).join('');
 const GUIDE=['What you see','Try this','What to notice','The rule it shows'];
 const vizHtml=vs=>vs.map(v=>{const g=v.guide?`<div class="vguide"><p class="lbl">How to use this picture</p><dl>${v.guide.map((x,i)=>`<dt>${GUIDE[i]||''}</dt><dd>${paras(x)}</dd>`).join('')}</dl></div>`:'';
   const body=`<div class="viz" data-viz="${esc(v.name)}"></div><p class="muted cap">${v.cap}</p>${g}`;
@@ -2292,13 +2324,15 @@ function unitMapView(TU){const u=UNITS[TU.n-1],[st,why]=startTopic(TU),k0=TU.ord
    <section class="card" id="ls-map"><h2>Roadmap</h2><p>${TU.map}</p>
     ${TU.groups.map(g=>`<h3 class="grp">${g.name}</h3><ol class="road">${g.ids.filter(t=>TU.t[t]).map(item).join('')}</ol>`).join('')}
     ${TU.notap?`<p class="notap">${TU.notap}</p>`:''}</section>
+   ${Object.keys(GAP).some(t=>TU.t[t])?`<section class="card" id="ls-gaps" data-name="Find your gaps"><h2>Find what you’re missing</h2><p>Short concept checks, one idea per question. Each wrong answer links to the exact rule, proof step or example that fixes it, and you get a gap list at the end.</p>
+    <div class="row"><button class="pri" data-go="gaps:${u.n}">Find my gaps</button><button data-go="cmap:${u.n}">Concept map</button></div></section>`:''}
    <section class="card" id="ls-form"><h2>Formula sheet</h2><p class="muted">Every formula in this unit, grouped in class order. Open a group, then tap Why? to see where a formula comes from.</p>${catSheet(u.n,true)}
     <div class="row" style="margin-top:12px"><button data-go="formulas:${u.n}">Drill Unit ${u.n} formulas</button><button data-go="practice:${u.n}">Practice all of Unit ${u.n}</button></div></section>
    <section class="card" id="ls-link"><h2>How this unit connects</h2><ul class="links">${TU.link.map(linkHtml).join('')}</ul></section>
   </div>`;
   bindLearnCommon()}
 const boxHtml=bx=>`<article class="rulebox" ${bx.id?`id="${bx.id}" tabindex="-1"`:''}><h3>${bx.h}</h3>${bx.b.split(' ¶ ').map(x=>`<p>${x}</p>`).join('')}
-  ${bx.prf.length?`<details class="proof"><summary>${bx.ph||'Proof'}</summary>${bx.pi?`<p>${bx.pi}</p>`:''}<ol class="pfsteps">${bx.prf.map(([a,r])=>`<li><div>${a}</div>${r?`<p class="pfr"><span class="lbl">Because</span> ${r}</p>`:''}</li>`).join('')}</ol>${bx.breaks.length?`<p class="lbl">What breaks without the conditions</p><ul class="breaks">${bx.breaks.map(b=>`<li>${b}</li>`).join('')}</ul>`:''}${bx.exam?`<p class="lbl">On the AP exam</p><p>${bx.exam}</p>`:''}</details>`:''}</article>`;
+  ${bx.prf.length?`<details class="proof"><summary>${bx.ph||'Proof'}</summary>${bx.pi?`<p>${bx.pi}</p>`:''}<ol class="pfsteps">${bx.prf.map(([a,r],k)=>`<li${bx.id?` id="${bx.id}-${k+1}" tabindex="-1"`:''}><div>${a}</div>${r?`<p class="pfr"><span class="lbl">Because</span> ${r}</p>`:''}</li>`).join('')}</ol>${bx.breaks.length?`<p class="lbl">What breaks without the conditions</p><ul class="breaks">${bx.breaks.map(b=>`<li>${b}</li>`).join('')}</ul>`:''}${bx.exam?`<p class="lbl">On the AP exam</p><p>${bx.exam}</p>`:''}</details>`:''}</article>`;
 function topicView(TU,t){const u=UNITS[TU.n-1],T=TU.t[t],ord=TU.order,k=ord.indexOf(t),prev=ord[k-1],next=ord[k+1],ms=mastery(t),pl=plan(u.n);
   const cards=CARDS.filter(c=>c.t.includes(t)&&!isX(c)),frqs=FRQS.filter(q=>q.t.includes(t));
   const ask=`Help me understand the AP Calc BC topic "${TNAME[t]}" (Unit ${u.n}: ${u.title}). Start with the intuition and one tiny example, then check my understanding.`;
@@ -2328,6 +2362,7 @@ function topicView(TU,t){const u=UNITS[TU.n-1],T=TU.t[t],ord=TU.order,k=ord.inde
    <section class="card" id="tp-sum"><h2>Summary</h2><ul class="sumlist">${T.sum.split(' ¶ ').map(x=>`<li>${x}</li>`).join('')}</ul>
     <p class="lbl">Now study it</p><div class="row acts">
      <button class="pri" data-go="practice:T${t}">Practice this topic</button>
+     ${GAP[t]?`<button data-go="gaps:${u.n}:${t}">Check this topic for gaps</button>`:''}
      ${cards.length?`<button data-go="formulas:T${t}">Review its flashcards (${cards.length})</button>`:`<button data-go="formulas:${u.n}">Drill Unit ${u.n} formulas</button>`}
      <button data-ask="${esc(ask)}">Ask the tutor to explain</button>
      ${frqs.map(q=>`<button data-go="practice:frq:${q.id}">Free response: ${esc(q.title)}</button>`).join('')}
@@ -2486,7 +2521,8 @@ view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false
   if(arg==='frq'||(!arg&&P.mode==='frq')){if(arg==='frq'&&FR.id){if(!FR.res)saveDraft();openFRQ(null)}P.mode='frq';clearInterval(tick);pauseClock();frqView();savePS();return}
   /* A set in progress is resumed, however Practice is opened. A new set starts only for another problem set,
      a new level or calculator filter (both call startSet), or a button that asks for one ('new:<mode>'). */
-  if(arg&&arg.startsWith('new:'))startSet(arg.slice(4));
+  if(arg&&arg.startsWith('one:')){const pr=PROBS.find(x=>x.id===arg.slice(4));if(pr){P.lvl='all';P.calc='any';startSet(pr.t&&pr.t[0]&&TNAME[pr.t[0]]?'T'+pr.t[0]:String(pr.u));loadProb(pr);P.acted=true}else startSet(P.smode||'mix')}
+  else if(arg&&arg.startsWith('new:'))startSet(arg.slice(4));
   else if(!arg&&P.results&&P.cur){}
   else{const want=!arg||arg==='set'?(P.smode||'mix'):arg;
     if(liveSet()&&normMode(want)===normMode(P.smode)){P.mode=P.smode;const why=psProblem(Object.assign(psSet(),{t:Date.now()}));if(why){startSet(P.smode);P.psNote=PS_NOTE[why]}}
@@ -2610,7 +2646,7 @@ function journalView(){const all=mjList().sort((a,b)=>(a.fixed?1:0)-(b.fixed?1:0
   const when=e=>e.fixed?'Fixed ✓':e.due<=Date.now()?'Due now':'Next try '+new Date(e.due).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
   app.innerHTML=`<h1>Mistake journal</h1><p>Every problem you miss lands here with the wrong answer you picked and why it was tempting. Retry it the next day, then after 3 and 7 days. Three unaided wins and it's fixed.</p>
   <div class="row"><button class="pri" data-go="practice:review" ${due?'':'disabled'}>Review ${due} due mistake${due===1?'':'s'}</button><button data-go="practice:set">Back to practice</button></div>
-  ${all.length?`<div class="mj">${all.map(e=>{const p=probById(e.id);const w=p.w&&p.w[e.pick];return `<article class="card mjc ${e.fixed?'fixed':''}"><span class="tag">Unit ${p.u}${p.ai?' · AI-made':''}</span> <span class="muted">${when(e)}${e.n>1?' · missed '+e.n+' times':''}</span>
+  ${all.length?`<div class="mj">${all.map(e=>{const p=probById(e.id);const w=p.w&&p.w[e.pick];return `<article class="card mjc ${e.fixed?'fixed':''}" id="mj-${e.id}" tabindex="-1"><span class="tag">Unit ${p.u}${p.ai?' · AI-made':''}</span> <span class="muted">${when(e)}${e.n>1?' · missed '+e.n+' times':''}</span>
     <div class="q">${p.ai?esc(p.q):p.q}</div><p><b>You picked:</b> ${p.ai?esc(p.c[e.pick]??''):p.c[e.pick]??''} · <b>Answer:</b> ${p.ai?esc(p.c[p.a]):p.c[p.a]}</p>${w?`<p class="tempt"><b>Why it was tempting:</b> ${w}</p>`:''}
     <details><summary>Solution</summary><div class="sol">${p.ai?esc(p.s):p.s}</div></details></article>`}).join('')}</div>`
   :`<div class="card empty"><p class="note" style="margin-top:0">Your journal is empty.</p><p>When you miss a practice problem, it's saved here so you can come back to it.</p></div>`}`}
@@ -2674,7 +2710,7 @@ async function send(){const ta=document.getElementById('ta');const text=ta.value
 
 /* ---------- ROUTER ---------- */
 function render(arg){document.getElementById('backchip')?.remove();const h=(location.hash||'#today').slice(1);route=view[h]?h:'today';
-  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+route?'page':'false'));
+  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(route==='gaps'||route==='cmap'?'learn':route)?'page':'false'));
   if(route!=='practice'){clearInterval(tick);pauseClock()}
   const ae=document.activeElement,fk=ae&&app.contains(ae)?focusKey(ae):null;
   const wh=document.getElementById('where');if(wh){wh.textContent=whereText()==='Not set'?'Set where I am':whereText();wh.setAttribute('aria-current',route==='course'?'page':'false')}
@@ -2687,9 +2723,13 @@ function render(arg){document.getElementById('backchip')?.remove();const h=(loca
     jumpTo(el);el.focus({preventScroll:true});el.classList.add('jumped');setTimeout(()=>el.classList.remove('jumped'),2400)},0)}
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go,i=g.indexOf(':');goTo(i<0?g:g.slice(0,i),i<0?null:g.slice(i+1))});
   app.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>askTutor(b.dataset.ask,'understand'));
-  app.querySelectorAll('[data-rule]').forEach(b=>b.onclick=()=>ruleGo(b))}
+  app.querySelectorAll('[data-rule]').forEach(b=>b.onclick=()=>ruleGo(b));doFlash();
+  if(backTo&&route==='learn'){const c=document.createElement('button');c.type='button';c.id='backchip';c.className='backchip';const bt=backTo;
+    c.textContent=bt.r==='gaps'?'↩ Back to the gap check':'↩ Back to the concept map';c.onclick=()=>{backTo=null;goTo(bt.r);setTimeout(()=>scrollTo(0,bt.y),0)};document.body.appendChild(c)}
+  else if(route!=='learn')backTo=null}
 /* A rule link inside a lesson: on the same page, scroll to the rule (proof open) and offer a way back; otherwise go to that topic. */
-function ruleGo(b){const p=b.dataset.rule.split(':'),TU=TL[p[0]],tid=TU?(TU.t[p[1]]?p[1]:TU.anchor[p[1]]):null,anc=p.length>2?p[2]:TU&&TU.t[p[1]]?null:p[1];
+let backTo=null;
+function ruleGo(b){if(route==='gaps'||route==='cmap')backTo={r:route,y:scrollY};const p=b.dataset.rule.split(':'),TU=TL[p[0]],tid=TU?(TU.t[p[1]]?p[1]:TU.anchor[p[1]]):null,anc=p.length>2?p[2]:TU&&TU.t[p[1]]?null:p[1];
   const el=route==='learn'&&tid&&tid===learnT&&+p[0]===learnU&&anc?document.getElementById(anc):null;
   if(!el){goTo('learn',b.dataset.rule);return}
   for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;el.querySelectorAll(':scope > details.proof').forEach(d=>d.open=true);
@@ -2749,6 +2789,7 @@ document.addEventListener('keydown',e=>{const t=e.target,typing=/TEXTAREA|SELECT
   if(e.key==='Escape'&&document.body.classList.contains('focusmode')&&!document.getElementById('keys').open){setFocusMode(false);return}
   if(typing||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,b=id=>document.getElementById(id),onBtn=/^(BUTTON|A|SUMMARY|SELECT)$/.test(t.tagName);
   if(k==='?'){e.preventDefault();openKeys();return}
+  if(k==='/'){e.preventDefault();openSearch();return}
   if(route==='formulas'){if(k===' '&&b('show')){e.preventDefault();b('show').click()}
     else if((k==='w'||k==='W')&&b('whyb'))b('whyb').click();else if((k==='1'||k==='ArrowLeft')&&b('miss'))b('miss').click();else if(k==='2'&&b('close'))b('close').click();else if((k==='3'||k==='ArrowRight')&&b('got'))b('got').click()}
   else if(route==='practice'&&app.querySelector('.prob')){const i='abcd'.indexOf(k.toLowerCase()),j='1234'.indexOf(k),n=i>=0?i:j;
@@ -2767,6 +2808,201 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-keys]'))openKey
 addEventListener('load',()=>{if(!window.katex||!window.renderMathInElement){document.body.classList.add('nokatex');const d=document.createElement('div');d.className='banner';d.setAttribute('role','status');d.textContent='Math formatting couldn’t load (check your connection), so formulas show as plain text like $x^2$. Everything else works. Reload to try again.';document.querySelector('main').before(d)}});
 /* On a reload the browser would restore the old scroll height even if the view is different, and the section
    tracker would then save the wrong section. So the app restores the saved section itself. */
+/* ---------- SEARCH ----------
+   One box (the / key or the Search button) over topics, rules and proofs, worked examples, common mistakes,
+   formulas, your mistake journal and practice problems, in every unit. Words are matched from their start,
+   in any order, and common short names ("u-sub", "FTC", "p-series") are matched to the full names. */
+const plainOf=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&#39;|&quot;/g,'');
+const normS=s=>plainOf(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()
+  .replace(/\\(displaystyle|left|right|big|Big|dfrac|frac|tfrac|text|mathrm|quad|qquad|cdot|,|;|!)/g,' ')
+  .replace(/[’'′`]/g,'').replace(/\\/g,' ').replace(/[^a-z0-9]+/g,' ').replace(/([a-z])(\d)/g,'$1 $2').replace(/(\d)([a-z])/g,'$1 $2').trim();
+const SYN=[['u sub','usub','u substitution','substitution','change of variable'],['ftc','fundamental theorem'],['p series','p integral','p integrals'],
+  ['ibp','by parts','integration by parts'],['mvt','mean value theorem'],['ivt','intermediate value theorem'],['evt','extreme value theorem'],
+  ['lhopital','lhospital','l hopital','l hospital'],['riemann','riemann sum','left sum','right sum','midpoint sum'],['trap','trapezoid','trapezoidal'],
+  ['pfd','partial fraction','partial fractions'],['improper','improper integral'],['antiderivative','antiderivatives','indefinite integral'],
+  ['avg value','average value'],['sep var','separation of variables','separable','separating variables'],['lin approx','linearization','linear approximation','tangent line approximation','local linear'],
+  ['poi','inflection','point of inflection'],['ast','alternating series'],['nth term','divergence test'],['taylor','maclaurin'],['related rates','related rate'],
+  ['squeeze','sandwich'],['euler','eulers method'],['slope field','direction field'],['disc','disk','disks','discs'],['washer','washers'],
+  ['deriv','derivative','derivatives','differentiate','differentiation'],['integral','integrals','integrate','integration'],['abs','absolute value'],
+  ['ln','natural log','logarithm'],['arctan','inverse tangent','tan inverse'],['arcsin','inverse sine','sin inverse'],['second derivative test','2nd derivative test'],
+  ['first derivative test','1st derivative test'],['frq','free response'],['lim','limit','limits'],['dct','direct comparison'],['lct','limit comparison'],
+  ['arc length','arclength'],['concave','concavity'],['complete the square','completing the square'],['long division','divide first'],['inc','increasing'],['dec','decreasing'],
+  ['accumulation','accumulation function'],['net change','total change'],['plus c','constant of integration']].map(g=>g.map(normS));
+/* The query becomes terms. Every term must match; a term is a list of alternatives, each matched at the start of a word. */
+const SYNP=SYN.flatMap((g,i)=>g.map(ph=>[ph,i])).sort((a,b)=>b[0].length-a[0].length);
+function sTerms(q){let s=' '+normS(q)+' ';const terms=[],used=new Set();
+  for(const [ph,i] of SYNP){if(used.has(i))continue;const k=s.indexOf(' '+ph+' ');if(k<0)continue;s=s.slice(0,k)+s.slice(k+ph.length+1);used.add(i);terms.push(SYN[i])}
+  const ws=s.trim().split(/\s+/).filter(Boolean);
+  for(const w of ws)if(w.length>1||ws.length+terms.length===1)terms.push([w,...(w.length>3&&w.endsWith('s')?[w.slice(0,-1)]:[])]);
+  return terms}
+const wordRe=alt=>new RegExp('(^| )'+alt.replace(/ /g,' ')+(alt.length<3?'( |$)':''));
+let SIDX=null;
+const unitTopic=(u,t)=>{const TU=TL[u];const k=TU?TU.order.indexOf(t)+1:0;return `Unit ${u}`+(k?`, Topic ${k}: ${TNAME[t]}`:'')};
+const SGROUPS=[['topic','Topics'],['rule','Rules and proofs'],['ex','Worked examples'],['myth','Common mistakes'],['card','Formulas'],['mj','Your mistake journal'],['prob','Practice problems']];
+function buildIdx(){const E=[];const add=(type,title,sub,text,go,extra={})=>E.push(Object.assign({type,title,sub,go,nt:normS(title),nx:normS(title+' '+sub+' '+text)},extra));
+  for(const u of UNITS){const TU=TL[u.n],L=LESSONS[u.n];
+    for(const [t,name] of TOPICS[u.n]||[]){const T=TU&&TU.t[t];
+      add('topic',`Unit ${u.n}, Topic ${TU?TU.order.indexOf(t)+1:TOPICS[u.n].findIndex(x=>x[0]===t)+1}: ${name}`,T?T.line:u.title,T?T.goal+' '+T.words.map(w=>w.join(' ')).join(' ')+' '+T.book:'',TU&&T?{r:'learn',a:u.n+':'+t}:{r:'learn',a:String(u.n)})}
+    if(TU)for(const t of TU.order){const T=TU.t[t],where=unitTopic(u.n,t);
+      for(const bx of T.boxes)add('rule',bx.h,where+(bx.prf.length?' · rule and proof':' · rule'),bx.b+' '+bx.prf.map(p=>p.join(' ')).join(' ')+' '+(bx.exam||''),{r:'learn',a:u.n+':'+t+(bx.id?':'+bx.id:':tp-key')},{snip:bx.b.split(' ¶ ')[0]});
+      T.ex.forEach((e,i)=>add('ex',e.h,where+' · worked example '+(i+1),e.q+' '+e.plan+' '+e.steps.map(s=>s.join(' ')).join(' '),{r:'learn',a:u.n+':'+t+':ex-'+(i+1)},{snip:e.q}));
+      T.myth.forEach((m,i)=>add('myth',m[0],where,m[1]+' '+m[2],{r:'learn',a:u.n+':'+t+':my-'+i}))}
+    else if(L){L.thm.forEach((x,k)=>add('rule',x.name,`Unit ${u.n} · why it’s true`,[x.says,x.why,x.proof,x.exam].join(' '),{r:'learn',a:u.n+':thm-'+k},{snip:x.says}));
+      L.der.forEach((x,k)=>add('rule',x.name,`Unit ${u.n} · where the formula comes from`,x.steps,{r:'learn',a:u.n+':der-'+k}));
+      L.myth.forEach((m,i)=>add('myth',m[0],`Unit ${u.n}: ${u.title}`,m[1]+' '+m[2],{r:'learn',a:u.n+':my-'+i}))}}
+  for(const c of CARDS){if(isX(c))continue;const k=catsOf(c.u).find(k=>k.ids.includes(c.id));
+    add('card',c.f,`Unit ${c.u}`+(k?' · '+k.title:'')+(XTRA.has(c.id)?' · extra, not on the AP exam':''),c.b+' '+(WHY[c.id]||''),{r:'formulas',a:'B'+c.u,flash:'#w-'+c.id,open:k?'fc-'+k.id:null},{snip:c.b})}
+  SIDX=E}
+function sSearch(q){if(!SIDX)buildIdx();const terms=sTerms(q);if(!terms.length)return [];
+  const live=[...SIDX];
+  for(const e of mjList()){const p=probById(e.id);if(!p)continue;const q=p.ai?esc(p.q):p.q;
+    live.push({type:'mj',title:q,sub:`Unit ${p.u} · ${e.fixed?'fixed':e.due<=Date.now()?'due now':'in your journal'}`,go:{r:'practice',a:'journal',flash:'#mj-'+e.id},nt:normS(q),nx:normS(q+' '+p.c.join(' ')+' '+(p.t||[]).map(t=>TNAME[t]||'').join(' ')+' '+UNITS[p.u-1].title)})}
+  for(const p of PROBS){const tn=(p.t||[]).map(t=>TNAME[t]||'').join(' ');
+    live.push({type:'prob',title:p.q,sub:`Unit ${p.u} · ${LEVEL[p.d]||''}${p.k?' · calculator':''}${tn?' · '+TNAME[p.t[0]]:''}`,go:{r:'practice',a:'one:'+p.id},nt:normS(p.q),nx:normS(p.q+' '+p.c.join(' ')+' '+tn+' '+UNITS[p.u-1].title)})}
+  const out=[];for(const e of live){let sc=0,ok=true;
+    for(const alts of terms){const res=alts.map(wordRe);if(res.some(r=>r.test(e.nt)))sc+=3;else if(res.some(r=>r.test(e.nx)))sc+=1;else{ok=false;break}}
+    if(ok)out.push([sc,e])}
+  out.sort((a,b)=>b[0]-a[0]);return out.map(x=>x[1])}
+const noBtn=s=>String(s||'').replace(/<button[^>]*>([\s\S]*?)<\/button>/g,'$1');
+let sLast=[],sShowAll={};const SMAX=t=>t==='prob'||t==='card'?5:6;
+function sDraw(){const d=document.getElementById('srch'),inp=d.querySelector('#sq'),box=d.querySelector('#sres'),st=d.querySelector('#sstat'),q=inp.value.trim();
+  if(!q){sLast=[];box.innerHTML=`<p class="muted">Try “u-sub”, “FTC”, “p-series”, “partial fractions”, “chain rule” or a formula like “arctan”.</p>`;st.textContent='';return}
+  const res=sSearch(q);sLast=res;const live=liveSet();
+  if(!res.length){box.innerHTML=`<p>Nothing matches “${esc(q)}”. Try fewer words, or a short name like “FTC” or “IBP”.</p>`;st.textContent='No results';return}
+  st.textContent=res.length+' result'+(res.length>1?'s':'');let html='';
+  for(const [type,name] of SGROUPS){const rs=res.filter(r=>r.type===type);if(!rs.length)continue;const max=sShowAll[type]?rs.length:SMAX(type);
+    html+=`<section class="sgrp" data-t="${type}"><h3>${name} <span class="muted">${rs.length}</span></h3><ul>${rs.slice(0,max).map(r=>`<li><button type="button" class="sres" data-si="${res.indexOf(r)}"><span class="st">${noBtn(r.title)}</span>${r.snip&&r.snip!==r.title&&plainOf(r.snip).length<=120?`<span class="sn">${noBtn(r.snip)}</span>`:''}<span class="ss">${esc(plainOf(r.sub))}${type==='prob'&&live?' · opens it as a new set':''}</span></button></li>`).join('')}</ul>
+    ${rs.length>max?`<button type="button" class="linkish" data-sall="${type}">Show all ${rs.length}</button>`:''}</section>`}
+  box.innerHTML=html;tex(box);
+  box.querySelectorAll('[data-sall]').forEach(b=>b.onclick=()=>{const ty=b.dataset.sall;sShowAll[ty]=true;sDraw();const g=box.querySelector(`.sgrp[data-t="${ty}"]`);g?.querySelectorAll('[data-si]')[SMAX(ty)]?.focus()});
+  box.querySelectorAll('[data-si]').forEach(b=>b.onclick=()=>sOpen(sLast[+b.dataset.si]))}
+let pendingFlash=null;
+function sOpen(r){if(!r)return;const g=r.go;document.getElementById('srch').close();
+  if(g.flash)pendingFlash={sel:g.flash,open:g.open||null};goTo(g.r,g.a)}
+/* After a view is drawn: open the group a search result is in, then scroll to it and mark it. */
+function doFlash(){if(!pendingFlash)return;const f=pendingFlash;pendingFlash=null;setTimeout(()=>{if(f.open){const d=document.getElementById(f.open);if(d)d.open=true}
+  let el=document.querySelector(f.sel);if(!el)return;if(el.classList.contains('whyrow'))el=el.previousElementSibling||el;
+  el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});el.classList.add('jumped');setTimeout(()=>el.classList.remove('jumped'),2400)},0)}
+let srchFrom=null;
+function openSearch(){const d=document.getElementById('srch');if(!d||d.open)return;srchFrom=document.activeElement;sShowAll={};d.showModal();const i=d.querySelector('#sq');i.select();sDraw()}
+{const d=document.getElementById('srch');let t=0;
+  d.querySelector('#sq').addEventListener('input',()=>{clearTimeout(t);sShowAll={};t=setTimeout(sDraw,120)});
+  d.addEventListener('close',()=>{if(srchFrom&&srchFrom.isConnected&&!pendingFlash&&document.activeElement===document.body)srchFrom.focus?.()});
+  d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();d.close();return}const items=[d.querySelector('#sq'),...d.querySelectorAll('#sres button')];const i=items.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'&&i>=0){e.preventDefault();items[Math.min(items.length-1,i+1)].focus()}else if(e.key==='ArrowUp'&&i>0){e.preventDefault();items[i-1].focus()}
+    else if(e.key==='Enter'&&i===0){e.preventDefault();clearTimeout(t);sDraw();const b=d.querySelector('#sres [data-si]');if(b)b.click()}});
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+  document.getElementById('srchbtn').onclick=openSearch}
+
+/* ---------- GAP FINDER and CONCEPT MAP (gaps.js) ----------
+   GAP[topic]={ideas:[{key,name,box,ex,prob}],qs:[{key,q,ch:[{t,why,ok,link,slip}]}],tricky}.
+   S.gap[topic]={t,r:{idea:1|0},why:{idea:text},slip:{idea:slip},tr:1|0|null}: the last finished check of each topic. */
+const GAP={};
+for(const blk of (window.GAP_SRC||'').split(/\n### /).filter(x=>x.trim()&&!x.trim().startsWith('/*'))){const lines=blk.replace(/^### /,'').trim().split('\n'),t=lines[0].trim();
+  const G={ideas:[],qs:[],tricky:null};const chs=a=>a.map(x=>{const [tt,why,link,slip]=x.split(' ~~ ').map(y=>(y||'').trim());const ok=tt.startsWith('*');return{t:ok?tt.slice(1):tt,why:why||'',ok,link:link||'',slip:slip||''}});
+  for(const l of lines.slice(1)){const m=l.match(/^(\w+): (.*)$/);if(!m)continue;const v=lt(m[2]),a=v.split(' || ');
+    if(m[1]==='idea')G.ideas.push({key:a[0].trim(),name:a[1],box:a[2].trim(),ex:a[3].trim(),prob:a[4].trim()});
+    else if(m[1]==='q')G.qs.push({key:a[0].trim(),q:a[1],ch:chs(a.slice(2))});
+    else if(m[1]==='tricky')G.tricky={q:a[0],ch:chs(a.slice(1,-1)),note:a[a.length-1]}}
+  if(G.qs.length)GAP[t]=G}
+const gapUnits=()=>[...new Set(Object.keys(GAP).map(t=>parseInt(t,10)))];
+const SLIP={sign:'losing a minus sign, or subtracting in the wrong order',chain:'leaving out the chain rule factor',limits:'mixing up the limits of integration or the interval',
+  constant:'losing or adding a constant factor',reverse:'differentiating when the question asks for an integral (or the other way round)',condition:'skipping a definition or a condition of a rule',
+  method:'choosing a method that doesn’t fit the integrand',formula:'using a formula outside its rule, or misreading it',edges:'mixing up left and right edges'};
+/* A readable name for a link target such as "6:6d:pf-subdef-2". */
+function targetName(g){const [u,t,a]=g.split(':'),TU=TL[u],T=TU&&TU.t[t];if(!T)return 'the lesson';const tn=t===gCur?'':`Topic ${TU.order.indexOf(t)+1} · `;
+  let m;if(!a)return tn+TNAME[t];
+  if((m=a.match(/^ex-(\d+)$/))&&T.ex[m[1]-1])return tn+'Worked example '+m[1]+': '+noBtn(T.ex[m[1]-1].h);
+  if((m=a.match(/^my-(\d+)$/))&&T.myth[m[1]])return tn+'Common mistake: '+noBtn(T.myth[m[1]][0]);
+  const bx=T.boxes.find(b=>b.id===a);if(bx)return tn+'Rule and proof: '+noBtn(bx.h);
+  if((m=a.match(/^(.*)-(\d+)$/))){const b2=T.boxes.find(b=>b.id===m[1]);if(b2)return tn+`Proof step ${m[2]}: `+noBtn(b2.h)}
+  return tn+TNAME[t]}
+let gCur=null;
+const gLink=(g,label)=>`<button type="button" class="linkish rlink" data-rule="${esc(g)}">${label||targetName(g)}</button>`;
+let GS={t:null,ord:[],i:0,pick:null,checked:false,res:{},why:{},slip:{},phase:'q',tpick:null,tchecked:false,tord:[]};
+const shuf=n=>[...Array(n).keys()].sort(()=>Math.random()-.5);
+function gapStart(t){const G=GAP[t];GS={t,ord:shuf(G.qs.length),i:0,pick:null,checked:false,res:{},why:{},slip:{},phase:'q',tpick:null,tchecked:false,tord:G.tricky?shuf(G.tricky.ch.length):[],co:G.qs.map(q=>shuf(q.ch.length))}}
+function gapSave(){const G=GAP[GS.t];if(!S.gap)S.gap={};S.gap[GS.t]={t:Date.now(),r:GS.res,why:GS.why,slip:GS.slip,tr:GS.phase==='done'&&GS.tchecked?(G.tricky.ch[GS.tpick].ok?1:0):null};save()}
+const tnum=t=>{const u=parseInt(t,10);return TL[u]?TL[u].order.indexOf(t)+1:0};
+/* The gap list of one topic: ✓ or ⚠ for each idea, and a fix for each ⚠. */
+function gapList(t){const G=GAP[t],R=(S.gap||{})[t];if(!R)return '';gCur=t;const u=parseInt(t,10);
+  return `<ul class="gaplist">${G.ideas.map(id=>{const ok=R.r[id.key];if(ok==null)return '';const pr=PROBS.find(p=>p.id===id.prob);
+    return `<li class="${ok?'gok':'gno'}"><span class="gm" aria-hidden="true">${ok?'✓':'⚠'}</span><div><b>${id.name}</b><span class="sr-only">${ok?' (no gap)':' (gap)'}</span>
+    ${ok?'':`${R.why&&R.why[id.key]?`<p class="gwhy">${R.why[id.key]}</p>`:''}<p class="lbl">Fix it</p><ul class="gfix"><li>Read: ${gLink(id.box)}</li><li>See: ${gLink(id.ex)}</li>${pr?`<li>Try: <button type="button" class="linkish" data-go="practice:one:${pr.id}">a practice question (${LEVEL[pr.d]})</button>${liveSet()?' <span class="muted">· starts a new set</span>':''}</li>`:''}</ul>`}</div></li>`}).join('')}</ul>`}
+/* Patterns from the gap checks, practice, mastery and the mistake journal of one unit. */
+function gapPatterns(u){const ts=Object.keys(GAP).filter(t=>parseInt(t,10)===u),out=[],R=S.gap||{};
+  const sl={};for(const t of ts){const r=R[t];if(!r)continue;for(const [k,s] of Object.entries(r.slip||{}))if(s&&r.r[k]===0)(sl[s]=sl[s]||[]).push(t)}
+  for(const [s,list] of Object.entries(sl).sort((a,b)=>b[1].length-a[1].length))if(list.length>=2&&SLIP[s])out.push(`In ${list.length} of your wrong answers, the mistake was ${SLIP[s]} (${[...new Set(list)].map(t=>'Topic '+tnum(t)).join(', ')}). Watch for it on every problem.`);
+  for(const t of ts){const ms=mastery(t),r=R[t],gaps=r?Object.values(r.r).filter(x=>x===0).length:0;
+    if(r&&!gaps&&ms.lvl==='weak')out.push(`Topic ${tnum(t)} (${TNAME[t]}): you know the ideas, but practice is shaky (${ms.ok} of ${ms.n} right recently). The gap may be in carrying out the steps. Redo a worked example, then practice.`);
+    else if(r&&gaps&&ms.lvl==='strong')out.push(`Topic ${tnum(t)} (${TNAME[t]}): practice looks solid, but the check found ${gaps} gap${gaps>1?'s':''}. Easier questions can hide a gap that a harder one will expose.`);
+    else if(!r&&ms.lvl==='weak')out.push(`Topic ${tnum(t)} (${TNAME[t]}): practice says it’s shaky (${ms.ok} of ${ms.n} right recently). Run its gap check to find out which idea is missing.`)}
+  const mj=mjList().filter(e=>!e.fixed&&probById(e.id)&&probById(e.id).u===u),by={};for(const e of mj){const p=probById(e.id);const t=(p.t||[])[0];if(t&&ts.includes(t))(by[t]=by[t]||[]).push(e)}
+  for(const [t,es] of Object.entries(by))if(es.length>=2){const due=es.filter(e=>e.due<=Date.now()).length;out.push(`${es.length} mistakes in your journal are from Topic ${tnum(t)} (${TNAME[t]})${due?`, and ${due} ${due>1?'are':'is'} due now`:''}. Two or more misses on one topic usually point to one missing idea.`)}
+  const ids=new Set(PROBS.filter(p=>p.u===u).map(p=>p.id)),at=S.att.filter(a=>ids.has(a.id)).slice(-20);
+  if(at.length>=5){const avg=at.reduce((n,a)=>n+(a.s||0),0)/at.length;if(avg>150)out.push(`Your last ${at.length} Unit ${u} practice questions took ${Math.round(avg/6)/10} minutes each on average. The AP pace is about 2 minutes. Slow questions often mean a rule you have to rebuild each time: put it on a flashcard.`)}
+  return out}
+const gapWhen=t=>{const r=(S.gap||{})[t];if(!r)return '';const v=Object.values(r.r),bad=v.filter(x=>x===0).length;
+  return `Checked ${new Date(r.t).toLocaleDateString(undefined,{month:'short',day:'numeric'})}: ${v.length-bad} ✓${bad?` · ${bad} ⚠`:''}`};
+const LL='ABCD';
+view.gaps=(arg)=>{let a=arg==null?null:String(arg).split(':');
+  if(a&&a[1]&&GAP[a[1]])gapStart(a[1]);
+  const u=a?(+a[0]||gapUnits()[0]):(GS.t?parseInt(GS.t,10):gapUnits()[0]);
+  if(GS.t&&!(a&&!a[1]))return gapRun();
+  gapHome(u)};
+function gapHome(u){const ts=Object.keys(GAP).filter(t=>parseInt(t,10)===u),TU=TL[u];
+  if(!ts.length){app.innerHTML=`<h1>Find my gaps</h1><div class="card"><p>Gap checks are ready for Unit 6 so far. The other units get them when their lessons are redone.</p><button class="pri" data-go="gaps:6">Unit 6 gap checks</button></div>`;return}
+  const done=ts.filter(t=>(S.gap||{})[t]),pat=gapPatterns(u);
+  app.innerHTML=`<h1>Find my gaps · Unit ${u}</h1>
+  <div class="card"><p>You probably know most of each topic but miss an idea here and there. Each check asks a few short questions, and each question tests <b>one idea</b>. A wrong answer shows the exact rule, proof step or example that fixes it. At the end you get a gap list: <span class="gok-i">✓</span> for ideas you have, <span class="gno-i">⚠</span> for gaps, each with a fix.</p>
+   <p class="muted">These are short concept checks, separate from the Challenge set. A check takes about 3 minutes.</p>
+   <div class="row"><button data-go="cmap:${u}">Concept map of Unit ${u}</button><button data-go="learn:${u}">Unit ${u} roadmap</button></div></div>
+  <section class="card"><h2>Check a topic</h2><ol class="gtopics">${ts.map(t=>{const ms=mastery(t);return `<li><div><b>Topic ${tnum(t)}: ${TNAME[t]}</b><span class="muted">${gapWhen(t)||'Not checked yet'} · practice: <span class="mt ${ms.lvl}"><span class="dot" aria-hidden="true"></span>${LVL[ms.lvl]}</span></span></div><button class="${(S.gap||{})[t]?'':'pri'}" data-go="gaps:${u}:${t}">${(S.gap||{})[t]?'Check again':'Check'}</button></li>`}).join('')}</ol></section>
+  <section class="card" id="gaplist"><h2>Your gap list</h2>${done.length?done.map(t=>`<h3>Topic ${tnum(t)}: ${TNAME[t]} <span class="muted">${gapWhen(t)}</span></h3>${gapList(t)}`).join(''):'<p class="muted">Nothing yet. Check a topic above, and its ideas show up here.</p>'}</section>
+  <section class="card"><h2>Patterns</h2>${pat.length?`<ul class="gpat">${pat.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="muted">No patterns yet. They come from your gap checks, your practice and your mistake journal, so they show up after a few checks and some practice.</p>'}</section>`}
+function gapRun(){gCur=GS.t;const G=GAP[GS.t],u=parseInt(GS.t,10),n=G.qs.length,head=`<h1>Gap check · Topic ${tnum(GS.t)}: ${TNAME[GS.t]}</h1>`;
+  if(GS.phase==='done')return gapResult(GS.t);
+  if(GS.phase==='offer'){app.innerHTML=`${head}<div class="card"><p class="lbl">All ${n} questions done</p><p>One more, if you want: a <b>tricky question</b> that mixes ideas. It’s optional, and it doesn’t count toward your gap list.</p>
+    <div class="row"><button class="pri" id="gtry">Try the tricky question</button><button id="gskip">Skip: show my gap list</button></div></div>`;
+    app.querySelector('#gtry').onclick=()=>{GS.phase='tricky';render()};app.querySelector('#gskip').onclick=()=>{GS.phase='done';gapSave();render();scrollTo(0,0)};return}
+  const tr=GS.phase==='tricky',q=tr?G.tricky:G.qs[GS.ord[GS.i]],order=tr?GS.tord:GS.co[GS.ord[GS.i]],pick=tr?GS.tpick:GS.pick,checked=tr?GS.tchecked:GS.checked,c=pick!=null?q.ch[pick]:null;
+  const idea=tr?null:G.ideas.find(x=>x.key===q.key);
+  app.innerHTML=`${head}<p class="muted" aria-live="polite">${tr?'Tricky question · optional · doesn’t count toward your gap list':`Question ${GS.i+1} of ${n} · one idea: ${idea?idea.name:''}`}</p>
+  <div class="card prob gq ${tr?'tricky':''}">${tr?'<span class="tag trk">Tricky · optional</span>':''}<div class="q" id="gqq">${q.q}</div>
+   <div class="choices" role="group" aria-labelledby="gqq">${order.map((ci,k)=>{const cls=checked?(q.ch[ci].ok?'right':ci===pick?'wrong':''):'';return `<button data-gc="${ci}" aria-pressed="${pick===ci}" class="${cls}" ${checked?'disabled':''}><span class="l">${LL[k]}</span><span>${q.ch[ci].t}</span></button>`}).join('')}</div>
+   <div aria-live="polite">${checked?`<p class="verdict ${c.ok?'ok':'no'}">${c.ok?'Right.':'Not quite. The answer is '+LL[order.findIndex(ci=>q.ch[ci].ok)]+'.'}</p>
+    ${c.ok?`<p>${c.why}</p>`:`<div class="gapbox"><p class="lbl">${tr?'What went wrong':'The gap'}</p><p>${c.why}</p>${c.link?`<p class="lbl">Fix it</p><p>${gLink(c.link)}</p>`:''}${tr?'':`<p class="muted">The right answer: ${q.ch.find(x=>x.ok).why}</p>`}</div>`}
+    ${tr?`<p class="lbl">What made it tricky</p><p>${q.note}</p>${c.ok?'':`<p class="muted">The right answer: ${q.ch.find(x=>x.ok).why}</p>`}`:''}`:''}</div>
+   <div class="row" style="margin-top:14px">${checked?`<button class="pri" id="gnext">${tr||GS.i===n-1?'See my gap list':'Next question'}</button>`:`<button class="pri" id="gcheck" ${pick==null?'disabled':''}>Check</button>`}</div>
+   ${checked&&!c.ok?'<p class="muted" style="font-size:15px">The links open the lesson. To come back, use the “Back to the gap check” button there.</p>':''}</div>`;
+  app.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{if(tr)GS.tpick=+b.dataset.gc;else GS.pick=+b.dataset.gc;render()});
+  const ck=app.querySelector('#gcheck');if(ck)ck.onclick=()=>{if(tr){GS.tchecked=true}else{GS.checked=true;const ch=q.ch[GS.pick];GS.res[q.key]=ch.ok?1:0;if(!ch.ok){GS.why[q.key]=ch.why;GS.slip[q.key]=ch.slip}}render();app.querySelector('#gnext')?.focus()};
+  const nx=app.querySelector('#gnext');if(nx)nx.onclick=()=>{if(tr){GS.phase='done';gapSave()}else if(GS.i<n-1){GS.i++;GS.pick=null;GS.checked=false}else if(G.tricky)GS.phase='offer';else{GS.phase='done';gapSave()}render();scrollTo(0,0)}}
+function gapResult(t){const u=parseInt(t,10),R=(S.gap||{})[t];if(!R){gapHome(u);return}const v=Object.values(R.r),bad=v.filter(x=>x===0).length,pat=gapPatterns(u);const TU=TL[u],k=TU.order.indexOf(t),next=Object.keys(GAP)[Object.keys(GAP).indexOf(t)+1];
+  app.innerHTML=`<h1>Gap list · Topic ${tnum(t)}: ${TNAME[t]}</h1>
+  <section class="card"><p class="gsum">${bad?`<b>${v.length-bad} of ${v.length}</b> ideas are solid. <b>${bad} gap${bad>1?'s':''}</b> to fix, below.`:`<b>All ${v.length} ideas are solid.</b> No gaps found in this topic.`}${R.tr!=null?` Tricky question: ${R.tr?'right':'missed'} (it doesn’t count).`:''}</p>${gapList(t)}
+   <div class="row" style="margin-top:12px">${next?`<button class="pri" data-go="gaps:${u}:${next}">Check Topic ${tnum(next)}: ${TNAME[next]}</button>`:''}<button data-go="gaps:${u}:${t}">Check again</button><button data-go="gaps:${u}">All Unit ${u} checks</button><button data-go="cmap:${u}">Concept map</button><button data-go="learn:${u}:${t}">Back to the lesson</button></div></section>
+  <section class="card"><h2>Patterns</h2>${pat.length?`<ul class="gpat">${pat.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="muted">No patterns yet. They come from your gap checks, your practice and your mistake journal.</p>'}</section>`;
+  GS.t=null}
+/* Concept map: every rule (box) of a unit, with the ideas the gap checks test, each with a dot and a link. */
+const ideaLvl=(t,key)=>{const r=(S.gap||{})[t];return r&&r.r[key]!=null?(r.r[key]?'strong':'weak'):'new'};
+const CMLBL={new:'Not checked yet',weak:'Gap found',strong:'Solid'};
+view.cmap=(arg)=>{const u=+String(arg||'').split(':')[0]||gapUnits()[0],TU=TL[u];
+  if(!TU){app.innerHTML=`<h1>Concept map</h1><div class="card"><p>The concept map is ready for Unit 6 so far. The other units get one when their lessons are redone.</p><button class="pri" data-go="cmap:6">Unit 6 concept map</button></div>`;return}
+  const boxLvl=(t,bx)=>{const G=GAP[t],ids=G?G.ideas.filter(i=>i.box.split(':')[2]===bx.id):[],ls=ids.map(i=>ideaLvl(t,i.key)).filter(x=>x!=='new');
+    if(ls.includes('weak'))return 'weak';const ms=mastery(t).lvl;if(ls.length)return ls.length===ids.length&&ms!=='weak'?'strong':'mid';return ms};
+  const dot=(l,label)=>`<span class="mt ${l}" title="${esc(label)}"><span class="dot" aria-hidden="true"></span><span class="sr-only">${esc(label)}</span></span>`;
+  app.innerHTML=`<h1>Concept map · Unit ${u}: ${esc(UNITS[u-1].title)}</h1>
+  <div class="card cmkey"><p>Every rule in the unit, topic by topic, with the ideas inside it. Tap a rule or an idea to open its box in the lesson, with the proof open.</p>
+   <p class="lbl">What the dots mean</p><ul class="cmleg"><li>${dot('strong','Solid')} Solid</li><li>${dot('mid','Getting there')} Getting there</li><li>${dot('weak','Gap or shaky')} Gap found, or shaky in practice</li><li>${dot('new','Not checked')} Not checked or practiced yet</li></ul>
+   <p class="muted">An idea’s dot comes from your last gap check. A rule’s dot uses its ideas, and your practice and flashcards for that topic.</p>
+   <div class="row"><button class="pri" data-go="gaps:${u}">Find my gaps</button><button data-go="learn:${u}">Unit ${u} roadmap</button></div></div>
+  ${TU.groups.map(g=>`<h2 class="cmg">${g.name}</h2>${g.ids.filter(t=>TU.t[t]).map(t=>{const T=TU.t[t],ms=mastery(t),G=GAP[t];
+    return `<section class="card cmt" id="cm-${t}"><h3>${dot(ms.lvl,LVL[ms.lvl])} <button type="button" class="linkish" data-go="learn:${u}:${t}">Topic ${tnum(t)}: ${TNAME[t]}</button></h3>
+     <p class="muted cml">${T.line} ${G?`<button type="button" class="linkish" data-go="gaps:${u}:${t}">${(S.gap||{})[t]?'Check again':'Check for gaps'}</button>`:''}</p>
+     <ul class="cmrules">${T.boxes.map(bx=>{const l=boxLvl(t,bx),ids=G?G.ideas.filter(i=>i.box.split(':')[2]===bx.id):[];
+      return `<li>${dot(l,l==='weak'?'Gap or shaky':LVL[l]||CMLBL[l])} ${gLink(u+':'+t+':'+bx.id,noBtn(bx.h))}${ids.length?`<ul class="cmideas">${ids.map(i=>{const il=ideaLvl(t,i.key);return `<li>${dot(il,CMLBL[il])} ${gLink(i.box,i.name)}</li>`}).join('')}</ul>`:''}</li>`}).join('')}</ul></section>`}).join('')}`).join('')}`};
+
 try{restorePS()}catch(e){}
 try{history.scrollRestoration='manual'}catch(e){}
 if(location.hash==='#learn'&&S.last&&S.last.r==='learn'&&!learnJump){const a=String(S.last.a).split(':'),sec=TL[a[0]]&&TL[a[0]].t[a[1]]?a[2]:a[1];if(sec)learnJump=sec}
