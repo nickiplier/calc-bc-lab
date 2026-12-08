@@ -2067,8 +2067,13 @@ function merge(a,b){const [o,n]=(a.updated||0)>(b.updated||0)?[b,a]:[a,b];const 
   m.cards=Object.assign({},o.cards||{});for(const [id,c] of Object.entries(n.cards||{})){const k=m.cards[id];if(!k||(c.r||0)>=(k.r||0))m.cards[id]=c}
   const key=x=>[x.id,x.d,x.s,x.ok,x.t||''].join('|'),seen=new Set((o.att||[]).map(key));
   m.att=(o.att||[]).concat((n.att||[]).filter(x=>!seen.has(key(x))));if(m.att.some(x=>x.t))m.att.sort((x,y)=>(x.t||0)-(y.t||0));m.att=m.att.slice(-600);
-  m.days=[...new Set([...(o.days||[]),...(n.days||[])])].slice(-120);m.updated=Math.max(a.updated||0,b.updated||0);return m}
-addEventListener('pagehide',()=>{if(saveT)pushCloud()});
+  m.days=[...new Set([...(o.days||[]),...(n.days||[])])].slice(-120);m.updated=Math.max(a.updated||0,b.updated||0);
+  /* practice in progress: the copy where the learner acted last wins; FRQ drafts (and erased drafts) by their own time */
+  if(a.ps||b.ps){const A=a.ps||{},B=b.ps||{},N=(A.t||0)>=(B.t||0)?A:B,q={};
+    for(const x of [A,B])for(const [id,d] of Object.entries((x.frq&&x.frq.q)||{}))if(!q[id]||(d.t||0)>(q[id].t||0))q[id]=d;
+    m.ps={set:N.set||null,view:N.view||'set',frq:{cur:(N.frq&&N.frq.cur)||null,q},t:N.t||0}}
+  return m}
+addEventListener('pagehide',()=>{try{if(liveSet()||S.ps)savePS()}catch(e){}if(saveT)pushCloud()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)pushCloud()});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tex=el=>{try{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})}catch(e){}};
@@ -2130,8 +2135,8 @@ view.today=()=>{
      <div class="ring goal">${ring(todayN/10)}<div><b>${todayN}/10</b><span>problems today</span></div></div>
      <div class="ring">${ring(settled)}<div><b>${Math.round(settled*100)}%</b><span>formulas settled · ${d} due</span></div></div>
      <div class="ring">${ring(lt.length?solid/lt.length:0)}<div><b>${solid}/${lt.length}</b><span>topics solid</span></div></div></div>`})()}
-  ${(()=>{const L=S.last;if(!L||!L.r||Date.now()-L.t>14*DAY)return '';const cont=L.r==='practice'&&P.cur&&!P.results&&P.mode===L.a;
-     return `<div class="card continue"><p class="note">Pick up where you left off:</p><b style="flex:1 1 12em">${esc(L.l)}</b><button class="hl" data-go="${cont?'practice':L.r+(L.a?':'+L.a:'')}">Continue</button></div>`})()}
+  ${(()=>{const L=S.last;if(!L||!L.r||Date.now()-L.t>14*DAY)return '';const ended=L.r==='practice'&&!/^(frq|journal|review)/.test(String(L.a))&&!(liveSet()&&normMode(P.smode)===normMode(L.a));
+     return `<div class="card continue"><p class="note">Pick up where you left off:</p><b style="flex:1 1 12em">${esc(ended?L.l.replace(/ \(question.*\)$/,'')+'. That set has ended, so this starts a new one.':L.l)}</b><button class="hl" data-go="${L.r+(L.a?':'+L.a:'')}">${ended?'Start a new set':'Continue'}</button></div>`})()}
   ${S.plan?'':`<div class="card setup"><h2>Tell the lab where you are in the course</h2><p>Right now everything from all 10 units is mixed in. Mark the unit and topics you've learned, and your formulas, practice and tutor will stick to those.</p><button class="hl" data-go="course">Set where I am</button></div>`}
   ${(()=>{const r=recNext();return r?`<div class="card next"><span class="n">Study next</span><b>${esc(r.h)}</b><p>${r.p}</p><div class="row"><button class="pri" data-go="${r.go}">${r.b}</button>${r.l?`<button data-go="${r.l}">Read the lesson</button>`:''}</div></div>`:''})()}
   <div class="steps">
@@ -2139,7 +2144,7 @@ view.today=()=>{
    :w?`<div class="card step"><span class="n">1 · Understand</span><b>Unit ${w.n}: ${esc(w.title)}</b><p>Your weakest area right now. Learn why it works, play with the visual, then check your understanding.</p><button data-go="learn:${w.n}">Open lesson</button></div>`
    :`<div class="card step"><span class="n">1 · Understand</span><b>Unit 1: ${esc(UNITS[0].title)}</b><p>You haven\u2019t marked anything as learned yet, so start at the beginning, or tell the lab where your class is.</p><button data-go="learn:1">Open lesson</button></div>`}
    <div class="card step ${d?'now':''}"><span class="n">2 · Memorize</span><b>${d?d+' formulas to recall':'Formulas all caught up'}</b><p>Only formulas from topics you've learned. Ones you miss come back sooner; ones you know get spaced out.</p><button class="${d?'hl':''}" data-go="formulas">${d?'Start review':'Cram anyway'}</button></div>
-   <div class="card step ${d?'':'now'}"><span class="n">3 · Practice</span><b>10-question mixed set</b><p>From what you've learned, weighted toward what you miss most, on an AP clock (2 min each).</p><button class="${d?'':'hl'}" data-go="practice:mix">Start set</button></div>
+   <div class="card step ${d?'':'now'}"><span class="n">3 · Practice</span><b>10-question mixed set</b><p>From what you've learned, weighted toward what you miss most, on an AP clock (2 min each).</p>${liveSet()&&P.smode==='mix'?`<button class="${d?'':'hl'}" data-go="practice:mix">Continue set · question ${Math.min(P.i+(P.checked?0:1),P.size)} of ${P.size}</button>`:`<button class="${d?'':'hl'}" data-go="practice:mix">Start set</button>`}</div>
   </div>
   <h2>Where you stand</h2>
   <p class="muted">Bar = practice accuracy (last 20 tries). Red under 60%. Formula column = how settled your flashcards are. Faded units are ones you haven't started.</p>
@@ -2395,7 +2400,7 @@ let tick=null;
 const elapsed=()=>P.el+(P.run?Date.now()-P.run:0);
 function pauseClock(){if(P.run){P.el+=Date.now()-P.run;P.run=null}}
 function resumeClock(){if(!P.run&&P.cur&&!P.checked)P.run=Date.now()}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseClock();else if(route==='practice')resumeClock()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseClock();if(liveSet()||S.ps){savePS();if(saveT)pushCloud()}}else if(route==='practice')resumeClock()});
 function nextProb(){const m=String(P.mode);let pool;P.out=false;P.lvlOut=false;
   const used=new Set(P.set.map(a=>a.id)),recent=new Set(S.att.slice(-12).map(a=>a.id));
   if(m[0]==='C'){const L0=lvBase(m);P.out=L0.out;const left=L0.ch.filter(p=>(P.calc==='any'||(P.calc==='calc')===!!p.k)&&!used.has(p.id));return left.length?left[Math.floor(Math.random()*left.length)]:null}
@@ -2411,7 +2416,7 @@ function nextProb(){const m=String(P.mode);let pool;P.out=false;P.lvlOut=false;
   pool=lv(pool);const tiers=[pool.filter(p=>!used.has(p.id)&&!recent.has(p.id)),pool.filter(p=>!used.has(p.id)),pool.filter(p=>p.id!==P.cur?.id),pool];
   const src=tiers.find(t=>t.length);return src[Math.floor(Math.random()*src.length)]}
 function loadProb(p){P.cur=p;if(!p)return;P.pick=null;P.checked=false;P.hint=false;P.el=0;P.run=route==='practice'&&!document.hidden?Date.now():null;P.order=[0,1,2,3].slice(0,p.c.length).sort(()=>Math.random()-.5)}
-function startSet(mode){P.lvlNote='';let m0=String(mode);
+function startSet(mode){P.lvlNote='';P.psNote='';let m0=String(mode);
   if(m0!=='review'&&m0!=='frq'){
     if(m0[0]==='C'){P.lvl='3';if(!lvBase(m0).ch.length)m0=m0.slice(1)}
     let n=lvCounts(m0);
@@ -2421,7 +2426,51 @@ function startSet(mode){P.lvlNote='';let m0=String(mode);
     if(m0[0]==='C'&&P.lvl!=='3')m0=m0.slice(1);
     mode=m0}
   P.results=false;P.mode=mode;P.i=0;P.score=0;P.set=[];P.genMsg='';P.cur=null;const m=String(mode);
-  P.size=m==='mix'?Math.min(10,PROBS.filter(p=>itemOn(p)&&lvlOk(p)).length||PROBS.filter(itemOn).length):m==='review'?mjDue().length:m[0]==='C'?lvBase(m).ch.filter(p=>P.calc==='any'||(P.calc==='calc')===!!p.k).length:Infinity;loadProb(nextProb())}
+  P.size=m==='mix'?Math.min(10,PROBS.filter(p=>itemOn(p)&&lvlOk(p)).length||PROBS.filter(itemOn).length):m==='review'?mjDue().length:m[0]==='C'?lvBase(m).ch.filter(p=>P.calc==='any'||(P.calc==='calc')===!!p.k).length:Infinity;loadProb(nextProb());P.smode=P.mode;P.acted=true}
+/* Saved practice (S.ps): the set in progress, which practice page was open, and FRQ drafts, so a reload or closing the
+   page loses nothing. ps.t moves only when the learner does something (not when the clock ticks), so the newer copy
+   wins when this browser's copy and the account's copy are merged. A set is thrown away once its results are shown,
+   after a day without use, or when it no longer matches the topics marked as learned. */
+const PS_AGE=DAY,FD_AGE=7*DAY;
+const normMode=m=>String(m).replace(/^C/,'');
+const liveSet=()=>!!P.cur&&!P.results&&P.smode!=null;
+function psSet(){if(!liveSet())return null;const c=P.cur;
+  return {mode:P.smode,lvl:P.lvl,calc:P.calc,timed:P.timed,i:P.i,score:P.score,size:P.size===Infinity?0:P.size,inf:P.size===Infinity,set:P.set,
+    cur:c.ai?c:c.id,order:P.order,pick:P.pick,checked:P.checked,hint:P.hint,el:Math.round(elapsed()),out:!!P.out}}
+function savePS(push=true){const o=S.ps||{},acted=P.acted;P.acted=false;
+  const ps={set:psSet(),view:P.showJ?'journal':P.mode==='frq'?'frq':'set',frq:{cur:FR.id||null,q:(o.frq&&o.frq.q)||{}},t:acted||!o.t?Date.now():o.t};
+  if(ps.set)ps.set.t=acted||!(o.set&&o.set.t)?ps.t:o.set.t;
+  S.ps=ps;if(writePS(acted)&&push&&cloud){clearTimeout(saveT);saveT=setTimeout(pushCloud,1500)}}
+/* Write only the practice part into the stored copy, so a page left open in another tab can't overwrite newer progress.
+   Without a real action here, a newer stored set (from another tab) is kept. */
+function writePS(acted){try{const raw=localStorage.getItem('calcbc'),o=raw?JSON.parse(raw):null;
+  if(!o||!o.cards){saveLocal();return true}
+  if(!acted&&o.ps&&(o.ps.t||0)>(S.ps.t||0))return false;
+  if(JSON.stringify(o.ps)===JSON.stringify(S.ps))return false;
+  o.ps=S.ps;localStorage.setItem('calcbc',JSON.stringify(o));return true}catch(e){return false}}
+const draftsQ=()=>{if(!S.ps)S.ps={set:null,view:'frq',frq:{cur:null,q:{}},t:Date.now()};if(!S.ps.frq)S.ps.frq={cur:null,q:{}};return S.ps.frq.q};
+function saveDraft(){if(!FR.id)return;const q=draftsQ(),has=Object.values(FR.ans).some(v=>v&&String(v).trim())||FR.self;
+  q[FR.id]=has?{ans:Object.assign({},FR.ans),self:!!FR.self,selfPts:Object.assign({},FR.selfPts||{}),t:Date.now()}:{del:true,t:Date.now()};P.acted=true;savePS()}
+function dropDraft(id){draftsQ()[id]={del:true,t:Date.now()};P.acted=true;savePS()}
+function openFRQ(id){const d=id&&S.ps&&S.ps.frq&&S.ps.frq.q[id];const ok=d&&!d.del;
+  FR={id,ans:ok?Object.assign({},d.ans):{},res:null,self:!!(ok&&d.self),selfPts:ok?Object.assign({},d.selfPts):{},busy:false,err:'',ctrl:null}}
+/* Why a saved set can't go on ('' if it can). */
+function psProblem(s){if(!s||!s.mode)return 'gone';if(Date.now()-(s.t||0)>PS_AGE)return 'old';
+  const ids=(s.set||[]).map(a=>a.id).concat(typeof s.cur==='string'?[s.cur]:[]).filter(id=>!/^ai/.test(id));
+  if(ids.some(id=>!PROBS.some(p=>p.id===id)))return 'gone';
+  if(s.mode!=='review'){const L=lvBase(s.mode),ok=new Set(L.base.map(p=>p.id));if(!!L.out!==!!s.out||ids.some(id=>!ok.has(id)))return 'learned'}
+  return ''}
+const PS_NOTE={old:'Your last set was more than a day old, so this is a new set.',learned:'You changed what you’ve marked as learned, so this is a new set.',gone:'Your last set couldn’t be loaded, so this is a new set.'};
+/* Put the saved set and FRQ drafts back into this page. */
+function restorePS(){const ps=S.ps;if(!ps)return;const s=ps.set,why=s?psProblem(s):'';
+  if(s&&!why){const c=typeof s.cur==='string'?PROBS.find(p=>p.id===s.cur):s.cur;
+    if(c&&Array.isArray(s.order)&&s.order.length===c.c.length){Object.assign(P,{smode:s.mode,mode:s.mode,lvl:s.lvl||'all',calc:s.calc||'any',timed:s.timed!==false,i:s.i,score:s.score,
+      size:s.inf?Infinity:s.size,set:s.set||[],cur:c,order:s.order,pick:s.pick,checked:!!s.checked,hint:!!s.hint,el:s.el||0,run:null,out:!!s.out,results:false,lvlNote:'',psNote:''});P.psT=s.t}
+    else{P.psNote=PS_NOTE.gone;ps.set=null}}
+  else if(s){P.psNote=PS_NOTE[why]||PS_NOTE.gone;ps.set=null}
+  const f=ps.frq;if(f&&f.q)for(const [id,d] of Object.entries(f.q))if(Date.now()-(d.t||0)>FD_AGE||!FRQS.some(q=>q.id===id))delete f.q[id];
+  if(ps.view==='frq')P.mode='frq';else if(ps.view==='journal')P.showJ=true;
+  openFRQ(f&&f.cur&&FRQS.some(q=>q.id===f.cur)?f.cur:null)}
 /* Mistake journal: S.mj[id]={box,due,n,pick,t[,p]}. Wrong answers enter at box 0 (due tomorrow).
    Each unaided correct retry moves it up a box (1, 3, 7 days); after the last box it's marked fixed. */
 const MJ=[1,3,7];
@@ -2432,10 +2481,17 @@ function journal(p,ok,pick){if(!S.mj)S.mj={};const e=S.mj[p.id];const now=Date.n
   if(!ok){S.mj[p.id]={box:0,due:now+DAY*MJ[0],n:(e?e.n:0)+1,pick,t:now,...(p.ai?{p}:{})};return}
   if(!e||e.fixed)return;if(P.mode!=='review'&&e.due>now)return;
   const box=e.box+1;S.mj[p.id]=Object.assign({},e,box>=MJ.length?{box,fixed:true,due:0}:{box,due:now+DAY*MJ[box]});if(box>=MJ.length)setTimeout(()=>toast('✓ Mistake fixed: you\u2019ve now got it right three times.'),200)}
-view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false;if(P.showJ){clearInterval(tick);pauseClock();journalView();return}
-  if(arg&&arg.startsWith('frq:')){const id=arg.slice(4);P.mode='frq';if(FR.id!==id)FR={id:FRQS.some(q=>q.id===id)?id:null,ans:{},res:null,self:false,busy:false,err:'',ctrl:null};clearInterval(tick);pauseClock();frqView();return}
-  if(arg==='frq'||(!arg&&P.mode==='frq')){P.mode='frq';clearInterval(tick);pauseClock();frqView();return}
-  if(arg)startSet(arg);else if(!P.cur)startSet(P.mode);if(P.results){clearInterval(tick);showResults();return}resumeClock();
+view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false;if(arg)P.acted=true;if(P.showJ){clearInterval(tick);pauseClock();journalView();savePS();return}
+  if(arg&&arg.startsWith('frq:')){const id=arg.slice(4);P.mode='frq';if(FR.id!==id)openFRQ(FRQS.some(q=>q.id===id)?id:null);clearInterval(tick);pauseClock();frqView();savePS();return}
+  if(arg==='frq'||(!arg&&P.mode==='frq')){if(arg==='frq'&&FR.id){if(!FR.res)saveDraft();openFRQ(null)}P.mode='frq';clearInterval(tick);pauseClock();frqView();savePS();return}
+  /* A set in progress is resumed, however Practice is opened. A new set starts only for another problem set,
+     a new level or calculator filter (both call startSet), or a button that asks for one ('new:<mode>'). */
+  if(arg&&arg.startsWith('new:'))startSet(arg.slice(4));
+  else if(!arg&&P.results&&P.cur){}
+  else{const want=!arg||arg==='set'?(P.smode||'mix'):arg;
+    if(liveSet()&&normMode(want)===normMode(P.smode)){P.mode=P.smode;const why=psProblem(Object.assign(psSet(),{t:Date.now()}));if(why){startSet(P.smode);P.psNote=PS_NOTE[why]}}
+    else{const note=P.psNote;startSet(want);P.psNote=note}}
+  if(P.results){clearInterval(tick);showResults();savePS();return}resumeClock();
   const p=P.cur;const L='ABCD',isC=String(P.mode)[0]==='C',mix=P.mode==='mix'||P.mode==='review'||isC,done=mix&&P.i>=P.size;
   if(!p&&P.mode==='review'){app.innerHTML=`<h1>Practice</h1><div class="card empty"><p class="note" style="margin-top:0">No mistakes are due for review right now.</p><p>Missed problems come back the day after, then 3 and 7 days later.</p><div class="row"><button class="pri" data-go="practice:mix">Start a mixed set</button><button data-go="practice:journal">Open the journal</button></div></div>`;return}
   if(!p){app.innerHTML=`<h1>Practice</h1><div class="card"><p class="note" style="margin-top:0">No practice problems match what you’ve learned yet.</p><p>Mark the topics you’ve covered and practice will pull from those.</p><div class="row"><button class="hl" data-go="course">Set where I am</button><button data-go="practice:${UNITS.find(u=>plan(u.n)!=='not')?.n||1}">Practice a unit anyway</button></div></div>`;return}
@@ -2449,6 +2505,7 @@ view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false
   <p class="lvdesc">${LDESC[P.lvl]}${isC?` In a unit, Challenge is a test: all ${P.size} Unit ${u} Challenge question${P.size>1?'s':''} on the topics you’ve learned, each once, in random order, then your score.`:P.lvl==='3'&&!chTest&&String(P.mode)==='mix'?' Only Unit 6 has Challenge questions so far.':''}</p>
   <details class="lvhelp"><summary>What do the levels mean?</summary><ul><li>${LDESC[1]}</li><li>${LDESC[2]}</li><li>${LDESC[3]}</li></ul><p>The number under a level counts its questions here, on the topics you’ve marked as learned. A Challenge question can also use an earlier unit (for example, total distance from Unit 8). It shows up once that unit is marked as learned too. So far only Unit 6 has Basic and Challenge questions. The other units get them when they are redone. Changing the level starts a new set.</p></details>
   ${P.lvlNote?`<p class="scope lvnote" role="status">${esc(P.lvlNote)}</p>`:''}</div>`})()}
+  ${P.psNote?`<p class="scope lvnote" role="status">${esc(P.psNote)}</p>`:''}
   ${P.lvlOut?`<p class="scope">No ${P.lvl==='all'?'':esc(LEVEL[P.lvl]||'')+' '}problems${P.calc==='any'?'':P.calc==='calc'?' with a calculator':' without a calculator'} here yet, so this one is from all levels.</p>`:''}
   ${`<p class="scope">${P.out?'You haven’t marked any of this unit’s topics as learned, so these problems may use things you haven’t covered.':'Only problems on topics you’ve learned ('+esc(whereText())+').'}${mix&&P.size<10?' Only '+P.size+' problem'+(P.size>1?'s match':' matches')+' so far, so this set has '+P.size+'.':''} <a href="#course">Change</a></p>`}
   <div class="card prob pop" style="margin-top:14px"><span class="tag">Unit ${p.u} · ${esc(UNITS[p.u-1].title)}${p.ai?' · AI-made':''}</span>${p.ai?'':` <span class="lvtag lv${p.d}" title="${esc(LDESC[p.d])}">${LEVEL[p.d]}</span>${p.k?' <span class="calctag">Calculator active</span>':' <span class="calctag no">No calculator</span>'}`}
@@ -2468,21 +2525,21 @@ view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false
   </div>`;
   const q=id=>app.querySelector(id);
   q('#pm').value=String(P.mode).replace(/^C/,'');q('#pm').onchange=e=>render(e.target.value);
-  q('#tm').onchange=e=>{P.timed=e.target.checked;render()};
+  q('#tm').onchange=e=>{P.timed=e.target.checked;P.acted=true;render()};
   app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{if(P.lvl===b.dataset.lv)return;P.lvl=b.dataset.lv;startSet(String(P.mode).replace(/^C/,''));render();app.querySelector(`[data-lv="${P.lvl}"]`)?.focus()});
   if(q('#cv')){q('#cv').value=P.calc;q('#cv').onchange=e=>{P.calc=e.target.value;startSet(P.mode);render();q('#cv')?.focus()}}
-  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{P.pick=+b.dataset.c;render()});
-  if(q('#hint'))q('#hint').onclick=()=>{P.hint=true;render()};
-  if(q('#check'))q('#check').onclick=()=>{pauseClock();P.checked=true;P.i++;const ok=P.pick===p.a;if(ok)P.score++;const sec=Math.round(elapsed()/1000);
-    P.set.push({id:p.id,u:p.u,ok,hint:P.hint,s:sec});journal(p,ok&&!P.hint,P.pick);
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{P.pick=+b.dataset.c;P.acted=true;render()});
+  if(q('#hint'))q('#hint').onclick=()=>{P.hint=true;P.acted=true;render()};
+  if(q('#check'))q('#check').onclick=()=>{pauseClock();P.checked=true;P.acted=true;P.i++;const ok=P.pick===p.a;if(ok)P.score++;const sec=Math.round(elapsed()/1000);
+    P.set.push({id:p.id,u:p.u,ok,hint:P.hint,s:sec,pick:P.pick});journal(p,ok&&!P.hint,P.pick);
     S.att.push({id:p.id,u:p.u,ok:ok&&!P.hint,d:today(),s:sec,t:Date.now()});S.att=S.att.slice(-600);save();render()};
-  if(q('#next'))q('#next').onclick=()=>{if(done){P.results=true;render();window.scrollTo(0,0);return}P.genMsg='';loadProb(nextProb());render()};
+  if(q('#next'))q('#next').onclick=()=>{P.acted=true;P.psNote='';if(done){P.results=true;render();window.scrollTo(0,0);return}P.genMsg='';loadProb(nextProb());render()};
   if(q('#why'))q('#why').onclick=()=>askTutor('I just did this AP Calc BC problem and want to understand it better.\n\nProblem: '+p.q+'\nChoices: '+p.c.join(' | ')+'\nCorrect answer: '+p.c[p.a]+(P.pick!==p.a?'\nI picked: '+p.c[P.pick]:'')+'\nGiven solution: '+p.s+'\n\nExplain it a different way, and tell me what concept I should review.','explain');
   if(q('#gen'))q('#gen').onclick=genProb;
   q('#focusb').onclick=()=>setFocusMode(!document.body.classList.contains('focusmode'));
   const draw=()=>{const el=document.getElementById('clock');if(!el)return;if(!P.timed||P.checked){el.textContent='';return}
     const s=Math.floor(elapsed()/1000),lim=p.k||p.d===3?180:120,left=lim-s;el.textContent=(left<0?'+':'')+Math.floor(Math.abs(left)/60)+':'+String(Math.abs(left)%60).padStart(2,'0');el.className='timer'+(left<0?' over':'')};
-  clearInterval(tick);draw();tick=setInterval(draw,500);
+  clearInterval(tick);draw();let n=0;tick=setInterval(()=>{draw();if(++n%20===0)savePS(false)},500);savePS();
 };
 /* Free response. FR holds the open question, typed answers and the latest grading. S.frq[id]={best,last,d} keeps scores. */
 const FRQS=(window.FRQS||[]).map(q=>Object.assign({},q,{stem:lt(q.stem),parts:q.parts.map(p=>({q:lt(p.q),model:lt(p.model),pts:p.pts.map(x=>x.map(lt))}))}));
@@ -2496,7 +2553,7 @@ function frqView(){const q=FRQS.find(x=>x.id===FR.id);const sel=`<select id="pm"
     app.innerHTML=`<h1>Free response</h1><div class="row">${sel}</div>
     <p>Real AP free-response questions are graded point by point, and many points are for <b>justification</b>: naming the theorem, stating its conditions, and giving the reason in a sentence. Write a full answer to each part, then let the tutor grade it against the rubric, or grade it yourself.</p>
     <div class="frqlist">${rows}</div>`;bind();
-    app.querySelectorAll('[data-frq]').forEach(b=>b.onclick=()=>{FR={id:b.dataset.frq,ans:{},res:null,self:false,busy:false,err:'',ctrl:null};render();window.scrollTo(0,0)});return}
+    app.querySelectorAll('[data-frq]').forEach(b=>b.onclick=()=>{openFRQ(b.dataset.frq);P.acted=true;render();window.scrollTo(0,0)});return}
   const total=frqPts(q),graded=FR.res||FR.self;
   const score=FR.res?FR.res.parts.reduce((n,p)=>n+p.points.filter(x=>x.earned).length,0):FR.self?Object.values(FR.selfPts||{}).filter(Boolean).length:0;
   app.innerHTML=`<h1>${esc(q.title)}</h1><div class="row"><button type="button" id="frqback">All free-response questions</button><span class="tag">Unit ${q.u} · ${total} points · ${q.calc?'calculator active':'no calculator'}</span>${q.level?` <span class="lvtag lv3">${esc(q.level)}</span>`:''}</div>
@@ -2512,14 +2569,14 @@ function frqView(){const q=FRQS.find(x=>x.id===FR.id);const sel=`<select id="pm"
   <p class="muted" aria-live="polite">${FR.err?esc(FR.err):aiReady()||graded?'':'The AI grader isn’t available in this view, so use the rubric to grade yourself.'}</p></div>`;
   bind();
   app.querySelectorAll('[data-viz]').forEach(el=>{const f=window.VIZ&&window.VIZ[el.dataset.viz];try{f?f(el):el.innerHTML='<p class="muted">This graph didn’t load.</p>'}catch(e){el.innerHTML='<p class="muted">This graph didn’t load.</p>'}});
-  app.querySelectorAll('textarea[id^="fa"]').forEach(t=>t.oninput=()=>{FR.ans[+t.id.slice(2)]=t.value});
-  app.querySelector('#frqback').onclick=()=>{FR.ctrl?.abort();FR={id:null,ans:{},res:null,self:false,busy:false,err:'',ctrl:null};render()};
+  app.querySelectorAll('textarea[id^="fa"]').forEach(t=>t.oninput=()=>{FR.ans[+t.id.slice(2)]=t.value;clearTimeout(frqView.t);frqView.t=setTimeout(saveDraft,400)});
+  app.querySelector('#frqback').onclick=()=>{FR.ctrl?.abort();clearTimeout(frqView.t);if(!FR.res)saveDraft();openFRQ(null);P.acted=true;render()};
   const g=app.querySelector('#fgrade');if(g)g.onclick=()=>gradeFRQ(q);
-  const sf=app.querySelector('#fself');if(sf)sf.onclick=()=>{FR.self=true;FR.selfPts={};render()};
+  const sf=app.querySelector('#fself');if(sf)sf.onclick=()=>{FR.self=true;FR.selfPts={};saveDraft();render()};
   const st=app.querySelector('#fstop');if(st)st.onclick=()=>FR.ctrl?.abort();
-  const rt=app.querySelector('#fretry');if(rt)rt.onclick=()=>{FR={id:q.id,ans:{},res:null,self:false,busy:false,err:'',ctrl:null};render();window.scrollTo(0,0)};
+  const rt=app.querySelector('#fretry');if(rt)rt.onclick=()=>{dropDraft(q.id);openFRQ(q.id);render();window.scrollTo(0,0)};
   const upd=()=>{const n=Object.values(FR.selfPts).filter(Boolean).length;const el=app.querySelector('#fscore');if(el)el.textContent=n;app.__selfScore=n;frqSave(q,n)};
-  app.querySelectorAll('[data-pt]').forEach(c=>c.onchange=()=>{FR.selfPts[c.dataset.pt]=c.checked;upd()});
+  app.querySelectorAll('[data-pt]').forEach(c=>c.onchange=()=>{FR.selfPts[c.dataset.pt]=c.checked;upd();saveDraft()});
   if(FR.self){app.__selfScore=Object.values(FR.selfPts||{}).filter(Boolean).length}}
 function frqSave(q,n){if(!S.frq)S.frq={};const r=S.frq[q.id]||{best:0};S.frq[q.id]={best:Math.max(r.best||0,n),last:n,d:today()};save()}
 async function gradeFRQ(q){if(FR.busy||!sample)return;const ans=q.parts.map((p,i)=>(FR.ans[i]||'').trim());
@@ -2543,7 +2600,7 @@ Return ONLY JSON, no prose, no code fence: {"parts":[{"points":[{"earned":true,"
     t=t.replace(/(\\+)([a-zA-Z])/g,(m,b,c,off,str)=>b.length%2&&!(c==='n'&&!/[a-zA-Z]/.test(str[off+m.length]||''))?'\\'+m:m);
     const o=JSON.parse(t);if(!o||!Array.isArray(o.parts)||o.parts.length!==q.parts.length||o.parts.some((p,i)=>!Array.isArray(p.points)||p.points.length!==q.parts[i].pts.length))throw new Error('shape');
     o.parts.forEach(p=>p.points.forEach(x=>{x.earned=x.earned===true;x.feedback=String(x.feedback||'')}));
-    FR.res=o;frqSave(q,o.parts.reduce((n,p)=>n+p.points.filter(x=>x.earned).length,0))}
+    FR.res=o;frqSave(q,o.parts.reduce((n,p)=>n+p.points.filter(x=>x.earned).length,0));dropDraft(q.id)}
   catch(e){FR.err=e&&e.name==='AbortError'?'Grading stopped.':e&&e.code==='rate_limited'?'Too many requests. Try again in a minute, or grade it yourself.':e&&e.code==='not_granted'?'AI access wasn’t allowed. You can grade it yourself with the rubric.':'The grade came back garbled. Try again, or grade it yourself.'}
   FR.busy=false;FR.ctrl=null;if(route==='practice')render()}
 function setFocusMode(on){document.body.classList.toggle('focusmode',on);document.querySelector('.exitfocus')?.remove();
@@ -2552,7 +2609,7 @@ function setFocusMode(on){document.body.classList.toggle('focusmode',on);documen
 function journalView(){const all=mjList().sort((a,b)=>(a.fixed?1:0)-(b.fixed?1:0)||a.due-b.due),due=mjDue().length,L='ABCD';
   const when=e=>e.fixed?'Fixed ✓':e.due<=Date.now()?'Due now':'Next try '+new Date(e.due).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
   app.innerHTML=`<h1>Mistake journal</h1><p>Every problem you miss lands here with the wrong answer you picked and why it was tempting. Retry it the next day, then after 3 and 7 days. Three unaided wins and it's fixed.</p>
-  <div class="row"><button class="pri" data-go="practice:review" ${due?'':'disabled'}>Review ${due} due mistake${due===1?'':'s'}</button><button data-go="practice:mix">Back to practice</button></div>
+  <div class="row"><button class="pri" data-go="practice:review" ${due?'':'disabled'}>Review ${due} due mistake${due===1?'':'s'}</button><button data-go="practice:set">Back to practice</button></div>
   ${all.length?`<div class="mj">${all.map(e=>{const p=probById(e.id);const w=p.w&&p.w[e.pick];return `<article class="card mjc ${e.fixed?'fixed':''}"><span class="tag">Unit ${p.u}${p.ai?' · AI-made':''}</span> <span class="muted">${when(e)}${e.n>1?' · missed '+e.n+' times':''}</span>
     <div class="q">${p.ai?esc(p.q):p.q}</div><p><b>You picked:</b> ${p.ai?esc(p.c[e.pick]??''):p.c[e.pick]??''} · <b>Answer:</b> ${p.ai?esc(p.c[p.a]):p.c[p.a]}</p>${w?`<p class="tempt"><b>Why it was tempting:</b> ${w}</p>`:''}
     <details><summary>Solution</summary><div class="sol">${p.ai?esc(p.s):p.s}</div></details></article>`}).join('')}</div>`
@@ -2573,7 +2630,7 @@ async function genProb(){if(P.gen||!sample)return;const w=P.mode==='mix'?weakest
   try{const r=await sample(prompt,{modelTier:'default',cache:false});let t=r.text;t=t.slice(t.indexOf('{'),t.lastIndexOf('}')+1);
     t=t.replace(/(\\+)([a-zA-Z])/g,(m,b,c,off,str)=>b.length%2&&!(c==='n'&&!/[a-zA-Z]/.test(str[off+m.length]||''))?'\\'+m:m);
     const o=JSON.parse(t);if(!o.q||!Array.isArray(o.c)||o.c.length!==4||!(o.a>=0&&o.a<4))throw new Error('shape');
-    P.genMsg='';loadProb({id:'ai'+Date.now(),u,t:tl.map(x=>x[0]),q:String(o.q),c:o.c.map(String),a:+o.a,h:String(o.h||''),s:String(o.s||''),ai:true})}
+    P.genMsg='';P.acted=true;loadProb({id:'ai'+Date.now(),u,t:tl.map(x=>x[0]),q:String(o.q),c:o.c.map(String),a:+o.a,h:String(o.h||''),s:String(o.s||''),ai:true})}
   catch(e){P.genMsg=e&&e.code==='rate_limited'?'Too many requests — try again in a minute.':e&&e.code==='not_granted'?'AI access was not allowed.':'That one came back garbled — try again.'}
   P.gen=false;if(route==='practice')render()}
 
@@ -2646,7 +2703,7 @@ function trackLast(sec,secName){let L=null;
   else if(route==='learn')L={r:'learn',a:learnU+(sec?':'+sec:''),l:`Unit ${learnU} ${TL[learnU]?'roadmap':'lesson'}: ${UNITS[learnU-1].title}`+(secName?` · ${secName}`:'')};
   else if(route==='formulas'&&fBank)L={r:'formulas',a:'B'+fBank,l:`Formula bank · Unit ${fBank}`};
   else if(route==='formulas'&&fq.length&&fi<fq.length)L={r:'formulas',a:fUnit?String(fUnit):'',l:`Flashcards${fUnit?' · '+fLabel():''}`};
-  else if(route==='practice'&&!P.showJ){const m=P.mode;L={r:'practice',a:m,l:m==='frq'?'Free response'+(FR.id?': '+(FRQS.find(x=>x.id===FR.id)||{}).title:''):m==='mix'?'Mixed practice set'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m==='review'?'Mistake review':String(m)[0]==='C'?'Unit '+String(m).slice(1)+' Challenge test'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m[0]==='T'?'Practice: '+(TNAME[m.slice(1)]||''):'Unit '+m+' practice'}}
+  else if(route==='practice'&&!P.showJ){const m=P.mode;L={r:'practice',a:m==='frq'&&FR.id?'frq:'+FR.id:m,l:m==='frq'?'Free response'+(FR.id?': '+(FRQS.find(x=>x.id===FR.id)||{}).title:''):m==='mix'?'Mixed practice set'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m==='review'?'Mistake review':String(m)[0]==='C'?'Unit '+String(m).slice(1)+' Challenge test'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m[0]==='T'?'Practice: '+(TNAME[m.slice(1)]||''):'Unit '+m+' practice'}}
   if(!L)return;L.t=Date.now();const o=S.last;if(o&&o.r===L.r&&o.a===L.a&&o.l===L.l&&L.t-o.t<6e4)return;S.last=L;saveLocal()}
 /* Lesson navigation: sticky section bar with reading progress, foldable sections, J/K keys. */
 const FOLD={};let lessonSecs=[],secRAF=0;
@@ -2710,6 +2767,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-keys]'))openKey
 addEventListener('load',()=>{if(!window.katex||!window.renderMathInElement){document.body.classList.add('nokatex');const d=document.createElement('div');d.className='banner';d.setAttribute('role','status');d.textContent='Math formatting couldn’t load (check your connection), so formulas show as plain text like $x^2$. Everything else works. Reload to try again.';document.querySelector('main').before(d)}});
 /* On a reload the browser would restore the old scroll height even if the view is different, and the section
    tracker would then save the wrong section. So the app restores the saved section itself. */
+try{restorePS()}catch(e){}
 try{history.scrollRestoration='manual'}catch(e){}
 if(location.hash==='#learn'&&S.last&&S.last.r==='learn'&&!learnJump){const a=String(S.last.a).split(':'),sec=TL[a[0]]&&TL[a[0]].t[a[1]]?a[2]:a[1];if(sec)learnJump=sec}
 render();
@@ -2721,7 +2779,12 @@ render();
     const ref=db.collection('data/users/'+id).doc('progress');const snap=await ref.get();
     const d=snap&&(typeof snap.data==='function'?snap.data():snap);
     let r=null;try{r=d&&d.json?JSON.parse(d.json):null}catch(e){}
-    const before=JSON.stringify(S);if(r&&r.cards){S=merge(S,r);try{localStorage.setItem('calcbc',JSON.stringify(S))}catch(e){}}
+    const before=JSON.stringify(S);
+    /* a set this page only just started (nothing answered yet) gives way to a set in progress from the other copy */
+    if(r&&r.ps&&r.ps.set&&S.ps&&S.ps.set&&!(P.set.length||P.checked||P.pick!=null)&&!psProblem(r.ps.set))S.ps.t=0;
+    const psT=S.ps?S.ps.t:-1;
+    if(r&&r.cards){S=merge(S,r);try{localStorage.setItem('calcbc',JSON.stringify(S))}catch(e){}
+      if(S.ps&&S.ps.t!==psT){const keepFR=route==='practice'&&P.mode==='frq'&&FR.id&&!(S.ps.frq&&S.ps.frq.cur===FR.id);P.cur=null;P.results=false;restorePS();if(keepFR)openFRQ(FR.id)}}
     cloud=ref;syncNote='syncs to your Claude account, so it follows you across devices.';
     if(!r||JSON.stringify(S)!==d.json)pushCloud();
     if(route!=='tutor'&&(route==='today'||JSON.stringify(S)!==before))render()}catch(e){}})();
