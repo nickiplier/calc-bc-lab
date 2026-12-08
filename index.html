@@ -226,7 +226,7 @@ details.chk button{font-size:14px;min-height:36px;padding:4px 12px;margin-top:6p
 .vguide{border-left:4px solid var(--pen);background:color-mix(in srgb,var(--pen) 7%,transparent);padding:8px 12px;margin:6px 0 14px;border-radius:0 8px 8px 0}.vguide dl{margin:4px 0 0}.vguide dt{font-weight:700;margin-top:6px}.vguide dd{margin:2px 0 0}.vguide dd p{margin:2px 0}
 details.vopt{border:1px dashed var(--soft);border-radius:8px;padding:6px 10px;margin:10px 0}details.vopt>summary{cursor:pointer;font-weight:700}
 .words dl{margin:4px 0 0;display:grid;gap:4px}.words dl>div{display:flex;gap:6px;flex-wrap:wrap}.words dt{font-weight:700}.words dt::after{content:":"}.words dd{margin:0}
-.lvrow,.lvlrow{gap:10px;margin-top:8px;align-items:center}.lvlrow label{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:700}
+.lvrow,.lvlrow{gap:10px;margin-top:8px;align-items:center}.lvbox{margin-top:8px}.lvh{font-size:14px;font-weight:700}.lvseg button{display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:5px 10px;min-height:44px}.lvseg button small{font-size:11px;font-weight:600;opacity:.8}.lvseg button:disabled{opacity:.45;cursor:not-allowed}.lvdesc{font-size:14px;margin:8px 0 4px}.lvhelp{font-size:14px;margin:4px 0}.lvhelp summary{cursor:pointer;color:var(--pen);font-weight:600}.lvhelp ul{margin:6px 0;padding-left:20px}.lvnote{font-weight:600}.lvlrow label{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:700}
 .lvtag,.calctag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:4px;border:1.5px solid var(--line)}.lvtag.lv3{background:var(--hl);color:var(--hlink);border-color:var(--hl)}.calctag{border-color:var(--pen);color:var(--pen)}.calctag.no{border-color:var(--soft);color:var(--soft)}
 .fullsol{margin-top:12px;border-top:1.5px dashed var(--line);padding-top:8px}.tricky{border-left:4px solid var(--red);padding:6px 12px;margin-top:10px;background:color-mix(in srgb,var(--red) 7%,transparent);border-radius:0 8px 8px 0}.tricky p{margin:2px 0}
 .lose{font-size:14px;color:var(--red);margin-top:4px}.lose .lbl{color:var(--red)}
@@ -1089,6 +1089,7 @@ w: - || That's where $f$ has relative extrema. || That's where $f$ is increasing
 ---
 u: 6
 t: 6a
+d: 1
 q: A left Riemann sum for $\int_0^2x^2\,dx$ with $2$ equal subintervals equals
 c: $1$ || $5$ || $\frac83$ || $2$
 a: 0
@@ -1108,6 +1109,7 @@ w: - || That differentiates $3x^2$ instead of integrating it. || $e^x$ is its ow
 ---
 u: 6
 t: 6d
+d: 1
 q: $\displaystyle\int2x\cos(x^2)\,dx=$
 c: $\sin(x^2)+C$ || $x^2\sin(x^2)+C$ || $-\sin(x^2)+C$ || $2\sin(x^2)+C$
 a: 0
@@ -1415,6 +1417,7 @@ w: - || That would need $f''<0$. || $f'$ can be negative and still increasing, l
 ---
 u: 6
 t: 6b
+d: 1
 q: $f$ has a continuous derivative, $f(1)=4$ and $f(3)=10$. Then $\displaystyle\int_1^3f'(x)\,dx=$
 c: $6$ || $14$ || $10$ || $3$
 a: 0
@@ -1902,6 +1905,36 @@ x: $\int_2^4(5-x)\,dx=\left[5x-\frac{x^2}2\right]_2^4=12-8=4$. || FTC part 2. ||
 x: Total: $2+4=6$. || Add the parts. || [[Adding intervals|6:6b:pf-props]]
 e: Geometry: from $2$ to $4$ the region is a trapezoid with heights $3$ and $1$ and width $2$: $2\cdot\frac{3+1}2=4$. ✓
 r: A jump looks like it might break the integral. It doesn't: split and add.
+---
+u: 6
+t: 6b
+d: 1
+q: $\displaystyle\int_{-2}^{2}\sqrt{4-x^2}\,dx=$
+c: $2\pi$ || $4\pi$ || $\pi$ || $8$
+a: 0
+h: Draw $y=\sqrt{4-x^2}$. It is the top half of a circle.
+s: The region is half of a disk with radius $2$: $\frac12\pi(2)^2=2\pi$.
+w: - || $4\pi$ is the area of the whole disk. You need only the top half. || $\pi$ is a quarter of the disk. The interval $[-2,2]$ covers the whole top half. || $8$ is the area of the rectangle around the half disk ($4$ wide, $2$ tall).
+---
+u: 6
+t: 6b
+d: 1
+q: $g(x)=\displaystyle\int_0^x\left(t^2+1\right)dt$. What is $g'(2)$?
+c: $5$ || $4$ || $\frac{14}3$ || $1$
+a: 0
+h: FTC part 1: $g'(x)$ is the function inside, with $t$ replaced by $x$.
+s: $g'(x)=x^2+1$, so $g'(2)=4+1=5$.
+w: - || $4$ is the derivative of $t^2+1$ at $2$. You don't differentiate the inside. || $\frac{14}3=g(2)$, the value of the integral, not its derivative. || $1$ is the inside at the lower limit $t=0$. Use the upper limit $x=2$.
+---
+u: 6
+t: 6c
+d: 1
+q: $\displaystyle\int_1^e\frac1x\,dx=$
+c: $1$ || $e-1$ || $1-\frac1e$ || $0$
+a: 0
+h: The antiderivative of $\frac1x$ is $\ln|x|$.
+s: $\ln e-\ln1=1-0=1$.
+w: - || $e-1=\int_1^e1\,dx$. The antiderivative of $\frac1x$ is $\ln x$, not $x$. || You used $-\frac1x$ as the antiderivative. But $\frac{d}{dx}\left(-\frac1x\right)=\frac1{x^2}$, not $\frac1x$. || $\ln1=0$, but $\ln e=1$, not $0$.
 `;
 
 /* ---------- PARSE ---------- */
@@ -1995,6 +2028,24 @@ const PROBS = PROB_SRC.trim().split(/\n---\n/).map((b,i)=>{const o={id:'p'+i};
 const LEVEL={1:'Basic',2:'Standard',3:'Challenge'};
 const chalOf=u=>PROBS.filter(p=>p.u===+u&&p.d===3);
 const lvlOk=p=>(P.lvl==='all'||String(p.d)===P.lvl)&&(P.calc==='any'||(P.calc==='calc')===!!p.k);
+const LDESC={all:'All levels: a mix of Basic, Standard and Challenge. Each question shows its level.',
+  1:'Basic: one rule, used directly, in one or two steps. Easier than most AP questions. Use it to check that you know a rule.',
+  2:'Standard: like a typical AP exam question. You choose the method and do a few steps.',
+  3:'Challenge: harder than most AP questions. It combines ideas from more than one topic, or it has a trap.'};
+/* Where the questions of a practice mode come from, before the level and calculator filters.
+   In a unit, Challenge means that unit's Challenge test, which uses all of its topics. */
+function lvBase(mode){let m=String(mode);if(m[0]==='C')m=m.slice(1);
+  const learned=a=>{const b=a.filter(itemOn);return b.length?b:a};
+  if(m==='mix'){const b=PROBS.filter(itemOn);return {base:b,ch:b.filter(p=>p.d===3)}}
+  if(m[0]==='T'){const t=m.slice(1),b=learned(PROBS.filter(p=>(p.t||[]).includes(t)));return {base:b,ch:b.filter(p=>p.d===3)}}
+  const a=PROBS.filter(p=>p.u===+m);return {base:learned(a),ch:a.filter(p=>p.d===3)}}
+const calcOk=(p,c)=>c==='any'||(c==='calc')===!!p.k;
+function lvCounts(mode,calc=P.calc,lvl=P.lvl){const {base,ch}=lvBase(mode);
+  const n={all:base.filter(p=>calcOk(p,calc)).length,1:0,2:0,3:ch.filter(p=>calcOk(p,calc)).length};
+  base.forEach(p=>{if(p.d<3&&calcOk(p,calc))n[p.d]++});
+  const pool=lvl==='3'?ch:base.filter(p=>lvl==='all'||String(p.d)===lvl);
+  n.calc={any:pool.length,calc:pool.filter(p=>p.k).length,nocalc:pool.filter(p=>!p.k).length};return n}
+const modeName=m=>{m=String(m);if(m[0]==='C')m=m.slice(1);return m==='mix'?'Your mixed set':m[0]==='T'?'This topic':'Unit '+m}
 
 /* ---------- STATE ---------- */
 const DAY=864e5, BOXES=[0,1,3,7,14,30];
@@ -2349,7 +2400,7 @@ function nextProb(){const m=String(P.mode);let pool;P.out=false;P.lvlOut=false;
   const used=new Set(P.set.map(a=>a.id)),recent=new Set(S.att.slice(-12).map(a=>a.id));
   if(m[0]==='C'){const left=chalOf(m.slice(1)).filter(p=>(P.calc==='any'||(P.calc==='calc')===!!p.k)&&!used.has(p.id));return left.length?left[Math.floor(Math.random()*left.length)]:null}
   const lv=a=>{if(m==='review')return a;const f=a.filter(lvlOk);if(!f.length&&a.length)P.lvlOut=true;return f.length?f:a};
-  if(m==='mix'){const avail=u=>PROBS.some(p=>p.u===u&&itemOn(p)&&!used.has(p.id));
+  if(m==='mix'){const avail=u=>PROBS.some(p=>p.u===u&&itemOn(p)&&lvlOk(p)&&!used.has(p.id));
     let us=UNITS.filter(u=>unitOn(u.n)&&avail(u.n));if(!us.length)us=UNITS.filter(u=>PROBS.some(p=>p.u===u.n&&itemOn(p)));
     if(!us.length)return null;
     const ws=us.map(u=>{const a=acc(u.n);return{u:u.n,w:1+3*(1-(a.p??0.5))}});
@@ -2360,8 +2411,17 @@ function nextProb(){const m=String(P.mode);let pool;P.out=false;P.lvlOut=false;
   pool=lv(pool);const tiers=[pool.filter(p=>!used.has(p.id)&&!recent.has(p.id)),pool.filter(p=>!used.has(p.id)),pool.filter(p=>p.id!==P.cur?.id),pool];
   const src=tiers.find(t=>t.length);return src[Math.floor(Math.random()*src.length)]}
 function loadProb(p){P.cur=p;if(!p)return;P.pick=null;P.checked=false;P.hint=false;P.el=0;P.run=route==='practice'&&!document.hidden?Date.now():null;P.order=[0,1,2,3].slice(0,p.c.length).sort(()=>Math.random()-.5)}
-function startSet(mode){P.results=false;P.mode=mode;P.i=0;P.score=0;P.set=[];P.genMsg='';P.cur=null;const m=String(mode);
-  P.size=m==='mix'?Math.min(10,PROBS.filter(itemOn).length):m==='review'?mjDue().length:m[0]==='C'?chalOf(m.slice(1)).filter(p=>P.calc==='any'||(P.calc==='calc')===!!p.k).length:Infinity;loadProb(nextProb())}
+function startSet(mode){P.lvlNote='';let m0=String(mode);
+  if(m0!=='review'&&m0!=='frq'){
+    if(m0[0]==='C'){P.lvl='3';if(!chalOf(m0.slice(1)).length)m0=m0.slice(1)}
+    let n=lvCounts(m0);
+    if(P.lvl!=='all'&&!n[P.lvl]){P.lvlNote=`${modeName(m0)} has no ${LEVEL[P.lvl]} questions${P.calc==='any'?'':P.calc==='calc'?' that use a calculator':' without a calculator'} yet, so you’re seeing all levels.`;P.lvl='all';if(m0[0]==='C')m0=m0.slice(1);n=lvCounts(m0)}
+    if(P.calc!=='any'&&!n.calc[P.calc]){P.lvlNote+=(P.lvlNote?' ':'')+`No ${P.calc==='calc'?'calculator-active':'no-calculator'} questions here yet, so the calculator filter is off.`;P.calc='any'}
+    if(/^\d+$/.test(m0)&&P.lvl==='3'&&chalOf(m0).length)m0='C'+m0;
+    if(m0[0]==='C'&&P.lvl!=='3')m0=m0.slice(1);
+    mode=m0}
+  P.results=false;P.mode=mode;P.i=0;P.score=0;P.set=[];P.genMsg='';P.cur=null;const m=String(mode);
+  P.size=m==='mix'?Math.min(10,PROBS.filter(p=>itemOn(p)&&lvlOk(p)).length||PROBS.filter(itemOn).length):m==='review'?mjDue().length:m[0]==='C'?chalOf(m.slice(1)).filter(p=>P.calc==='any'||(P.calc==='calc')===!!p.k).length:Infinity;loadProb(nextProb())}
 /* Mistake journal: S.mj[id]={box,due,n,pick,t[,p]}. Wrong answers enter at box 0 (due tomorrow).
    Each unaided correct retry moves it up a box (1, 3, 7 days); after the last box it's marked fixed. */
 const MJ=[1,3,7];
@@ -2380,13 +2440,18 @@ view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false
   if(!p&&P.mode==='review'){app.innerHTML=`<h1>Practice</h1><div class="card empty"><p class="note" style="margin-top:0">No mistakes are due for review right now.</p><p>Missed problems come back the day after, then 3 and 7 days later.</p><div class="row"><button class="pri" data-go="practice:mix">Start a mixed set</button><button data-go="practice:journal">Open the journal</button></div></div>`;return}
   if(!p){app.innerHTML=`<h1>Practice</h1><div class="card"><p class="note" style="margin-top:0">No practice problems match what you’ve learned yet.</p><p>Mark the topics you’ve covered and practice will pull from those.</p><div class="row"><button class="hl" data-go="course">Set where I am</button><button data-go="practice:${UNITS.find(u=>plan(u.n)!=='not')?.n||1}">Practice a unit anyway</button></div></div>`;return}
   app.innerHTML=`<h1>Practice</h1>
-  <div class="row"><select id="pm" aria-label="Problem set"><option value="mix">Mixed · weighted to weak units</option><option value="review">Mistake review · ${mjDue().length} due</option><option value="frq">Free response (AP-style, graded)</option><option value="C6">Challenge set · Unit 6 (${chalOf(6).length} questions)</option>${P.mode[0]==='T'?`<option value="${P.mode}">Topic: ${esc(TNAME[P.mode.slice(1)]||'')}</option>`:''}${UNITS.map(u=>`<option value="${u.n}" ${P.mode==u.n?'selected':''}>Unit ${u.n}: ${esc(u.title)}${plan(u.n)==='not'?' (not started)':plan(u.n)==='now'?' (learning now)':''}</option>`).join('')}</select>
+  <div class="row"><select id="pm" aria-label="Problem set"><option value="mix">Mixed · weighted to weak units</option><option value="review">Mistake review · ${mjDue().length} due</option><option value="frq">Free response (AP-style, graded)</option>${P.mode[0]==='T'?`<option value="${P.mode}">Topic: ${esc(TNAME[P.mode.slice(1)]||'')}</option>`:''}${UNITS.map(u=>`<option value="${u.n}" ${String(P.mode).replace('C','')==u.n?'selected':''}>Unit ${u.n}: ${esc(u.title)}${plan(u.n)==='not'?' (not started)':plan(u.n)==='now'?' (learning now)':''}</option>`).join('')}</select>
   <label class="row" style="gap:6px"><input type="checkbox" id="tm" ${P.timed?'checked':''} style="width:20px;height:20px"> AP clock</label>
   <span class="muted" aria-live="polite">Score ${P.score}/${P.i}${mix?' · question '+Math.min(P.i+(P.checked?0:1),P.size)+' of '+P.size:''}</span><span class="timer" id="clock" role="timer" aria-label="Time left on this question"></span><button type="button" id="focusb" aria-pressed="${document.body.classList.contains('focusmode')}">Focus mode</button><button type="button" data-go="practice:journal">Mistake journal${mjList().filter(e=>!e.fixed).length?' · '+mjList().filter(e=>!e.fixed).length:''}</button></div>
-  <div class="row lvlrow">${isC?`<span class="muted">Challenge set: harder questions like a unit test. Each one combines several skills and has a trap.</span>`:`<label>Level <select id="lv"><option value="all">All levels</option><option value="1">Basic</option><option value="2">Standard</option><option value="3">Challenge</option></select></label>`}<label>Calculator <select id="cv"><option value="any">Any</option><option value="calc">Calculator active</option><option value="nocalc">No calculator</option></select></label>${isC?'':`<button type="button" data-go="practice:C6">Challenge set · Unit 6</button>`}</div>
+  ${P.mode==='review'?'':(()=>{const n=lvCounts(P.mode),u=String(P.mode).replace(/^C/,'');const chTest=/^\d+$/.test(u)&&n[3];
+  return `<div class="lvbox"><div class="row lvlrow"><span class="lvh" id="lvh">Level</span><div class="seg lvseg" role="group" aria-labelledby="lvh">${['all','1','2','3'].map(l=>`<button type="button" data-lv="${l}" aria-pressed="${P.lvl===l}" ${n[l]?'':'disabled'} aria-label="${l==='all'?'All levels, mixed':LEVEL[l]+', '+(n[l]?n[l]+' question'+(n[l]>1?'s':''):'none yet')}">${l==='all'?'All':LEVEL[l]}<small>${l==='all'?'mix':n[l]?n[l]:'none yet'}</small></button>`).join('')}</div>
+  <label>Calculator <select id="cv"><option value="any">Any</option><option value="calc" ${n.calc.calc?'':'disabled'}>Calculator active${n.calc.calc?'':' (none yet)'}</option><option value="nocalc" ${n.calc.nocalc?'':'disabled'}>No calculator${n.calc.nocalc?'':' (none yet)'}</option></select></label></div>
+  <p class="lvdesc">${LDESC[P.lvl]}${isC?` In a unit, Challenge is a test: all ${P.size} Unit ${u} Challenge questions, each once, in random order, then your score. It uses every Unit ${u} topic, even ones you haven’t marked as learned.`:P.lvl==='3'&&!chTest&&String(P.mode)==='mix'?' Only Unit 6 has Challenge questions so far.':''}</p>
+  <details class="lvhelp"><summary>What do the levels mean?</summary><ul><li>${LDESC[1]}</li><li>${LDESC[2]}</li><li>${LDESC[3]}</li></ul><p>The number under a level counts its questions here, on the topics you’ve marked as learned (the Challenge test uses all of the unit’s topics). So far only Unit 6 has Basic and Challenge questions. The other units get them when they are redone. Changing the level starts a new set.</p></details>
+  ${P.lvlNote?`<p class="scope lvnote" role="status">${esc(P.lvlNote)}</p>`:''}</div>`})()}
   ${P.lvlOut?`<p class="scope">No ${P.lvl==='all'?'':esc(LEVEL[P.lvl]||'')+' '}problems${P.calc==='any'?'':P.calc==='calc'?' with a calculator':' without a calculator'} here yet, so this one is from all levels.</p>`:''}
-  <p class="scope">${isC?'The Unit 6 Challenge set uses all Unit 6 topics, even ones you haven’t marked as learned.':P.out?'You haven’t marked any of this unit’s topics as learned, so these problems may use things you haven’t covered.':'Only problems on topics you’ve learned ('+esc(whereText())+').'}${mix&&P.size<10?' Only '+P.size+' problem'+(P.size>1?'s match':' matches')+' so far, so this set has '+P.size+'.':''} <a href="#course">Change</a></p>
-  <div class="card prob pop" style="margin-top:14px"><span class="tag">Unit ${p.u} · ${esc(UNITS[p.u-1].title)}${p.ai?' · AI-made':''}</span>${p.ai?'':` <span class="lvtag lv${p.d}">${LEVEL[p.d]}</span>`}${p.k?' <span class="calctag">Calculator active</span>':p.d===3?' <span class="calctag no">No calculator</span>':''}
+  ${isC?'':`<p class="scope">${P.out?'You haven’t marked any of this unit’s topics as learned, so these problems may use things you haven’t covered.':'Only problems on topics you’ve learned ('+esc(whereText())+').'}${mix&&P.size<10?' Only '+P.size+' problem'+(P.size>1?'s match':' matches')+' so far, so this set has '+P.size+'.':''} <a href="#course">Change</a></p>`}
+  <div class="card prob pop" style="margin-top:14px"><span class="tag">Unit ${p.u} · ${esc(UNITS[p.u-1].title)}${p.ai?' · AI-made':''}</span>${p.ai?'':` <span class="lvtag lv${p.d}" title="${esc(LDESC[p.d])}">${LEVEL[p.d]}</span>${p.k?' <span class="calctag">Calculator active</span>':' <span class="calctag no">No calculator</span>'}`}
    <div class="q" id="pq">${p.ai?esc(p.q):p.q}</div>
    <div class="choices" role="group" aria-labelledby="pq">${P.order.map((ci,k)=>{const cls=P.checked?(ci===p.a?'right':ci===P.pick?'wrong':''):'';return `<button data-c="${ci}" aria-pressed="${P.pick===ci}" class="${cls}" ${P.checked?'disabled':''}><span class="l">${L[k]}</span><span>${p.ai?esc(p.c[ci]):p.c[ci]}</span></button>`}).join('')}</div>
    ${P.hint&&!P.checked?`<div class="hint">Hint: ${p.ai?esc(p.h):p.h}</div>`:''}
@@ -2402,10 +2467,10 @@ view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false
    <p class="muted" id="genmsg" aria-live="polite">${esc(P.genMsg)}</p>
   </div>`;
   const q=id=>app.querySelector(id);
-  q('#pm').value=String(P.mode);q('#pm').onchange=e=>render(e.target.value);
+  q('#pm').value=String(P.mode).replace(/^C/,'');q('#pm').onchange=e=>render(e.target.value);
   q('#tm').onchange=e=>{P.timed=e.target.checked;render()};
-  if(q('#lv')){q('#lv').value=P.lvl;q('#lv').onchange=e=>{P.lvl=e.target.value;startSet(P.mode);render()}}
-  q('#cv').value=P.calc;q('#cv').onchange=e=>{P.calc=e.target.value;startSet(P.mode);render()};
+  app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{if(P.lvl===b.dataset.lv)return;P.lvl=b.dataset.lv;startSet(String(P.mode).replace(/^C/,''));render();app.querySelector(`[data-lv="${P.lvl}"]`)?.focus()});
+  if(q('#cv')){q('#cv').value=P.calc;q('#cv').onchange=e=>{P.calc=e.target.value;startSet(P.mode);render();q('#cv')?.focus()}}
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{P.pick=+b.dataset.c;render()});
   if(q('#hint'))q('#hint').onclick=()=>{P.hint=true;render()};
   if(q('#check'))q('#check').onclick=()=>{pauseClock();P.checked=true;P.i++;const ok=P.pick===p.a;if(ok)P.score++;const sec=Math.round(elapsed()/1000);
@@ -2581,7 +2646,7 @@ function trackLast(sec,secName){let L=null;
   else if(route==='learn')L={r:'learn',a:learnU+(sec?':'+sec:''),l:`Unit ${learnU} ${TL[learnU]?'roadmap':'lesson'}: ${UNITS[learnU-1].title}`+(secName?` · ${secName}`:'')};
   else if(route==='formulas'&&fBank)L={r:'formulas',a:'B'+fBank,l:`Formula bank · Unit ${fBank}`};
   else if(route==='formulas'&&fq.length&&fi<fq.length)L={r:'formulas',a:fUnit?String(fUnit):'',l:`Flashcards${fUnit?' · '+fLabel():''}`};
-  else if(route==='practice'&&!P.showJ){const m=P.mode;L={r:'practice',a:m,l:m==='frq'?'Free response'+(FR.id?': '+(FRQS.find(x=>x.id===FR.id)||{}).title:''):m==='mix'?'Mixed practice set'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m==='review'?'Mistake review':String(m)[0]==='C'?'Challenge set · Unit '+String(m).slice(1)+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m[0]==='T'?'Practice: '+(TNAME[m.slice(1)]||''):'Unit '+m+' practice'}}
+  else if(route==='practice'&&!P.showJ){const m=P.mode;L={r:'practice',a:m,l:m==='frq'?'Free response'+(FR.id?': '+(FRQS.find(x=>x.id===FR.id)||{}).title:''):m==='mix'?'Mixed practice set'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m==='review'?'Mistake review':String(m)[0]==='C'?'Unit '+String(m).slice(1)+' Challenge test'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m[0]==='T'?'Practice: '+(TNAME[m.slice(1)]||''):'Unit '+m+' practice'}}
   if(!L)return;L.t=Date.now();const o=S.last;if(o&&o.r===L.r&&o.a===L.a&&o.l===L.l&&L.t-o.t<6e4)return;S.last=L;saveLocal()}
 /* Lesson navigation: sticky section bar with reading progress, foldable sections, J/K keys. */
 const FOLD={};let lessonSecs=[],secRAF=0;
