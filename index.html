@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fbfcfe,#0f1522);--grid:light-dark(#e3eaf5,#18213326);--grid2:light-dark(#e3eaf5,#1a2436);
 --ink:light-dark(#1b2333,#e7ecf6);--soft:light-dark(#566079,#a3aec4);--pen:light-dark(#1f4fd1,#86a8ff);
---hl:light-dark(#ffe45c,#ffe45c);--hlink:#1b2333;--red:light-dark(#d23a3c,#ff7b7b);--ok:light-dark(#18804f,#5fd39a);
+--hl:light-dark(#ffe45c,#ffe45c);--hlink:#1b2333;--red:light-dark(#d23a3c,#ff7b7b);--ok:light-dark(#18804f,#5fd39a);--amber:light-dark(#8a5300,#f0a840);
 --card:light-dark(#ffffff,#151d2e);--line:light-dark(#cfd8e8,#2a3550);--tint:light-dark(#eef3ff,#1a2540)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -25,6 +25,7 @@ background:var(--bg);background-image:linear-gradient(var(--grid2) 1px,transpare
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:2px solid var(--pen)}
 .top{max-width:980px;margin:auto;padding:10px max(4vw,14px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 .brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:20px;margin-right:auto}
+nav#nav{flex-basis:100%}
 .brand svg{width:40px;height:30px}
 nav{display:flex;flex-wrap:wrap;gap:4px}
 nav a{padding:10px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
@@ -58,6 +59,7 @@ select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;bor
 .bar .t i{display:block;height:100%;background:var(--pen);border-radius:7px}
 .bar .t i.lo{background:var(--red)}
 .bar .v{text-align:right;white-space:nowrap;color:var(--soft)}
+.bar.off>span:first-child{color:var(--soft)}.bar.off .t{opacity:.45}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
 .chips button{font-size:14px;padding:6px 12px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -189,6 +191,7 @@ details.chk button{font-size:14px;min-height:36px;padding:4px 12px;margin-top:6p
 .tempt{border-left:4px solid var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card));border-radius:0 10px 10px 0;padding:10px 14px;margin-top:10px}
 .alltempt{margin-top:10px}.alltempt summary,.mjc summary{cursor:pointer;font-weight:700;color:var(--pen);min-height:36px;display:flex;align-items:center}
 .alltempt ul{margin:6px 0 0;padding-left:20px}
+.htag{font-size:13px;font-weight:700;border-radius:6px;padding:0 6px;white-space:nowrap;color:var(--pen);border:1px solid currentColor}
 .linkish{background:none;border:0;padding:0;min-height:0;color:var(--pen);text-decoration:underline;font:inherit;font-weight:700;cursor:pointer}
 .golesson{display:inline;margin-left:4px}
 .mj{display:grid;gap:12px;margin-top:16px}.mjc .q{margin:8px 0}.mjc.fixed{opacity:.6}
@@ -211,7 +214,7 @@ details.chk button{font-size:14px;min-height:36px;padding:4px 12px;margin-top:6p
 .mastery{display:grid;gap:12px}.mrow{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:start}
 .mtops{display:flex;flex-wrap:wrap;gap:6px}
 .mt{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;min-height:36px;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:left}
-.mt .dot{width:11px;height:11px;border-radius:50%;flex:none;border:2px solid var(--soft)}
+.mt .dot{width:11px;height:11px;border-radius:50%;flex:none;border:2px solid var(--soft)}.mt.few .dot{background:light-dark(#9aa3b5,#6b7690);border-color:light-dark(#9aa3b5,#6b7690)}
 .mt.weak .dot{background:var(--red);border-color:var(--red)}.mt.mid .dot{background:var(--hl);border-color:#b39500}.mt.strong .dot{background:var(--ok);border-color:var(--ok)}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:0}.legend .mt{min-height:0;border:0;padding:0 8px 0 0;font-weight:400;background:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -262,7 +265,7 @@ details.proof[open]>summary{margin-bottom:4px}
 .exq{background:var(--tint);border-radius:10px;padding:10px 14px;margin:0 0 6px}
 .wsteps{padding-left:1.4em;margin:6px 0}.wsteps li{margin:8px 0}.wsteps li::marker{color:var(--pen);font-weight:700}
 .apsay{border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card));border-radius:0 10px 10px 0;padding:4px 14px 8px;margin:12px 0 6px}
-.apsay .lbl{margin-top:6px;color:var(--ok)}
+.apsay .lbl{margin-top:6px;color:light-dark(#146c43,#5fd39a)}
 .qzout:not(:empty){margin-top:12px}.qzout .verdict{margin:0}
 .choices button[aria-disabled=true]{cursor:default}
 details.deep{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
@@ -318,7 +321,11 @@ dialog.keys h2{margin:0 0 6px}dialog.keys h3{margin:14px 0 4px;font-size:16px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .sbtn{min-height:36px;padding:4px 12px;border-radius:999px;font-size:15px;border-color:var(--line);display:inline-flex;align-items:center;gap:6px}
 .sbtn svg{width:16px;height:16px}
-@media (max-width:700px){.top{gap:8px 10px}.sbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sbtn{padding:4px 9px}}
+@media (max-width:700px){.top{gap:6px 8px;padding:8px 10px}.brand .bname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.brand svg{width:34px;height:26px}
+  .where[data-short]{font-size:0;padding:6px 12px}.where[data-short]::after{content:attr(data-short);font-size:14px}
+  nav#nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}nav#nav a{padding:6px 2px;justify-content:center;font-size:14px;min-height:40px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media (max-width:340px){nav#nav a{font-size:12.5px}}
+@media (max-width:700px){.sbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sbtn{padding:4px 9px}}
 dialog.srch{border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:18px 20px;max-width:min(720px,calc(100vw - 16px));width:100%;margin-top:6vh;max-height:86vh}
 dialog.srch::backdrop{background:rgba(10,14,24,.45)}
 dialog.srch .shead{display:flex;justify-content:space-between;align-items:center}dialog.srch h2{margin:0}
@@ -329,7 +336,7 @@ dialog.srch #sq{width:100%;font-size:18px;padding:10px 12px;margin-top:8px;borde
 .sres .st{font-weight:700;max-width:100%;overflow-wrap:anywhere}.sres .sn{max-width:100%;overflow-x:auto;font-size:15px}.sres .ss{color:var(--soft);font-size:13.5px}
 .sres .katex-display{margin:2px 0}
 .gaplist{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}.gaplist>li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px}
-.gaplist .gm{font-size:20px;line-height:1.3;width:22px;text-align:center;flex:none}.gok .gm,.gok-i{color:var(--ok);font-weight:700}.gno .gm,.gno-i{color:#b36b00;font-weight:700}
+.gaplist .gm{font-size:20px;line-height:1.3;width:22px;text-align:center;flex:none}.gok .gm,.gok-i{color:var(--ok);font-weight:700}.gno .gm,.gno-i{color:var(--amber);font-weight:700}
 .gno{background:color-mix(in srgb,var(--hl) 12%,transparent)}.gwhy{margin:4px 0}.gfix{margin:2px 0 0;padding-left:20px}.gfix li{margin:3px 0}
 .gfix .linkish,.gapbox .linkish,.cmrules .linkish,.cml .linkish{text-align:left}
 .gapbox{border-left:4px solid var(--hl);padding:4px 12px;margin:8px 0}.tag.trk{background:var(--hl);color:#1b1b1b}
@@ -344,14 +351,14 @@ dialog.srch #sq{width:100%;font-size:18px;padding:10px 12px;margin-top:8px;borde
 .rmd .cmrules li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;align-items:start}.rmd .cmrules li>div{min-width:0}
 .rmd .cmrules .mt,.cmleg .mt{min-height:0;border:0;padding:0;background:none;margin:6px 0 0}.rmd .cmideas{padding-left:2px;margin-top:4px}
 .rmd .cmrules .linkish{display:inline;padding:2px 0;min-height:0}.rmck{margin:8px 0 2px}
-.rgap{color:light-dark(#b36b00,#f0a840);font-weight:700;white-space:nowrap}.ntag,.gtag{font-size:13px;border-radius:6px;padding:0 6px;white-space:nowrap;border:1px solid var(--line)}
-.ntag{color:var(--soft)}.gtag{color:light-dark(#b36b00,#f0a840);border-color:currentColor;font-weight:600}
+.rgap{color:var(--amber);font-weight:700;white-space:nowrap}.ntag,.gtag{font-size:13px;border-radius:6px;padding:0 6px;white-space:nowrap;border:1px solid var(--line)}
+.ntag{color:var(--soft)}.gtag{color:var(--amber);border-color:currentColor;font-weight:600}
 h3.gunit{margin:14px 0 4px;font-size:19px}h4.gtop{margin:12px 0 2px;font-size:17px}.grm{margin:2px 0 4px}.grm .linkish{text-align:left}
 .pvseg{margin:0 0 14px;max-width:100%}.pvseg button{font-size:15px;min-height:42px;padding:6px 14px}
 body.focusmode .pvseg{display:none}
 /* Stage B: fast routes and method gaps */
 .ftag{font-size:13px;border-radius:6px;padding:0 6px;white-space:nowrap;border:1px solid currentColor;color:var(--ok);font-weight:600}
-.gkind{font-size:13px;font-weight:700;color:light-dark(#b36b00,#f0a840);text-transform:uppercase;letter-spacing:.03em}.gkind.ok{color:var(--ok)}
+.gkind{font-size:13px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.03em}.gkind.ok{color:var(--ok)}
 .sfgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.sfgrid>div{border-radius:10px;padding:6px 12px;border:1.5px solid var(--line)}
 .sfgrid p{margin:4px 0}.sfslow{background:color-mix(in srgb,#b36b00 7%,var(--card));border-color:color-mix(in srgb,#b36b00 45%,var(--line))!important}
 .sffast{background:color-mix(in srgb,var(--ok) 8%,var(--card));border-color:color-mix(in srgb,var(--ok) 50%,var(--line))!important}
@@ -372,7 +379,8 @@ h2.cmg{margin:22px 0 6px}
 dialog.keys dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}dialog.keys dt{white-space:nowrap}dialog.keys dd{margin:0}
 kbd{font:700 13px/1 ui-monospace,monospace;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:3px 6px;background:var(--tint)}
 body.focusmode header,body.focusmode .scope,body.focusmode #pm,body.focusmode label:has(#tm),body.focusmode [data-go="practice:journal"],body.focusmode h1,body.focusmode .skip{display:none}
-body.focusmode main{max-width:760px;padding-top:28px}
+body.focusmode main{max-width:760px;padding-top:64px}
+body.focusmode .lvbox,body.focusmode #focusb,body.focusmode .lvnote{display:none}
 .exitfocus{position:fixed;top:10px;right:12px;z-index:10;font-size:14px;min-height:38px;padding:4px 12px}
 .secbar{position:sticky;top:var(--hdr,64px);z-index:4;margin:0 -6px;padding:8px 10px 10px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(4px);display:flex;gap:10px;align-items:baseline;font-size:14px;border-bottom:1px solid var(--line)}
 .secbar .sb-u{font-weight:700;color:var(--pen)}.secbar .sb-s{font-family:Kalam,cursive;font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -400,9 +408,9 @@ body.focusmode main{max-width:760px;padding-top:28px}
 <body>
 <a class="skip" href="#app" onclick="event.preventDefault();var h=document.querySelector('#app h1');if(h){h.tabIndex=-1;h.focus()}">Skip to content</a>
 <header><div class="top">
-<div class="brand"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 26C10 26 14 4 22 4S34 18 38 22" fill="none" stroke="var(--pen)" stroke-width="2.5" stroke-linecap="round"/><path d="M8 13L36 1" stroke="var(--hl)" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="4" r="3" fill="var(--ink)"/></svg>Calc BC Lab</div>
+<div class="brand"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 26C10 26 14 4 22 4S34 18 38 22" fill="none" stroke="var(--pen)" stroke-width="2.5" stroke-linecap="round"/><path d="M8 13L36 1" stroke="var(--hl)" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="4" r="3" fill="var(--ink)"/></svg><span class="bname">Calc BC Lab</span></div>
 <a class="where" id="where" href="#course" title="Where you are in the course"></a><button type="button" class="sbtn" id="srchbtn" aria-haspopup="dialog" title="Search (/)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Search</span></button><button type="button" class="kbtn" id="keysbtn" aria-haspopup="dialog" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
-<nav id="nav"><a href="#today">Today</a><a href="#learn">Learn</a><a href="#formulas">Formulas</a><a href="#practice">Practice</a><a href="#tutor">Tutor</a></nav>
+<nav id="nav" aria-label="Main"><a href="#today">Today</a><a href="#learn">Learn</a><a href="#formulas">Formulas</a><a href="#practice">Practice</a><a href="#tutor">Tutor</a></nav>
 </div></header>
 <dialog class="keys" id="keys" aria-labelledby="keysh"><h2 id="keysh">Keyboard shortcuts</h2>
 <h3>Anywhere</h3><dl><dt><kbd>/</kbd></dt><dd>Search all units</dd><dt><kbd>?</kbd></dt><dd>Show this list</dd><dt><kbd>Esc</kbd></dt><dd>Close it, or leave focus mode</dd></dl>
@@ -2155,6 +2163,10 @@ function setPlan(u,v){if(!S.plan)S.plan=Object.fromEntries(UNITS.map(x=>[x.n,pla
 function setTopic(t,on){if(!S.plan)setPlan(parseInt(t,10),plan(parseInt(t,10)));const a=new Set(S.topicsDone||[]);on?a.add(t):a.delete(t);S.topicsDone=[...a];save()}
 const nowUnits=()=>UNITS.filter(u=>plan(u.n)==='now');
 const learned=u=>TOPICS[u].filter(([t])=>topicOn(t));
+/* The short pill text for phones: "U6 · 4/7". */
+function whereShort(){if(!S.plan)return 'Set where I am';const now=nowUnits(),done=UNITS.filter(u=>plan(u.n)==='done');
+  if(now.length)return now.map(u=>`U${u.n} · ${learned(u.n).length}/${TOPICS[u.n].length}`).join(' + ');
+  if(done.length===10)return 'All units';return done.length?`${done.length} unit${done.length>1?'s':''} done`:S.plan?'Nothing yet':'Set where I am'}
 function whereText(){const now=nowUnits(),done=UNITS.filter(u=>plan(u.n)==='done');
   if(now.length)return now.map(u=>`Unit ${u.n} · ${learned(u.n).length} of ${TOPICS[u.n].length} topics`).join(' + ');
   if(done.length===10)return 'All units';return done.length?`${done.length} unit${done.length>1?'s':''} learned`:S.plan?'Nothing learned yet':'Not set'}
@@ -2166,19 +2178,21 @@ function weakest(){let best=null,bs=9;for(const u of UNITS){if(!unitOn(u.n)||!PR
 function mastery(t){const ids=new Set(PROBS.filter(p=>(p.t||[]).includes(t)).map(p=>p.id));const at=S.att.filter(a=>ids.has(a.id)).slice(-6);
   const cs=CARDS.filter(c=>c.t.includes(t)&&counted(c)),seen=cs.filter(c=>S.cards[c.id]);const cp=cs.length?cs.reduce((n,c)=>n+Math.min(S.cards[c.id]?.box||0,3)/3,0)/cs.length:null;
   if(!at.length&&!seen.length)return{lvl:'new',m:null,n:0,ok:0};const ap=at.length?at.filter(a=>a.ok).length/at.length:null;
-  const m=ap==null?cp*0.6:cp==null?ap:ap*0.7+cp*0.3;return{m,n:at.length,ok:at.filter(a=>a.ok).length,lvl:m<0.5?'weak':m<0.8||at.length<3?'mid':'strong'}}
-const LVL={new:'Not practiced',weak:'Shaky',mid:'Getting there',strong:'Solid'};
+  const m=ap==null?cp*0.6:cp==null?ap:ap*0.7+cp*0.3,n=at.length;return{m,n,ok:at.filter(a=>a.ok).length,lvl:!n?'new':n<3?'few':m<0.5?'weak':m<0.8?'mid':'strong'}}
+/* Under 3 tries is too early to judge: "few" (grey dot, "1 try so far"). */
+const LVL={new:'Not practiced',few:'Under 3 tries',weak:'Shaky',mid:'Getting there',strong:'Solid'};
+const lvlName=ms=>ms.lvl==='few'?`${ms.n} ${ms.n>1?'tries':'try'} so far`:LVL[ms.lvl];
 /* Topic dot: practice and flashcards (mastery) plus the gap checks (share of the topic's checked ideas that are solid).
    A topic with a known gap is never "Solid"; with checks but no practice it is at most "Getting there". */
 function tmastery(t){const ms=mastery(t),r=(typeof S!=='undefined'&&S.gap||{})[t],v=r?Object.values(r.r||{}):[];if(!v.length)return ms;
-  const g=v.filter(x=>x).length/v.length;if(ms.lvl==='new')return Object.assign({},ms,{m:g*0.6,g,lvl:g<0.5?'weak':'mid'});
+  const g=v.filter(x=>x).length/v.length;if(ms.lvl==='new'||ms.lvl==='few')return Object.assign({},ms,{m:g*0.6,g,lvl:g<0.5?'weak':'mid'});
   const m=ms.m*0.6+g*0.4;let lvl=m<0.5?'weak':m<0.8||ms.n<3?'mid':'strong';if(g<1&&lvl==='strong')lvl='mid';return Object.assign({},ms,{m,g,lvl})}
 function recNext(){const md=mjDue().length;if(md)return{h:`Re-try ${md} mistake${md>1?'s':''} from your journal`,p:'They’re due today. Fixing a mistake while it’s fresh is the fastest way to stop repeating it.',go:'practice:review',b:'Review mistakes'};
   const on=UNITS.flatMap(u=>TOPICS[u.n].filter(([t])=>topicOn(t)).map(([t,n])=>({t,name:n,u:u.n,...mastery(t)})));
   const weak=on.filter(x=>x.n>=2&&x.lvl==='weak').sort((a,b)=>a.m-b.m)[0];
   if(weak)return{h:`Unit ${weak.u}: ${weak.name}`,p:`You got ${weak.ok} of your last ${weak.n} right on this topic. Reread the lesson, then practice just this topic.`,go:'practice:T'+weak.t,b:'Practice this topic',l:'learn:'+weak.u+':'+weak.t};
   const fresh=on.find(x=>x.lvl==='new'&&PROBS.some(p=>(p.t||[]).includes(x.t)&&itemOn(p)));
-  if(fresh)return{h:`Unit ${fresh.u}: ${fresh.name}`,p:'You’ve marked this as learned but haven’t practiced it here yet. A few problems will show whether it stuck.',go:'practice:T'+fresh.t,b:'Practice this topic',l:'learn:'+fresh.u+':'+fresh.t};
+  if(fresh)return{h:`Unit ${fresh.u}: ${fresh.name}`,p:S.plan&&topicOn(fresh.t)?'You’ve marked this as learned but haven’t practiced it here yet. A few problems will show whether it stuck.':'You haven’t practiced this yet. A few problems will show where you stand.',go:'practice:T'+fresh.t,b:'Practice this topic',l:'learn:'+fresh.u+':'+fresh.t};
   const d=due().length;if(d)return{h:`Review ${d} formula${d>1?'s':''}`,p:'Your practice looks solid. Keep the formulas fresh.',go:'formulas',b:'Start review'};
   const now=nowUnits()[0],next=now&&TOPICS[now.n].find(([t])=>!topicOn(t));
   if(next)return{h:`Read ahead: ${next[1]}`,p:`It’s the next topic in Unit ${now.n}. Seeing why it works before class makes the class easier.`,go:'learn:'+now.n+':'+next[0],b:'Open lesson'};
@@ -2197,7 +2211,7 @@ const view={};
 let route='today';
 
 view.today=()=>{
-  const w=weakest(),d=due().length,todayN=S.att.filter(a=>a.d===today()).length,now=nowUnits()[0];
+  const w0=weakest(),w=w0&&acc(w0.n).n?w0:null,d=due().length,todayN=S.att.filter(a=>a.d===today()).length,now=nowUnits()[0];
   const next=now&&TOPICS[now.n].find(([t])=>!topicOn(t));
   const nIn=CARDS.filter(itemOn).length,pIn=PROBS.filter(itemOn).length;
   app.innerHTML=`<h1>Today's session</h1>
@@ -2214,6 +2228,7 @@ view.today=()=>{
   <div class="steps">
    ${now?`<div class="card step"><span class="n">1 · Understand</span><b>Unit ${now.n}: ${esc(now.title)}</b><p>You're learning this now${next?'. Next topic: '+esc(next[1])+'.':'.'} Learn why it works, play with the visual, then check your understanding.</p><button data-go="learn:${now.n}">Open lesson</button></div>`
    :w?`<div class="card step"><span class="n">1 · Understand</span><b>Unit ${w.n}: ${esc(w.title)}</b><p>Your weakest area right now. Learn why it works, play with the visual, then check your understanding.</p><button data-go="learn:${w.n}">Open lesson</button></div>`
+   :S.plan&&UNITS.find(u=>plan(u.n)!=='not')?(u=>`<div class="card step"><span class="n">1 · Understand</span><b>Unit ${u.n}: ${esc(u.title)}</b><p>Pick a lesson you\u2019ve covered. Learn why it works, play with the visual, then check your understanding.</p><button data-go="learn:${u.n}">Open lesson</button></div>`)(UNITS.find(u=>plan(u.n)!=='not'))
    :`<div class="card step"><span class="n">1 · Understand</span><b>Unit 1: ${esc(UNITS[0].title)}</b><p>You haven\u2019t marked anything as learned yet, so start at the beginning, or tell the lab where your class is.</p><button data-go="learn:1">Open lesson</button></div>`}
    <div class="card step ${d?'now':''}"><span class="n">2 · Memorize</span><b>${d?d+' formulas to recall':'Formulas all caught up'}</b><p>Only formulas from topics you've learned. Ones you miss come back sooner; ones you know get spaced out.</p><button class="${d?'hl':''}" data-go="formulas">${d?'Start review':'Cram anyway'}</button></div>
    <div class="card step ${d?'':'now'}"><span class="n">3 · Practice</span><b>10-question mixed set</b><p>From what you've learned, weighted toward what you miss most, on an AP clock (2 min each).</p>${liveSet()&&P.smode==='mix'?`<button class="${d?'':'hl'}" data-go="practice:mix">Continue set · question ${Math.min(P.i+(P.checked?0:1),P.size)} of ${P.size}</button>`:`<button class="${d?'':'hl'}" data-go="practice:mix">Start set</button>`}</div>
@@ -2221,10 +2236,10 @@ view.today=()=>{
   <h2>Where you stand</h2>
   <p class="muted">Bar = practice accuracy (last 20 tries). Red under 60%. Formula column = how settled your flashcards are. Faded units are ones you haven't started.</p>
   <div class="card bars">${UNITS.map(u=>{const a=acc(u.n),p=a.p==null?0:Math.round(a.p*100),off=!unitOn(u.n);
-    return `<div class="bar" style="${off?'opacity:.45':''}"><span>${u.n}. ${esc(u.title)}${plan(u.n)==='now'?' <span class="tag">now</span>':''}</span><span class="t"><i class="${a.n&&p<60?'lo':''}" style="width:${a.n?p:0}%"></i></span><span class="v">${a.n?p+'% · '+a.n+' tries':'not tried'} · ${Math.round(cardPct(u.n)*100)}% cards</span></div>`}).join('')}</div>
+    return `<div class="bar${off?' off':''}"><span>${u.n}. ${esc(u.title)}${plan(u.n)==='now'?' <span class="tag">now</span>':''}</span><span class="t"><i class="${a.n&&p<60?'lo':''}" style="width:${a.n?p:0}%"></i></span><span class="v">${a.n?p+'% · '+a.n+(a.n===1?' try':' tries'):'not tried'} · ${Math.round(cardPct(u.n)*100)}% cards</span></div>`}).join('')}</div>
   <h2>Topic mastery</h2>
-  <p class="muted">Each learned topic, from your last 6 tries on it plus its flashcards. Tap a topic to practice just that.</p>
-  ${UNITS.some(u=>plan(u.n)!=='not')?`<div class="card mastery">${UNITS.filter(u=>TOPICS[u.n].some(([t])=>topicOn(t))).map(u=>`<div class="mrow"><b>Unit ${u.n}</b><div class="mtops">${TOPICS[u.n].filter(([t])=>topicOn(t)).map(([t,n])=>{const m=tmastery(t);return `<button type="button" class="mt ${m.lvl}" data-go="practice:T${t}" title="${esc(n)}: ${LVL[m.lvl]}${m.n?' ('+m.ok+'/'+m.n+')':''}"><span class="dot" aria-hidden="true"></span>${esc(n)}<span class="sr"> · ${LVL[m.lvl]}${m.n?', '+m.ok+' of '+m.n+' right':''}</span></button>`}).join('')}</div></div>`).join('')||'<p class="muted" style="margin:0">Mark some topics as learned to see them here.</p>'}
+  <p class="muted">Each learned topic, from your last 6 tries on it, its flashcards and its gap checks. A topic shows as Shaky only after 3 tries. Tap a topic to practice just that.</p>
+  ${UNITS.some(u=>plan(u.n)!=='not')?`<div class="card mastery">${UNITS.filter(u=>TOPICS[u.n].some(([t])=>topicOn(t))).map(u=>`<div class="mrow"><b>Unit ${u.n}</b><div class="mtops">${TOPICS[u.n].filter(([t])=>topicOn(t)).map(([t,n])=>{const m=tmastery(t);return `<button type="button" class="mt ${m.lvl}" data-go="practice:T${t}" title="${esc(n)}: ${lvlName(m)}${m.n?' ('+m.ok+'/'+m.n+')':''}"><span class="dot" aria-hidden="true"></span>${esc(n)}<span class="sr"> · ${lvlName(m)}${m.n?', '+m.ok+' of '+m.n+' right':''}</span></button>`}).join('')}</div></div>`).join('')||'<p class="muted" style="margin:0">Mark some topics as learned to see them here.</p>'}
   <p class="legend muted">${Object.entries(LVL).map(([k,v])=>`<span class="mt ${k}"><span class="dot" aria-hidden="true"></span>${v}</span>`).join('')}</p></div>`:`<div class="card empty"><p style="margin:0">Nothing marked as learned yet. <button class="linkish" data-go="course">Set where I am</button></p></div>`}
   <h2>Where you are</h2>
   <div class="card"><p style="margin-top:0"><b>${esc(whereText())}</b>. That covers ${nIn} of ${CARDS.length} formulas and ${pIn} of ${PROBS.length} practice problems.</p><button data-go="course">Update where I am</button>
@@ -2304,7 +2319,7 @@ function oldLearn(jump){const u=UNITS[learnU-1],L=LESSONS[u.n];
      <p class="lbl">Proof sketch</p>${paras(t.proof)}
      <p class="lbl">What breaks without each condition</p><ul class="breaks">${t.breaks.map(b=>`<li>${b}</li>`).join('')}</ul>
      <p class="lbl">On the AP exam</p><p>${t.exam}</p></article>`).join('')}</section>`:''}
-   ${L.der.length?`<section class="card" id="ls-der"><h2>Where the formulas come from</h2>${L.der.map((d,k)=>`<article class="der" id="der-${k}" tabindex="-1"><h3>${d.name}</h3><ol>${d.steps.split(' ¶ ').map(x=>`<li>${x}</li>`).join('')}</ol></article>`).join('')}</section>`:''}
+   ${L.der.length?`<section class="card" id="ls-der"><h2>Where the formulas come from</h2>${L.der.map((d,k)=>`<article class="der" id="der-${k}" tabindex="-1"><h3${mathOnly(d.name)?` aria-label="${esc(sayTex(d.name))}"`:''}>${d.name}</h3><ol>${d.steps.split(' ¶ ').map(x=>`<li>${x}</li>`).join('')}</ol></article>`).join('')}</section>`:''}
    <section class="card" id="ls-link"><h2>How it connects</h2><ul class="links">${L.link.map(linkHtml).join('')}</ul></section>
    <section class="card" id="ls-myth"><h2>Misconceptions</h2>${L.myth.map(([w,f,r],i)=>`<div class="myth" id="my-${i}" tabindex="-1"><p class="wrong"><span class="wl">Wrong idea:</span> ${w}</p><div><p class="lbl">Why it feels right</p><p>${f}</p></div><div><p class="lbl">Why it’s wrong</p><p>${r}</p></div></div>`).join('')}</section>
    <section class="card" id="ls-chk"><h2>Check your understanding</h2><p class="muted">Answer each one in your own words, out loud or on paper, before you open it.</p>
@@ -2353,7 +2368,7 @@ function unitMapView(TU){const u=UNITS[TU.n-1],[st,why]=startTopic(TU),k0=TU.ord
   const linkHtml=t=>{const m=t.match(/^((?:Back|Ahead) to Units? )([\d and]+):/);const first=m&&parseInt(m[2],10);
     return `<li>${m?`<b>${m[1]}${m[2]}:</b>`+t.slice(m[0].length):t}${first&&first!==u.n?` <button type="button" data-go="learn:${first}">Open Unit ${first}</button>`:''}</li>`};
   let num=0;
-  const item=t=>{num++;const T=TU.t[t],ms=tmastery(t),on=topicOn(t);return `<li class="road-i${t===st?' start':''}"><button type="button" class="road-b" data-go="learn:${u.n}:${t}"><span class="rn" aria-hidden="true">${num}</span><span class="rt">${t===st?'<span class="startlbl">Start here</span>':''}<b>Topic ${num}: ${TNAME[t]}</b><span class="rl">${T.line}</span><span class="rbk">Textbook ${bookNums(T.book)}</span></span><span class="rs"><span class="mt ${ms.lvl}"><span class="dot" aria-hidden="true"></span>${LVL[ms.lvl]}</span>${plan(u.n)==='now'?`<span class="rc">${on?'Covered in class':'Not covered yet'}</span>`:''}</span></button>${rmDetails(u.n,t)}</li>`};
+  const item=t=>{num++;const T=TU.t[t],ms=tmastery(t),on=topicOn(t);return `<li class="road-i${t===st?' start':''}"><button type="button" class="road-b" data-go="learn:${u.n}:${t}"><span class="rn" aria-hidden="true">${num}</span><span class="rt">${t===st?'<span class="startlbl">Start here</span>':''}<b>Topic ${num}: ${TNAME[t]}</b><span class="rl">${T.line}</span><span class="rbk">Textbook ${bookNums(T.book)}</span></span><span class="rs"><span class="mt ${ms.lvl}"><span class="dot" aria-hidden="true"></span>${lvlName(ms)}</span>${plan(u.n)==='now'?`<span class="rc">${on?'Covered in class':'Not covered yet'}</span>`:''}</span></button>${rmDetails(u.n,t)}</li>`};
   app.innerHTML=`<h1>Learn</h1>${learnChips()}
   <div class="secbar" id="secbar" aria-hidden="true"><span class="sb-u">Unit ${u.n}</span><span class="sb-s" id="sbs">Roadmap</span><span class="sb-p"><i id="readp"></i></span></div>
   <div class="lesson pop">
@@ -2391,7 +2406,7 @@ function topicView(TU,t){const u=UNITS[TU.n-1],T=TU.t[t],ord=TU.order,k=ord.inde
     <nav class="tsteps" aria-label="Topics in Unit ${u.n}"><button type="button" class="tmap" data-go="learn:${u.n}">Unit ${u.n} roadmap</button>${ord.map((x,i)=>`<button type="button" data-go="learn:${u.n}:${x}" ${x===t?'aria-current="step"':''} title="Topic ${i+1}: ${esc(TNAME[x])}" aria-label="Topic ${i+1}: ${esc(TNAME[x])}">${i+1}</button>`).join('')}</nav>
     <p class="tmeta"><span class="tag">Unit ${u.n} · Topic ${k+1} of ${ord.length}</span><span class="book">Textbook: ${T.book}</span></p>
     <h2 data-head tabindex="-1">${TNAME[t]}</h2><p class="tline">${T.line}</p>
-    <div class="tstat"><span class="mt ${ms.lvl}"><span class="dot" aria-hidden="true"></span>${LVL[ms.lvl]}</span>${status}</div>
+    <div class="tstat"><span class="mt ${ms.lvl}"><span class="dot" aria-hidden="true"></span>${lvlName(ms)}</span>${status}</div>
     <p class="lbl">What you’ll learn</p><ul class="goals">${T.goal.split(' ¶ ').map(g=>`<li>${g}</li>`).join('')}</ul>
     ${T.words.length?`<div class="words"><p class="lbl">Words in this topic</p><dl>${T.words.map(([w,m])=>`<div><dt>${w}</dt><dd>${m}</dd></div>`).join('')}</dl></div>`:''}</div>
    <section class="card" id="tp-idea"><h2>The idea</h2>${T.flow.map(x=>x.h?`<h3 class="ih">${x.h}</h3>`:x.p?paras(x.p):vizHtml([x.viz])).join('')}</section>
@@ -2545,7 +2560,7 @@ function restorePS(){const ps=S.ps;if(!ps)return;const s=ps.set,why=s?psProblem(
     else{P.psNote=PS_NOTE.gone;ps.set=null}}
   else if(s){P.psNote=PS_NOTE[why]||PS_NOTE.gone;ps.set=null}
   const f=ps.frq;if(f&&f.q)for(const [id,d] of Object.entries(f.q))if(Date.now()-(d.t||0)>FD_AGE||!FRQS.some(q=>q.id===id))delete f.q[id];
-  if(ps.view==='frq')P.mode='frq';else if(ps.view==='journal')P.showJ=true;
+  if(ps.view==='frq')P.mode='frq';/* ps.view 'journal' is kept but not reopened: the Practice tab opens questions */
   openFRQ(f&&f.cur&&FRQS.some(q=>q.id===f.cur)?f.cur:null)}
 /* Mistake journal: S.mj[id]={box,due,n,pick,t[,p]}. Wrong answers enter at box 0 (due tomorrow).
    Each unaided correct retry moves it up a box (1, 3, 7 days); after the last box it's marked fixed. */
@@ -2555,16 +2570,33 @@ const probById=id=>PROBS.find(p=>p.id===id)||(S.mj&&S.mj[id]&&S.mj[id].p)||null;
 const mjList=()=>Object.entries(S.mj||{}).map(([id,e])=>Object.assign({id,pid:e.kind==='method'?id.slice(2):id},e)).filter(e=>(e.kind!=='method'||FASTP[e.pid])&&probById(e.pid));
 const mjAnchor=e=>e.kind==='method'?'mj-m-'+e.pid:'mj-'+e.id;
 const mjDue=()=>mjList().filter(e=>!e.fixed&&e.due<=Date.now()).sort((a,b)=>a.due-b.due);
-function journal(p,ok,pick){if(!S.mj)S.mj={};const e=S.mj[p.id];const now=Date.now();
+/* hint=true: right, but only after a hint. It is not a mistake: a new entry gets hint:true ("Right with a hint") and comes back
+   tomorrow like a mistake; an open mistake entry just goes back to box 0. */
+function journal(p,ok,pick,hint){if(!S.mj)S.mj={};const e=S.mj[p.id];const now=Date.now();
+  if(hint){const keep=e&&!e.fixed&&!e.hint;S.mj[p.id]=keep?Object.assign({},e,{box:0,due:now+DAY*MJ[0]}):{box:0,due:now+DAY*MJ[0],n:e?e.n||0:0,pick,t:now,hint:true,...(p.ai?{p}:{})};return}
   if(!ok){S.mj[p.id]={box:0,due:now+DAY*MJ[0],n:(e?e.n:0)+1,pick,t:now,...(p.ai?{p}:{})};return}
   if(!e||e.fixed)return;if(P.mode!=='review'&&e.due>now)return;
-  const box=e.box+1;S.mj[p.id]=Object.assign({},e,box>=MJ.length?{box,fixed:true,due:0}:{box,due:now+DAY*MJ[box]});if(box>=MJ.length)setTimeout(()=>toast('✓ Mistake fixed: you\u2019ve now got it right three times.'),200)}
+  const box=e.box+1;S.mj[p.id]=Object.assign({},e,box>=MJ.length?{box,fixed:true,due:0}:{box,due:now+DAY*MJ[box]});if(box>=MJ.length)setTimeout(()=>toast(mjHint(e,p)?'✓ Done: you\u2019ve now got it right three times without a hint.':'✓ Mistake fixed: you\u2019ve now got it right three times.'),200)}
+/* A "Right with a hint" entry: saved with hint:true, or an old entry where the pick is the answer. */
+const mjHint=(e,p)=>!!(e&&(e.hint||(p&&e.kind!=='method'&&e.pick===p.a)));
+/* A "why it's tempting" text is shown only when it says something ('-' is the filler stored for the right answer). */
+const tw=x=>typeof x==='string'&&x.trim()!==''&&x.trim()!=='-';
 /* A method entry: the slow way puts it in the journal (or back to the start); the fast way on a due retry moves it up a box. */
 function mjMethod(p,sid,v){if(!S.mj)S.mj={};const k='m:'+p.id,e=S.mj[k],now=Date.now();
   if(v==='slow'){S.mj[k]={kind:'method',s:sid,box:0,due:now+DAY*MJ[0],n:(e?e.n:0)+1,t:now};return}
   if(v!=='fast'||!e||e.fixed)return;if(P.mode!=='review'&&e.due>now)return;
   const box=e.box+1;S.mj[k]=Object.assign({},e,box>=MJ.length?{box,fixed:true,due:0}:{box,due:now+DAY*MJ[box]});if(box>=MJ.length)setTimeout(()=>toast('✓ Method fixed: you used the fast route three times.'),200)}
-view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false;if(arg)P.acted=true;if(P.showJ){clearInterval(tick);pauseClock();journalView();savePS();return}
+/* Ending a set that has answers needs a yes: any button that would start another set asks first. */
+function askFirst(arg){if(P.noAsk){P.noAsk=false;return false}if(!liveSet()||P.i<1||arg==='journal'||arg==='set'||/^frq/.test(arg))return false;
+  return /^(one|new):/.test(arg)||normMode(arg)!==normMode(P.smode)}
+function askView(arg){const mix=P.smode==='mix'||P.smode==='review'||String(P.smode)[0]==='C',n=mix?Math.min(P.i+(P.checked?0:1),P.size):P.i+(P.checked?0:1);
+  const topic=/^(one:|T|new:T)/.test(arg),what=topic?'this topic':arg==='review'||arg==='new:review'?'the mistake review':'the new set';
+  app.innerHTML=`<h1>Practice</h1><div class="card askset" role="group" aria-labelledby="askh"><p class="note" id="askh" style="margin-top:0">You have a set in progress (question ${n}${mix?' of '+P.size:''}).</p>
+  <div class="row"><button type="button" class="pri" id="askback">Go back to it</button><button type="button" id="askend">End it and start ${what}</button></div></div>`;
+  app.querySelector('#askback').onclick=()=>{render('set');window.scrollTo(0,0);app.querySelector('#check,#next')?.focus()};
+  app.querySelector('#askend').onclick=()=>{P.noAsk=true;render(arg);window.scrollTo(0,0)};
+  setTimeout(()=>app.querySelector('#askback')?.focus(),0)}
+view.practice=(arg)=>{if(arg&&askFirst(arg)){P.showJ=false;clearInterval(tick);pauseClock();askView(arg);return}P.noAsk=false;if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false;if(arg)P.acted=true;if(P.showJ){clearInterval(tick);pauseClock();journalView();savePS();return}
   if(arg&&arg.startsWith('frq:')){const id=arg.slice(4);P.mode='frq';if(FR.id!==id)openFRQ(FRQS.some(q=>q.id===id)?id:null);clearInterval(tick);pauseClock();frqView();savePS();return}
   if(arg==='frq'||(!arg&&P.mode==='frq')){if(arg==='frq'&&FR.id){if(!FR.res)saveDraft();openFRQ(null)}P.mode='frq';clearInterval(tick);pauseClock();frqView();savePS();return}
   /* A set in progress is resumed, however Practice is opened. A new set starts only for another problem set,
@@ -2597,26 +2629,26 @@ view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false
    <div class="choices" role="group" aria-labelledby="pq">${P.order.map((ci,k)=>{const cls=P.checked?(ci===p.a?'right':ci===P.pick?'wrong':''):'';return `<button data-c="${ci}" aria-pressed="${P.pick===ci}" class="${cls}" ${P.checked?'disabled':''}><span class="l">${L[k]}</span><span>${p.ai?esc(p.c[ci]):p.c[ci]}</span></button>`}).join('')}</div>
    ${P.hint&&!P.checked?`<div class="hint">Hint: ${p.ai?esc(p.h):p.h}</div>`:''}
    <div aria-live="polite">${P.checked?`<p class="verdict ${P.pick===p.a?'ok':'no'}">${P.pick===p.a?'Correct.':'Not quite — the answer is '+L[P.order.indexOf(p.a)]+'.'}</p>
-     ${P.pick!==p.a&&p.w&&p.w[P.pick]?`<div class="tempt"><b>Why ${L[P.order.indexOf(P.pick)]} is tempting:</b> ${p.w[P.pick]}</div>`:''}
+     ${P.pick!==p.a&&p.w&&tw(p.w[P.pick])?`<div class="tempt"><b>Why ${L[P.order.indexOf(P.pick)]} is tempting:</b> ${p.w[P.pick]}</div>`:''}
      ${howBox(p)}
      <div class="sol"><b>${p.x?'Answer.':'Solution.'}</b> ${p.ai?esc(p.s):p.s}</div>${p.x?'':fastBox(p)}
      ${p.x?`<div class="fullsol"><p class="lbl">Full solution</p>${p.pl?`<div class="plan"><p class="lbl">Plan</p><p>${p.pl}</p></div>`:''}<ol class="wsteps xsteps">${p.x.map(([d,w,r])=>`<li><div class="sdo">${d}</div>${w?`<p class="swhy"><span class="lbl">Why</span> ${w}</p>`:''}${r?`<p class="srule"><span class="lbl">Rule</span> ${r}</p>`:''}</li>`).join('')}</ol>${fastBox(p)}${p.e?`<div class="chkans"><p class="lbl">Check the answer</p><p>${p.e}</p></div>`:''}${p.r?`<div class="tricky"><p class="lbl">What made this tricky</p><p>${p.r}</p></div>`:''}</div>`:''}
-     ${p.w?`<details class="alltempt"><summary>Why each wrong answer is tempting</summary><ul>${P.order.filter(ci=>ci!==p.a&&p.w[ci]).map(ci=>`<li><b>${L[P.order.indexOf(ci)]}.</b> ${p.w[ci]}</li>`).join('')}</ul></details>`:''}
-     ${P.pick!==p.a?`<p class="muted">Saved to your <button type="button" class="linkish" data-go="practice:journal">mistake journal</button>. It comes back tomorrow, then at growing gaps until you get it right three times.</p>`:''}`:''}</div>
+     ${p.w&&P.order.some(ci=>ci!==p.a&&tw(p.w[ci]))?`<details class="alltempt"><summary>Why each wrong answer is tempting</summary><ul>${P.order.filter(ci=>ci!==p.a&&tw(p.w[ci])).map(ci=>`<li><b>${L[P.order.indexOf(ci)]}.</b> ${p.w[ci]}</li>`).join('')}</ul></details>`:''}
+     ${P.pick!==p.a?`<p class="muted">Saved to your <button type="button" class="linkish" data-go="practice:journal">mistake journal</button>. It comes back tomorrow, then at growing gaps until you get it right three times.</p>`:P.set.length&&P.set[P.set.length-1].id===p.id&&P.set[P.set.length-1].hint?`<p class="muted hintnote">Saved to your <button type="button" class="linkish" data-go="practice:journal">journal</button> because you used a hint. It comes back tomorrow. Get it right without a hint three times to finish it.</p>`:''}`:''}</div>
    <div class="row" style="margin-top:14px">${P.checked?`<button class="pri" id="next">${done?'See results':'Next problem'}</button><button id="why">Explain it differently</button>`
      :`<button class="pri" id="check" ${P.pick==null?'disabled':''}>Check</button><button id="hint" ${P.hint?'disabled':''}>Hint</button>`}
-   ${done||isC?'':`<button id="gen" ${aiReady()&&!P.gen?'':'disabled'} ${aiReady()?'':'title="AI is not available in this view"'}>${P.gen?'Writing a problem…':'New AI problem'+(mix?'':' · Unit '+P.mode)}</button>`}</div>
+   ${done||isC?'':`<button id="gen" ${aiReady()&&!P.gen?'':'disabled'} ${aiReady()?'':'title="AI is not available in this view"'}>${P.gen?'Writing a problem…':'New AI problem'+(mix?'':String(P.mode)[0]==='T'?' on this topic':' · Unit '+P.mode)}</button>`}</div>
    <p class="muted" id="genmsg" aria-live="polite">${esc(P.genMsg)}</p>
   </div>`;
   const q=id=>app.querySelector(id);
-  q('#pm').value=String(P.mode).replace(/^C/,'');q('#pm').onchange=e=>render(e.target.value);
+  q('#pm').value=String(P.mode).replace(/^C/,'');q('#pm').onchange=e=>{P.noAsk=true;render(e.target.value)};
   q('#tm').onchange=e=>{P.timed=e.target.checked;P.acted=true;render()};
   app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{if(P.lvl===b.dataset.lv)return;P.lvl=b.dataset.lv;startSet(String(P.mode).replace(/^C/,''));render();app.querySelector(`[data-lv="${P.lvl}"]`)?.focus()});
   if(q('#cv')){q('#cv').value=P.calc;q('#cv').onchange=e=>{P.calc=e.target.value;startSet(P.mode);render();q('#cv')?.focus()}}
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{P.pick=+b.dataset.c;P.acted=true;render()});
   if(q('#hint'))q('#hint').onclick=()=>{P.hint=true;P.acted=true;render()};
   if(q('#check'))q('#check').onclick=()=>{pauseClock();P.checked=true;P.acted=true;P.i++;const ok=P.pick===p.a;if(ok)P.score++;const sec=Math.round(elapsed()/1000);
-    P.set.push({id:p.id,u:p.u,ok,hint:P.hint,s:sec,pick:P.pick});journal(p,ok&&!P.hint,P.pick);
+    P.set.push({id:p.id,u:p.u,ok,hint:P.hint,s:sec,pick:P.pick});journal(p,ok&&!P.hint,P.pick,ok&&P.hint);
     S.att.push({id:p.id,u:p.u,ok:ok&&!P.hint,d:today(),s:sec,t:Date.now()});S.att=S.att.slice(-600);save();render()};
   if(q('#next'))q('#next').onclick=()=>{P.acted=true;P.psNote='';if(done){P.results=true;render();window.scrollTo(0,0);return}P.genMsg='';loadProb(nextProb());render()};
   if(q('#why'))q('#why').onclick=()=>askTutor('I just did this AP Calc BC problem and want to understand it better.\n\nProblem: '+p.q+'\nChoices: '+p.c.join(' | ')+'\nCorrect answer: '+p.c[p.a]+(P.pick!==p.a?'\nI picked: '+p.c[P.pick]:'')+'\nGiven solution: '+p.s+'\n\nExplain it a different way, and tell me what concept I should review.','explain');
@@ -2710,27 +2742,30 @@ function fastBox(p){const pr=!p.ai&&FASTP[p.id],F=pr&&FAST[pr.s];if(!F)return ''
   return `<div class="fastr"><p class="lbl">⚡ Fast route: ${F.name}</p><p>${pr.fast}</p><p class="fspot"><b>How to spot it:</b> ${F.spot}</p><p>Rule: ${gLink(F.rule)} · ${fastBtn(F.id,'all about this shortcut')}</p></div>`}
 function journalView(){const all=mjList().sort((a,b)=>(a.fixed?1:0)-(b.fixed?1:0)||a.due-b.due),due=mjDue().length,L='ABCD';
   const when=e=>e.fixed?'Fixed ✓':e.due<=Date.now()?'Due now':'Next try '+new Date(e.due).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
-  app.innerHTML=`<h1>Mistake journal</h1><p>Every problem you miss lands here with the wrong answer you picked and why it was tempting. Retry it the next day, then after 3 and 7 days. Three unaided wins and it's fixed. A <span class="ftag">Method</span> entry is a problem you solved the slow way: it comes back the same way, and three fast solves fix it.</p>
+  app.innerHTML=`<h1>Mistake journal</h1><p>Every problem you miss lands here with the wrong answer you picked and why it was tempting. Retry it the next day, then after 3 and 7 days. Three unaided wins and it's fixed. A <span class="htag">Right with a hint</span> entry is a problem you got right only after a hint: it comes back the same way. A <span class="ftag">Method</span> entry is a problem you solved the slow way: it comes back the same way, and three fast solves fix it.</p>
   <div class="row"><button class="pri" data-go="practice:review" ${due?'':'disabled'}>Review ${due} due mistake${due===1?'':'s'}</button><button data-go="practice:set">Back to practice</button></div>
   ${all.length?`<div class="mj">${all.map(e=>{const p=probById(e.pid);if(e.kind==='method'){const pr=FASTP[e.pid],F=FAST[pr.s];
     return `<article class="card mjc mjm ${e.fixed?'fixed':''}" id="${mjAnchor(e)}" tabindex="-1"><span class="tag">Unit ${p.u}</span> <span class="ftag">Method</span> <span class="muted">${when(e)}${e.n>1?' · slow way '+e.n+' times':''}</span>
     <div class="q">${p.q}</div><p>Your answer can be right, but you used the slow way. Next time, try ${fastBtn(F.id)}.</p>${slowFast(pr.slow,pr.fast,F)}
-    <div class="row"><button type="button" data-go="practice:one:${p.id}">Try it the fast way</button></div></article>`}const w=p.w&&p.w[e.pick];return `<article class="card mjc ${e.fixed?'fixed':''}" id="mj-${e.id}" tabindex="-1"><span class="tag">Unit ${p.u}${p.ai?' · AI-made':''}</span> <span class="muted">${when(e)}${e.n>1?' · missed '+e.n+' times':''}</span>
+    <div class="row"><button type="button" data-go="practice:one:${p.id}">Try it the fast way</button></div></article>`}if(mjHint(e,p))return `<article class="card mjc mjh ${e.fixed?'fixed':''}" id="mj-${e.id}" tabindex="-1"><span class="tag">Unit ${p.u}${p.ai?' · AI-made':''}</span> <span class="htag">Right with a hint</span> <span class="muted">${when(e)}</span>
+    <div class="q">${p.ai?esc(p.q):p.q}</div><p>You got it with a hint. Try it again without one.</p><p><b>Answer:</b> ${p.ai?esc(p.c[p.a]):p.c[p.a]}</p>
+    <details><summary>Solution</summary><div class="sol">${p.ai?esc(p.s):p.s}</div></details></article>`;
+    const w=p.w&&tw(p.w[e.pick])&&p.w[e.pick];return `<article class="card mjc ${e.fixed?'fixed':''}" id="mj-${e.id}" tabindex="-1"><span class="tag">Unit ${p.u}${p.ai?' · AI-made':''}</span> <span class="muted">${when(e)}${e.n>1?' · missed '+e.n+' times':''}</span>
     <div class="q">${p.ai?esc(p.q):p.q}</div><p><b>You picked:</b> ${p.ai?esc(p.c[e.pick]??''):p.c[e.pick]??''} · <b>Answer:</b> ${p.ai?esc(p.c[p.a]):p.c[p.a]}</p>${w?`<p class="tempt"><b>Why it was tempting:</b> ${w}</p>`:''}
     <details><summary>Solution</summary><div class="sol">${p.ai?esc(p.s):p.s}</div></details></article>`}).join('')}</div>`
   :`<div class="card empty"><p class="note" style="margin-top:0">Your journal is empty.</p><p>When you miss a practice problem, it's saved here so you can come back to it.</p></div>`}`}
 function showResults(){const set=P.set,n=set.length||1,per={};set.forEach(a=>{per[a.u]=per[a.u]||[0,0];per[a.u][1]++;if(a.ok)per[a.u][0]++});
   const avg=Math.round(set.reduce((s,a)=>s+(a.s||0),0)/n),hints=set.filter(a=>a.ok&&a.hint).length,pct=P.score/n;
-  app.innerHTML=`<h1>${P.mode==='review'?'Mistake review done':'Set complete'}: ${P.score}/${set.length}</h1><p class="note">${pct>=.8?'Exam-ready pace on these. Keep the streak going.':pct>=.5?'Solid base. The misses below are your next study targets.':'Good — now you know exactly what to work on. Read the lesson, then retry.'}</p>
-  <div class="card stamped"><span class="stamp" aria-hidden="true">${pct>=.8?'EXAM<br>READY':'SET<br>DONE'}</span><p style="padding-right:96px">Average time per question: <b>${avg}s</b> ${avg>120?'(AP pace is about 120s — speed comes with reps)':'(on AP pace)'}</p>
+  app.innerHTML=`<h1>${P.mode==='review'?'Mistake review done':'Set complete'}: ${P.score}/${set.length}</h1><p class="note">${pct>=.8?'Exam-ready on these. Keep the streak going.':pct>=.5?'Solid base. The misses below are your next study targets.':'Good — now you know exactly what to work on. Read the lesson, then retry.'}</p>
+  <div class="card stamped"><span class="stamp" aria-hidden="true">${pct>=.8?'EXAM<br>READY':'SET<br>DONE'}</span><p style="padding-right:96px">${avg<45?`Average <b>${avg} s</b> per question. The AP pace is about 2 min, so take your time.`:`Average time per question: <b>${avg} s</b> ${avg>120?'(AP pace is about 2 min — speed comes with reps)':'(on AP pace)'}`}</p>
   ${hints?`<p class="muted">${hints} of your correct answers used a hint. They count here, but your unit accuracy only counts unaided answers.</p>`:''}
   <table class="sheet"><tbody>${Object.entries(per).map(([u,[a,b]])=>`<tr><td>Unit ${u}: ${esc(UNITS[u-1].title)}</td><td>${a}/${b} ${a<b?`<button data-go="learn:${u}" style="margin-left:10px">Review lesson</button>`:''}</td></tr>`).join('')}</tbody></table>
   <div class="row" style="margin-top:14px"><button class="pri" data-go="practice:mix">Another set</button><button data-go="today">Back to today</button></div></div>`}
 
-async function genProb(){if(P.gen||!sample)return;const w=P.mode==='mix'?weakest():UNITS[+P.mode-1];
+async function genProb(){if(P.gen||!sample)return;const tp=String(P.mode)[0]==='T'?P.mode.slice(1):null,w=P.mode==='mix'?weakest():UNITS[(tp?parseInt(tp,10):+P.mode)-1];
   if(!w){P.genMsg='Mark some topics as learned first, so the AI knows what to ask about.';render();return}
   const u=w.n,unit=UNITS[u-1];P.gen=true;P.genMsg='Writing a new Unit '+u+' problem…';render();
-  const tl=learned(u),topics=(tl.length?tl:TOPICS[u]).map(x=>x[1]).join('; '),later=tl.length?TOPICS[u].filter(([t])=>!topicOn(t)).map(x=>x[1]).join('; '):'';
+  const tl=learned(u),topics=tp&&TNAME[tp]?TNAME[tp]:(tl.length?tl:TOPICS[u]).map(x=>x[1]).join('; '),later=tl.length?TOPICS[u].filter(([t])=>!topicOn(t)).map(x=>x[1]).join('; '):'';
   const prompt='Write ONE original AP Calculus BC multiple-choice question for Unit '+u+' ('+unit.title+'), at real exam difficulty, no calculator. It must only test these topics'+(tl.length?', which the student has learned':'')+': '+topics+'.'+(later?' Do NOT require any of these, which the student has not learned yet: '+later+'.':'')+' Earlier units may be used as background skills only if the student has learned them. Solve it yourself first and double-check that exactly one choice is correct and the distractors reflect common student mistakes.\nReturn ONLY a JSON object, no prose, no code fence: {"q":"question","c":["choice","choice","choice","choice"],"a":index_of_correct_0_to_3,"h":"one-sentence hint","s":"concise worked solution"}.\nUse $...$ around all math (LaTeX). In the JSON strings every LaTeX backslash must be written as a double backslash.';
   try{const r=await sample(prompt,{modelTier:'default',cache:false});let t=r.text;t=t.slice(t.indexOf('{'),t.lastIndexOf('}')+1);
     t=t.replace(/(\\+)([a-zA-Z])/g,(m,b,c,off,str)=>b.length%2&&!(c==='n'&&!/[a-zA-Z]/.test(str[off+m.length]||''))?'\\'+m:m);
@@ -2786,7 +2821,7 @@ function render(arg){document.getElementById('backchip')?.remove();let h=(locati
   document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(route==='gaps'||route==='fast'?'practice':route)?'page':'false'));
   if(route!=='practice'){clearInterval(tick);pauseClock()}
   const ae=document.activeElement,fk=ae&&app.contains(ae)?focusKey(ae):null;
-  const wh=document.getElementById('where');if(wh){wh.textContent=whereText()==='Not set'?'Set where I am':whereText();wh.setAttribute('aria-current',route==='course'?'page':'false')}
+  const wh=document.getElementById('where');if(wh){wh.textContent=whereText()==='Not set'?'Set where I am':whereText();wh.dataset.short=whereShort();wh.setAttribute('aria-current',route==='course'?'page':'false')}
   if(route!=='practice'&&document.body.classList.contains('focusmode'))setFocusMode(false);
   view[route](arg);if(route==='practice'||route==='gaps'||route==='fast')pvMount();tex(app);restoreFocus(fk);
   app.querySelectorAll('h2').forEach(h=>{if(h.querySelector('.mk')||!h.firstChild)return;const sp=document.createElement('span');sp.className='mk';while(h.firstChild&&!(h.firstChild.nodeType===1&&h.firstChild.classList.contains('fold')))sp.appendChild(h.firstChild);h.prepend(sp)});
@@ -2851,7 +2886,7 @@ function onLessonScroll(){if(route!=='learn')return;const bar=document.getElemen
   const pi=document.getElementById('readp');if(pi)pi.style.width=(p*100).toFixed(1)+'%';
   if(!jumpTo.busy&&cur.id!==onLessonScroll.last){onLessonScroll.last=cur.id;trackLast(cur.id==='ls-q'?'':cur.id,cur.id==='ls-q'?'':nm)}}
 addEventListener('scroll',()=>{if(route!=='learn'||secRAF)return;secRAF=requestAnimationFrame(()=>{secRAF=0;onLessonScroll()})},{passive:true});
-const setHdr=()=>document.documentElement.style.setProperty('--hdr',(document.querySelector('header')?.offsetHeight||64)+'px');addEventListener('resize',setHdr);setHdr();
+const setHdr=()=>document.documentElement.style.setProperty('--hdr',(document.querySelector('header')?.offsetHeight||64)+'px');addEventListener('resize',setHdr);setHdr();if(window.ResizeObserver)new ResizeObserver(setHdr).observe(document.querySelector('header'));
 /* Keep keyboard focus in place when a view redraws (otherwise it falls back to the page body). */
 const FKEYS=['c','plan','topic','u','m','why','sec','s'];
 function focusKey(el){if(el.id)return '#'+CSS.escape(el.id);for(const k of FKEYS)if(el.dataset[k]!=null)return `[data-${k}="${CSS.escape(el.dataset[k])}"]`;if(el.dataset.go)return `[data-go="${CSS.escape(el.dataset.go)}"]`;return null}
@@ -2861,7 +2896,9 @@ function restoreFocus(k){if(!k)return;const ok=e=>e&&!e.disabled&&e.offsetParent
 function goTo(r,a){if(location.hash==='#'+r){render(a);window.scrollTo(0,0);focusHead()}else{pendingArg=a;location.hash=r}}
 function focusHead(){const h=app.querySelector('[data-head]')||app.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 let pendingArg=null;
-window.addEventListener('hashchange',()=>{const a=pendingArg;pendingArg=null;if(a==null&&location.hash==='#formulas')fBank=null;render(a);window.scrollTo(0,0);if(!document.getElementById('ta')||document.activeElement!==document.getElementById('ta'))focusHead()});
+/* The Practice tab opens practice questions, also when the journal is open on the same page. */
+document.getElementById('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#practice'&&location.hash==='#practice'&&P.showJ){e.preventDefault();P.showJ=false;render();window.scrollTo(0,0);focusHead()}});
+window.addEventListener('hashchange',()=>{const a=pendingArg;pendingArg=null;if(a==null&&location.hash==='#practice')P.showJ=false;if(a==null&&location.hash==='#formulas')fBank=null;render(a);window.scrollTo(0,0);if(!document.getElementById('ta')||document.activeElement!==document.getElementById('ta'))focusHead()});
 document.addEventListener('keydown',e=>{const t=e.target,typing=/TEXTAREA|SELECT|INPUT/.test(t.tagName)||t.isContentEditable;
   if(e.key==='Escape'&&document.body.classList.contains('focusmode')&&!document.getElementById('keys').open){setFocusMode(false);return}
   if(typing||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,b=id=>document.getElementById(id),onBtn=/^(BUTTON|A|SUMMARY|SELECT)$/.test(t.tagName);
@@ -2996,7 +3033,16 @@ function targetName(g){const [u,t,a]=g.split(':'),TU=TL[u],T=TU&&TU.t[t];if(!T)r
   if((m=a.match(/^(.*)-(\d+)$/))){const b2=T.boxes.find(b=>b.id===m[1]);if(b2)return tn+`Proof step ${m[2]}: `+noBtn(b2.h)}
   return tn+TNAME[t]}
 let gCur=null;
-const gLink=(g,label)=>`<button type="button" class="linkish rlink" data-rule="${esc(g)}">${label||targetName(g)}</button>`;
+/* Math in plain words, for screen readers when a label or heading is only math. */
+function sayTex(t){let x=String(t).replace(/<[^>]*>/g,'').replace(/\$/g,' ');
+  for(let i=0;i<4;i++)x=x.replace(/\\d?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,' $1 over $2 ').replace(/\\d?frac\s*(\w)(\w)/g,' $1 over $2 ').replace(/\\sqrt\{([^{}]*)\}/g,' square root of $1 ').replace(/\|([^|]*)\|/g,' absolute value of $1 ');
+  x=x.replace(/\\int_\{?([^{}\s^]*)\}?\^\{?([^{}\s]*)\}?/g,' integral from $1 to $2 of ').replace(/\\int/g,' integral of ').replace(/\\lim_\{([^{}]*)\}/g,' limit as $1 of ').replace(/\\to/g,' goes to ')
+   .replace(/\\(displaystyle|left|right|quad|qquad|,|;|!)/g,' ').replace(/\\(ln|sin|cos|tan|cot|sec|csc|arcsin|arctan|log)/g,' $1 ').replace(/\\infty/g,' infinity ').replace(/\\(\w+)/g,' $1 ')
+   .replace(/\^\{([^{}]*)\}/g,' to the power $1 ').replace(/\^(\w)/g,' to the power $1 ').replace(/_\{?(\w+)\}?/g,' sub $1 ').replace(/[{}]/g,' ')
+   .replace(/=/g,' equals ').replace(/\+/g,' plus ').replace(/(^|\s)-/g,'$1minus ').replace(/'/g,' prime ').replace(/\s+/g,' ').trim();return x}
+/* Only math, no words outside it? */
+const mathOnly=t=>{const r=String(t||'').replace(/<[^>]*>/g,'');return r.includes('$')&&!/[A-Za-z]{2,}/.test(r.replace(/\$[^$]*\$/g,''))};
+const gLink=(g,label)=>{const l=label||targetName(g),plain=mathOnly(l)?` aria-label="${esc(sayTex(l))}"`:'';return `<button type="button" class="linkish rlink" data-rule="${esc(g)}"${plain}>${l}</button>`};
 /* ---------- FAST ROUTES (fast.js): one shared list of shortcuts, used by the drills, "How did you solve it?",
    the Fast route box, patterns, search and the roadmap.
    FAST[id]={id,name,topic,u,rule,what,why,spot,slow,fast,how:[fast,slow,other],pattern,probs:[{pid,fast,slow}],drills:[{q,ch:[{t,why,kind}]}]}
@@ -3086,7 +3132,7 @@ function gapPatterns(u){const ts=Object.keys(GAP).filter(t=>parseInt(t,10)===u),
     if(r&&!gaps&&ms.lvl==='weak')out.push(`Topic ${tnum(t)} (${TNAME[t]}): you know the ideas, but practice is shaky (${ms.ok} of ${ms.n} right recently). The gap may be in carrying out the steps. Redo a worked example, then practice.`);
     else if(r&&gaps&&ms.lvl==='strong')out.push(`Topic ${tnum(t)} (${TNAME[t]}): practice looks solid, but the check found ${gaps} gap${gaps>1?'s':''}. Easier questions can hide a gap that a harder one will expose.`);
     else if(!r&&ms.lvl==='weak')out.push(`Topic ${tnum(t)} (${TNAME[t]}): practice says it’s shaky (${ms.ok} of ${ms.n} right recently). Run its gap check to find out which idea is missing.`)}
-  const mj=mjList().filter(e=>e.kind!=="method"&&!e.fixed&&probById(e.id)&&probById(e.id).u===u),by={};for(const e of mj){const p=probById(e.id);const t=(p.t||[])[0];if(t&&ts.includes(t))(by[t]=by[t]||[]).push(e)}
+  const mj=mjList().filter(e=>e.kind!=="method"&&!e.fixed&&!mjHint(e,probById(e.id))&&probById(e.id)&&probById(e.id).u===u),by={};for(const e of mj){const p=probById(e.id);const t=(p.t||[])[0];if(t&&ts.includes(t))(by[t]=by[t]||[]).push(e)}
   for(const [t,es] of Object.entries(by))if(es.length>=2){const due=es.filter(e=>e.due<=Date.now()).length;out.push(`${es.length} mistakes in your journal are from Topic ${tnum(t)} (${TNAME[t]})${due?`, and ${due} ${due>1?'are':'is'} due now`:''}. Two or more misses on one topic usually point to one missing idea.`)}
   const ids=new Set(PROBS.filter(p=>p.u===u).map(p=>p.id)),at=S.att.filter(a=>ids.has(a.id)).slice(-20);
   if(at.length>=5){const avg=at.reduce((n,a)=>n+(a.s||0),0)/at.length;if(avg>150)out.push(`Your last ${at.length} Unit ${u} practice questions took ${Math.round(avg/6)/10} minutes each on average. The AP pace is about 2 minutes. Slow questions often mean a rule you have to rebuild each time: put it on a flashcard.`)}
@@ -3124,7 +3170,7 @@ function gapHome(){GS.done=null;const us=gapUnits(),R=S.gap||{},all=mixTopics('a
    <div class="row"><button class="hl" data-go="course">Set where I am</button></div>`}</section>
   <section class="card" id="gone"><h2>Check one unit or topic</h2>${us.map(u=>{const ts=Object.keys(GAP).filter(t=>parseInt(t,10)===u);
    return `<h3 class="gunit">${uTitle(u)}</h3><div class="row"><button data-go="gaps:mix:${u}">Check all of Unit ${u} (${Math.min(MIXN,qcount(ts))} questions)</button><button data-go="cmap:${u}">See Unit ${u} on the roadmap</button></div>
-   <ol class="gtopics">${ts.map(t=>{const ms=mastery(t);return `<li><div><b>Topic ${tnum(t)}: ${TNAME[t]}</b><span class="muted">${gapWhen(t)||'Not checked yet'} · practice: <span class="mt ${ms.lvl}"><span class="dot" aria-hidden="true"></span>${LVL[ms.lvl]}</span></span></div><button class="${R[t]?'':'pri'}" data-go="gaps:${u}:${t}">${R[t]?'Check again':'Check'}</button></li>`}).join('')}</ol>`}).join('')}</section>
+   <ol class="gtopics">${ts.map(t=>{const ms=mastery(t);return `<li><div><b>Topic ${tnum(t)}: ${TNAME[t]}</b><span class="muted">${gapWhen(t)||'Not checked yet'} · practice: <span class="mt ${ms.lvl}"><span class="dot" aria-hidden="true"></span>${lvlName(ms)}</span></span></div><button class="${R[t]?'':'pri'}" data-go="gaps:${u}:${t}">${R[t]?'Check again':'Check'}</button></li>`}).join('')}</ol>`}).join('')}</section>
   <section class="card" id="gaplist"><h2>Your gap list</h2>${done.length?us.map(u=>{const ts=done.filter(t=>parseInt(t,10)===u);
    return ts.length?`<h3 class="gunit">${uTitle(u)}</h3>${ts.map(t=>`<h4 class="gtop">Topic ${tnum(t)}: ${TNAME[t]} <span class="muted">${gapWhen(t)}</span></h4><p class="grm">${rmLink(t)}</p>${gapList(t)}`).join('')}`:''}).join(''):'<p class="muted">Nothing yet. Run a check above, and its ideas show up here.</p>'}</section>
   ${fastSection()}
@@ -3216,7 +3262,7 @@ const rmFast=g=>Object.values(FAST).filter(F=>F.rule===g).map(F=>{const st=methS
   return `<p class="rmfast">⚡ ${fastBtn(F.id,'Fast route: '+F.name)} ${st?(st.v==='fast'?'<span class="ftag">✓ fast</span>':'<span class="gtag">⚠ method gap</span>'):'<span class="ntag">not tried</span>'}</p>`}).join('');
 function rmKey(TU){const u=TU.n,ts=TU.order.filter(t=>TU.t[t]&&TU.t[t].boxes.length);if(!ts.length)return '';const all=!!RMO[u]&&ts.every(t=>RMO[u].has(t));
   return `<div class="rmkey"><div class="row"><button type="button" id="rmall" aria-expanded="${all}">${all?'Hide all rules and ideas':'Show all rules and ideas'}</button></div>
-   <ul class="cmleg" aria-label="What the dots mean"><li>${mdot('strong','Solid')} Solid</li><li>${mdot('mid','Getting there')} Getting there</li><li>${mdot('weak','Shaky, or gap found')} Shaky, or gap found</li><li>${mdot('new','Not practiced or checked yet')} Not practiced or checked yet</li></ul>
+   <ul class="cmleg" aria-label="What the dots mean"><li>${mdot('strong','Solid')} Solid</li><li>${mdot('mid','Getting there')} Getting there</li><li>${mdot('weak','Shaky, or gap found')} Shaky, or gap found</li><li>${mdot('few','Under 3 tries')} Under 3 tries</li><li>${mdot('new','Not practiced or checked yet')} Not practiced or checked yet</li></ul>
    <p class="muted rmnote">Tap a topic to open its lesson, or open “Rules and ideas” under it. A topic’s dot uses your practice, flashcards and gap checks. An idea’s dot comes from your last gap check. A rule’s dot uses its ideas and your practice on that topic.</p></div>`}
 function rmBind(TU){const u=TU.n,set=RMO[u]=RMO[u]||new Set(),ds=[...app.querySelectorAll('details.rmd')],b=app.querySelector('#rmall');
   const upd=()=>{if(!b)return;const all=ds.every(d=>d.open);b.textContent=all?'Hide all rules and ideas':'Show all rules and ideas';b.setAttribute('aria-expanded',String(all))};
