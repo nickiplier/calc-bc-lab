@@ -380,7 +380,20 @@ dialog.keys dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0
 kbd{font:700 13px/1 ui-monospace,monospace;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:3px 6px;background:var(--tint)}
 body.focusmode header,body.focusmode .scope,body.focusmode #pm,body.focusmode label:has(#tm),body.focusmode [data-go="practice:journal"],body.focusmode h1,body.focusmode .skip{display:none}
 body.focusmode main{max-width:760px;padding-top:64px}
-body.focusmode .lvbox,body.focusmode #focusb,body.focusmode .lvnote{display:none}
+body.focusmode .lvbox,body.focusmode #focusb,body.focusmode .lvnote,body.focusmode .qset{display:none}
+body.noai [data-ask]{display:none!important}
+.qbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:4px 0 0;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
+.qbar .qpos{font-weight:700}.qbar .qsc{color:var(--soft)}.qbar .timer{margin:0}.qbar .qbtns{margin-left:auto;display:flex;gap:10px;align-items:center}.qbar #focusb{min-height:36px;padding:4px 12px}
+.qnote{margin:8px 0 0}
+.pcont{border-color:var(--pen)}.pcont .lbl{margin:0}
+.pwhat{border:0;margin:0;padding:0;display:grid;gap:8px}.pwhat legend{font-weight:700;font-size:18px;margin-bottom:8px;padding:0}
+.pch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;min-height:44px}
+.pch.on{border-color:var(--pen);background:var(--tint)}.pch.off{opacity:.7;cursor:default}.pch input{width:20px;height:20px;margin:0;flex:none}
+.pch>span:not(.psel){flex:1 1 14em}.psel{display:flex;flex-wrap:wrap;gap:8px;width:100%;padding-left:30px}.psel select{max-width:100%;min-width:0;flex:1 1 12em}
+.psets{margin-top:16px}.psets .ph{font-size:18px;margin:0 0 8px}.prow{gap:10px 22px;margin-top:10px}.pclock{gap:10px;margin-top:12px;align-items:flex-start}.pclock input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.pcont+.pstart{margin-top:14px}.pclock{flex-wrap:nowrap}.pstart .scope{margin-top:14px}.plinks{margin-top:14px}
+.pretry{margin-top:14px;border-color:var(--pen)}
+@media (max-width:700px){.psel{padding-left:0}.qbar{font-size:14px;gap:6px 10px}}
 .exitfocus{position:fixed;top:10px;right:12px;z-index:10;font-size:14px;min-height:38px;padding:4px 12px}
 .secbar{position:sticky;top:var(--hdr,64px);z-index:4;margin:0 -6px;padding:8px 10px 10px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(4px);display:flex;gap:10px;align-items:baseline;font-size:14px;border-bottom:1px solid var(--line)}
 .secbar .sb-u{font-weight:700;color:var(--pen)}.secbar .sb-s{font-family:Kalam,cursive;font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2123,9 +2136,11 @@ try{const r=JSON.parse(localStorage.getItem('calcbc')||'null');if(r&&r.cards)S=O
 let cloud=null,saveT=null,syncNote='';
 function toast(html,cls){document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast '+(cls||'');t.setAttribute('role','status');t.innerHTML=html;document.body.appendChild(t);setTimeout(()=>t.remove(),3800)}
 const ring=(p,cls)=>{const r=22,c=2*Math.PI*r;return `<svg viewBox="0 0 52 52" aria-hidden="true"><circle class="bg" cx="26" cy="26" r="${r}"/><circle class="fg" cx="26" cy="26" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${c.toFixed(1)}" data-off="${(c*(1-Math.max(0,Math.min(1,p)))).toFixed(1)}"/></svg>`};
-function saveLocal(){try{localStorage.setItem('calcbc',JSON.stringify(S))}catch(e){}}
-function pushCloud(){clearTimeout(saveT);saveT=null;if(cloud)cloud.set({json:JSON.stringify(S),updated:S.updated}).catch(()=>{syncNote='is saved in this browser. (The last sync to your account failed; it will retry on your next change.)'})}
-function save(){S.updated=Date.now();if(!S.days.includes(today())){S.days.push(today());const n=streak();if(n>=2)setTimeout(()=>toast(`<span class="flame" aria-hidden="true"></span>${n}-day streak! Keep it going.`,'streak'),300)}S.days=S.days.slice(-120);
+/* pprefs (Stage C) is the newest field: keep it last in the saved copy, after meth. */
+function keepOrder(){if(S&&'pprefs' in S&&Object.keys(S).pop()!=='pprefs'){const v=S.pprefs;delete S.pprefs;S.pprefs=v}}
+function saveLocal(){keepOrder();try{localStorage.setItem('calcbc',JSON.stringify(S))}catch(e){}}
+function pushCloud(){clearTimeout(saveT);saveT=null;keepOrder();if(cloud)cloud.set({json:JSON.stringify(S),updated:S.updated}).catch(()=>{syncNote='is saved in this browser. (The last sync to your account failed; it will retry on your next change.)'})}
+function save(){S.updated=Date.now();if(!S.days.includes(today())){S.days.push(today());const n=streak();if(n>=2)setTimeout(()=>toast(`<span class="flame" aria-hidden="true"></span>${n}-day streak! Keep it going.`,'streak'),300)}S.days=S.days.slice(-120);keepOrder();
   try{localStorage.setItem('calcbc',JSON.stringify(S))}catch(e){}
   clearTimeout(saveT);saveT=setTimeout(pushCloud,1500)}
 /* Two copies of progress (this browser and the account) are merged, never overwritten wholesale.
@@ -2210,7 +2225,7 @@ const app=document.getElementById('app');
 const view={};
 let route='today';
 
-view.today=()=>{
+view.today=()=>{const L0=S.last,contShown=!!(L0&&L0.r==='practice'&&Date.now()-L0.t<=14*DAY&&liveSet()&&normMode(P.smode)===normMode(L0.a));
   const w0=weakest(),w=w0&&acc(w0.n).n?w0:null,d=due().length,todayN=S.att.filter(a=>a.d===today()).length,now=nowUnits()[0];
   const next=now&&TOPICS[now.n].find(([t])=>!topicOn(t));
   const nIn=CARDS.filter(itemOn).length,pIn=PROBS.filter(itemOn).length;
@@ -2221,7 +2236,7 @@ view.today=()=>{
      <div class="ring goal">${ring(todayN/10)}<div><b>${todayN}/10</b><span>problems today</span></div></div>
      <div class="ring">${ring(settled)}<div><b>${Math.round(settled*100)}%</b><span>formulas settled · ${d} due</span></div></div>
      <div class="ring">${ring(lt.length?solid/lt.length:0)}<div><b>${solid}/${lt.length}</b><span>topics solid</span></div></div></div>`})()}
-  ${(()=>{const L=S.last;if(!L||!L.r||Date.now()-L.t>14*DAY)return '';const ended=L.r==='practice'&&!/^(frq|journal|review)/.test(String(L.a))&&!(liveSet()&&normMode(P.smode)===normMode(L.a));
+  ${(()=>{const L=S.last;if(!L||!L.r||Date.now()-L.t>14*DAY)return '';const ended=L.r==='practice'&&!/^(frq|journal|review|retry)/.test(String(L.a))&&!(liveSet()&&normMode(P.smode)===normMode(L.a));
      return `<div class="card continue"><p class="note">Pick up where you left off:</p><b style="flex:1 1 12em">${esc(ended?L.l.replace(/ \(question.*\)$/,'')+'. That set has ended, so this starts a new one.':L.l)}</b><button class="hl" data-go="${L.r+(L.a?':'+L.a:'')}">${ended?'Start a new set':'Continue'}</button></div>`})()}
   ${S.plan?'':`<div class="card setup"><h2>Tell the lab where you are in the course</h2><p>Right now everything from all 10 units is mixed in. Mark the unit and topics you've learned, and your formulas, practice and tutor will stick to those.</p><button class="hl" data-go="course">Set where I am</button></div>`}
   ${(()=>{const r=recNext();return r?`<div class="card next"><span class="n">Study next</span><b>${esc(r.h)}</b><p>${r.p}</p><div class="row"><button class="pri" data-go="${r.go}">${r.b}</button>${r.l?`<button data-go="${r.l}">Read the lesson</button>`:''}</div></div>`:''})()}
@@ -2231,7 +2246,7 @@ view.today=()=>{
    :S.plan&&UNITS.find(u=>plan(u.n)!=='not')?(u=>`<div class="card step"><span class="n">1 · Understand</span><b>Unit ${u.n}: ${esc(u.title)}</b><p>Pick a lesson you\u2019ve covered. Learn why it works, play with the visual, then check your understanding.</p><button data-go="learn:${u.n}">Open lesson</button></div>`)(UNITS.find(u=>plan(u.n)!=='not'))
    :`<div class="card step"><span class="n">1 · Understand</span><b>Unit 1: ${esc(UNITS[0].title)}</b><p>You haven\u2019t marked anything as learned yet, so start at the beginning, or tell the lab where your class is.</p><button data-go="learn:1">Open lesson</button></div>`}
    <div class="card step ${d?'now':''}"><span class="n">2 · Memorize</span><b>${d?d+' formulas to recall':'Formulas all caught up'}</b><p>Only formulas from topics you've learned. Ones you miss come back sooner; ones you know get spaced out.</p><button class="${d?'hl':''}" data-go="formulas">${d?'Start review':'Cram anyway'}</button></div>
-   <div class="card step ${d?'':'now'}"><span class="n">3 · Practice</span><b>10-question mixed set</b><p>From what you've learned, weighted toward what you miss most, on an AP clock (2 min each).</p>${liveSet()&&P.smode==='mix'?`<button class="${d?'':'hl'}" data-go="practice:mix">Continue set · question ${Math.min(P.i+(P.checked?0:1),P.size)} of ${P.size}</button>`:`<button class="${d?'':'hl'}" data-go="practice:mix">Start set</button>`}</div>
+   <div class="card step ${d?'':'now'}"><span class="n">3 · Practice</span><b>${prefs().size}-question mixed set</b><p>From what you've learned, weighted toward what you miss most, on an AP clock (2 min each).</p>${liveSet()&&P.smode==='mix'&&!contShown?`<button class="${d?'':'hl'}" data-go="practice:mix">Continue set · question ${Math.min(P.i+(P.checked?0:1),P.size)} of ${P.size}</button>`:liveSet()?`<button data-go="practice:new:mix">Start a new set</button>`:`<button class="${d?'':'hl'}" data-go="practice:mix">Start set</button>`}</div>
   </div>
   <h2>Where you stand</h2>
   <p class="muted">Bar = practice accuracy (last 20 tries). Red under 60%. Formula column = how settled your flashcards are. Faded units are ones you haven't started.</p>
@@ -2486,12 +2501,13 @@ view.formulas=(arg)=>{if(typeof arg==='string'&&arg[0]==='B'){fBank=+arg.slice(1
 
 /* Practice. The clock only runs while the practice tab is open and the page is visible.
    A mixed set is P.size questions (10, or fewer when fewer problems match what you've learned), tracked in P.set. */
-let P={lvl:'all',calc:'any',lvlOut:false,out:false,i:0,pick:null,checked:false,hint:false,score:0,mode:'mix',timed:true,cur:null,order:[],el:0,run:null,set:[],size:10,gen:false,genMsg:'',results:false};
+let P={screen:'start',onQ:false,psize:10,rq:[],lastMiss:[],lvl:'all',calc:'any',lvlOut:false,out:false,i:0,pick:null,checked:false,hint:false,score:0,mode:'mix',timed:true,cur:null,order:[],el:0,run:null,set:[],size:10,gen:false,genMsg:'',results:false};
 let tick=null;
 const elapsed=()=>P.el+(P.run?Date.now()-P.run:0);
 function pauseClock(){if(P.run){P.el+=Date.now()-P.run;P.run=null}}
-function resumeClock(){if(!P.run&&P.cur&&!P.checked)P.run=Date.now()}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseClock();if(liveSet()||S.ps){savePS();if(saveT)pushCloud()}}else if(route==='practice')resumeClock()});
+/* The clock runs only while a question is on screen (P.onQ), never on the start page. */
+function resumeClock(){if(!P.run&&P.cur&&!P.checked&&P.onQ)P.run=Date.now()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseClock();if(liveSet()||S.ps){savePS();if(saveT)pushCloud()}}else if(route==='practice'&&P.onQ)resumeClock()});
 function nextProb(){const m=String(P.mode);let pool;P.out=false;P.lvlOut=false;
   const used=new Set(P.set.map(a=>a.id)),recent=new Set(S.att.slice(-12).map(a=>a.id));
   if(m[0]==='C'){const L0=lvBase(m);P.out=L0.out;const left=L0.ch.filter(p=>(P.calc==='any'||(P.calc==='calc')===!!p.k)&&!used.has(p.id));return left.length?left[Math.floor(Math.random()*left.length)]:null}
@@ -2501,14 +2517,27 @@ function nextProb(){const m=String(P.mode);let pool;P.out=false;P.lvlOut=false;
     if(!us.length)return null;
     const ws=us.map(u=>{const a=acc(u.n);return{u:u.n,w:1+3*(1-(a.p??0.5))}});
     let r=Math.random()*ws.reduce((s,x)=>s+x.w,0),pickU=ws[0].u;for(const x of ws){r-=x.w;if(r<=0){pickU=x.u;break}}pool=PROBS.filter(p=>p.u===pickU&&itemOn(p))}
+  else if(m==='retry'){const id=(P.rq||[]).find(id=>!used.has(id)&&probById(id));return id?probById(id):null}
   else if(m==='review'){const ids=[...new Set(mjDue().map(e=>e.pid))].filter(id=>!used.has(id));if(!ids.length)return null;const id=ids[0];return probById(id)}
   else if(m[0]==='T'){const t=m.slice(1);pool=PROBS.filter(p=>(p.t||[]).includes(t)&&itemOn(p));if(!pool.length){pool=PROBS.filter(p=>(p.t||[]).includes(t));P.out=true}}
   else{pool=PROBS.filter(p=>p.u===+m&&itemOn(p));if(!pool.length){pool=PROBS.filter(p=>p.u===+m);P.out=true}}
   pool=lv(pool);const tiers=[pool.filter(p=>!used.has(p.id)&&!recent.has(p.id)),pool.filter(p=>!used.has(p.id)),pool.filter(p=>p.id!==P.cur?.id),pool];
   const src=tiers.find(t=>t.length);return src[Math.floor(Math.random()*src.length)]}
-function loadProb(p){P.cur=p;if(!p)return;P.pick=null;P.checked=false;P.hint=false;P.el=0;P.run=route==='practice'&&!document.hidden?Date.now():null;P.order=[0,1,2,3].slice(0,p.c.length).sort(()=>Math.random()-.5)}
+function loadProb(p){P.cur=p;if(!p)return;P.pick=null;P.checked=false;P.hint=false;P.el=0;P.run=null;P.order=[0,1,2,3].slice(0,p.c.length).sort(()=>Math.random()-.5)}
+/* Practice start page choices, saved in S.pprefs (after meth): what to practice ('mix'|'unit'|'review'|'frq'),
+   the unit and topic, level, calculator, AP clock and set size. A set that has started keeps its own copy in ps.set. */
+const PSIZES=[5,10,15,20];
+function prefs(){const d={what:'mix',u:(nowUnits()[0]||{}).n||1,t:'',lvl:'all',calc:'any',timed:true,size:10},p=Object.assign(d,S.pprefs||{});
+  if(!['mix','unit','review','frq'].includes(p.what))p.what='mix';if(!UNITS[p.u-1])p.u=1;if(p.t&&(parseInt(p.t,10)!==+p.u||!TNAME[p.t]))p.t='';
+  if(!['all','1','2','3'].includes(p.lvl))p.lvl='all';if(!['any','calc','nocalc'].includes(p.calc))p.calc='any';if(!PSIZES.includes(+p.size))p.size=10;p.timed=p.timed!==false;return p}
+function setPrefs(o){S.pprefs=Object.assign(prefs(),o);saveLocal()}
+const prefMode=p=>p.what==='review'?'review':p.what==='frq'?'frq':p.what==='unit'?(p.t?'T'+p.t:String(p.u)):'mix';
+function applyPrefs(){const p=prefs();P.lvl=p.lvl;P.calc=p.calc;P.timed=p.timed;P.psize=+p.size}
+const setName=m=>{m=String(m);return m==='mix'?'Mixed set':m==='review'?'Mistake review':m==='retry'?'Retry the ones you missed':m[0]==='C'?'Unit '+m.slice(1)+' Challenge test':m[0]==='T'?'Topic: '+(TNAME[m.slice(1)]||''):'Unit '+m+(UNITS[+m-1]?': '+UNITS[+m-1].title:'')};
+/* How many different questions a unit or topic set can use with the level and calculator filters. */
+function poolN(m){const b=lvBase(m).base,f=b.filter(lvlOk);return (f.length?f:b).length}
 function startSet(mode){P.lvlNote='';P.psNote='';let m0=String(mode);
-  if(m0!=='review'&&m0!=='frq'){
+  if(m0!=='review'&&m0!=='frq'&&m0!=='retry'){
     if(m0[0]==='C'){P.lvl='3';if(!lvBase(m0).ch.length)m0=m0.slice(1)}
     let n=lvCounts(m0);
     if(P.lvl!=='all'&&!n[P.lvl]){P.lvlNote=`${modeName(m0)} has no ${LEVEL[P.lvl]} questions${P.calc==='any'?'':P.calc==='calc'?' that use a calculator':' without a calculator'} yet, so you’re seeing all levels.`;P.lvl='all';if(m0[0]==='C')m0=m0.slice(1);n=lvCounts(m0)}
@@ -2517,7 +2546,7 @@ function startSet(mode){P.lvlNote='';P.psNote='';let m0=String(mode);
     if(m0[0]==='C'&&P.lvl!=='3')m0=m0.slice(1);
     mode=m0}
   P.results=false;P.mode=mode;P.i=0;P.score=0;P.set=[];P.genMsg='';P.cur=null;const m=String(mode);
-  P.size=m==='mix'?Math.min(10,PROBS.filter(p=>itemOn(p)&&lvlOk(p)).length||PROBS.filter(itemOn).length):m==='review'?new Set(mjDue().map(e=>e.pid)).size:m[0]==='C'?lvBase(m).ch.filter(p=>P.calc==='any'||(P.calc==='calc')===!!p.k).length:Infinity;loadProb(nextProb());P.smode=P.mode;P.acted=true}
+  const sz=P.psize||10;P.size=m==='mix'?Math.min(sz,PROBS.filter(p=>itemOn(p)&&lvlOk(p)).length||PROBS.filter(itemOn).length):m==='review'?new Set(mjDue().map(e=>e.pid)).size:m==='retry'?(P.rq||[]).length:m[0]==='C'?lvBase(m).ch.filter(p=>P.calc==='any'||(P.calc==='calc')===!!p.k).length:Math.max(1,Math.min(sz,poolN(m)));loadProb(nextProb());P.smode=P.mode;P.acted=true}
 /* Saved practice (S.ps): the set in progress, which practice page was open, and FRQ drafts, so a reload or closing the
    page loses nothing. ps.t moves only when the learner does something (not when the clock ticks), so the newer copy
    wins when this browser's copy and the account's copy are merged. A set is thrown away once its results are shown,
@@ -2527,8 +2556,8 @@ const normMode=m=>String(m).replace(/^C/,'');
 const liveSet=()=>!!P.cur&&!P.results&&P.smode!=null;
 function psSet(){if(!liveSet())return null;const c=P.cur;
   return {mode:P.smode,lvl:P.lvl,calc:P.calc,timed:P.timed,i:P.i,score:P.score,size:P.size===Infinity?0:P.size,inf:P.size===Infinity,set:P.set,
-    cur:c.ai?c:c.id,order:P.order,pick:P.pick,checked:P.checked,hint:P.hint,el:Math.round(elapsed()),out:!!P.out}}
-function savePS(push=true){const o=S.ps||{},acted=P.acted;P.acted=false;
+    cur:c.ai?c:c.id,order:P.order,pick:P.pick,checked:P.checked,hint:P.hint,el:Math.round(elapsed()),out:!!P.out,...(P.smode==='retry'?{rq:P.rq}:{})}}
+function savePS(push=true){const o=S.ps||{},acted=P.acted;P.acted=false;if(acted)P.didAct=true;
   const ps={set:psSet(),view:P.showJ?'journal':P.mode==='frq'?'frq':'set',frq:{cur:FR.id||null,q:(o.frq&&o.frq.q)||{}},t:acted||!o.t?Date.now():o.t};
   if(ps.set)ps.set.t=acted||!(o.set&&o.set.t)?ps.t:o.set.t;
   S.ps=ps;if(writePS(acted)&&push&&cloud){clearTimeout(saveT);saveT=setTimeout(pushCloud,1500)}}
@@ -2549,14 +2578,14 @@ function openFRQ(id){const d=id&&S.ps&&S.ps.frq&&S.ps.frq.q[id];const ok=d&&!d.d
 function psProblem(s){if(!s||!s.mode)return 'gone';if(Date.now()-(s.t||0)>PS_AGE)return 'old';
   const ids=(s.set||[]).map(a=>a.id).concat(typeof s.cur==='string'?[s.cur]:[]).filter(id=>!/^ai/.test(id));
   if(ids.some(id=>!PROBS.some(p=>p.id===id)))return 'gone';
-  if(s.mode!=='review'){const L=lvBase(s.mode),ok=new Set(L.base.map(p=>p.id));if(!!L.out!==!!s.out||ids.some(id=>!ok.has(id)))return 'learned'}
+  if(s.mode!=='review'&&s.mode!=='retry'){const L=lvBase(s.mode),ok=new Set(L.base.map(p=>p.id));if(!!L.out!==!!s.out||ids.some(id=>!ok.has(id)))return 'learned'}
   return ''}
 const PS_NOTE={old:'Your last set was more than a day old, so this is a new set.',learned:'You changed what you’ve marked as learned, so this is a new set.',gone:'Your last set couldn’t be loaded, so this is a new set.'};
 /* Put the saved set and FRQ drafts back into this page. */
 function restorePS(){const ps=S.ps;if(!ps)return;const s=ps.set,why=s?psProblem(s):'';
   if(s&&!why){const c=typeof s.cur==='string'?PROBS.find(p=>p.id===s.cur):s.cur;
     if(c&&Array.isArray(s.order)&&s.order.length===c.c.length){Object.assign(P,{smode:s.mode,mode:s.mode,lvl:s.lvl||'all',calc:s.calc||'any',timed:s.timed!==false,i:s.i,score:s.score,
-      size:s.inf?Infinity:s.size,set:s.set||[],cur:c,order:s.order,pick:s.pick,checked:!!s.checked,hint:!!s.hint,el:s.el||0,run:null,out:!!s.out,results:false,lvlNote:'',psNote:''});P.psT=s.t}
+      size:s.inf?Infinity:s.size,set:s.set||[],cur:c,order:s.order,pick:s.pick,checked:!!s.checked,hint:!!s.hint,el:s.el||0,run:null,out:!!s.out,results:false,lvlNote:'',psNote:'',rq:Array.isArray(s.rq)?s.rq:[]});P.psT=s.t}
     else{P.psNote=PS_NOTE.gone;ps.set=null}}
   else if(s){P.psNote=PS_NOTE[why]||PS_NOTE.gone;ps.set=null}
   const f=ps.frq;if(f&&f.q)for(const [id,d] of Object.entries(f.q))if(Date.now()-(d.t||0)>FD_AGE||!FRQS.some(q=>q.id===id))delete f.q[id];
@@ -2587,43 +2616,39 @@ function mjMethod(p,sid,v){if(!S.mj)S.mj={};const k='m:'+p.id,e=S.mj[k],now=Date
   if(v!=='fast'||!e||e.fixed)return;if(P.mode!=='review'&&e.due>now)return;
   const box=e.box+1;S.mj[k]=Object.assign({},e,box>=MJ.length?{box,fixed:true,due:0}:{box,due:now+DAY*MJ[box]});if(box>=MJ.length)setTimeout(()=>toast('✓ Method fixed: you used the fast route three times.'),200)}
 /* Ending a set that has answers needs a yes: any button that would start another set asks first. */
-function askFirst(arg){if(P.noAsk){P.noAsk=false;return false}if(!liveSet()||P.i<1||arg==='journal'||arg==='set'||/^frq/.test(arg))return false;
-  return /^(one|new):/.test(arg)||normMode(arg)!==normMode(P.smode)}
-function askView(arg){const mix=P.smode==='mix'||P.smode==='review'||String(P.smode)[0]==='C',n=mix?Math.min(P.i+(P.checked?0:1),P.size):P.i+(P.checked?0:1);
-  const topic=/^(one:|T|new:T)/.test(arg),what=topic?'this topic':arg==='review'||arg==='new:review'?'the mistake review':'the new set';
+function askFirst(arg){if(P.noAsk){P.noAsk=false;return false}if(!liveSet()||P.i<1||arg==='journal'||arg==='set'||arg==='start'||/^frq/.test(arg))return false;
+  return /^(one|new):/.test(arg)||arg==='go'||arg==='retry'||normMode(arg)!==normMode(P.smode)}
+function askView(arg){const mix=P.size!==Infinity,n=mix?Math.min(P.i+(P.checked?0:1),P.size):P.i+(P.checked?0:1);
+  const tgt=arg==='go'?prefMode(prefs()):arg.replace(/^new:/,''),topic=/^(one:|T)/.test(tgt),what=topic?'this topic':tgt==='review'?'the mistake review':'the new set';
   app.innerHTML=`<h1>Practice</h1><div class="card askset" role="group" aria-labelledby="askh"><p class="note" id="askh" style="margin-top:0">You have a set in progress (question ${n}${mix?' of '+P.size:''}).</p>
   <div class="row"><button type="button" class="pri" id="askback">Go back to it</button><button type="button" id="askend">End it and start ${what}</button></div></div>`;
   app.querySelector('#askback').onclick=()=>{render('set');window.scrollTo(0,0);app.querySelector('#check,#next')?.focus()};
   app.querySelector('#askend').onclick=()=>{P.noAsk=true;render(arg);window.scrollTo(0,0)};
   setTimeout(()=>app.querySelector('#askback')?.focus(),0)}
-view.practice=(arg)=>{if(arg&&askFirst(arg)){P.showJ=false;clearInterval(tick);pauseClock();askView(arg);return}P.noAsk=false;if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false;if(arg)P.acted=true;if(P.showJ){clearInterval(tick);pauseClock();journalView();savePS();return}
-  if(arg&&arg.startsWith('frq:')){const id=arg.slice(4);P.mode='frq';if(FR.id!==id)openFRQ(FRQS.some(q=>q.id===id)?id:null);clearInterval(tick);pauseClock();frqView();savePS();return}
-  if(arg==='frq'||(!arg&&P.mode==='frq')){if(arg==='frq'&&FR.id){if(!FR.res)saveDraft();openFRQ(null)}P.mode='frq';clearInterval(tick);pauseClock();frqView();savePS();return}
+view.practice=(arg)=>{P.onQ=false;if(arg&&askFirst(arg)){P.showJ=false;clearInterval(tick);pauseClock();askView(arg);return}P.noAsk=false;if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false;if(arg)P.acted=true;if(P.showJ){clearInterval(tick);pauseClock();journalView();savePS();return}
+  if(arg&&arg.startsWith('frq:')){const id=arg.slice(4);P.mode='frq';P.screen='frq';if(FR.id!==id)openFRQ(FRQS.some(q=>q.id===id)?id:null);clearInterval(tick);pauseClock();frqView();savePS();return}
+  if(arg==='frq'||(!arg&&P.mode==='frq'&&P.screen==='frq')){if(arg==='frq'&&FR.id){if(!FR.res)saveDraft();openFRQ(null)}P.mode='frq';P.screen='frq';clearInterval(tick);pauseClock();frqView();savePS();return}
   /* A set in progress is resumed, however Practice is opened. A new set starts only for another problem set,
      a new level or calculator filter (both call startSet), or a button that asks for one ('new:<mode>'). */
-  if(arg&&arg.startsWith('one:')){const pr=PROBS.find(x=>x.id===arg.slice(4));if(pr){P.lvl='all';P.calc='any';startSet(pr.t&&pr.t[0]&&TNAME[pr.t[0]]?'T'+pr.t[0]:String(pr.u));loadProb(pr);P.acted=true}else startSet(P.smode||'mix')}
-  else if(arg&&arg.startsWith('new:'))startSet(arg.slice(4));
+  /* The start page: the Practice tab, the Settings link, or nothing to continue. Nothing runs here. */
+  if(arg==='start'||(!arg&&P.screen!=='q')||((arg==='set'||!arg)&&!liveSet()&&!(P.results&&P.cur&&!arg))){P.screen='start';if(P.mode==='frq')P.mode=P.smode||'mix';clearInterval(tick);pauseClock();startView();savePS();return}
+  P.screen='q';
+  if(arg==='go'){applyPrefs();startSet(prefMode(prefs()))}
+  else if(arg==='retry'){P.rq=(P.lastMiss||[]).slice();applyPrefs();startSet('retry')}
+  else if(arg&&arg.startsWith('one:')){const pr=PROBS.find(x=>x.id===arg.slice(4));if(pr){applyPrefs();P.lvl='all';P.calc='any';startSet(pr.t&&pr.t[0]&&TNAME[pr.t[0]]?'T'+pr.t[0]:String(pr.u));loadProb(pr);P.acted=true}else startSet(P.smode||'mix')}
+  else if(arg&&arg.startsWith('new:')){applyPrefs();startSet(arg.slice(4))}
   else if(!arg&&P.results&&P.cur){}
   else{const want=!arg||arg==='set'?(P.smode||'mix'):arg;
     if(liveSet()&&normMode(want)===normMode(P.smode)){P.mode=P.smode;const why=psProblem(Object.assign(psSet(),{t:Date.now()}));if(why){startSet(P.smode);P.psNote=PS_NOTE[why]}}
-    else{const note=P.psNote;startSet(want);P.psNote=note}}
-  if(P.results){clearInterval(tick);showResults();savePS();return}resumeClock();
-  const p=P.cur;const L='ABCD',isC=String(P.mode)[0]==='C',mix=P.mode==='mix'||P.mode==='review'||isC,done=mix&&P.i>=P.size;
-  if(!p&&P.mode==='review'){app.innerHTML=`<h1>Practice</h1><div class="card empty"><p class="note" style="margin-top:0">No mistakes are due for review right now.</p><p>Missed problems come back the day after, then 3 and 7 days later.</p><div class="row"><button class="pri" data-go="practice:mix">Start a mixed set</button><button data-go="practice:journal">Open the journal</button></div></div>`;return}
+    else{const note=P.psNote;applyPrefs();startSet(want);P.psNote=note}}
+  if(P.results){clearInterval(tick);showResults();savePS();return}P.onQ=true;resumeClock();
+  const p=P.cur;const L='ABCD',isC=String(P.mode)[0]==='C',mix=P.mode==='mix'||P.mode==='review'||isC,fin=P.size!==Infinity,done=fin&&P.i>=P.size;
+  if(!p&&P.mode==='review'){app.innerHTML=`<h1>Practice</h1><div class="card empty"><p class="note" style="margin-top:0">No mistakes are due for review right now.</p><p>Missed problems come back the day after, then 3 and 7 days later.</p><div class="row"><button class="pri" data-go="practice:new:mix">Start a mixed set</button><button data-go="practice:journal">Open the journal</button><button data-go="practice:start">Practice start page</button></div></div>`;return}
   if(!p){app.innerHTML=`<h1>Practice</h1><div class="card"><p class="note" style="margin-top:0">No practice problems match what you’ve learned yet.</p><p>Mark the topics you’ve covered and practice will pull from those.</p><div class="row"><button class="hl" data-go="course">Set where I am</button><button data-go="practice:${UNITS.find(u=>plan(u.n)!=='not')?.n||1}">Practice a unit anyway</button></div></div>`;return}
-  app.innerHTML=`<h1>Practice</h1>
-  <div class="row"><select id="pm" aria-label="Problem set"><option value="mix">Mixed · weighted to weak units</option><option value="review">Mistake review · ${mjDue().length} due</option><option value="frq">Free response (AP-style, graded)</option>${P.mode[0]==='T'?`<option value="${P.mode}">Topic: ${esc(TNAME[P.mode.slice(1)]||'')}</option>`:''}${UNITS.map(u=>`<option value="${u.n}" ${String(P.mode).replace('C','')==u.n?'selected':''}>Unit ${u.n}: ${esc(u.title)}${plan(u.n)==='not'?' (not started)':plan(u.n)==='now'?' (learning now)':''}</option>`).join('')}</select>
-  <label class="row" style="gap:6px"><input type="checkbox" id="tm" ${P.timed?'checked':''} style="width:20px;height:20px"> AP clock</label>
-  <span class="muted" aria-live="polite">Score ${P.score}/${P.i}${mix?' · question '+Math.min(P.i+(P.checked?0:1),P.size)+' of '+P.size:''}</span><span class="timer" id="clock" role="timer" aria-label="Time left on this question"></span><button type="button" id="focusb" aria-pressed="${document.body.classList.contains('focusmode')}">Focus mode</button><button type="button" data-go="practice:journal">Mistake journal${mjList().filter(e=>!e.fixed).length?' · '+mjList().filter(e=>!e.fixed).length:''}</button></div>
-  ${P.mode==='review'?'':(()=>{const n=lvCounts(P.mode),u=String(P.mode).replace(/^C/,'');const chTest=/^\d+$/.test(u)&&n[3];
-  return `<div class="lvbox"><div class="row lvlrow"><span class="lvh" id="lvh">Level</span><div class="seg lvseg" role="group" aria-labelledby="lvh">${['all','1','2','3'].map(l=>`<button type="button" data-lv="${l}" aria-pressed="${P.lvl===l}" ${n[l]?'':'disabled'} aria-label="${l==='all'?'All levels':LEVEL[l]}, ${n[l]?n[l]+' question'+(n[l]>1?'s':''):'none yet'}">${l==='all'?'All':LEVEL[l]}<small>${n[l]?n[l]+(l==='all'?' total':''):'none yet'}</small></button>`).join('')}</div>
-  <label>Calculator <select id="cv"><option value="any">Any</option><option value="calc" ${n.calc.calc?'':'disabled'}>Calculator active${n.calc.calc?'':' (none yet)'}</option><option value="nocalc" ${n.calc.nocalc?'':'disabled'}>No calculator${n.calc.nocalc?'':' (none yet)'}</option></select></label></div>
-  <p class="lvdesc">${LDESC[P.lvl]}${isC?` In a unit, Challenge is a test: all ${P.size} Unit ${u} Challenge question${P.size>1?'s':''} on the topics you’ve learned, each once, in random order, then your score.`:P.lvl==='3'&&!chTest&&String(P.mode)==='mix'?' Only Unit 6 has Challenge questions so far.':''}</p>
-  <details class="lvhelp"><summary>What do the levels mean?</summary><ul><li>${LDESC[1]}</li><li>${LDESC[2]}</li><li>${LDESC[3]}</li></ul><p>The number under a level counts its questions here, on the topics you’ve marked as learned. A Challenge question can also use an earlier unit (for example, total distance from Unit 8). It shows up once that unit is marked as learned too. So far only Unit 6 has Basic and Challenge questions. The other units get them when they are redone. Changing the level starts a new set.</p></details>
-  ${P.lvlNote?`<p class="scope lvnote" role="status">${esc(P.lvlNote)}</p>`:''}</div>`})()}
-  ${P.psNote?`<p class="scope lvnote" role="status">${esc(P.psNote)}</p>`:''}
-  ${P.lvlOut?`<p class="scope">No ${P.lvl==='all'?'':esc(LEVEL[P.lvl]||'')+' '}problems${P.calc==='any'?'':P.calc==='calc'?' with a calculator':' without a calculator'} here yet, so this one is from all levels.</p>`:''}
-  ${`<p class="scope">${P.out?'You haven’t marked any of this unit’s topics as learned, so these problems may use things you haven’t covered.':'Only problems on topics you’ve learned ('+esc(whereText())+').'}${mix&&P.size<10?' Only '+P.size+' problem'+(P.size>1?'s match':' matches')+' so far, so this set has '+P.size+'.':''} <a href="#course">Change</a></p>`}
+  const notes=[P.psNote,P.lvlNote,P.lvlOut?`No ${P.lvl==='all'?'':(LEVEL[P.lvl]||'')+' '}problems${P.calc==='any'?'':P.calc==='calc'?' with a calculator':' without a calculator'} here yet, so this one is from all levels.`:'',P.out?'You haven’t marked this unit’s topics as learned, so these problems may use things you haven’t covered.':''].filter(Boolean);
+  app.innerHTML=`<h1 class="sr-only">Practice: ${esc(setName(P.mode))}</h1>
+  <div class="qbar" role="group" aria-label="${esc(setName(P.mode))}"><span class="qpos">Question ${fin?Math.min(P.i+(P.checked?0:1),P.size)+' of '+P.size:P.i+(P.checked?0:1)}</span><span class="qsc" aria-live="polite">Score ${P.score}/${P.i}</span><span class="timer" id="clock" role="timer" aria-label="Time left on this question"></span><span class="qbtns"><button type="button" id="focusb" aria-pressed="${document.body.classList.contains('focusmode')}">Focus</button><button type="button" class="linkish qset" data-go="practice:start">Settings</button></span></div>
+  ${notes.length?`<p class="scope qnote" role="status">${notes.map(esc).join(' ')}</p>`:''}
   <div class="card prob pop" style="margin-top:14px"><span class="tag">Unit ${p.u} · ${esc(UNITS[p.u-1].title)}${p.ai?' · AI-made':''}</span>${p.ai?'':` <span class="lvtag lv${p.d}" title="${esc(LDESC[p.d])}">${LEVEL[p.d]}</span>${p.k?' <span class="calctag">Calculator active</span>':' <span class="calctag no">No calculator</span>'}`}
    <div class="q" id="pq">${p.ai?esc(p.q):p.q}</div>
    <div class="choices" role="group" aria-labelledby="pq">${P.order.map((ci,k)=>{const cls=P.checked?(ci===p.a?'right':ci===P.pick?'wrong':''):'';return `<button data-c="${ci}" aria-pressed="${P.pick===ci}" class="${cls}" ${P.checked?'disabled':''}><span class="l">${L[k]}</span><span>${p.ai?esc(p.c[ci]):p.c[ci]}</span></button>`}).join('')}</div>
@@ -2635,16 +2660,12 @@ view.practice=(arg)=>{if(arg&&askFirst(arg)){P.showJ=false;clearInterval(tick);p
      ${p.x?`<div class="fullsol"><p class="lbl">Full solution</p>${p.pl?`<div class="plan"><p class="lbl">Plan</p><p>${p.pl}</p></div>`:''}<ol class="wsteps xsteps">${p.x.map(([d,w,r])=>`<li><div class="sdo">${d}</div>${w?`<p class="swhy"><span class="lbl">Why</span> ${w}</p>`:''}${r?`<p class="srule"><span class="lbl">Rule</span> ${r}</p>`:''}</li>`).join('')}</ol>${fastBox(p)}${p.e?`<div class="chkans"><p class="lbl">Check the answer</p><p>${p.e}</p></div>`:''}${p.r?`<div class="tricky"><p class="lbl">What made this tricky</p><p>${p.r}</p></div>`:''}</div>`:''}
      ${p.w&&P.order.some(ci=>ci!==p.a&&tw(p.w[ci]))?`<details class="alltempt"><summary>Why each wrong answer is tempting</summary><ul>${P.order.filter(ci=>ci!==p.a&&tw(p.w[ci])).map(ci=>`<li><b>${L[P.order.indexOf(ci)]}.</b> ${p.w[ci]}</li>`).join('')}</ul></details>`:''}
      ${P.pick!==p.a?`<p class="muted">Saved to your <button type="button" class="linkish" data-go="practice:journal">mistake journal</button>. It comes back tomorrow, then at growing gaps until you get it right three times.</p>`:P.set.length&&P.set[P.set.length-1].id===p.id&&P.set[P.set.length-1].hint?`<p class="muted hintnote">Saved to your <button type="button" class="linkish" data-go="practice:journal">journal</button> because you used a hint. It comes back tomorrow. Get it right without a hint three times to finish it.</p>`:''}`:''}</div>
-   <div class="row" style="margin-top:14px">${P.checked?`<button class="pri" id="next">${done?'See results':'Next problem'}</button><button id="why">Explain it differently</button>`
+   <div class="row" style="margin-top:14px">${P.checked?`<button class="pri" id="next">${done?'See results':'Next problem'}</button>${aiReady()?'<button id="why">Explain it differently</button>':''}`
      :`<button class="pri" id="check" ${P.pick==null?'disabled':''}>Check</button><button id="hint" ${P.hint?'disabled':''}>Hint</button>`}
-   ${done||isC?'':`<button id="gen" ${aiReady()&&!P.gen?'':'disabled'} ${aiReady()?'':'title="AI is not available in this view"'}>${P.gen?'Writing a problem…':'New AI problem'+(mix?'':String(P.mode)[0]==='T'?' on this topic':' · Unit '+P.mode)}</button>`}</div>
+   ${done||isC||!aiReady()?'':`<button id="gen" ${aiReady()&&!P.gen?'':'disabled'} ${aiReady()?'':'title="AI is not available in this view"'}>${P.gen?'Writing a problem…':'New AI problem'+(mix?'':String(P.mode)[0]==='T'?' on this topic':' · Unit '+P.mode)}</button>`}</div>
    <p class="muted" id="genmsg" aria-live="polite">${esc(P.genMsg)}</p>
   </div>`;
   const q=id=>app.querySelector(id);
-  q('#pm').value=String(P.mode).replace(/^C/,'');q('#pm').onchange=e=>{P.noAsk=true;render(e.target.value)};
-  q('#tm').onchange=e=>{P.timed=e.target.checked;P.acted=true;render()};
-  app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{if(P.lvl===b.dataset.lv)return;P.lvl=b.dataset.lv;startSet(String(P.mode).replace(/^C/,''));render();app.querySelector(`[data-lv="${P.lvl}"]`)?.focus()});
-  if(q('#cv')){q('#cv').value=P.calc;q('#cv').onchange=e=>{P.calc=e.target.value;startSet(P.mode);render();q('#cv')?.focus()}}
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{P.pick=+b.dataset.c;P.acted=true;render()});
   if(q('#hint'))q('#hint').onclick=()=>{P.hint=true;P.acted=true;render()};
   if(q('#check'))q('#check').onclick=()=>{pauseClock();P.checked=true;P.acted=true;P.i++;const ok=P.pick===p.a;if(ok)P.score++;const sec=Math.round(elapsed()/1000);
@@ -2670,7 +2691,7 @@ function frqView(){const q=FRQS.find(x=>x.id===FR.id);const sel=`<select id="pm"
   const bind=()=>{const pm=app.querySelector('#pm');if(pm)pm.onchange=e=>render(e.target.value)};
   if(!FRQS.length){app.innerHTML=`<h1>Free response</h1><div class="card empty"><p class="note" style="margin-top:0">The free-response questions didn’t load.</p><p>Reload the page to try again. Multiple-choice practice still works.</p><button data-go="practice:mix">Multiple choice</button></div>`;return}
   if(!q){const rows=FRQS.map(x=>{const on=frqOn(x),r=(S.frq||{})[x.id];return `<button type="button" class="frqrow ${on?'':'off'}" data-frq="${x.id}"><b>${esc(x.title)}</b><span class="muted">Unit ${x.u} · ${frqPts(x)} points · ${x.calc?'calculator active':'no calculator'}${r?' · best '+r.best+'/'+frqPts(x):''}${on?'':' · uses topics you haven’t marked yet'}</span></button>`}).join('');
-    app.innerHTML=`<h1>Free response</h1><div class="row">${sel}</div>
+    app.innerHTML=`<h1>Free response</h1><div class="row"><button type="button" class="linkish" data-go="practice:start">← All practice choices</button></div>
     <p>Real AP free-response questions are graded point by point, and many points are for <b>justification</b>: naming the theorem, stating its conditions, and giving the reason in a sentence. Write a full answer to each part, then let the tutor grade it against the rubric, or grade it yourself.</p>
     <div class="frqlist">${rows}</div>`;bind();
     app.querySelectorAll('[data-frq]').forEach(b=>b.onclick=()=>{openFRQ(b.dataset.frq);P.acted=true;render();window.scrollTo(0,0)});return}
@@ -2685,7 +2706,7 @@ function frqView(){const q=FRQS.find(x=>x.id===FR.id);const sel=`<select id="pm"
   </section>`}).join('')}
   ${graded?`<div class="frqscore stamped" aria-live="polite">${FR.res?`<span class="stamp" aria-hidden="true">${score>=total*.7?'NICE<br>WORK':'GRADED'}</span>`:''}<b id="fscore">${score}</b> / ${total} points${FR.res&&FR.res.summary?`<p>${esc(FR.res.summary)}</p>`:''}</div>`:''}
   <div class="row" style="margin-top:12px">${graded?`<button id="fretry">Try it again</button><button data-go="practice:frq">Another question</button>`
-    :`<button class="pri" id="fgrade" ${aiReady()&&!FR.busy?'':'disabled'}>${FR.busy?'Grading…':'Grade with the tutor'}</button><button id="fself" ${FR.busy?'disabled':''}>Grade it myself</button>${FR.busy?'<button id="fstop">Stop</button>':''}`}</div>
+    :`${aiReady()?`<button class="pri" id="fgrade" ${FR.busy?'disabled':''}>${FR.busy?'Grading…':'Grade with the tutor'}</button>`:''}<button id="fself" class="${aiReady()?'':'pri'}" ${FR.busy?'disabled':''}>Grade it myself</button>${FR.busy?'<button id="fstop">Stop</button>':''}`}</div>
   <p class="muted" aria-live="polite">${FR.err?esc(FR.err):aiReady()||graded?'':'The AI grader isn’t available in this view, so use the rubric to grade yourself.'}</p></div>`;
   bind();
   app.querySelectorAll('[data-viz]').forEach(el=>{const f=window.VIZ&&window.VIZ[el.dataset.viz];try{f?f(el):el.innerHTML='<p class="muted">This graph didn’t load.</p>'}catch(e){el.innerHTML='<p class="muted">This graph didn’t load.</p>'}});
@@ -2738,6 +2759,49 @@ function howBox(p){const pr=!p.ai&&FASTP[p.id],F=pr&&FAST[pr.s];if(!F||F.how.len
     :`<p class="muted">Skipped.</p>`;
   return `<div class="howbox done" id="howbox" tabindex="-1"><p class="lbl">How did you solve it?</p>${body}<p class="muted">More on ${fastBtn(F.id)}.</p></div>`}
 /* The fast route for a problem, in its solution. */
+/* The Practice start page. Nothing starts and no clock runs until Start (or Continue). */
+function startView(){
+  /* a set whose topics are no longer all marked as learned is ended here (age is checked when the page loads), with a note, instead of offering Continue */
+  if(liveSet()){const why=psProblem(Object.assign(psSet(),{t:Date.now()}));if(why){P.cur=null;P.results=false;P.smode=null;P.psNote=PS_NOTE[why];P.acted=true;savePS()}}
+  const pr=prefs(),due=mjDue().length,live=liveSet(),m=prefMode(pr),open=mjList().filter(e=>!e.fixed).length;
+  if(pr.what==='review'&&!due)pr.what='mix';
+  const qs=pr.what==='mix'||pr.what==='unit',sv={lvl:P.lvl,calc:P.calc};P.lvl=pr.lvl;P.calc=pr.calc;let cnt=qs?lvCounts(m,pr.calc,pr.lvl):null;P.lvl=sv.lvl;P.calc=sv.calc;
+  /* a saved level or calculator choice with no questions here: show what Start will use, and say why */
+  let lvNote='';if(qs&&pr.lvl!=='all'&&!cnt[pr.lvl]){lvNote=`${modeName(m)} has no ${LEVEL[pr.lvl]} questions${pr.calc==='any'?'':pr.calc==='calc'?' that use a calculator':' without a calculator'} yet, so you’ll see all levels.`;pr.lvl='all';cnt=lvCounts(m,pr.calc,'all')}
+  if(qs&&pr.calc!=='any'&&!cnt.calc[pr.calc]){lvNote+=(lvNote?' ':'')+`No ${pr.calc==='calc'?'calculator-active':'no-calculator'} questions here yet, so the calculator filter is off.`;pr.calc='any'}
+  const test=pr.what==='unit'&&!pr.t&&pr.lvl==='3'&&cnt&&cnt[3],fin=P.size!==Infinity,n=fin?Math.min(P.i+(P.checked?0:1),P.size):P.i+(P.checked?0:1);
+  const radio=(v,label,extra='',dis=false)=>`<label class="pch${pr.what===v?' on':''}${dis?' off':''}"><input type="radio" name="pwhat" value="${v}" ${pr.what===v?'checked':''} ${dis?'disabled':''}><span>${label}</span>${extra}</label>`;
+  app.innerHTML=`<h1>Practice</h1>
+  ${P.psNote?`<p class="scope lvnote" role="status">${esc(P.psNote.replace(', so this is a new set.',', so it was ended. Choose and press Start for a new one.'))}</p>`:''}
+  ${live?`<div class="card pcont"><p class="lbl">Set in progress</p><p style="margin:4px 0 0"><b>${esc(setName(P.smode))}</b> · score ${P.score}/${P.i}</p><div class="row" style="margin-top:10px"><button type="button" class="hl" id="pcont" data-go="practice:set">Continue (question ${n}${fin?' of '+P.size:''})</button><button type="button" id="pend">End it</button></div></div>`:''}
+  ${!live&&FR.id&&!FR.res&&(()=>{const d=S.ps&&S.ps.frq&&S.ps.frq.q[FR.id];return d&&!d.del})()?`<div class="card pcont"><p class="lbl">Free response in progress</p><p style="margin:4px 0 0"><b>${esc((FRQS.find(x=>x.id===FR.id)||{}).title||'')}</b></p><div class="row" style="margin-top:10px"><button type="button" class="hl" id="pfcont" data-go="practice:frq:${FR.id}">Continue writing</button></div></div>`:''}
+  <div class="card pstart"><fieldset class="pwhat"><legend>What do you want to practice?</legend>
+   ${radio('mix','<b>Mixed:</b> everything you’ve learned (more from what you miss)')}
+   ${radio('unit','<b>One unit or topic</b>',`<span class="psel"><select id="pu" aria-label="Unit">${UNITS.map(u=>`<option value="${u.n}" ${+pr.u===u.n?'selected':''}>Unit ${u.n}: ${esc(u.title)}${plan(u.n)==='not'?' (not started)':plan(u.n)==='now'?' (learning now)':''}</option>`).join('')}</select><select id="pt" aria-label="Topic"><option value="">All topics</option>${(TOPICS[pr.u]||[]).map(([t,nm])=>`<option value="${t}" ${pr.t===t?'selected':''}>${esc(nm)}</option>`).join('')}</select></span>`)}
+   ${radio('review',`<b>Review mistakes:</b> ${due?due+' due today':'none due today'}`,'',!due)}
+   ${radio('frq','<b>Free response:</b> AP-style questions, graded point by point')}
+  </fieldset>
+  ${pr.what==='frq'?'':`<div class="psets"><h2 class="ph">Settings</h2>
+   ${qs?`<div class="row lvlrow"><span class="lvh" id="lvh">Level</span><div class="seg lvseg" role="group" aria-labelledby="lvh">${['all','1','2','3'].map(l=>`<button type="button" data-lv="${l}" aria-pressed="${pr.lvl===l}" ${cnt[l]?'':'disabled'} aria-label="${l==='all'?'All levels':LEVEL[l]}, ${cnt[l]?cnt[l]+' question'+(cnt[l]>1?'s':''):'none yet'}">${l==='all'?'All':LEVEL[l]}<small>${cnt[l]?cnt[l]+(l==='all'?' total':''):'none yet'}</small></button>`).join('')}</div></div>
+   <p class="lvdesc">${LDESC[pr.lvl]}${test?` In a unit, Challenge is a test: all ${cnt[3]} Challenge question${cnt[3]>1?'s':''} on the topics you’ve learned, each once.`:''}</p>
+   ${lvNote?`<p class="scope lvnote" role="status">${esc(lvNote)}</p>`:''}
+   <details class="lvhelp"><summary>What do the levels mean?</summary><ul><li>${LDESC[1]}</li><li>${LDESC[2]}</li><li>${LDESC[3]}</li></ul><p>The number under a level counts its questions on the topics you’ve marked as learned. So far only Unit 6 has Basic and Challenge questions.</p></details>
+   <div class="row prow"><label>Calculator <select id="cv"><option value="any">Any</option><option value="calc" ${pr.calc==='calc'?'selected':''} ${cnt.calc.calc?'':'disabled'}>Calculator active${cnt.calc.calc?'':' (none yet)'}</option><option value="nocalc" ${pr.calc==='nocalc'?'selected':''} ${cnt.calc.nocalc?'':'disabled'}>No calculator${cnt.calc.nocalc?'':' (none yet)'}</option></select></label>
+   ${test?'':`<label>Set size <select id="psz">${PSIZES.map(z=>`<option value="${z}" ${+pr.size===z?'selected':''}>${z} questions</option>`).join('')}</select></label>`}</div>`:''}
+   <label class="row pclock"><input type="checkbox" id="tm" ${pr.timed?'checked':''}> <span><b>AP clock</b> <span class="muted">2 min a question (3 min for calculator and Challenge)</span></span></label></div>`}
+  ${qs?`<p class="scope">${pr.what==='unit'&&!PROBS.some(p=>(pr.t?(p.t||[]).includes(pr.t):p.u===pr.u)&&itemOn(p))?`You haven’t marked any of this ${pr.t?'topic':'unit'}’s ${pr.t?'parts':'topics'} as learned, so these problems may use things you haven’t covered.`:`Only problems on topics you’ve learned (${esc(whereText())}).`} <a href="#course">Change</a></p>`:''}
+  <div class="row"><button type="button" class="pri" id="pstart">${pr.what==='frq'?'Open free response':'Start'}</button></div></div>
+  <p class="plinks"><button type="button" class="linkish" data-go="practice:journal">Mistake journal${open?' ('+open+')':''}</button> · <button type="button" class="linkish" data-go="fast">Fast routes</button></p>`;
+  const q=id=>app.querySelector(id),re=()=>render('start');
+  app.querySelectorAll('[name="pwhat"]').forEach(r=>r.onchange=()=>{setPrefs({what:r.value});re();app.querySelector(`[name="pwhat"][value="${r.value}"]`)?.focus()});
+  q('#pu').onchange=e=>{setPrefs({what:'unit',u:+e.target.value,t:''});re();q('#pu')?.focus()};
+  q('#pt').onchange=e=>{setPrefs({what:'unit',t:e.target.value});re();q('#pt')?.focus()};
+  app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{setPrefs({lvl:b.dataset.lv});re();app.querySelector(`[data-lv="${b.dataset.lv}"]`)?.focus()});
+  if(q('#cv'))q('#cv').onchange=e=>{setPrefs({calc:e.target.value});re();q('#cv')?.focus()};
+  if(q('#psz'))q('#psz').onchange=e=>{setPrefs({size:+e.target.value});re();q('#psz')?.focus()};
+  if(q('#tm'))q('#tm').onchange=e=>setPrefs({timed:e.target.checked});
+  if(q('#pend'))q('#pend').onclick=()=>{P.cur=null;P.smode=null;P.set=[];P.i=0;P.score=0;P.checked=false;P.acted=true;savePS();re();q('#pstart')?.focus()};
+  q('#pstart').onclick=()=>{const p=prefs();if(p.what==='review'&&!mjDue().length)setPrefs({what:'mix'});render(prefMode(prefs())==='frq'?'frq':'go');window.scrollTo(0,0);focusHead()}}
 function fastBox(p){const pr=!p.ai&&FASTP[p.id],F=pr&&FAST[pr.s];if(!F)return '';
   return `<div class="fastr"><p class="lbl">⚡ Fast route: ${F.name}</p><p>${pr.fast}</p><p class="fspot"><b>How to spot it:</b> ${F.spot}</p><p>Rule: ${gLink(F.rule)} · ${fastBtn(F.id,'all about this shortcut')}</p></div>`}
 function journalView(){const all=mjList().sort((a,b)=>(a.fixed?1:0)-(b.fixed?1:0)||a.due-b.due),due=mjDue().length,L='ABCD';
@@ -2754,13 +2818,14 @@ function journalView(){const all=mjList().sort((a,b)=>(a.fixed?1:0)-(b.fixed?1:0
     <div class="q">${p.ai?esc(p.q):p.q}</div><p><b>You picked:</b> ${p.ai?esc(p.c[e.pick]??''):p.c[e.pick]??''} · <b>Answer:</b> ${p.ai?esc(p.c[p.a]):p.c[p.a]}</p>${w?`<p class="tempt"><b>Why it was tempting:</b> ${w}</p>`:''}
     <details><summary>Solution</summary><div class="sol">${p.ai?esc(p.s):p.s}</div></details></article>`}).join('')}</div>`
   :`<div class="card empty"><p class="note" style="margin-top:0">Your journal is empty.</p><p>When you miss a practice problem, it's saved here so you can come back to it.</p></div>`}`}
-function showResults(){const set=P.set,n=set.length||1,per={};set.forEach(a=>{per[a.u]=per[a.u]||[0,0];per[a.u][1]++;if(a.ok)per[a.u][0]++});
+function showResults(){const set=P.set,n=set.length||1,per={},miss=[...new Set(set.filter(a=>!a.ok).map(a=>a.id))].filter(id=>probById(id));P.lastMiss=miss;set.forEach(a=>{per[a.u]=per[a.u]||[0,0];per[a.u][1]++;if(a.ok)per[a.u][0]++});
   const avg=Math.round(set.reduce((s,a)=>s+(a.s||0),0)/n),hints=set.filter(a=>a.ok&&a.hint).length,pct=P.score/n;
-  app.innerHTML=`<h1>${P.mode==='review'?'Mistake review done':'Set complete'}: ${P.score}/${set.length}</h1><p class="note">${pct>=.8?'Exam-ready on these. Keep the streak going.':pct>=.5?'Solid base. The misses below are your next study targets.':'Good — now you know exactly what to work on. Read the lesson, then retry.'}</p>
+  app.innerHTML=`<h1>${P.mode==='review'?'Mistake review done':P.mode==='retry'?'Retry done':'Set complete'}: ${P.score}/${set.length}</h1><p class="note">${pct>=.8?'Exam-ready on these. Keep the streak going.':pct>=.5?'Solid base. The misses below are your next study targets.':'Good — now you know exactly what to work on. Read the lesson, then retry.'}</p>
   <div class="card stamped"><span class="stamp" aria-hidden="true">${pct>=.8?'EXAM<br>READY':'SET<br>DONE'}</span><p style="padding-right:96px">${avg<45?`Average <b>${avg} s</b> per question. The AP pace is about 2 min, so take your time.`:`Average time per question: <b>${avg} s</b> ${avg>120?'(AP pace is about 2 min — speed comes with reps)':'(on AP pace)'}`}</p>
   ${hints?`<p class="muted">${hints} of your correct answers used a hint. They count here, but your unit accuracy only counts unaided answers.</p>`:''}
   <table class="sheet"><tbody>${Object.entries(per).map(([u,[a,b]])=>`<tr><td>Unit ${u}: ${esc(UNITS[u-1].title)}</td><td>${a}/${b} ${a<b?`<button data-go="learn:${u}" style="margin-left:10px">Review lesson</button>`:''}</td></tr>`).join('')}</tbody></table>
-  <div class="row" style="margin-top:14px"><button class="pri" data-go="practice:mix">Another set</button><button data-go="today">Back to today</button></div></div>`}
+  ${miss.length?`<div class="card pretry"><p style="margin:0">Missed ${miss.length===1?'one':miss.length}? Try ${miss.length===1?'it':'them'} again now, while the solution is fresh in your mind. The solutions stay hidden until you check.</p><div class="row" style="margin-top:10px"><button class="pri" data-go="practice:retry">Retry the ${miss.length===1?'one':miss.length} you missed</button></div></div>`:''}
+  <div class="row" style="margin-top:14px"><button class="${miss.length?'':'pri'}" data-go="practice:new:${P.smode&&P.smode!=='retry'&&P.smode!=='review'?P.smode:'mix'}">Another set</button><button data-go="practice:start">Practice start page</button><button data-go="today">Back to today</button></div></div>`}
 
 async function genProb(){if(P.gen||!sample)return;const tp=String(P.mode)[0]==='T'?P.mode.slice(1):null,w=P.mode==='mix'?weakest():UNITS[(tp?parseInt(tp,10):+P.mode)-1];
   if(!w){P.genMsg='Mark some topics as learned first, so the AI knows what to ask about.';render();return}
@@ -2816,10 +2881,9 @@ async function send(){const ta=document.getElementById('ta');const text=ta.value
 function render(arg){document.getElementById('backchip')?.remove();let h=(location.hash||'#today').slice(1);
   /* old concept-map links open the roadmap with everything open; the Practice tab opens the last choice (questions or gaps) */
   if(h==='cmap'){arg=cmapAlias(arg);h='learn';try{history.replaceState(null,'','#learn')}catch(e){}}
-  if(h==='practice'&&arg==null&&S.pview==='gaps'&&!P.showJ){h='gaps';try{history.replaceState(null,'','#gaps')}catch(e){}}
   route=view[h]?h:'today';
   document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(route==='gaps'||route==='fast'?'practice':route)?'page':'false'));
-  if(route!=='practice'){clearInterval(tick);pauseClock()}
+  if(route!=='practice'){clearInterval(tick);pauseClock();P.onQ=false}document.body.classList.toggle('noai',!aiReady());
   const ae=document.activeElement,fk=ae&&app.contains(ae)?focusKey(ae):null;
   const wh=document.getElementById('where');if(wh){wh.textContent=whereText()==='Not set'?'Set where I am':whereText();wh.dataset.short=whereShort();wh.setAttribute('aria-current',route==='course'?'page':'false')}
   if(route!=='practice'&&document.body.classList.contains('focusmode'))setFocusMode(false);
@@ -2855,7 +2919,7 @@ function trackLast(sec,secName){let L=null;
   else if(route==='learn')L={r:'learn',a:learnU+(sec?':'+sec:''),l:`Unit ${learnU} ${TL[learnU]?'roadmap':'lesson'}: ${UNITS[learnU-1].title}`+(secName?` · ${secName}`:'')};
   else if(route==='formulas'&&fBank)L={r:'formulas',a:'B'+fBank,l:`Formula bank · Unit ${fBank}`};
   else if(route==='formulas'&&fq.length&&fi<fq.length)L={r:'formulas',a:fUnit?String(fUnit):'',l:`Flashcards${fUnit?' · '+fLabel():''}`};
-  else if(route==='practice'&&!P.showJ){const m=P.mode;L={r:'practice',a:m==='frq'&&FR.id?'frq:'+FR.id:m,l:m==='frq'?'Free response'+(FR.id?': '+(FRQS.find(x=>x.id===FR.id)||{}).title:''):m==='mix'?'Mixed practice set'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m==='review'?'Mistake review':String(m)[0]==='C'?'Unit '+String(m).slice(1)+' Challenge test'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m[0]==='T'?'Practice: '+(TNAME[m.slice(1)]||''):'Unit '+m+' practice'}}
+  else if(route==='practice'&&!P.showJ&&(P.onQ||(P.mode==='frq'&&P.screen==='frq'))){const m=P.mode;L={r:'practice',a:m==='frq'&&FR.id?'frq:'+FR.id:m,l:m==='frq'?'Free response'+(FR.id?': '+(FRQS.find(x=>x.id===FR.id)||{}).title:''):m==='mix'?'Mixed practice set'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m==='review'?'Mistake review':m==='retry'?'Retry the ones you missed':String(m)[0]==='C'?'Unit '+String(m).slice(1)+' Challenge test'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m[0]==='T'?'Practice: '+(TNAME[m.slice(1)]||''):'Unit '+m+' practice'}}
   if(!L)return;L.t=Date.now();const o=S.last;if(o&&o.r===L.r&&o.a===L.a&&o.l===L.l&&L.t-o.t<6e4)return;S.last=L;saveLocal()}
 /* Lesson navigation: sticky section bar with reading progress, foldable sections, J/K keys. */
 const FOLD={};let lessonSecs=[],secRAF=0;
@@ -2897,8 +2961,8 @@ function goTo(r,a){if(location.hash==='#'+r){render(a);window.scrollTo(0,0);focu
 function focusHead(){const h=app.querySelector('[data-head]')||app.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 let pendingArg=null;
 /* The Practice tab opens practice questions, also when the journal is open on the same page. */
-document.getElementById('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#practice'&&location.hash==='#practice'&&P.showJ){e.preventDefault();P.showJ=false;render();window.scrollTo(0,0);focusHead()}});
-window.addEventListener('hashchange',()=>{const a=pendingArg;pendingArg=null;if(a==null&&location.hash==='#practice')P.showJ=false;if(a==null&&location.hash==='#formulas')fBank=null;render(a);window.scrollTo(0,0);if(!document.getElementById('ta')||document.activeElement!==document.getElementById('ta'))focusHead()});
+document.getElementById('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#practice'&&location.hash==='#practice'){e.preventDefault();P.showJ=false;P.screen='start';render();window.scrollTo(0,0);focusHead()}});
+window.addEventListener('hashchange',()=>{const a=pendingArg;pendingArg=null;if(a==null&&location.hash==='#practice'){P.showJ=false;P.screen='start'}if(a==null&&location.hash==='#formulas')fBank=null;render(a);window.scrollTo(0,0);if(!document.getElementById('ta')||document.activeElement!==document.getElementById('ta'))focusHead()});
 document.addEventListener('keydown',e=>{const t=e.target,typing=/TEXTAREA|SELECT|INPUT/.test(t.tagName)||t.isContentEditable;
   if(e.key==='Escape'&&document.body.classList.contains('focusmode')&&!document.getElementById('keys').open){setFocusMode(false);return}
   if(typing||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,b=id=>document.getElementById(id),onBtn=/^(BUTTON|A|SUMMARY|SELECT)$/.test(t.tagName);
@@ -3286,7 +3350,7 @@ view.fast=(arg)=>{const fs=Object.values(FAST),sid=arg&&FAST[arg]?arg:null;gCur=
 
 /* ---------- PRACTICE: two choices, practice questions or the gap finder. S.pview remembers the last one ('q' or 'gaps'). ---------- */
 const pvSeg=w=>`<div class="seg pvseg" role="group" aria-label="What to practice"><button type="button" data-pv="q" aria-pressed="${w==='q'}">Practice questions</button><button type="button" data-pv="gaps" aria-pressed="${w==='gaps'}">Find my gaps</button></div>`;
-function pvMount(){const w=route==='gaps'||route==='fast'?'gaps':'q';if(S.pview!==w&&!(w==='q'&&S.pview==null)){if(!S.gap)S.gap={};S.pview=w;saveLocal()}
+function pvMount(){if(route==='practice'&&P.screen==='q'&&!P.showJ)return;const w=route==='gaps'||route==='fast'?'gaps':'q';if(S.pview!==w&&!(w==='q'&&S.pview==null)){if(!S.gap)S.gap={};S.pview=w;saveLocal()}
   const h1=app.querySelector('h1');if(!h1)return;h1.insertAdjacentHTML('afterend',pvSeg(w));
   app.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const v=b.dataset.pv;if(v===w&&route!=='fast')return;if(!S.gap)S.gap={};S.pview=v;saveLocal();goTo(v==='gaps'?'gaps':'practice',null)})}
 
@@ -3305,8 +3369,10 @@ render();
     const before=JSON.stringify(S);
     /* a set this page only just started (nothing answered yet) gives way to a set in progress from the other copy */
     if(r&&r.ps&&r.ps.set&&S.ps&&S.ps.set&&!(P.set.length||P.checked||P.pick!=null)&&!psProblem(r.ps.set))S.ps.t=0;
+    /* this page has only shown the start page (no set, nothing done yet): a set in progress from the other copy wins */
+    if(r&&r.ps&&r.ps.set&&S.ps&&!S.ps.set&&!P.didAct&&!psProblem(r.ps.set))S.ps.t=0;
     const psT=S.ps?S.ps.t:-1;
-    if(r&&r.cards){S=merge(S,r);try{localStorage.setItem('calcbc',JSON.stringify(S))}catch(e){}
+    if(r&&r.cards){S=merge(S,r);keepOrder();try{localStorage.setItem('calcbc',JSON.stringify(S))}catch(e){}
       if(S.ps&&S.ps.t!==psT){const keepFR=route==='practice'&&P.mode==='frq'&&FR.id&&!(S.ps.frq&&S.ps.frq.cur===FR.id);P.cur=null;P.results=false;restorePS();if(keepFR)openFRQ(FR.id)}}
     cloud=ref;syncNote='syncs to your Claude account, so it follows you across devices.';
     if(!r||JSON.stringify(S)!==d.json)pushCloud();
