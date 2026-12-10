@@ -349,6 +349,24 @@ dialog.srch #sq{width:100%;font-size:18px;padding:10px 12px;margin-top:8px;borde
 h3.gunit{margin:14px 0 4px;font-size:19px}h4.gtop{margin:12px 0 2px;font-size:17px}.grm{margin:2px 0 4px}.grm .linkish{text-align:left}
 .pvseg{margin:0 0 14px;max-width:100%}.pvseg button{font-size:15px;min-height:42px;padding:6px 14px}
 body.focusmode .pvseg{display:none}
+/* Stage B: fast routes and method gaps */
+.ftag{font-size:13px;border-radius:6px;padding:0 6px;white-space:nowrap;border:1px solid currentColor;color:var(--ok);font-weight:600}
+.gkind{font-size:13px;font-weight:700;color:light-dark(#b36b00,#f0a840);text-transform:uppercase;letter-spacing:.03em}.gkind.ok{color:var(--ok)}
+.sfgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.sfgrid>div{border-radius:10px;padding:6px 12px;border:1.5px solid var(--line)}
+.sfgrid p{margin:4px 0}.sfslow{background:color-mix(in srgb,#b36b00 7%,var(--card));border-color:color-mix(in srgb,#b36b00 45%,var(--line))!important}
+.sffast{background:color-mix(in srgb,var(--ok) 8%,var(--card));border-color:color-mix(in srgb,var(--ok) 50%,var(--line))!important}
+.fspot{margin:6px 0}.fpr{margin:4px 0}.fastr .linkish,.howbox .linkish,.mjm .linkish,.fastc .linkish{text-align:left}
+.fastr{border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 6%,transparent);border-radius:0 10px 10px 0;padding:6px 12px;margin-top:12px}.fastr p{margin:4px 0}
+.howbox{border:1.5px dashed var(--line);border-radius:12px;padding:8px 14px;margin:12px 0;background:var(--tint)}.howbox p{margin:4px 0}.howbox:focus{outline:2px solid var(--pen);outline-offset:2px}
+.howch{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.howch button{text-align:left}
+.verdict.slowv{color:light-dark(#9a5b00,#f0a840)}
+.choices button.slow{border-color:#d08a00;box-shadow:inset 0 0 0 2px #d08a00}
+.dhead{margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.tag.dtag{background:var(--hl);color:#1b1b1b}
+.rmfast{margin:4px 0 0;font-size:15px}.rmfast .linkish{text-align:left}
+.fastlist{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}.fastlist li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card)}
+.fastc{margin-top:14px}.fastc h2{margin-top:0}.fprobs{padding-left:20px}.fprobs li{margin:8px 0}.fprobs .q{margin:4px 0}
+.mjm{border-left:4px solid var(--ok)}
+@media (max-width:560px){.sfgrid{grid-template-columns:1fr}}
 @media (max-width:420px){.pvseg{display:flex}.pvseg button{flex:1 1 0;padding:6px 8px}}
 h2.cmg{margin:22px 0 6px}
 dialog.keys dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}dialog.keys dt{white-space:nowrap}dialog.keys dd{margin:0}
@@ -407,6 +425,7 @@ body.focusmode main{max-width:760px;padding-top:28px}
 <script src="viz.js"></script>
 <script src="frq.js"></script>
 <script src="gaps.js"></script>
+<script src="fast.js"></script>
 <script>
 {
 /* ---------- CONTENT ---------- */
@@ -2112,6 +2131,10 @@ function merge(a,b){const [o,n]=(a.updated||0)>(b.updated||0)?[b,a]:[a,b];const 
   /* gap checks: the newer check of each topic wins */
   if(a.gap||b.gap){m.gap=Object.assign({},o.gap||{});for(const [t,g] of Object.entries(n.gap||{}))if(!m.gap[t]||(g.t||0)>=(m.gap[t].t||0))m.gap[t]=g;
     for(const [t,g] of Object.entries(o.gap||{}))if((g.t||0)>(m.gap[t].t||0))m.gap[t]=g}
+  /* method answers: every event from both copies, in time order */
+  if(a.meth||b.meth){const k=e=>[e.t,e.s,e.v,e.src,e.pid||''].join('|'),seen=new Set(),h=[];
+    for(const e of [...((o.meth&&o.meth.h)||[]),...((n.meth&&n.meth.h)||[])]){const x=k(e);if(!seen.has(x)){seen.add(x);h.push(e)}}
+    h.sort((x,y)=>(x.t||0)-(y.t||0));m.meth={h:h.slice(-300)}}
   /* practice in progress: the copy where the learner acted last wins; FRQ drafts (and erased drafts) by their own time */
   if(a.ps||b.ps){const A=a.ps||{},B=b.ps||{},N=(A.t||0)>=(B.t||0)?A:B,q={};
     for(const x of [A,B])for(const [id,d] of Object.entries((x.frq&&x.frq.q)||{}))if(!q[id]||(d.t||0)>(q[id].t||0))q[id]=d;
@@ -2463,7 +2486,7 @@ function nextProb(){const m=String(P.mode);let pool;P.out=false;P.lvlOut=false;
     if(!us.length)return null;
     const ws=us.map(u=>{const a=acc(u.n);return{u:u.n,w:1+3*(1-(a.p??0.5))}});
     let r=Math.random()*ws.reduce((s,x)=>s+x.w,0),pickU=ws[0].u;for(const x of ws){r-=x.w;if(r<=0){pickU=x.u;break}}pool=PROBS.filter(p=>p.u===pickU&&itemOn(p))}
-  else if(m==='review'){const ids=mjDue().map(e=>e.id).filter(id=>!used.has(id));if(!ids.length)return null;const id=ids[0];return probById(id)}
+  else if(m==='review'){const ids=[...new Set(mjDue().map(e=>e.pid))].filter(id=>!used.has(id));if(!ids.length)return null;const id=ids[0];return probById(id)}
   else if(m[0]==='T'){const t=m.slice(1);pool=PROBS.filter(p=>(p.t||[]).includes(t)&&itemOn(p));if(!pool.length){pool=PROBS.filter(p=>(p.t||[]).includes(t));P.out=true}}
   else{pool=PROBS.filter(p=>p.u===+m&&itemOn(p));if(!pool.length){pool=PROBS.filter(p=>p.u===+m);P.out=true}}
   pool=lv(pool);const tiers=[pool.filter(p=>!used.has(p.id)&&!recent.has(p.id)),pool.filter(p=>!used.has(p.id)),pool.filter(p=>p.id!==P.cur?.id),pool];
@@ -2479,7 +2502,7 @@ function startSet(mode){P.lvlNote='';P.psNote='';let m0=String(mode);
     if(m0[0]==='C'&&P.lvl!=='3')m0=m0.slice(1);
     mode=m0}
   P.results=false;P.mode=mode;P.i=0;P.score=0;P.set=[];P.genMsg='';P.cur=null;const m=String(mode);
-  P.size=m==='mix'?Math.min(10,PROBS.filter(p=>itemOn(p)&&lvlOk(p)).length||PROBS.filter(itemOn).length):m==='review'?mjDue().length:m[0]==='C'?lvBase(m).ch.filter(p=>P.calc==='any'||(P.calc==='calc')===!!p.k).length:Infinity;loadProb(nextProb());P.smode=P.mode;P.acted=true}
+  P.size=m==='mix'?Math.min(10,PROBS.filter(p=>itemOn(p)&&lvlOk(p)).length||PROBS.filter(itemOn).length):m==='review'?new Set(mjDue().map(e=>e.pid)).size:m[0]==='C'?lvBase(m).ch.filter(p=>P.calc==='any'||(P.calc==='calc')===!!p.k).length:Infinity;loadProb(nextProb());P.smode=P.mode;P.acted=true}
 /* Saved practice (S.ps): the set in progress, which practice page was open, and FRQ drafts, so a reload or closing the
    page loses nothing. ps.t moves only when the learner does something (not when the clock ticks), so the newer copy
    wins when this browser's copy and the account's copy are merged. A set is thrown away once its results are shown,
@@ -2528,12 +2551,19 @@ function restorePS(){const ps=S.ps;if(!ps)return;const s=ps.set,why=s?psProblem(
    Each unaided correct retry moves it up a box (1, 3, 7 days); after the last box it's marked fixed. */
 const MJ=[1,3,7];
 const probById=id=>PROBS.find(p=>p.id===id)||(S.mj&&S.mj[id]&&S.mj[id].p)||null;
-const mjList=()=>Object.entries(S.mj||{}).map(([id,e])=>Object.assign({id},e)).filter(e=>probById(e.id));
+/* Method entries (Stage B) are keyed 'm:'+problem id: {kind:'method',s: shortcut id,box,due,n,t}. They come back in review like a mistake. */
+const mjList=()=>Object.entries(S.mj||{}).map(([id,e])=>Object.assign({id,pid:e.kind==='method'?id.slice(2):id},e)).filter(e=>(e.kind!=='method'||FASTP[e.pid])&&probById(e.pid));
+const mjAnchor=e=>e.kind==='method'?'mj-m-'+e.pid:'mj-'+e.id;
 const mjDue=()=>mjList().filter(e=>!e.fixed&&e.due<=Date.now()).sort((a,b)=>a.due-b.due);
 function journal(p,ok,pick){if(!S.mj)S.mj={};const e=S.mj[p.id];const now=Date.now();
   if(!ok){S.mj[p.id]={box:0,due:now+DAY*MJ[0],n:(e?e.n:0)+1,pick,t:now,...(p.ai?{p}:{})};return}
   if(!e||e.fixed)return;if(P.mode!=='review'&&e.due>now)return;
   const box=e.box+1;S.mj[p.id]=Object.assign({},e,box>=MJ.length?{box,fixed:true,due:0}:{box,due:now+DAY*MJ[box]});if(box>=MJ.length)setTimeout(()=>toast('✓ Mistake fixed: you\u2019ve now got it right three times.'),200)}
+/* A method entry: the slow way puts it in the journal (or back to the start); the fast way on a due retry moves it up a box. */
+function mjMethod(p,sid,v){if(!S.mj)S.mj={};const k='m:'+p.id,e=S.mj[k],now=Date.now();
+  if(v==='slow'){S.mj[k]={kind:'method',s:sid,box:0,due:now+DAY*MJ[0],n:(e?e.n:0)+1,t:now};return}
+  if(v!=='fast'||!e||e.fixed)return;if(P.mode!=='review'&&e.due>now)return;
+  const box=e.box+1;S.mj[k]=Object.assign({},e,box>=MJ.length?{box,fixed:true,due:0}:{box,due:now+DAY*MJ[box]});if(box>=MJ.length)setTimeout(()=>toast('✓ Method fixed: you used the fast route three times.'),200)}
 view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false;if(arg)P.acted=true;if(P.showJ){clearInterval(tick);pauseClock();journalView();savePS();return}
   if(arg&&arg.startsWith('frq:')){const id=arg.slice(4);P.mode='frq';if(FR.id!==id)openFRQ(FRQS.some(q=>q.id===id)?id:null);clearInterval(tick);pauseClock();frqView();savePS();return}
   if(arg==='frq'||(!arg&&P.mode==='frq')){if(arg==='frq'&&FR.id){if(!FR.res)saveDraft();openFRQ(null)}P.mode='frq';clearInterval(tick);pauseClock();frqView();savePS();return}
@@ -2568,8 +2598,9 @@ view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false
    ${P.hint&&!P.checked?`<div class="hint">Hint: ${p.ai?esc(p.h):p.h}</div>`:''}
    <div aria-live="polite">${P.checked?`<p class="verdict ${P.pick===p.a?'ok':'no'}">${P.pick===p.a?'Correct.':'Not quite — the answer is '+L[P.order.indexOf(p.a)]+'.'}</p>
      ${P.pick!==p.a&&p.w&&p.w[P.pick]?`<div class="tempt"><b>Why ${L[P.order.indexOf(P.pick)]} is tempting:</b> ${p.w[P.pick]}</div>`:''}
-     <div class="sol"><b>${p.x?'Answer.':'Solution.'}</b> ${p.ai?esc(p.s):p.s}</div>
-     ${p.x?`<div class="fullsol"><p class="lbl">Full solution</p>${p.pl?`<div class="plan"><p class="lbl">Plan</p><p>${p.pl}</p></div>`:''}<ol class="wsteps xsteps">${p.x.map(([d,w,r])=>`<li><div class="sdo">${d}</div>${w?`<p class="swhy"><span class="lbl">Why</span> ${w}</p>`:''}${r?`<p class="srule"><span class="lbl">Rule</span> ${r}</p>`:''}</li>`).join('')}</ol>${p.e?`<div class="chkans"><p class="lbl">Check the answer</p><p>${p.e}</p></div>`:''}${p.r?`<div class="tricky"><p class="lbl">What made this tricky</p><p>${p.r}</p></div>`:''}</div>`:''}
+     ${howBox(p)}
+     <div class="sol"><b>${p.x?'Answer.':'Solution.'}</b> ${p.ai?esc(p.s):p.s}</div>${p.x?'':fastBox(p)}
+     ${p.x?`<div class="fullsol"><p class="lbl">Full solution</p>${p.pl?`<div class="plan"><p class="lbl">Plan</p><p>${p.pl}</p></div>`:''}<ol class="wsteps xsteps">${p.x.map(([d,w,r])=>`<li><div class="sdo">${d}</div>${w?`<p class="swhy"><span class="lbl">Why</span> ${w}</p>`:''}${r?`<p class="srule"><span class="lbl">Rule</span> ${r}</p>`:''}</li>`).join('')}</ol>${fastBox(p)}${p.e?`<div class="chkans"><p class="lbl">Check the answer</p><p>${p.e}</p></div>`:''}${p.r?`<div class="tricky"><p class="lbl">What made this tricky</p><p>${p.r}</p></div>`:''}</div>`:''}
      ${p.w?`<details class="alltempt"><summary>Why each wrong answer is tempting</summary><ul>${P.order.filter(ci=>ci!==p.a&&p.w[ci]).map(ci=>`<li><b>${L[P.order.indexOf(ci)]}.</b> ${p.w[ci]}</li>`).join('')}</ul></details>`:''}
      ${P.pick!==p.a?`<p class="muted">Saved to your <button type="button" class="linkish" data-go="practice:journal">mistake journal</button>. It comes back tomorrow, then at growing gaps until you get it right three times.</p>`:''}`:''}</div>
    <div class="row" style="margin-top:14px">${P.checked?`<button class="pri" id="next">${done?'See results':'Next problem'}</button><button id="why">Explain it differently</button>`
@@ -2590,6 +2621,9 @@ view.practice=(arg)=>{if(arg==='journal'){P.showJ=true}else if(arg)P.showJ=false
   if(q('#next'))q('#next').onclick=()=>{P.acted=true;P.psNote='';if(done){P.results=true;render();window.scrollTo(0,0);return}P.genMsg='';loadProb(nextProb());render()};
   if(q('#why'))q('#why').onclick=()=>askTutor('I just did this AP Calc BC problem and want to understand it better.\n\nProblem: '+p.q+'\nChoices: '+p.c.join(' | ')+'\nCorrect answer: '+p.c[p.a]+(P.pick!==p.a?'\nI picked: '+p.c[P.pick]:'')+'\nGiven solution: '+p.s+'\n\nExplain it a different way, and tell me what concept I should review.','explain');
   if(q('#gen'))q('#gen').onclick=genProb;
+  app.querySelectorAll('[data-how]').forEach(b=>b.onclick=()=>{const last=P.set[P.set.length-1],pr=FASTP[p.id];if(!last||last.id!==p.id||!pr)return;
+    const v=b.dataset.how;last.how=v;if(v!=='skip'){methAdd({s:pr.s,v,src:'h',pid:p.id});if(v==='slow'||(v==='fast'&&last.ok&&!last.hint))mjMethod(p,pr.s,v)}
+    P.acted=true;save();render();app.querySelector('#howbox')?.focus()});
   q('#focusb').onclick=()=>setFocusMode(!document.body.classList.contains('focusmode'));
   const draw=()=>{const el=document.getElementById('clock');if(!el)return;if(!P.timed||P.checked){el.textContent='';return}
     const s=Math.floor(elapsed()/1000),lim=p.k||p.d===3?180:120,left=lim-s;el.textContent=(left<0?'+':'')+Math.floor(Math.abs(left)/60)+':'+String(Math.abs(left)%60).padStart(2,'0');el.className='timer'+(left<0?' over':'')};
@@ -2660,11 +2694,28 @@ Return ONLY JSON, no prose, no code fence: {"parts":[{"points":[{"earned":true,"
 function setFocusMode(on){document.body.classList.toggle('focusmode',on);document.querySelector('.exitfocus')?.remove();
   if(on){const b=document.createElement('button');b.type='button';b.className='exitfocus';b.textContent='Exit focus (Esc)';b.onclick=()=>setFocusMode(false);document.body.appendChild(b)}
   const fb=document.getElementById('focusb');if(fb)fb.setAttribute('aria-pressed',String(on));if(!on)fb?.focus()}
+/* "How did you solve it?" after Check, only on a problem linked to a shortcut. It never changes the score. */
+const howOrder=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%997;return [[0,1,2],[1,0,2],[1,2,0],[0,2,1],[2,0,1],[2,1,0]][h%6]};
+function howBox(p){const pr=!p.ai&&FASTP[p.id],F=pr&&FAST[pr.s];if(!F||F.how.length<3)return '';const last=P.set[P.set.length-1];if(!last||last.id!==p.id)return '';
+  const kinds=['fast','slow','other'],v=last.how;
+  if(!v)return `<div class="howbox" id="howbox" tabindex="-1"><p class="lbl">How did you solve it?</p><p class="muted">This doesn’t change your score. It helps you find slow routes.</p>
+    <div class="howch" role="group" aria-label="How did you solve it?">${howOrder(p.id).map(i=>`<button type="button" data-how="${kinds[i]}">${F.how[i]}</button>`).join('')}<button type="button" data-how="skip" class="linkish">Skip</button></div></div>`;
+  const body=v==='slow'?`<p class="verdict slowv">That works, but there’s a faster route.</p>${slowFast(pr.slow,pr.fast,F)}<p class="muted">Saved to your <button type="button" class="linkish" data-go="practice:journal">mistake journal</button> as a method entry. Your score doesn’t change.</p>`
+    :v==='fast'?`<p class="verdict ok">⚡ You used the fast route. Nice.</p>`
+    :v==='other'?`<p>Here is the fast route for this one:</p><p class="fpr">${pr.fast}</p><p class="fspot"><b>How to spot it:</b> ${F.spot}</p>`
+    :`<p class="muted">Skipped.</p>`;
+  return `<div class="howbox done" id="howbox" tabindex="-1"><p class="lbl">How did you solve it?</p>${body}<p class="muted">More on ${fastBtn(F.id)}.</p></div>`}
+/* The fast route for a problem, in its solution. */
+function fastBox(p){const pr=!p.ai&&FASTP[p.id],F=pr&&FAST[pr.s];if(!F)return '';
+  return `<div class="fastr"><p class="lbl">⚡ Fast route: ${F.name}</p><p>${pr.fast}</p><p class="fspot"><b>How to spot it:</b> ${F.spot}</p><p>Rule: ${gLink(F.rule)} · ${fastBtn(F.id,'all about this shortcut')}</p></div>`}
 function journalView(){const all=mjList().sort((a,b)=>(a.fixed?1:0)-(b.fixed?1:0)||a.due-b.due),due=mjDue().length,L='ABCD';
   const when=e=>e.fixed?'Fixed ✓':e.due<=Date.now()?'Due now':'Next try '+new Date(e.due).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
-  app.innerHTML=`<h1>Mistake journal</h1><p>Every problem you miss lands here with the wrong answer you picked and why it was tempting. Retry it the next day, then after 3 and 7 days. Three unaided wins and it's fixed.</p>
+  app.innerHTML=`<h1>Mistake journal</h1><p>Every problem you miss lands here with the wrong answer you picked and why it was tempting. Retry it the next day, then after 3 and 7 days. Three unaided wins and it's fixed. A <span class="ftag">Method</span> entry is a problem you solved the slow way: it comes back the same way, and three fast solves fix it.</p>
   <div class="row"><button class="pri" data-go="practice:review" ${due?'':'disabled'}>Review ${due} due mistake${due===1?'':'s'}</button><button data-go="practice:set">Back to practice</button></div>
-  ${all.length?`<div class="mj">${all.map(e=>{const p=probById(e.id);const w=p.w&&p.w[e.pick];return `<article class="card mjc ${e.fixed?'fixed':''}" id="mj-${e.id}" tabindex="-1"><span class="tag">Unit ${p.u}${p.ai?' · AI-made':''}</span> <span class="muted">${when(e)}${e.n>1?' · missed '+e.n+' times':''}</span>
+  ${all.length?`<div class="mj">${all.map(e=>{const p=probById(e.pid);if(e.kind==='method'){const pr=FASTP[e.pid],F=FAST[pr.s];
+    return `<article class="card mjc mjm ${e.fixed?'fixed':''}" id="${mjAnchor(e)}" tabindex="-1"><span class="tag">Unit ${p.u}</span> <span class="ftag">Method</span> <span class="muted">${when(e)}${e.n>1?' · slow way '+e.n+' times':''}</span>
+    <div class="q">${p.q}</div><p>Your answer can be right, but you used the slow way. Next time, try ${fastBtn(F.id)}.</p>${slowFast(pr.slow,pr.fast,F)}
+    <div class="row"><button type="button" data-go="practice:one:${p.id}">Try it the fast way</button></div></article>`}const w=p.w&&p.w[e.pick];return `<article class="card mjc ${e.fixed?'fixed':''}" id="mj-${e.id}" tabindex="-1"><span class="tag">Unit ${p.u}${p.ai?' · AI-made':''}</span> <span class="muted">${when(e)}${e.n>1?' · missed '+e.n+' times':''}</span>
     <div class="q">${p.ai?esc(p.q):p.q}</div><p><b>You picked:</b> ${p.ai?esc(p.c[e.pick]??''):p.c[e.pick]??''} · <b>Answer:</b> ${p.ai?esc(p.c[p.a]):p.c[p.a]}</p>${w?`<p class="tempt"><b>Why it was tempting:</b> ${w}</p>`:''}
     <details><summary>Solution</summary><div class="sol">${p.ai?esc(p.s):p.s}</div></details></article>`}).join('')}</div>`
   :`<div class="card empty"><p class="note" style="margin-top:0">Your journal is empty.</p><p>When you miss a practice problem, it's saved here so you can come back to it.</p></div>`}`}
@@ -2732,12 +2783,12 @@ function render(arg){document.getElementById('backchip')?.remove();let h=(locati
   if(h==='cmap'){arg=cmapAlias(arg);h='learn';try{history.replaceState(null,'','#learn')}catch(e){}}
   if(h==='practice'&&arg==null&&S.pview==='gaps'&&!P.showJ){h='gaps';try{history.replaceState(null,'','#gaps')}catch(e){}}
   route=view[h]?h:'today';
-  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(route==='gaps'?'practice':route)?'page':'false'));
+  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(route==='gaps'||route==='fast'?'practice':route)?'page':'false'));
   if(route!=='practice'){clearInterval(tick);pauseClock()}
   const ae=document.activeElement,fk=ae&&app.contains(ae)?focusKey(ae):null;
   const wh=document.getElementById('where');if(wh){wh.textContent=whereText()==='Not set'?'Set where I am':whereText();wh.setAttribute('aria-current',route==='course'?'page':'false')}
   if(route!=='practice'&&document.body.classList.contains('focusmode'))setFocusMode(false);
-  view[route](arg);if(route==='practice'||route==='gaps')pvMount();tex(app);restoreFocus(fk);
+  view[route](arg);if(route==='practice'||route==='gaps'||route==='fast')pvMount();tex(app);restoreFocus(fk);
   app.querySelectorAll('h2').forEach(h=>{if(h.querySelector('.mk')||!h.firstChild)return;const sp=document.createElement('span');sp.className='mk';while(h.firstChild&&!(h.firstChild.nodeType===1&&h.firstChild.classList.contains('fold')))sp.appendChild(h.firstChild);h.prepend(sp)});
   requestAnimationFrame(()=>app.querySelectorAll('.ring .fg').forEach(c=>c.style.strokeDashoffset=c.dataset.off));
   trackLast();if(route==='learn')initLessonNav();
@@ -2748,14 +2799,14 @@ function render(arg){document.getElementById('backchip')?.remove();let h=(locati
   app.querySelectorAll('[data-rule]').forEach(b=>b.onclick=()=>ruleGo(b));doFlash();
   if(backTo&&backTo.r==='learn'&&route==='learn'&&!learnT&&TL[learnU])backTo=null;
   if(backTo&&route==='learn'){const c=document.createElement('button');c.type='button';c.id='backchip';c.className='backchip';const bt=backTo;
-    c.textContent=bt.r==='gaps'?'↩ Back to the gap check':'↩ Back to the roadmap';c.onclick=()=>{backTo=null;goTo(bt.r,bt.a);
+    c.textContent=bt.r==='gaps'?'↩ Back to the gap check':bt.r==='fast'?'↩ Back to the fast routes':'↩ Back to the roadmap';c.onclick=()=>{backTo=null;goTo(bt.r,bt.a);
       /* come back to the same place: by the link that was clicked (math above it can still change the page height), else by the old scroll position */
       const fix=()=>{const el=bt.g!=null&&app.querySelectorAll('.rmd [data-rule]')[bt.g];if(el)scrollTo(0,scrollY+el.getBoundingClientRect().top-bt.off);else scrollTo(0,bt.y)};
       [0,150,450,900].forEach(ms=>setTimeout(fix,ms))};document.body.appendChild(c)}
   else if(route!=='learn')backTo=null}
 /* A rule link inside a lesson: on the same page, scroll to the rule (proof open) and offer a way back; otherwise go to that topic. */
 let backTo=null;
-function ruleGo(b){if(route==='gaps')backTo={r:'gaps',a:null,y:scrollY};else if(route==='learn'&&!learnT&&b.closest('.rmd'))backTo={r:'learn',a:String(learnU),y:scrollY,g:[...app.querySelectorAll('.rmd [data-rule]')].indexOf(b),off:b.getBoundingClientRect().top};const p=b.dataset.rule.split(':'),TU=TL[p[0]],tid=TU?(TU.t[p[1]]?p[1]:TU.anchor[p[1]]):null,anc=p.length>2?p[2]:TU&&TU.t[p[1]]?null:p[1];
+function ruleGo(b){if(route==='gaps'||route==='fast')backTo={r:route,a:null,y:scrollY};else if(route==='learn'&&!learnT&&b.closest('.rmd'))backTo={r:'learn',a:String(learnU),y:scrollY,g:[...app.querySelectorAll('.rmd [data-rule]')].indexOf(b),off:b.getBoundingClientRect().top};const p=b.dataset.rule.split(':'),TU=TL[p[0]],tid=TU?(TU.t[p[1]]?p[1]:TU.anchor[p[1]]):null,anc=p.length>2?p[2]:TU&&TU.t[p[1]]?null:p[1];
   const el=route==='learn'&&tid&&tid===learnT&&+p[0]===learnU&&anc?document.getElementById(anc):null;
   if(!el){goTo('learn',b.dataset.rule);return}
   for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;el.querySelectorAll(':scope > details.proof').forEach(d=>d.open=true);
@@ -2864,7 +2915,7 @@ function sTerms(q){let s=' '+normS(q)+' ';const terms=[],used=new Set();
 const wordRe=alt=>new RegExp('(^| )'+alt.replace(/ /g,' ')+(alt.length<3?'( |$)':''));
 let SIDX=null;
 const unitTopic=(u,t)=>{const TU=TL[u];const k=TU?TU.order.indexOf(t)+1:0;return `Unit ${u}`+(k?`, Topic ${k}: ${TNAME[t]}`:'')};
-const SGROUPS=[['topic','Topics'],['rule','Rules and proofs'],['ex','Worked examples'],['myth','Common mistakes'],['card','Formulas'],['mj','Your mistake journal'],['prob','Practice problems']];
+const SGROUPS=[['topic','Topics'],['rule','Rules and proofs'],['fast','Fast routes'],['ex','Worked examples'],['myth','Common mistakes'],['card','Formulas'],['mj','Your mistake journal'],['prob','Practice problems']];
 function buildIdx(){const E=[];const add=(type,title,sub,text,go,extra={})=>E.push(Object.assign({type,title,sub,go,nt:normS(title),nx:normS(title+' '+sub+' '+text)},extra));
   for(const u of UNITS){const TU=TL[u.n],L=LESSONS[u.n];
     for(const [t,name] of TOPICS[u.n]||[]){const T=TU&&TU.t[t];
@@ -2878,11 +2929,12 @@ function buildIdx(){const E=[];const add=(type,title,sub,text,go,extra={})=>E.pu
       L.myth.forEach((m,i)=>add('myth',m[0],`Unit ${u.n}: ${u.title}`,m[1]+' '+m[2],{r:'learn',a:u.n+':my-'+i}))}}
   for(const c of CARDS){if(isX(c))continue;const k=catsOf(c.u).find(k=>k.ids.includes(c.id));
     add('card',c.f,`Unit ${c.u}`+(k?' · '+k.title:'')+(XTRA.has(c.id)?' · extra, not on the AP exam':''),c.b+' '+(WHY[c.id]||''),{r:'formulas',a:'B'+c.u,flash:'#w-'+c.id,open:k?'fc-'+k.id:null},{snip:c.b})}
+  for(const F of Object.values(FAST))add('fast','⚡ '+F.name,unitTopic(F.u,F.topic)+' · fast route',[F.what,F.why,F.spot,F.slow,F.fast,F.pattern].join(' ')+' shortcut fast route',{r:'fast',a:F.id},{snip:F.spot});
   SIDX=E}
 function sSearch(q){if(!SIDX)buildIdx();const terms=sTerms(q);if(!terms.length)return [];
   const live=[...SIDX];
-  for(const e of mjList()){const p=probById(e.id);if(!p)continue;const q=p.ai?esc(p.q):p.q;
-    live.push({type:'mj',title:q,sub:`Unit ${p.u} · ${e.fixed?'fixed':e.due<=Date.now()?'due now':'in your journal'}`,go:{r:'practice',a:'journal',flash:'#mj-'+e.id},nt:normS(q),nx:normS(q+' '+p.c.join(' ')+' '+(p.t||[]).map(t=>TNAME[t]||'').join(' ')+' '+UNITS[p.u-1].title)})}
+  for(const e of mjList()){const p=probById(e.pid);if(!p)continue;const q=p.ai?esc(p.q):p.q;
+    live.push({type:'mj',title:q,sub:`Unit ${p.u} · ${e.kind==='method'?'method · ':''}${e.fixed?'fixed':e.due<=Date.now()?'due now':'in your journal'}`,go:{r:'practice',a:'journal',flash:'#'+mjAnchor(e)},nt:normS(q),nx:normS(q+' '+p.c.join(' ')+' '+(p.t||[]).map(t=>TNAME[t]||'').join(' ')+' '+UNITS[p.u-1].title)})}
   for(const p of PROBS){const tn=(p.t||[]).map(t=>TNAME[t]||'').join(' ');
     live.push({type:'prob',title:p.q,sub:`Unit ${p.u} · ${LEVEL[p.d]||''}${p.k?' · calculator':''}${tn?' · '+TNAME[p.t[0]]:''}`,go:{r:'practice',a:'one:'+p.id},nt:normS(p.q),nx:normS(p.q+' '+p.c.join(' ')+' '+tn+' '+UNITS[p.u-1].title)})}
   const out=[];for(const e of live){let sc=0,ok=true;
@@ -2945,6 +2997,31 @@ function targetName(g){const [u,t,a]=g.split(':'),TU=TL[u],T=TU&&TU.t[t];if(!T)r
   return tn+TNAME[t]}
 let gCur=null;
 const gLink=(g,label)=>`<button type="button" class="linkish rlink" data-rule="${esc(g)}">${label||targetName(g)}</button>`;
+/* ---------- FAST ROUTES (fast.js): one shared list of shortcuts, used by the drills, "How did you solve it?",
+   the Fast route box, patterns, search and the roadmap.
+   FAST[id]={id,name,topic,u,rule,what,why,spot,slow,fast,how:[fast,slow,other],pattern,probs:[{pid,fast,slow}],drills:[{q,ch:[{t,why,kind}]}]}
+   FASTP[problem id]={s: shortcut id, pid, fast, slow}.
+   S.meth={h:[{t,s,v,src,pid}]}: v is 'fast', 'slow', 'wrong' or 'other'; src is 'd' (a drill) or 'h' (How did you solve it?). */
+const FAST={},FASTP={};
+for(const blk of (window.FAST_SRC||'').split(/\n### /).filter(x=>x.trim()&&!x.trim().startsWith('/*'))){const lines=blk.replace(/^### /,'').trim().split('\n'),id=lines[0].trim();
+  const F={id,probs:[],drills:[],how:[]};
+  for(const l of lines.slice(1)){const m=l.match(/^(\w+): (.*)$/);if(!m)continue;const v=ruleLinks(lt(m[2]));
+    if(m[1]==='prob'){const a=v.split(' || ');const pr={pid:a[0].trim(),fast:a[1]||'',slow:a[2]||''};F.probs.push(pr);FASTP[pr.pid]=Object.assign({s:id},pr)}
+    else if(m[1]==='drill'){const a=v.split(' || ');F.drills.push({q:a[0],ch:a.slice(1).map(x=>{const [tt,why]=x.split(' ~~ '),c=tt.trim(),k=c[0];
+      return{t:k==='*'||k==='~'?c.slice(1):c,why:(why||'').trim(),kind:k==='*'?'fast':k==='~'?'slow':'wrong'}})})}
+    else if(m[1]==='how')F.how=v.split(' || ').map(x=>x.trim());
+    else F[m[1]]=v}
+  F.u=parseInt(F.topic,10);if(F.name&&F.rule)FAST[id]=F}
+const fastOf=t=>Object.values(FAST).filter(F=>F.topic===t);
+const methEv=()=>(S.meth&&S.meth.h)||[];
+/* One method event. Field order: meth is added after gap (and gap is made first if it isn't there yet). */
+function methAdd(ev){if(!S.gap)S.gap={};if(!S.meth)S.meth={h:[]};S.meth.h.push(Object.assign({t:Date.now()},ev));S.meth.h=S.meth.h.slice(-300)}
+/* The latest fast/slow/wrong answer for a shortcut decides its method status. "other" and skips don't count. */
+function methState(sid){const h=methEv();for(let i=h.length-1;i>=0;i--){const e=h[i];if(e.s===sid&&(e.v==='fast'||e.v==='slow'||e.v==='wrong'))return e}return null}
+const methGap=sid=>{const e=methState(sid);return !!e&&e.v!=='fast'};
+const fastBtn=(sid,label)=>`<button type="button" class="linkish" data-go="fast:${sid}">${label||'the fast route: '+FAST[sid].name}</button>`;
+/* Slow way and fast route side by side, then how to spot it. */
+const slowFast=(slow,fast,F)=>`<div class="sfgrid"><div class="sfslow"><p class="lbl">The slow way</p><p>${slow}</p></div><div class="sffast"><p class="lbl">⚡ The fast route</p><p>${fast}</p></div></div><p class="fspot"><b>How to spot it:</b> ${F.spot}</p>`;
 const shuf=n=>[...Array(n).keys()].sort(()=>Math.random()-.5);
 const tnum=t=>{const u=parseInt(t,10);return TL[u]?TL[u].order.indexOf(t)+1:0};
 const ideaLvl=(t,key)=>{const r=(S.gap||{})[t];return r&&r.r[key]!=null?(r.r[key]?'strong':'weak'):'new'};
@@ -2955,16 +3032,29 @@ let GS={on:false,done:null};
 const qcount=ts=>ts.reduce((n,t)=>n+GAP[t].qs.length,0);
 const MIXN=12;
 const mixTopics=sc=>Object.keys(GAP).filter(t=>sc==='all'?topicOn(t):parseInt(t,10)===+sc);
-const gsBase=()=>({on:true,i:0,pick:null,checked:false,res:{},why:{},slip:{},phase:'q',tt:null,tpick:null,tchecked:false,tord:[],done:null});
-function gapStart(t){const G=GAP[t];GS=Object.assign(gsBase(),{kind:'topic',scope:t,items:shuf(G.qs.length).map(i=>({t,qi:i,co:shuf(G.qs[i].ch.length)}))});
+const gsBase=()=>({on:true,i:0,pick:null,checked:false,res:{},why:{},slip:{},dres:{},phase:'q',tt:null,tpick:null,tchecked:false,tord:[],done:null});
+/* A "Best first step" drill item: {d: shortcut id, di: drill index, co: choice order}. It mixes with the idea questions,
+   but its result is a method result (fast, slow or wrong), not an idea result. */
+const drillItem=(sid,di)=>{const F=FAST[sid];if(di==null)di=Math.floor(Math.random()*F.drills.length);return{t:F.topic,d:sid,di,co:shuf(F.drills[di].ch.length)}};
+const mixIn=(items,extra)=>{const out=[...items];for(const x of extra)out.splice(Math.floor(Math.random()*(out.length+1)),0,x);return out};
+function gapStart(t){const G=GAP[t];GS=Object.assign(gsBase(),{kind:'topic',scope:t,items:mixIn(shuf(G.qs.length).map(i=>({t,qi:i,co:shuf(G.qs[i].ch.length)})),fastOf(t).map(F=>drillItem(F.id)))});
   if(G.tricky){GS.tt=t;GS.tord=shuf(G.tricky.ch.length)}}
+/* One drill on its own: the "one drill" fix for a method gap. */
+function gapStartDrill(sid){GS=Object.assign(gsBase(),{kind:'drill',scope:sid,items:[drillItem(sid)]})}
 /* A mixed check: up to MIXN questions, drawn with weights: an idea missed last time 4, not checked yet 2, solid 1; +1 if practice on the topic is shaky. */
-function gapStartMix(sc){const pool=[];
-  for(const t of mixTopics(sc)){const shaky=mastery(t).lvl==='weak'?1:0;GAP[t].qs.forEach((q,i)=>{const il=ideaLvl(t,q.key);pool.push({t,qi:i,w:(il==='weak'?4:il==='new'?2:1)+shaky})})}
-  const pick=[];while(pool.length&&pick.length<MIXN){let r=Math.random()*pool.reduce((n,x)=>n+x.w,0),k=0;while(k<pool.length-1&&(r-=pool[k].w)>0)k++;pick.push(pool.splice(k,1)[0])}
-  GS=Object.assign(gsBase(),{kind:'mix',scope:String(sc),items:pick.map(x=>({t:x.t,qi:x.qi,co:shuf(GAP[x.t].qs[x.qi].ch.length)}))})}
+/* Drills join the same pool (one per shortcut, at most MAXD in a check): a method gap 4, not tried yet 2, fast last time 1. */
+const MAXD=3;
+function gapStartMix(sc){const pool=[],ts=mixTopics(sc);
+  for(const t of ts){const shaky=mastery(t).lvl==='weak'?1:0;GAP[t].qs.forEach((q,i)=>{const il=ideaLvl(t,q.key);pool.push({t,qi:i,w:(il==='weak'?4:il==='new'?2:1)+shaky})})}
+  for(const F of Object.values(FAST))if(ts.includes(F.topic)){const st=methState(F.id);pool.push({t:F.topic,d:F.id,w:st?(st.v==='fast'?1:4):2})}
+  const pick=[];let nd=0;const draw=from=>{let r=Math.random()*from.reduce((n,x)=>n+x.w,0),k=0;while(k<from.length-1&&(r-=from[k].w)>0)k++;return from[k]};
+  /* at least one drill when the check has a shortcut, put at a random place */
+  const ds=pool.filter(x=>x.d);let first=null;if(ds.length){first=draw(ds);pool.splice(pool.indexOf(first),1);nd=1}
+  while(pool.length&&pick.length<MIXN-(first?1:0)){const x=draw(pool);pool.splice(pool.indexOf(x),1);pick.push(x);if(x.d&&++nd>=MAXD)for(let j=pool.length-1;j>=0;j--)if(pool[j].d)pool.splice(j,1)}
+  if(first)pick.splice(Math.floor(Math.random()*(pick.length+1)),0,first);
+  GS=Object.assign(gsBase(),{kind:'mix',scope:String(sc),items:pick.map(x=>x.d?drillItem(x.d):({t:x.t,qi:x.qi,co:shuf(GAP[x.t].qs[x.qi].ch.length)}))})}
 /* The optional tricky question of a mixed check comes from the topic with the most misses in it (or the most questions). */
-function pickTricky(){const c={};for(const it of GS.items){if(!GAP[it.t].tricky)continue;c[it.t]=(c[it.t]||0)+(GS.res[it.t+'|'+GAP[it.t].qs[it.qi].key]===0?10:1)}
+function pickTricky(){const c={};for(const it of GS.items){if(it.d||!GAP[it.t]||!GAP[it.t].tricky)continue;c[it.t]=(c[it.t]||0)+(GS.res[it.t+'|'+GAP[it.t].qs[it.qi].key]===0?10:1)}
   const t=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];if(t){GS.tt=t;GS.tord=shuf(GAP[t].tricky.ch.length)}}
 /* Save: a topic check replaces the topic's record; a mixed check updates only the ideas it asked, so each idea keeps its latest result. */
 function gapSave(){if(!S.gap)S.gap={};const by={};for(const [k,v] of Object.entries(GS.res)){const [t,key]=k.split('|');(by[t]=by[t]||{})[key]=v}
@@ -2973,12 +3063,21 @@ function gapSave(){if(!S.gap)S.gap={};const by={};for(const [k,v] of Object.entr
     const r=Object.assign({},old&&old.r),why=Object.assign({},old&&old.why),slip=Object.assign({},old&&old.slip);
     for(const [key,v] of Object.entries(by[t]||{})){r[key]=v;delete why[key];delete slip[key];if(!v){why[key]=GS.why[t+'|'+key]||'';slip[key]=GS.slip[t+'|'+key]||''}}
     S.gap[t]={t:now,r,why,slip,tr:t===trT?trV:(old&&old.tr!=null?old.tr:null)}}
-  GS.done={kind:GS.kind,scope:GS.scope,keys:Object.keys(GS.res),tt:trT,tr:trV};save()}
+  for(const [sid,v] of Object.entries(GS.dres))methAdd({s:sid,v,src:'d',t:now});
+  GS.done={kind:GS.kind,scope:GS.scope,keys:Object.keys(GS.res),drills:Object.keys(GS.dres),tt:trT,tr:trV};save()}
 /* The gap list of one topic: ✓ or ⚠ for each idea (only those in "only", if given), and a fix for each ⚠. */
-function gapList(t,only){const G=GAP[t],R=(S.gap||{})[t];if(!R)return '';gCur=t;
-  return `<ul class="gaplist">${G.ideas.map(id=>{const ok=R.r[id.key];if(ok==null||(only&&!only.has(id.key)))return '';const pr=PROBS.find(p=>p.id===id.prob);
-    return `<li class="${ok?'gok':'gno'}"><span class="gm" aria-hidden="true">${ok?'✓':'⚠'}</span><div><b>${id.name}</b><span class="sr-only">${ok?' (no gap)':' (gap)'}</span>
-    ${ok?'':`${R.why&&R.why[id.key]?`<p class="gwhy">${R.why[id.key]}</p>`:''}<p class="lbl">Fix it</p><ul class="gfix"><li>Read: ${gLink(id.box)}</li><li>See: ${gLink(id.ex)}</li>${pr?`<li>Try: <button type="button" class="linkish" data-go="practice:one:${pr.id}">a practice question (${LEVEL[pr.d]})</button>${liveSet()?' <span class="muted">· starts a new set</span>':''}</li>`:''}</ul>`}</div></li>`}).join('')}</ul>`}
+/* only: the idea keys to show (all if not given); onlyD: the shortcut ids to show (all with a method result if not given). */
+function gapList(t,only,onlyD){const G=GAP[t],R=(S.gap||{})[t];gCur=t;
+  const meth=fastOf(t).filter(F=>(!onlyD||onlyD.includes(F.id))&&methState(F.id)).map(methRow).join('');
+  if(!R&&!meth)return '';
+  return `<ul class="gaplist">${R&&G?G.ideas.map(id=>{const ok=R.r[id.key];if(ok==null||(only&&!only.has(id.key)))return '';const pr=PROBS.find(p=>p.id===id.prob);
+    return `<li class="${ok?'gok':'gno'}"><span class="gm" aria-hidden="true">${ok?'✓':'⚠'}</span><div>${ok?'':'<span class="gkind">Idea gap</span> '}<b>${id.name}</b><span class="sr-only">${ok?' (no gap)':' (idea gap)'}</span>
+    ${ok?'':`${R.why&&R.why[id.key]?`<p class="gwhy">${R.why[id.key]}</p>`:''}<p class="lbl">Fix it</p><ul class="gfix"><li>Read: ${gLink(id.box)}</li><li>See: ${gLink(id.ex)}</li>${pr?`<li>Try: <button type="button" class="linkish" data-go="practice:one:${pr.id}">a practice question (${LEVEL[pr.d]})</button>${liveSet()?' <span class="muted">· starts a new set</span>':''}</li>`:''}</ul>`}</div></li>`}).join(''):''}${meth}</ul>`}
+/* A method row: ✓ when the last answer took the fast route; ⚠ Method gap when it was the slow way (or a first step that doesn't work). */
+function methRow(F){const st=methState(F.id),ok=st.v==='fast',pr=F.probs.map(x=>PROBS.find(p=>p.id===x.pid)).find(p=>p&&!p.k)||PROBS.find(p=>p.id===(F.probs[0]||{}).pid);
+  const said=st.v==='slow'?(st.src==='d'?'In a drill you chose a first step that works but is slow.':'You said you solved a problem the slow way.'):'In a drill you chose a first step that doesn’t work.';
+  return `<li class="${ok?'gok':'gno'} gmeth" data-meth="${F.id}"><span class="gm" aria-hidden="true">${ok?'✓':'⚠'}</span><div>${ok?'<span class="gkind ok">Fast route</span> ':'<span class="gkind">Method gap</span> '}<b>${F.name}</b><span class="sr-only">${ok?' (fast route)':' (method gap)'}</span>
+    ${ok?'':`<p class="gwhy">${said} ${F.slow}</p><p class="lbl">Fix it</p><ul class="gfix"><li>Read: ${gLink(F.rule)}</li><li>Fast route: ${fastBtn(F.id,'the slow and fast ways, side by side')}</li><li>Drill: <button type="button" class="linkish" data-go="gaps:drill:${F.id}">one best-first-step drill</button></li>${pr?`<li>Try: <button type="button" class="linkish" data-go="practice:one:${pr.id}">a practice question where it fits (${LEVEL[pr.d]})</button></li>`:''}</ul>`}</div></li>`}
 /* Patterns from the gap checks, practice, mastery and the mistake journal of one unit. */
 function gapPatterns(u){const ts=Object.keys(GAP).filter(t=>parseInt(t,10)===u),out=[],R=S.gap||{};
   const sl={};for(const t of ts){const r=R[t];if(!r)continue;for(const [k,s] of Object.entries(r.slip||{}))if(s&&r.r[k]===0)(sl[s]=sl[s]||[]).push(t)}
@@ -2987,10 +3086,17 @@ function gapPatterns(u){const ts=Object.keys(GAP).filter(t=>parseInt(t,10)===u),
     if(r&&!gaps&&ms.lvl==='weak')out.push(`Topic ${tnum(t)} (${TNAME[t]}): you know the ideas, but practice is shaky (${ms.ok} of ${ms.n} right recently). The gap may be in carrying out the steps. Redo a worked example, then practice.`);
     else if(r&&gaps&&ms.lvl==='strong')out.push(`Topic ${tnum(t)} (${TNAME[t]}): practice looks solid, but the check found ${gaps} gap${gaps>1?'s':''}. Easier questions can hide a gap that a harder one will expose.`);
     else if(!r&&ms.lvl==='weak')out.push(`Topic ${tnum(t)} (${TNAME[t]}): practice says it’s shaky (${ms.ok} of ${ms.n} right recently). Run its gap check to find out which idea is missing.`)}
-  const mj=mjList().filter(e=>!e.fixed&&probById(e.id)&&probById(e.id).u===u),by={};for(const e of mj){const p=probById(e.id);const t=(p.t||[])[0];if(t&&ts.includes(t))(by[t]=by[t]||[]).push(e)}
+  const mj=mjList().filter(e=>e.kind!=="method"&&!e.fixed&&probById(e.id)&&probById(e.id).u===u),by={};for(const e of mj){const p=probById(e.id);const t=(p.t||[])[0];if(t&&ts.includes(t))(by[t]=by[t]||[]).push(e)}
   for(const [t,es] of Object.entries(by))if(es.length>=2){const due=es.filter(e=>e.due<=Date.now()).length;out.push(`${es.length} mistakes in your journal are from Topic ${tnum(t)} (${TNAME[t]})${due?`, and ${due} ${due>1?'are':'is'} due now`:''}. Two or more misses on one topic usually point to one missing idea.`)}
   const ids=new Set(PROBS.filter(p=>p.u===u).map(p=>p.id)),at=S.att.filter(a=>ids.has(a.id)).slice(-20);
   if(at.length>=5){const avg=at.reduce((n,a)=>n+(a.s||0),0)/at.length;if(avg>150)out.push(`Your last ${at.length} Unit ${u} practice questions took ${Math.round(avg/6)/10} minutes each on average. The AP pace is about 2 minutes. Slow questions often mean a rule you have to rebuild each time: put it on a flashcard.`)}
+  return methPatterns(u).concat(out)}
+/* Method patterns: the slow way (or a first step that doesn't work) 2 or more times in the last 10 answers about one shortcut. */
+function methPatterns(u){const out=[];
+  for(const F of Object.values(FAST)){if(F.u!==u)continue;const ev=methEv().filter(e=>e.s===F.id&&e.v!=='other').slice(-10);
+    const slow=ev.filter(e=>e.v==='slow'),wrong=ev.filter(e=>e.v==='wrong'),src=es=>{const d=es.filter(e=>e.src==='d').length,h=es.length-d;return [d?`${d} in drills`:'',h?`${h} in practice`:''].filter(Boolean).join(', ')};
+    if(slow.length>=2)out.push(`<b>Method:</b> ${F.pattern} (${slow.length} times: ${src(slow)}.) ${fastBtn(F.id,'See the fast route')}`);
+    if(wrong.length>=2)out.push(`<b>Method:</b> Your first step for ${F.name} often doesn’t work (${wrong.length} times in drills). Read ${gLink(F.rule)}, then try ${fastBtn(F.id,'the fast route')}.`)}
   return out}
 const patHtml=pat=>pat.length?`<ul class="gpat">${pat.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="muted">No patterns yet. They come from your gap checks, your practice and your mistake journal, so they show up after a few checks and some practice.</p>';
 const gapWhen=t=>{const r=(S.gap||{})[t];if(!r)return '';const v=Object.values(r.r),bad=v.filter(x=>x===0).length;
@@ -2999,19 +3105,21 @@ const rmLink=t=>`<button type="button" class="linkish" data-go="learn:${parseInt
 const uTitle=u=>`Unit ${u}: ${esc(UNITS[u-1].title)}`;
 const LL='ABCD';
 /* Routes: gaps (resume a check, else the last result, else home) · gaps:home · gaps:<unit> (old links: home)
-   · gaps:<unit>:<topic> (check one topic) · gaps:mix:all · gaps:mix:<unit>. */
+   · gaps:<unit>:<topic> (check one topic) · gaps:mix:all · gaps:mix:<unit> · gaps:drill:<shortcut> (one drill). */
 view.gaps=(arg)=>{const a=arg==null?[]:String(arg).split(':');
   if(a[0]==='mix'){gapStartMix(a[1]||'all');return gapRun()}
+  if(a[0]==='drill'&&FAST[a[1]]){gapStartDrill(a[1]);return gapRun()}
   if(a[1]&&GAP[a[1]]){gapStart(a[1]);return gapRun()}
   if(arg==null&&GS.on)return gapRun();
   if(arg==null&&GS.done)return gapDone();
   gapHome()};
-function gapHome(){GS.done=null;const us=gapUnits(),R=S.gap||{},all=mixTopics('all'),done=Object.keys(GAP).filter(t=>R[t]);
+function gapHome(){GS.done=null;const us=gapUnits(),R=S.gap||{},all=mixTopics('all'),done=Object.keys(GAP).filter(t=>R[t]||fastOf(t).some(F=>methState(F.id)));
   const only=us.length===1?`<p class="note">Only Unit ${us[0]} has gap questions so far. The other units get them in a later step.</p>`:'';
   app.innerHTML=`<h1>Find my gaps</h1>
   <div class="card"><p>You probably know most of each topic but miss an idea here and there. Each question tests <b>one idea</b>. A wrong answer shows the exact rule, proof step or example that fixes it. At the end you get a gap list: <span class="gok-i">✓</span> for ideas you have, <span class="gno-i">⚠</span> for gaps, each with a fix.</p>
+   <p>There are two kinds of gaps. An <b>idea gap</b>: you don’t fully understand a rule. A <b>method gap</b>: you know a way that works, but it’s the slow one. “Best first step” drills find method gaps: you don’t solve anything, you only choose the first move.</p>
    <p class="muted">These are short concept checks, separate from practice sets and the Challenge set.</p>${only}</div>
-  <section class="card" id="gmix"><h2>Check everything I’ve learned</h2>${all.length?`<p>${Math.min(MIXN,qcount(all))} short questions, mixed from the ${all.length} topic${all.length>1?'s':''} with gap questions that you’ve marked as learned. Ideas you missed before, or haven’t checked yet, come up more often. About 4 minutes.</p>
+  <section class="card" id="gmix"><h2>Check everything I’ve learned</h2>${all.length?`<p>${Math.min(MIXN,qcount(all))} short questions, mixed from the ${all.length} topic${all.length>1?'s':''} with gap questions that you’ve marked as learned. Ideas you missed before, or haven’t checked yet, come up more often. A few are “best first step” drills: you only choose the first move. About 4 minutes.</p>
    <div class="row"><button class="pri" data-go="gaps:mix:all">Start the mixed check</button></div>`:`<p>None of the topics you’ve marked as learned has gap questions yet${us.length===1?` (only Unit ${us[0]} has them so far)`:''}. Mark the topics you’ve covered, or check one unit or topic below.</p>
    <div class="row"><button class="hl" data-go="course">Set where I am</button></div>`}</section>
   <section class="card" id="gone"><h2>Check one unit or topic</h2>${us.map(u=>{const ts=Object.keys(GAP).filter(t=>parseInt(t,10)===u);
@@ -3019,13 +3127,20 @@ function gapHome(){GS.done=null;const us=gapUnits(),R=S.gap||{},all=mixTopics('a
    <ol class="gtopics">${ts.map(t=>{const ms=mastery(t);return `<li><div><b>Topic ${tnum(t)}: ${TNAME[t]}</b><span class="muted">${gapWhen(t)||'Not checked yet'} · practice: <span class="mt ${ms.lvl}"><span class="dot" aria-hidden="true"></span>${LVL[ms.lvl]}</span></span></div><button class="${R[t]?'':'pri'}" data-go="gaps:${u}:${t}">${R[t]?'Check again':'Check'}</button></li>`}).join('')}</ol>`}).join('')}</section>
   <section class="card" id="gaplist"><h2>Your gap list</h2>${done.length?us.map(u=>{const ts=done.filter(t=>parseInt(t,10)===u);
    return ts.length?`<h3 class="gunit">${uTitle(u)}</h3>${ts.map(t=>`<h4 class="gtop">Topic ${tnum(t)}: ${TNAME[t]} <span class="muted">${gapWhen(t)}</span></h4><p class="grm">${rmLink(t)}</p>${gapList(t)}`).join('')}`:''}).join(''):'<p class="muted">Nothing yet. Run a check above, and its ideas show up here.</p>'}</section>
+  ${fastSection()}
   <section class="card"><h2>Patterns</h2>${patHtml(us.flatMap(u=>gapPatterns(u)))}</section>`}
+/* The fast routes, with their status, on the gap home page. */
+const fastStat=sid=>{const st=methState(sid);return st?(st.v==='fast'?'<span class="ftag">✓ fast</span>':'<span class="gtag">⚠ method gap</span>'):'<span class="ntag">not tried</span>'};
+const fastSection=()=>{const fs=Object.values(FAST);return fs.length?`<section class="card" id="gfast"><h2>Fast routes</h2><p>Shortcuts that save time on the AP exam. Each one has “best first step” drills.</p>
+  <ul class="fastlist">${fs.map(F=>`<li><div>${fastBtn(F.id,F.name)} ${fastStat(F.id)} <span class="muted">Unit ${F.u}, Topic ${tnum(F.topic)}</span></div><button data-go="gaps:drill:${F.id}">Drill</button></li>`).join('')}</ul>
+  <div class="row"><button data-go="fast">All fast routes, side by side with the slow ways</button></div></section>`:''};
 function gapRun(){const n=GS.items.length;if(GS.phase==='done')return gapDone();
-  const head=`<h1>Gap check · ${GS.kind==='topic'?`Topic ${tnum(GS.scope)}: ${TNAME[GS.scope]}`:GS.scope==='all'?'Everything you’ve learned':'Unit '+GS.scope}</h1>`;
+  const head=`<h1>${GS.kind==='drill'?`Best first step · ${FAST[GS.scope].name}`:`Gap check · ${GS.kind==='topic'?`Topic ${tnum(GS.scope)}: ${TNAME[GS.scope]}`:GS.scope==='all'?'Everything you’ve learned':'Unit '+GS.scope}`}</h1>`;
   if(!n){app.innerHTML=`${head}<div class="card"><p>There are no gap questions for this check.</p><button data-go="gaps:home">All gap checks</button></div>`;GS.on=false;return}
   if(GS.phase==='offer'){app.innerHTML=`${head}<div class="card"><p class="lbl">All ${n} questions done</p><p>One more, if you want: a <b>tricky question</b> that mixes ideas${GS.kind==='mix'?` from Topic ${tnum(GS.tt)}: ${TNAME[GS.tt]}`:''}. It’s optional, and it doesn’t count toward your gap list.</p>
     <div class="row"><button class="pri" id="gtry">Try the tricky question</button><button id="gskip">Skip: show my gap list</button></div></div>`;
     app.querySelector('#gtry').onclick=()=>{GS.phase='tricky';render()};app.querySelector('#gskip').onclick=()=>{GS.phase='done';gapSave();render();scrollTo(0,0)};return}
+  if(GS.phase!=='tricky'&&GS.items[GS.i].d)return drillRun(GS.items[GS.i],n,head);
   const tr=GS.phase==='tricky',it=tr?null:GS.items[GS.i],t=tr?GS.tt:it.t,G=GAP[t];gCur=t;
   const q=tr?G.tricky:G.qs[it.qi],order=tr?GS.tord:it.co,pick=tr?GS.tpick:GS.pick,checked=tr?GS.tchecked:GS.checked,c=pick!=null?q.ch[pick]:null;
   const idea=tr?null:G.ideas.find(x=>x.key===q.key),where=GS.kind==='mix'?` · Unit ${parseInt(t,10)}, Topic ${tnum(t)}: ${TNAME[t]}`:'';
@@ -3039,22 +3154,43 @@ function gapRun(){const n=GS.items.length;if(GS.phase==='done')return gapDone();
    ${checked&&!c.ok?'<p class="muted" style="font-size:15px">The links open the lesson. To come back, use the “Back to the gap check” button there.</p>':''}</div>`;
   app.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{if(tr)GS.tpick=+b.dataset.gc;else GS.pick=+b.dataset.gc;render()});
   const ck=app.querySelector('#gcheck');if(ck)ck.onclick=()=>{if(tr){GS.tchecked=true}else{GS.checked=true;const ch=q.ch[GS.pick],k=t+'|'+q.key;GS.res[k]=ch.ok?1:0;if(!ch.ok){GS.why[k]=ch.why;GS.slip[k]=ch.slip}}render();app.querySelector('#gnext')?.focus()};
-  const nx=app.querySelector('#gnext');if(nx)nx.onclick=()=>{if(tr){GS.phase='done';gapSave()}else if(GS.i<n-1){GS.i++;GS.pick=null;GS.checked=false}
-    else{if(GS.kind==='mix')pickTricky();if(GS.tt)GS.phase='offer';else{GS.phase='done';gapSave()}}render();scrollTo(0,0)}}
+  const nx=app.querySelector('#gnext');if(nx)nx.onclick=()=>gapNext(n)}
+function gapNext(n){if(GS.phase==='tricky'){GS.phase='done';gapSave()}else if(GS.i<n-1){GS.i++;GS.pick=null;GS.checked=false}
+  else{if(GS.kind==='mix')pickTricky();if(GS.tt)GS.phase='offer';else{GS.phase='done';gapSave()}}render();scrollTo(0,0)}
+/* A "Best first step" drill: choose the first move only. Fast = right; slow = works but slow (a method gap); wrong = doesn't work. */
+function drillRun(it,n,head){const F=FAST[it.d],q=F.drills[it.di],order=it.co,pick=GS.pick,checked=GS.checked,c=pick!=null?q.ch[pick]:null;gCur=F.topic;
+  const fc=q.ch.find(x=>x.kind==='fast'),fi=order.findIndex(ci=>q.ch[ci].kind==='fast'),where=GS.kind==='mix'?` · Unit ${F.u}, Topic ${tnum(F.topic)}`:'';
+  app.innerHTML=`${head}<p class="muted" aria-live="polite">${GS.kind==='drill'?'':`Question ${GS.i+1} of ${n}${where} · `}best first step: ${F.name}</p>
+  <div class="card prob gq drill"><p class="dhead"><span class="tag dtag">⚡ Best first step</span> <span class="muted">Don’t solve it. Just choose the first move.</span></p><div class="q" id="gqq">${q.q}</div>
+   <div class="choices" role="group" aria-labelledby="gqq">${order.map((ci,k)=>{const x=q.ch[ci],cls=checked?(x.kind==='fast'?'right':ci===pick?(x.kind==='slow'?'slow':'wrong'):''):'';
+     return `<button data-gc="${ci}" aria-pressed="${pick===ci}" class="${cls}" ${checked?'disabled':''}><span class="l">${LL[k]}</span><span>${x.t}</span></button>`}).join('')}</div>
+   <div aria-live="polite">${checked?`<p class="verdict ${c.kind==='fast'?'ok':'no'}">${c.kind==='fast'?'Best first step.':c.kind==='slow'?`That works, but it’s the slow way. The fast first step is ${LL[fi]}.`:`That first step doesn’t work. The fast first step is ${LL[fi]}.`}</p><p>${c.why}</p>
+    ${c.kind==='fast'?`<p class="fspot"><b>How to spot it:</b> ${F.spot}</p>`:c.kind==='slow'?`<div class="gapbox"><p class="lbl">Method gap</p>${slowFast(c.t,fc.t,F)}<p>Rule: ${gLink(F.rule)} · ${fastBtn(F.id,'More on this fast route')}</p></div>`
+      :`<div class="gapbox"><p class="lbl">The fast first step</p><p>${fc.t}</p><p class="fspot"><b>How to spot it:</b> ${F.spot}</p><p>Rule: ${gLink(F.rule)} · ${fastBtn(F.id,'More on this fast route')}</p></div>`}`:''}</div>
+   <div class="row" style="margin-top:14px">${checked?`<button class="pri" id="gnext">${GS.i===n-1?(GS.kind==='drill'?'See the result':'See my gap list'):'Next question'}</button>`:`<button class="pri" id="gcheck" ${pick==null?'disabled':''}>Check</button>`}</div></div>`;
+  app.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{GS.pick=+b.dataset.gc;render()});
+  const ck=app.querySelector('#gcheck');if(ck)ck.onclick=()=>{GS.checked=true;GS.dres[it.d]=q.ch[GS.pick].kind;render();app.querySelector('#gnext')?.focus()};
+  const nx=app.querySelector('#gnext');if(nx)nx.onclick=()=>gapNext(n)}
 /* The result of the last finished check. It stays until another check starts or "All gap checks" is opened. */
+/* One line for the method results of a check: how many drills took the fast route. */
+const methSum=ds=>{if(!ds||!ds.length)return '';const ok=ds.filter(s=>{const e=methState(s);return e&&e.v==='fast'}).length;
+  return ` Best first step: <b>${ok} of ${ds.length}</b> fast${ds.length-ok?`, <b>${ds.length-ok} method gap${ds.length-ok>1?'s':''}</b>`:''}.`};
 function gapDone(){const D=GS.done;GS.on=false;if(!D)return gapHome();
-  if(D.kind==='topic')return gapResult(D.scope);
-  const R=S.gap||{},by={};for(const k of D.keys){const [t,key]=k.split('|');(by[t]=by[t]||new Set()).add(key)}
+  if(D.kind==='topic')return gapResult(D.scope,D.drills);
+  if(D.kind==='drill'){const F=FAST[D.scope];app.innerHTML=`<h1>Best first step · ${F.name}</h1>
+    <section class="card"><ul class="gaplist">${methRow(F)}</ul><div class="row" style="margin-top:12px"><button class="pri" data-go="gaps:drill:${F.id}">Another drill</button>${fastBtn(F.id,'See the fast route').replace('class="linkish"','')}<button data-go="gaps:home">All gap checks</button></div></section>`;return}
+  const R=S.gap||{},by={},bd={};for(const k of D.keys){const [t,key]=k.split('|');(by[t]=by[t]||new Set()).add(key)}
+  for(const sid of D.drills||[]){const t=FAST[sid].topic;(bd[t]=bd[t]||[]).push(sid);by[t]=by[t]||new Set()}
   const v=D.keys.map(k=>{const [t,key]=k.split('|');return R[t]&&R[t].r[key]}),bad=v.filter(x=>x===0).length;
   const us=[...new Set(Object.keys(by).map(t=>parseInt(t,10)))].sort((a,b)=>a-b);
   app.innerHTML=`<h1>Gap list · ${D.scope==='all'?'Everything you’ve learned':'Unit '+D.scope}</h1>
-  <section class="card"><p class="gsum">${bad?`<b>${v.length-bad} of ${v.length}</b> ideas are solid. <b>${bad} gap${bad>1?'s':''}</b> to fix, below.`:`<b>All ${v.length} ideas are solid.</b> No gaps found in this check.`}${D.tt?` Tricky question (Topic ${tnum(D.tt)}): ${D.tr?'right':'missed'} (it doesn’t count).`:''}</p>
-   ${us.map(u=>`<h3 class="gunit">${uTitle(u)}</h3>${Object.keys(GAP).filter(t=>by[t]&&parseInt(t,10)===u).map(t=>`<h4 class="gtop">Topic ${tnum(t)}: ${TNAME[t]}</h4><p class="grm">${rmLink(t)}</p>${gapList(t,by[t])}`).join('')}`).join('')}
+  <section class="card"><p class="gsum">${bad?`<b>${v.length-bad} of ${v.length}</b> ideas are solid. <b>${bad} idea gap${bad>1?'s':''}</b> to fix, below.`:`<b>All ${v.length} ideas are solid.</b> No idea gaps in this check.`}${methSum(D.drills)}${D.tt?` Tricky question (Topic ${tnum(D.tt)}): ${D.tr?'right':'missed'} (it doesn’t count).`:''}</p>
+   ${us.map(u=>`<h3 class="gunit">${uTitle(u)}</h3>${Object.keys(GAP).filter(t=>by[t]&&parseInt(t,10)===u).map(t=>`<h4 class="gtop">Topic ${tnum(t)}: ${TNAME[t]}</h4><p class="grm">${rmLink(t)}</p>${gapList(t,by[t],bd[t]||[])}`).join('')}`).join('')}
    <div class="row" style="margin-top:12px"><button class="pri" data-go="gaps:mix:${D.scope}">Check again (new questions)</button><button data-go="gaps:home">All gap checks</button></div></section>
   <section class="card"><h2>Patterns</h2>${patHtml(us.flatMap(u=>gapPatterns(u)))}</section>`}
-function gapResult(t){const u=parseInt(t,10),R=(S.gap||{})[t];if(!R)return gapHome();const v=Object.values(R.r),bad=v.filter(x=>x===0).length,next=Object.keys(GAP)[Object.keys(GAP).indexOf(t)+1];
+function gapResult(t,drills){const u=parseInt(t,10),R=(S.gap||{})[t];if(!R)return gapHome();const v=Object.values(R.r),bad=v.filter(x=>x===0).length,next=Object.keys(GAP)[Object.keys(GAP).indexOf(t)+1];
   app.innerHTML=`<h1>Gap list · Topic ${tnum(t)}: ${TNAME[t]}</h1>
-  <section class="card"><p class="gsum">${bad?`<b>${v.length-bad} of ${v.length}</b> ideas are solid. <b>${bad} gap${bad>1?'s':''}</b> to fix, below.`:`<b>All ${v.length} ideas are solid.</b> No gaps found in this topic.`}${R.tr!=null?` Tricky question: ${R.tr?'right':'missed'} (it doesn’t count).`:''}</p><p class="grm">${rmLink(t)}</p>${gapList(t)}
+  <section class="card"><p class="gsum">${bad?`<b>${v.length-bad} of ${v.length}</b> ideas are solid. <b>${bad} idea gap${bad>1?'s':''}</b> to fix, below.`:`<b>All ${v.length} ideas are solid.</b> No idea gaps in this topic.`}${methSum(drills)}${R.tr!=null?` Tricky question: ${R.tr?'right':'missed'} (it doesn’t count).`:''}</p><p class="grm">${rmLink(t)}</p>${gapList(t)}
    <div class="row" style="margin-top:12px">${next&&parseInt(next,10)===u?`<button class="pri" data-go="gaps:${u}:${next}">Check Topic ${tnum(next)}: ${TNAME[next]}</button>`:''}<button data-go="gaps:${u}:${t}">Check again</button><button data-go="gaps:home">All gap checks</button><button data-go="learn:${u}:${t}">Back to the lesson</button></div></section>
   <section class="card"><h2>Patterns</h2>${patHtml(gapPatterns(u))}</section>`}
 
@@ -3068,12 +3204,16 @@ function boxLvl(t,bx){const ids=ideasOf(t,bx),ls=ids.map(i=>ideaLvl(t,i.key)).fi
   if(ls.includes('weak'))return 'weak';const ms=mastery(t).lvl;if(ls.length)return ls.length===ids.length&&ms!=='weak'?'strong':'mid';return ms}
 const mdot=(l,label)=>`<span class="mt ${l}" title="${esc(label)}"><span class="dot" aria-hidden="true"></span><span class="sr-only">${esc(label)}</span></span>`;
 function rmDetails(u,t){const T=TL[u].t[t],G=GAP[t];if(!T.boxes.length)return '';const R=(S.gap||{})[t],open=RMO[u]&&RMO[u].has(t);
-  const ni=G?G.ideas.length:0,bad=R?Object.values(R.r).filter(x=>x===0).length:0,unc=G?G.ideas.filter(i=>ideaLvl(t,i.key)==='new').length:0,nb=T.boxes.length;
-  return `<details class="rmd" id="rm-${t}" data-t="${t}" tabindex="-1" ${open?'open':''}><summary><span class="rmh">Rules and ideas</span> <span class="muted">· ${nb} rule${nb>1?'s':''}${ni?`, ${ni} idea${ni>1?'s':''}`:''}</span>${bad?` <span class="rgap"><span aria-hidden="true">${bad} ⚠</span><span class="sr-only">, ${bad} gap${bad>1?'s':''} found</span></span>`:''}${ni&&unc?` <span class="muted">· ${unc===ni?'not checked yet':unc+' not checked'}</span>`:''}</summary>
+  const ni=G?G.ideas.length:0,ib=R?Object.values(R.r).filter(x=>x===0).length:0,mb=fastOf(t).filter(F=>methGap(F.id)).length,bad=ib+mb,unc=G?G.ideas.filter(i=>ideaLvl(t,i.key)==='new').length:0,nb=T.boxes.length;
+  const gapsSr=[ib?`${ib} idea gap${ib>1?'s':''}`:'',mb?`${mb} method gap${mb>1?'s':''}`:''].filter(Boolean).join(' and ');
+  return `<details class="rmd" id="rm-${t}" data-t="${t}" tabindex="-1" ${open?'open':''}><summary><span class="rmh">Rules and ideas</span> <span class="muted">· ${nb} rule${nb>1?'s':''}${ni?`, ${ni} idea${ni>1?'s':''}`:''}</span>${bad?` <span class="rgap"><span aria-hidden="true">${bad} ⚠</span><span class="sr-only">, ${gapsSr}</span></span>`:''}${ni&&unc?` <span class="muted">· ${unc===ni?'not checked yet':unc+' not checked'}</span>`:''}</summary>
    <ul class="cmrules">${T.boxes.map(bx=>{const l=boxLvl(t,bx),ids=ideasOf(t,bx);
     return `<li>${mdot(l,l==='weak'?'Gap or shaky':LVL[l])}<div>${gLink(u+':'+t+':'+bx.id,noBtn(bx.h))}${ids.length?`<ul class="cmideas">${ids.map(i=>{const il=ideaLvl(t,i.key);
-     return `<li>${mdot(il,CMLBL[il])}<div>${gLink(i.box,i.name)}${il==='new'?' <span class="ntag">not checked</span>':il==='weak'?' <span class="gtag">⚠ gap</span>':''}</div></li>`}).join('')}</ul>`:''}</div></li>`}).join('')}</ul>
+     return `<li>${mdot(il,CMLBL[il])}<div>${gLink(i.box,i.name)}${il==='new'?' <span class="ntag">not checked</span>':il==='weak'?' <span class="gtag">⚠ gap</span>':''}</div></li>`}).join('')}</ul>`:''}${rmFast(u+':'+t+':'+bx.id)}</div></li>`}).join('')}</ul>
    ${G?`<p class="rmck"><button type="button" class="linkish" data-go="gaps:${u}:${t}">${R?'Check this topic again':'Check this topic for gaps'}</button></p>`:''}</details>`}
+/* The fast routes whose rule is this box, with their method status: a method gap shows right next to its rule. */
+const rmFast=g=>Object.values(FAST).filter(F=>F.rule===g).map(F=>{const st=methState(F.id);
+  return `<p class="rmfast">⚡ ${fastBtn(F.id,'Fast route: '+F.name)} ${st?(st.v==='fast'?'<span class="ftag">✓ fast</span>':'<span class="gtag">⚠ method gap</span>'):'<span class="ntag">not tried</span>'}</p>`}).join('');
 function rmKey(TU){const u=TU.n,ts=TU.order.filter(t=>TU.t[t]&&TU.t[t].boxes.length);if(!ts.length)return '';const all=!!RMO[u]&&ts.every(t=>RMO[u].has(t));
   return `<div class="rmkey"><div class="row"><button type="button" id="rmall" aria-expanded="${all}">${all?'Hide all rules and ideas':'Show all rules and ideas'}</button></div>
    <ul class="cmleg" aria-label="What the dots mean"><li>${mdot('strong','Solid')} Solid</li><li>${mdot('mid','Getting there')} Getting there</li><li>${mdot('weak','Shaky, or gap found')} Shaky, or gap found</li><li>${mdot('new','Not practiced or checked yet')} Not practiced or checked yet</li></ul>
@@ -3085,11 +3225,24 @@ function rmBind(TU){const u=TU.n,set=RMO[u]=RMO[u]||new Set(),ds=[...app.querySe
 /* Old concept-map links (cmap:<unit>) open the roadmap with every topic open. */
 function cmapAlias(arg){const u=+String(arg||'').split(':')[0]||gapUnits()[0]||6;if(TL[u])RMO[u]=new Set(TL[u].order);return String(u)}
 
+/* ---------- FAST ROUTES page (under Practice → Find my gaps). fast:<shortcut id> jumps to one. ---------- */
+view.fast=(arg)=>{const fs=Object.values(FAST),sid=arg&&FAST[arg]?arg:null;gCur=null;
+  app.innerHTML=`<h1>Fast routes</h1>
+  <div class="card"><p>A fast route is a shortcut you can use on the AP exam instead of a longer computation. For each one: what it is, how to spot it, and the slow way people often take instead.</p>
+   <div class="row"><button data-go="gaps:home">Back to Find my gaps</button></div></div>
+  ${fs.map(F=>`<section class="card fastc" id="fr-${F.id}" tabindex="-1"><h2>${F.name}</h2><p class="muted">${fastStat(F.id)} Unit ${F.u}, Topic ${tnum(F.topic)}: ${TNAME[F.topic]}</p>
+   <p class="lbl">What it is</p><p>${F.what}</p>${F.why?`<p class="lbl">Why it works</p><p>${F.why}</p>`:''}
+   ${slowFast(F.slow,F.fast,F)}
+   <p>Rule: ${gLink(F.rule)}</p>
+   <p class="lbl">Problems it fits</p><ul class="fprobs">${F.probs.map(x=>{const pr=PROBS.find(p=>p.id===x.pid);return pr?`<li><div class="q">${pr.q}</div><details><summary>The fast route on this problem</summary><p>${x.fast}</p></details><button type="button" data-go="practice:one:${pr.id}">Try it (${LEVEL[pr.d]}${pr.k?', calculator':''})</button></li>`:''}).join('')}</ul>
+   <div class="row"><button class="pri" data-go="gaps:drill:${F.id}">Best-first-step drill</button></div></section>`).join('')}`;
+  if(sid)pendingFlash={sel:'#fr-'+sid}};
+
 /* ---------- PRACTICE: two choices, practice questions or the gap finder. S.pview remembers the last one ('q' or 'gaps'). ---------- */
 const pvSeg=w=>`<div class="seg pvseg" role="group" aria-label="What to practice"><button type="button" data-pv="q" aria-pressed="${w==='q'}">Practice questions</button><button type="button" data-pv="gaps" aria-pressed="${w==='gaps'}">Find my gaps</button></div>`;
-function pvMount(){const w=route==='gaps'?'gaps':'q';if(S.pview!==w&&!(w==='q'&&S.pview==null)){if(!S.gap)S.gap={};S.pview=w;saveLocal()}
+function pvMount(){const w=route==='gaps'||route==='fast'?'gaps':'q';if(S.pview!==w&&!(w==='q'&&S.pview==null)){if(!S.gap)S.gap={};S.pview=w;saveLocal()}
   const h1=app.querySelector('h1');if(!h1)return;h1.insertAdjacentHTML('afterend',pvSeg(w));
-  app.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const v=b.dataset.pv;if(v===w)return;if(!S.gap)S.gap={};S.pview=v;saveLocal();goTo(v==='gaps'?'gaps':'practice',null)})}
+  app.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const v=b.dataset.pv;if(v===w&&route!=='fast')return;if(!S.gap)S.gap={};S.pview=v;saveLocal();goTo(v==='gaps'?'gaps':'practice',null)})}
 
 try{restorePS()}catch(e){}
 try{history.scrollRestoration='manual'}catch(e){}
