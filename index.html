@@ -3221,7 +3221,7 @@ function sSearch(q){if(!SIDX)buildIdx();const terms=sTerms(q);if(!terms.length)r
   const exq=top.filter(r=>core(r.nt)===nq),exa=top.filter(r=>terms.length===1&&terms[0].some(a=>core(r.nt)===a));
   /* a topic whose title holds the search as a phrase ("p-series" → Integral Test and p-Series) beats a title that only
      matches another name for it ("p-integrals") */
-  const ph=new RegExp('(^| )'+nq.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'( |$)'),tph=top.filter(r=>r.type==='topic'&&ph.test(core(r.nt)));
+  const ph=new RegExp('(^| )'+nq.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'( |$)'),tph=nq.includes(' ')?top.filter(r=>r.type==='topic'&&ph.test(core(r.nt))):[];
   let best=top.length===1?top[0]:exq.length===1?exq[0]:tph.length===1?tph[0]:exa.length===1?exa[0]:null;
   /* several titles have every word: a single topic wins, else a single fast route (they are the main pages) */
   if(!best)for(const ty of ['topic','fast']){const c=top.filter(r=>r.type===ty);if(c.length===1){best=c[0];break}if(c.length>1)break}
