@@ -257,7 +257,7 @@ details.vopt{border:1px dashed var(--soft);border-radius:8px;padding:6px 10px;ma
 .keybox p{margin:9px 0}
 .ih{font-size:18px;margin:22px 0 4px}#tp-idea>h2+.ih{margin-top:6px}
 .rulebox{border:2px solid var(--pen);border-radius:12px;padding:12px 16px 10px;margin:16px 0;box-shadow:5px 5px 0 color-mix(in srgb,var(--pen) 22%,transparent);background:var(--card)}
-.rulebox>h3{font-size:18px;margin:2px 0 6px}.rulebox>p{margin:8px 0}
+.rulebox>h3,.rulebox>details>summary>h3{font-size:18px;margin:2px 0 6px}.rulebox>p,.rulebox>details>.foldb>p{margin:8px 0}
 details.proof{border-top:1.5px dashed var(--line);margin:10px -16px 0;padding:8px 16px 2px}
 details.proof>summary{cursor:pointer;font-weight:700;color:var(--pen);min-height:32px;display:list-item}
 details.proof[open]>summary{margin-bottom:4px}
@@ -435,6 +435,20 @@ body.noai [data-ask]{display:none!important}
 .fmore{margin:8px 0}.fmore>summary{cursor:pointer;color:var(--pen);font-weight:600}.fastlist li{padding:4px 8px}.fastlist li>div{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}.fastlist .linkish{display:inline;text-align:left;white-space:normal;padding:2px 0;min-height:0}#gfast>p .linkish{text-align:left}.fastlist li>div{flex:1 1 0}.fastlist li>div .linkish{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}
 .gmorel{display:block!important;border:0!important;background:none!important;padding:0!important}.gmorel>details>summary{padding:4px 2px}
 #gaplist .gaplist{margin:4px 0}#gstep .card.next{margin-top:8px}
+/* fold system (FOLD_RULES) */
+details.fwrap>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:8px;min-height:32px}
+details.fwrap>summary::-webkit-details-marker{display:none}
+details.fwrap>summary::before{content:'';flex:none;width:0;height:0;border:6px solid transparent;border-left:8px solid var(--pen);border-right:0;transform:translateY(-1px);transition:transform .15s}
+details.fwrap[open]>summary::before{transform:rotate(90deg) translateX(-2px)}
+details.fwrap>summary>*{margin:0;flex:1 1 auto;min-width:0}
+details.fwrap[open]>summary{margin-bottom:8px}
+.fpart>details.fwrap:not([open])>summary{margin-bottom:0}
+.myth.fpart details:not([open])>summary .wrong{margin:0}
+details.cmfold{margin:2px 0 0}details.cmfold>summary{cursor:pointer;color:var(--soft);font-size:14px;min-height:28px}
+.myth.fpart,#ls-myth .myth.fpart{display:block}.myth .foldb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 22px}
+@media (max-width:600px){.myth .foldb{grid-template-columns:minmax(0,1fr)}}
+.myth.fpart>details>summary .wrong{margin:0;flex:1 1 auto}.myth.fpart>details[open]>summary{margin-bottom:4px}
+details.mjd{margin:6px 0 2px}details.mjd>summary{cursor:pointer;font-weight:700;color:var(--pen);min-height:32px}
 </style>
 </head>
 <body>
@@ -2185,7 +2199,7 @@ function merge(a,b){const [o,n]=(a.updated||0)>(b.updated||0)?[b,a]:[a,b];const 
 addEventListener('pagehide',()=>{try{if(liveSet()||S.ps)savePS()}catch(e){}if(saveT)pushCloud()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)pushCloud()});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tex=el=>{try{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})}catch(e){}};
+const tex=el=>{try{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],ignoredClasses:['flazy'],throwOnError:false})}catch(e){}};
 /* Course position. S.plan[u] is 'done' | 'now' | 'not'; S.topicsDone lists learned topics in 'now' units.
    Older saves without S.plan fall back to "units 1 through S.through are done". */
 function plan(u){return S.plan&&S.plan[u]?S.plan[u]:(u<=S.through?'done':'not')}
@@ -2430,6 +2444,67 @@ function startTopic(TU){const x=nextInUnit(TU.n);if(x)return[x.t,x.why,x];
   if(p==='done'){const a=ord.find(t=>lv(t)!=='strong');if(a)return[a,'Because it’s the first topic that isn’t solid yet.']}
   return[ord[0],'Because it’s the start of the unit.']}
 const PHONE=()=>matchMedia('(max-width:600px)').matches;
+/* ================= FOLD RULES: which parts of a page start open =================
+   This is the one place to change them. The rules go by the KIND of part, never by a lesson or topic,
+   so any lesson that is added or rewritten later folds the same way with no extra code.
+   open:  'all' = every part of this kind starts open
+          0     = every part of this kind starts closed
+          N     = the first N parts of this kind in each section start open, the rest closed
+          'gap' = a part starts open only when it has a gap
+   phone: the same choice for screens up to 600px wide. Leave it out to use "open" on phones too.
+   A closed part always shows its title. Its math is drawn the first time it is opened. */
+const FOLD_RULES={
+  example:   {open:2, phone:1},     // worked examples
+  rule:      {open:'all'},          // rule boxes ("The rules, and why they're true")
+  proof:     {open:0},              // the proof under each rule
+  guide:     {open:'all', phone:0}, // "How to use this picture" under a picture
+  picture:   {open:0},              // optional pictures
+  theorem:   {open:1, phone:0},     // "Why the theorems are true" (units without topic pages)
+  derivation:{open:'all', phone:0}, // "Where the formulas come from"
+  mistake:   {open:0},              // common mistakes: the wrong idea shows, the reasons are folded
+  deeper:    {open:0},              // "Go deeper" items
+  check:     {open:0},              // questions to answer in your own words
+  ideas:     {open:'gap'},          // roadmap: the ideas under each rule
+  journal:   {open:0}               // mistake journal: the details of each card
+};
+/* How the app finds each kind of part, and which element is its title. Change FOLD_RULES above, not this. */
+const FOLD_KINDS={
+  example:   {sel:'.lesson article.wex',title:'h3'},
+  rule:      {sel:'.lesson article.rulebox',title:'h3'},
+  proof:     {sel:'.lesson details.proof'},
+  guide:     {sel:'.lesson .vguide',title:'.lbl'},
+  picture:   {sel:'.lesson details.vopt'},
+  theorem:   {sel:'.lesson article.thm',title:'h3'},
+  derivation:{sel:'.lesson article.der',title:'h3'},
+  mistake:   {sel:'.lesson .myth',title:'.wrong'},
+  deeper:    {sel:'.lesson details.deep'},
+  check:     {sel:'.lesson details.chk'},
+  ideas:     {sel:'details.cmfold'},
+  journal:   {sel:'details.mjd'}
+};
+const foldWant=k=>{const R=FOLD_RULES[k];return !R?null:PHONE()&&R.phone!=null?R.phone:R.open};
+/* Fold every part on the page by the rules. A part that is not a <details> yet is wrapped in one: its title
+   goes into the summary, the rest into the body. A closed body is skipped when math is drawn (class flazy). */
+function foldApply(root){root=root||app;
+  for(const [k,K] of Object.entries(FOLD_KINDS)){const want=foldWant(k);if(want==null)continue;const n=new Map();
+    root.querySelectorAll(K.sel).forEach(el=>{if(el.dataset.fold)return;let d,body;
+      if(el.tagName==='DETAILS'){d=el;body=[...d.children].filter(c=>c.tagName!=='SUMMARY');}
+      else{const t=K.title&&el.querySelector(':scope > '+K.title);if(!t)return;d=document.createElement('details');d.className='fdet fwrap';const sm=document.createElement('summary');
+        el.insertBefore(d,t);sm.appendChild(t);d.appendChild(sm);body=[...el.childNodes].filter(c=>c!==d);el.classList.add('fpart')}
+      const b=document.createElement('div');b.className='foldb';body.forEach(c=>b.appendChild(c));d.appendChild(b);
+      const sec=el.closest('section')||root,i=n.get(sec)||0;n.set(sec,i+1);
+      const open=want==='all'||(want==='gap'?el.hasAttribute('data-gap'):typeof want==='number'&&i<want);
+      el.dataset.fold=k;d.classList.add('fdet');d.dataset.kind=k;d.open=open;if(!open)b.classList.add('flazy');
+      d.addEventListener('toggle',()=>{if(d.open)foldDraw(d)})})}}
+/* Draw the math in a part the first time it opens (its own closed parts stay skipped until they open). */
+function foldDraw(d){const b=d&&d.querySelector(':scope > .foldb.flazy');if(!b)return;b.classList.remove('flazy');tex(b)}
+/* Open every closed part around an element, and the element's own fold, so a link or key lands on it.
+   Why? links, rule links, J/K and N/P, search jumps, "Back to ..." chips and the helper's buttons all use this. */
+function reveal(el){if(!el)return el;const sc=el.closest&&el.closest('section.collapsed');if(sc)sc.querySelector('.fold')?.click();
+  for(let d=el.closest('details');d;d=d.parentElement&&d.parentElement.closest('details')){d.open=true;foldDraw(d)}
+  const own=el.querySelector(':scope > details.fdet');if(own){own.open=true;foldDraw(own)}
+  if(el.matches('.rulebox'))el.querySelectorAll('details.proof').forEach(d=>{if(d.closest('.rulebox')===el){d.open=true;foldDraw(d)}});
+  return el}
 function unitMapView(TU){const u=UNITS[TU.n-1],[st,why,stx]=startTopic(TU),k0=TU.order.indexOf(st)+1;
   /* on a phone only one topic's "Rules and ideas" is open at a time */
   if(PHONE()&&RMO[TU.n]&&RMO[TU.n].size>1)RMO[TU.n]=new Set([[...RMO[TU.n]].pop()]);
@@ -2876,15 +2951,15 @@ function journalView(){const all0=mjList().sort((a,b)=>(a.fixed?1:0)-(b.fixed?1:
   ${all0.length&&!all.length?`<div class="card empty"><p style="margin:0">No entries match these filters. <button type="button" class="linkish" id="jfclr2">Show all</button></p></div>`:''}
   ${all.length?`<div class="mj">${all.map(e=>{const p=probById(e.pid);if(e.kind==='method'){const pr=FASTP[e.pid],F=FAST[pr.s];
     return `<article class="card mjc mjm ${e.fixed?'fixed':''}" id="${mjAnchor(e)}" tabindex="-1"><span class="tag">Unit ${p.u}</span> <span class="ftag">Method</span> <span class="muted">${when(e)}${e.n>1?' · slow way '+e.n+' times':''}</span>
-    <div class="q">${p.q}</div><p>Your answer can be right, but you used the slow way. Next time, try ${fastBtn(F.id)}.</p>${slowFast(pr.slow,pr.fast,F)}
+    <div class="q">${p.q}</div><p>Your answer can be right, but you used the slow way. Next time, try ${fastBtn(F.id)}.</p><details class="mjd"><summary>Details</summary>${slowFast(pr.slow,pr.fast,F)}</details>
     <div class="row"><button type="button" data-go="practice:one:${p.id}">Try it the fast way</button></div></article>`}if(mjHint(e,p))return `<article class="card mjc mjh ${e.fixed?'fixed':''}" id="mj-${e.id}" tabindex="-1"><span class="tag">Unit ${p.u}${p.ai?' · AI-made':''}</span> <span class="htag">Right with a hint</span> <span class="muted">${when(e)}</span>
-    <div class="q">${p.ai?esc(p.q):p.q}</div><p>You got it with a hint. Try it again without one.</p><p><b>Answer:</b> ${p.ai?esc(p.c[p.a]):p.c[p.a]}</p>
-    <details><summary>Solution</summary><div class="sol">${p.ai?esc(p.s):p.s}</div></details></article>`;
+    <div class="q">${p.ai?esc(p.q):p.q}</div><p>You got it with a hint. Try it again without one.</p>
+    <details class="mjd"><summary>Details</summary><p><b>Answer:</b> ${p.ai?esc(p.c[p.a]):p.c[p.a]}</p><p class="lbl">Solution</p><div class="sol">${p.ai?esc(p.s):p.s}</div></details></article>`;
     const w=p.w&&tw(p.w[e.pick])&&p.w[e.pick];return `<article class="card mjc ${e.fixed?'fixed':''}" id="mj-${e.id}" tabindex="-1"><span class="tag">Unit ${p.u}${p.ai?' · AI-made':''}</span> <span class="muted">${when(e)}${e.n>1?' · missed '+e.n+' times':''}</span>
-    <div class="q">${p.ai?esc(p.q):p.q}</div><p><b>You picked:</b> ${p.ai?esc(p.c[e.pick]??''):p.c[e.pick]??''} · <b>Answer:</b> ${p.ai?esc(p.c[p.a]):p.c[p.a]}</p>${w?`<p class="tempt"><b>Why it was tempting:</b> ${w}</p>`:''}
-    <details><summary>Solution</summary><div class="sol">${p.ai?esc(p.s):p.s}</div></details></article>`}).join('')}</div>`
+    <div class="q">${p.ai?esc(p.q):p.q}</div><p><b>You picked:</b> ${p.ai?esc(p.c[e.pick]??''):p.c[e.pick]??''}</p>
+    <details class="mjd"><summary>Details</summary><p><b>Answer:</b> ${p.ai?esc(p.c[p.a]):p.c[p.a]}</p>${w?`<p class="tempt"><b>Why it was tempting:</b> ${w}</p>`:''}<p class="lbl">Solution</p><div class="sol">${p.ai?esc(p.s):p.s}</div></details></article>`}).join('')}</div>`
   :all0.length?'':`<div class="card empty"><p class="note" style="margin-top:0">Your journal is empty.</p><p>When you miss a practice problem, it's saved here so you can come back to it.</p></div>`}`;
-  const re=()=>{const y=scrollY;journalView();tex(app);scrollTo(0,y)};
+  const re=()=>{const y=scrollY;journalView();foldApply(app);tex(app);scrollTo(0,y)};
   const b=app.querySelector('#jfdue');if(b)b.onclick=()=>{JF.due=!JF.due;re();app.querySelector('#jfdue')?.focus()};
   const su=app.querySelector('#jfu');if(su)su.onchange=()=>{JF.u=su.value;re();app.querySelector('#jfu')?.focus()};
   const sk=app.querySelector('#jfk');if(sk)sk.onchange=()=>{JF.k=sk.value;re();app.querySelector('#jfk')?.focus()};
@@ -2959,11 +3034,11 @@ function render(arg){document.getElementById('backchip')?.remove();let h=(locati
   const ae=document.activeElement,fk=ae&&app.contains(ae)?focusKey(ae):null;
   const wh=document.getElementById('where');if(wh){wh.textContent=whereText()==='Not set'?'Set where I am':whereText();wh.dataset.short=whereShort();wh.setAttribute('aria-current',route==='course'?'page':'false')}
   if(route!=='practice'&&document.body.classList.contains('focusmode'))setFocusMode(false);
-  view[route](arg);if(route==='practice'||route==='gaps'||route==='fast')pvMount();tex(app);restoreFocus(fk);
+  view[route](arg);foldApply(app);if(route==='practice'||route==='gaps'||route==='fast')pvMount();tex(app);restoreFocus(fk);
   app.querySelectorAll('h2').forEach(h=>{if(h.querySelector('.mk')||!h.firstChild)return;const sp=document.createElement('span');sp.className='mk';while(h.firstChild&&!(h.firstChild.nodeType===1&&h.firstChild.classList.contains('fold')))sp.appendChild(h.firstChild);h.prepend(sp)});
   requestAnimationFrame(()=>app.querySelectorAll('.ring .fg').forEach(c=>c.style.strokeDashoffset=c.dataset.off));
   trackLast();if(route==='learn')initLessonNav();
-  if(learnJump&&route==='learn'){const id=learnJump;learnJump=null;setTimeout(()=>{const el=document.getElementById(id);if(!el)return;const sc=el.closest('section.collapsed');if(sc)sc.querySelector('.fold')?.click();for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;el.querySelectorAll(':scope > details.proof').forEach(d=>d.open=true);
+  if(learnJump&&route==='learn'){const id=learnJump;learnJump=null;setTimeout(()=>{const el=document.getElementById(id);if(!el)return;reveal(el);
     jumpTo(el);el.focus({preventScroll:true});el.classList.add('jumped');setTimeout(()=>el.classList.remove('jumped'),2400)},0)}
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go,i=g.indexOf(':');goTo(i<0?g:g.slice(0,i),i<0?null:g.slice(i+1))});
   app.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>askTutor(b.dataset.ask,'understand'));
@@ -2972,7 +3047,7 @@ function render(arg){document.getElementById('backchip')?.remove();let h=(locati
   if(backTo&&route==='learn'){const c=document.createElement('button');c.type='button';c.id='backchip';c.className='backchip';const bt=backTo;
     c.textContent=bt.r==='gaps'?'↩ Back to the gap check':bt.r==='fast'?'↩ Back to the fast routes':'↩ Back to the roadmap';c.onclick=()=>{backTo=null;goTo(bt.r,bt.a);
       /* come back to the same place: by the link that was clicked (math above it can still change the page height), else by the old scroll position */
-      const fix=()=>{const el=bt.g!=null&&app.querySelectorAll('.rmd [data-rule]')[bt.g];if(el)scrollTo(0,scrollY+el.getBoundingClientRect().top-bt.off);else scrollTo(0,bt.y)};
+      const fix=()=>{const el=bt.g!=null&&app.querySelectorAll('.rmd [data-rule]')[bt.g];if(el){reveal(el);scrollTo(0,scrollY+el.getBoundingClientRect().top-bt.off)}else scrollTo(0,bt.y)};
       [0,150,450,900].forEach(ms=>setTimeout(fix,ms))};document.body.appendChild(c)}
   else if(route!=='learn')backTo=null}
 /* A rule link inside a lesson: on the same page, scroll to the rule (proof open) and offer a way back; otherwise go to that topic. */
@@ -2980,7 +3055,7 @@ let backTo=null;
 function ruleGo(b){if(route==='gaps'||route==='fast')backTo={r:route,a:null,y:scrollY};else if(route==='learn'&&!learnT&&b.closest('.rmd'))backTo={r:'learn',a:String(learnU),y:scrollY,g:[...app.querySelectorAll('.rmd [data-rule]')].indexOf(b),off:b.getBoundingClientRect().top};const p=b.dataset.rule.split(':'),TU=TL[p[0]],tid=TU?(TU.t[p[1]]?p[1]:TU.anchor[p[1]]):null,anc=p.length>2?p[2]:TU&&TU.t[p[1]]?null:p[1];
   const el=route==='learn'&&tid&&tid===learnT&&+p[0]===learnU&&anc?document.getElementById(anc):null;
   if(!el){goTo('learn',b.dataset.rule);return}
-  for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;el.querySelectorAll(':scope > details.proof').forEach(d=>d.open=true);
+  reveal(el);
   const from=b,fromTop=b.getBoundingClientRect().top;document.getElementById('backchip')?.remove();
   const c=document.createElement('button');c.type='button';c.id='backchip';c.className='backchip';c.textContent='↩ Back to where you were';
   c.onclick=()=>{window.scrollTo({top:window.scrollY+from.getBoundingClientRect().top-fromTop,behavior:'auto'});from.focus({preventScroll:true});c.remove()};document.body.appendChild(c);
@@ -3008,7 +3083,7 @@ const secLine=()=>(document.querySelector('header')?.offsetHeight||64)+(document
    down, so the position is checked again as the page settles, unless the reader has scrolled, clicked or pressed a key.
    If the view is redrawn meanwhile, the target is found again by its id. While the jump moves, the sections it passes
    are not saved as your place: the target's section is saved at once, and the final one when the jump settles. */
-function jumpTo(el){if(!el)return;const sec=lessonSecs.find(x=>x.contains(el));if(sec&&route==='learn'){onLessonScroll.last=sec.id;trackLast(sec.id==='ls-q'?'':sec.id,sec.id==='ls-q'?'':secNameOf(sec))}
+function jumpTo(el){if(!el)return;reveal(el);const sec=lessonSecs.find(x=>x.contains(el));if(sec&&route==='learn'){onLessonScroll.last=sec.id;trackLast(sec.id==='ls-q'?'':sec.id,sec.id==='ls-q'?'':secNameOf(sec))}
   const eid=el.id,go=b=>{const e=el.isConnected?el:eid&&document.getElementById(eid);if(e)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-secLine()+8),behavior:b})};
   go(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth');
   const ev=['wheel','touchstart','keydown','mousedown'],id=++jumpTo.n,settle=()=>{if(jumpTo.busy===id){jumpTo.busy=0;onLessonScroll()}},cancel=()=>{if(jumpTo.n===id){jumpTo.n++;settle()}};jumpTo.busy=id;setTimeout(()=>ev.forEach(e=>addEventListener(e,cancel,{once:true,passive:true})),0);
@@ -3140,8 +3215,8 @@ let pendingFlash=null;
 function sOpen(r){if(!r)return;const g=r.go;document.getElementById('srch').close();if(g.a==='journal')JF={due:false,u:'',k:''};
   if(g.flash)pendingFlash={sel:g.flash,open:g.open||null};goTo(g.r,g.a)}
 /* After a view is drawn: open the group a search result is in, then scroll to it and mark it. */
-function doFlash(){if(!pendingFlash)return;const f=pendingFlash;pendingFlash=null;setTimeout(()=>{if(f.open){const d=document.getElementById(f.open);if(d)d.open=true}
-  let el=document.querySelector(f.sel);if(!el)return;if(el.classList.contains('whyrow'))el=el.previousElementSibling||el;
+function doFlash(){if(!pendingFlash)return;const f=pendingFlash;pendingFlash=null;setTimeout(()=>{if(f.open)reveal(document.getElementById(f.open));
+  let el=document.querySelector(f.sel);if(!el)return;if(el.classList.contains('whyrow'))el=el.previousElementSibling||el;reveal(el);
   el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});el.classList.add('jumped');setTimeout(()=>el.classList.remove('jumped'),2400)},0)}
 let srchFrom=null;
 function openSearch(){const d=document.getElementById('srch');if(!d||d.open)return;srchFrom=document.activeElement;sShowAll={};d.showModal();const i=d.querySelector('#sq');i.select();sDraw()}
@@ -3411,9 +3486,9 @@ function rmDetails(u,t){const T=TL[u].t[t],G=GAP[t];if(!T.boxes.length)return ''
   const ni=G?G.ideas.length:0,ib=R?Object.values(R.r).filter(x=>x===0).length:0,mb=fastOf(t).filter(F=>methGap(F.id)).length,bad=ib+mb,unc=G?G.ideas.filter(i=>ideaLvl(t,i.key)==='new').length:0,nb=T.boxes.length;
   const gapsSr=[ib?`${ib} idea gap${ib>1?'s':''}`:'',mb?`${mb} method gap${mb>1?'s':''}`:''].filter(Boolean).join(' and ');
   return `<details class="rmd" id="rm-${t}" data-t="${t}" tabindex="-1" ${open?'open':''}><summary><span class="rmh">Rules and ideas</span> <span class="muted">· ${nb} rule${nb>1?'s':''}${ni?`, ${ni} idea${ni>1?'s':''}`:''}</span>${bad?` <span class="rgap"><span aria-hidden="true">${bad} ⚠</span><span class="sr-only">, ${gapsSr}</span></span>`:''}${ni&&unc?` <span class="muted">· ${unc===ni?'not checked yet':unc+' not checked'}</span>`:''}</summary>
-   <ul class="cmrules">${T.boxes.map(bx=>{const l=boxLvl(t,bx),ids=ideasOf(t,bx);
-    return `<li>${mdot(l,l==='weak'?'Gap or shaky':LVL[l])}<div>${gLink(u+':'+t+':'+bx.id,noBtn(bx.h))}${ids.length?`<ul class="cmideas">${ids.map(i=>{const il=ideaLvl(t,i.key);
-     return `<li>${mdot(il,CMLBL[il])}<div>${gLink(i.box,i.name)}${il==='new'?' <span class="ntag">not checked</span>':il==='weak'?' <span class="gtag">⚠ gap</span>':''}</div></li>`}).join('')}</ul>`:''}${rmFast(u+':'+t+':'+bx.id)}</div></li>`}).join('')}</ul>
+   <ul class="cmrules">${T.boxes.map(bx=>{const l=boxLvl(t,bx),ids=ideasOf(t,bx),ig=ids.filter(i=>ideaLvl(t,i.key)==='weak').length,fg=Object.values(FAST).some(F=>F.rule===u+':'+t+':'+bx.id&&methGap(F.id)),gap=l==='weak'||ig||fg;
+    return `<li>${mdot(l,l==='weak'?'Gap or shaky':LVL[l])}<div>${gLink(u+':'+t+':'+bx.id,noBtn(bx.h))}${ids.length?`<details class="cmfold" ${gap?'data-gap':''}><summary>${ids.length} idea${ids.length>1?'s':''}${ig?` <span class="gtag">⚠ ${ig} gap${ig>1?'s':''}</span>`:''}</summary><ul class="cmideas">${ids.map(i=>{const il=ideaLvl(t,i.key);
+     return `<li>${mdot(il,CMLBL[il])}<div>${gLink(i.box,i.name)}${il==='new'?' <span class="ntag">not checked</span>':il==='weak'?' <span class="gtag">⚠ gap</span>':''}</div></li>`}).join('')}</ul></details>`:''}${rmFast(u+':'+t+':'+bx.id)}</div></li>`}).join('')}</ul>
    ${G?`<p class="rmck"><button type="button" class="linkish" data-go="gaps:${u}:${t}">${R?'Check this topic again':'Check this topic for gaps'}</button></p>`:''}</details>`}
 /* The fast routes whose rule is this box, with their method status: a method gap shows right next to its rule. */
 const rmFast=g=>Object.values(FAST).filter(F=>F.rule===g).map(F=>{const st=methState(F.id);
