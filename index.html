@@ -312,7 +312,7 @@ main{position:relative;z-index:1}
 #ls-myth .myth .lbl{color:light-dark(#6b5d10,#d9cc8c)}
 .rings{display:flex;flex-wrap:wrap;gap:12px 22px;margin:12px 0 0;align-items:center}
 .ring{display:flex;align-items:center;gap:10px}.ring svg{width:52px;height:52px;flex:none;transform:rotate(-90deg)}
-@media (max-width:600px){.rings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ring svg{width:44px;height:44px}}
+@media (max-width:600px){.rings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}.ring{gap:7px}.ring svg{width:32px;height:32px}.ring b{font-size:16px}.ring span{font-size:12.5px;line-height:1.25;display:block}.rings .flame{width:24px;height:28px}}
 .ring .bg{fill:none;stroke:var(--tint);stroke-width:6}.ring .fg{fill:none;stroke:var(--pen);stroke-width:6;stroke-linecap:round}
 .ring.goal .fg{stroke:var(--ok)}.ring b{display:block;font-size:20px;line-height:1.1}.ring span{font-size:14px;color:var(--soft)}
 .flame{display:inline-block;width:30px;height:34px;background:#f08a24;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 1 3 3 4-1-3-1-6 0-9z'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 1 3 3 4-1-3-1-6 0-9z'/%3E%3C/svg%3E") no-repeat center/contain;vertical-align:-6px}
@@ -323,6 +323,7 @@ main{position:relative;z-index:1}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 28px)}
 .toast .flame{width:24px;height:28px}
 .kbtn{min-height:36px;min-width:36px;padding:4px 10px;border-radius:999px;font-size:15px;border-color:var(--line)}
+@media (hover:none) and (pointer:coarse){.kbtn{display:none}}
 @media (max-width:700px){.kbtn{display:none}}
 dialog.keys{border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:22px 24px;max-width:min(560px,calc(100vw - 24px));width:100%}
 dialog.keys::backdrop{background:rgba(10,14,24,.45)}
@@ -449,6 +450,9 @@ details.cmfold{margin:2px 0 0}details.cmfold>summary{cursor:pointer;color:var(--
 @media (max-width:600px){.myth .foldb{grid-template-columns:minmax(0,1fr)}}
 .myth.fpart>details>summary .wrong{margin:0;flex:1 1 auto}.myth.fpart>details[open]>summary{margin-bottom:4px}
 details.mjd{margin:6px 0 2px}details.mjd>summary{cursor:pointer;font-weight:700;color:var(--pen);min-height:32px}
+.fone label{display:flex;flex-direction:column;gap:4px;flex:1 1 16em}.fone select{width:100%;max-width:100%}
+@media (max-width:600px){.ring{align-items:flex-start}.ring svg{margin-top:3px}}
+.aioff{border-left:4px solid var(--amber)}.aioff p{margin:0}.fstart .fdue{font-size:20px;margin:0}
 </style>
 </head>
 <body>
@@ -461,7 +465,7 @@ details.mjd{margin:6px 0 2px}details.mjd>summary{cursor:pointer;font-weight:700;
 <dialog class="keys" id="keys" aria-labelledby="keysh"><h2 id="keysh">Keyboard shortcuts</h2>
 <h3>Anywhere</h3><dl><dt><kbd>/</kbd></dt><dd>Search all units</dd><dt><kbd>?</kbd></dt><dd>Show this list</dd><dt><kbd>Esc</kbd></dt><dd>Close it, or leave focus mode</dd></dl>
 <h3>Practice</h3><dl><dt><kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd></dt><dd>Pick an answer</dd><dt><kbd>Enter</kbd></dt><dd>Check, then next problem</dd><dt><kbd>H</kbd></dt><dd>Hint</dd><dt><kbd>F</kbd></dt><dd>Focus mode on or off</dd></dl>
-<h3>Flashcards</h3><dl><dt><kbd>Space</kbd></dt><dd>Show the answer</dd><dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Missed it / Almost / Got it</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Missed it / Got it (or swipe the card)</dd><dt><kbd>W</kbd></dt><dd>Why?</dd></dl>
+<h3>Formula review</h3><dl><dt><kbd>Space</kbd></dt><dd>Show the answer</dd><dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Missed it / Almost / Got it</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Missed it / Got it (or swipe the card)</dd><dt><kbd>W</kbd></dt><dd>Why?</dd></dl>
 <h3>Lessons</h3><dl><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next / previous section</dd><dt><kbd>N</kbd> <kbd>P</kbd></dt><dd>Next / previous topic</dd></dl>
 <form method="dialog" class="row" style="margin-top:16px"><button class="pri">Close</button></form></dialog>
 <dialog class="srch" id="srch" aria-labelledby="srchh"><div class="shead"><h2 id="srchh">Search</h2><form method="dialog"><button class="linkish" aria-label="Close search">Close</button></form></div>
@@ -2228,7 +2232,7 @@ function mastery(t){const ids=new Set(PROBS.filter(p=>(p.t||[]).includes(t)).map
   if(!at.length&&!seen.length)return{lvl:'new',m:null,n:0,ok:0};const ap=at.length?at.filter(a=>a.ok).length/at.length:null;
   const m=ap==null?cp*0.6:cp==null?ap:ap*0.7+cp*0.3,n=at.length;return{m,n,ok:at.filter(a=>a.ok).length,lvl:!n?'new':n<3?'few':m<0.5?'weak':m<0.8?'mid':'strong'}}
 /* Under 3 tries is too early to judge: "few" (grey dot, "1 try so far"). */
-const LVL={new:'Not practiced',few:'Under 3 tries',weak:'Shaky',mid:'Getting there',strong:'Solid'};
+const LVL={new:'Not tried',few:'Under 3 tries',weak:'Weak',mid:'Getting there',strong:'Solid'};
 const lvlName=ms=>ms.lvl==='few'?`${ms.n} ${ms.n>1?'tries':'try'} so far`:LVL[ms.lvl];
 /* Topic dot: practice and flashcards (mastery) plus the gap checks (share of the topic's checked ideas that are solid).
    A topic with a known gap is never "Solid"; with checks but no practice it is at most "Getting there". */
@@ -2242,12 +2246,12 @@ function tmastery(t){const ms=mastery(t),r=(typeof S!=='undefined'&&S.gap||{})[t
    Today, Find my gaps, Learn's "Start here", the roadmap, the set results and the tutor all use it, so they never disagree. */
 function nextSteps(){const out=[],seen=new Set(),add=x=>{const key=x.k+':'+(x.t||x.u||'');if(!seen.has(key)){seen.add(key);out.push(x)}};
   const fresh0=!S.plan&&!S.att.length&&!Object.keys(S.gap||{}).length&&!mjList().length;
-  const setup={k:'setup',u:null,t:null,h:'Tell the lab where you are in the course',why:'Because nothing is marked as learned yet, so all 10 units are mixed in.',go:'course',b:'Set where I am'};
+  const setup={k:'setup',u:null,t:null,h:'Set where you are in the course',why:'Because nothing is marked as learned yet, so all 10 units are mixed in.',go:'course',b:'Set where I am'};
   if(fresh0)add(setup);
   // 1. mistakes due today
   const md=mjDue();if(md.length){const by={};for(const e of md){const p=probById(e.pid),t=p&&(p.t||[])[0];if(t)by[t]=(by[t]||0)+1}
     const top0=Object.entries(by).sort((a,b)=>b[1]-a[1])[0],top=top0&&(top0[1]>=2||md.length===1)?top0:null,t=top?top[0]:null,u=t?parseInt(t,10):null;
-    add({k:'mistakes',u,t,h:`Re-try ${md.length} mistake${md.length>1?'s':''} from your journal`,why:`Because ${md.length>1?'they are':'it is'} due today${t&&md.length>1?`, and ${top[1]===md.length?'all':top[1]} of them are from Unit ${u}: ${TNAME[t]}`:t?` (Unit ${u}: ${TNAME[t]})`:''}.`,go:'practice:review',b:'Review mistakes',l:t?'learn:'+u+':'+t:null})}
+    add({k:'mistakes',u,t,h:`Review ${md.length} mistake${md.length>1?'s':''} from your journal`,why:`Because ${md.length>1?'they are':'it is'} due today${t&&md.length>1?`, and ${top[1]===md.length?'all':top[1]} of them are from Unit ${u}: ${TNAME[t]}`:t?` (Unit ${u}: ${TNAME[t]})`:''}.`,go:'practice:review',b:'Review mistakes',l:t?'learn:'+u+':'+t:null})}
   // 2. method gaps (the latest answer took the slow way, or a first step that doesn't work), newest first
   const mg=Object.values(FAST).filter(F=>methGap(F.id)).sort((a,b)=>methState(b.id).t-methState(a.id).t);
   for(const F of mg){const st=methState(F.id);add({k:'method',u:F.u,t:F.topic,sid:F.id,h:`Method gap: ${F.name}`,why:st.v==='slow'?(st.src==='d'?'Because in a drill you chose a first step that works, but it is the slow way.':'Because you said you solved a problem the slow way.'):'Because in a drill you chose a first step that doesn’t work.',go:'gaps:drill:'+F.id,b:'Try one drill',l:'fast:'+F.id,lb:'See the fast route'})}
@@ -2264,7 +2268,7 @@ function nextSteps(){const out=[],seen=new Set(),add=x=>{const key=x.k+':'+(x.t|
   for(const x of on.filter(x=>x.lvl==='new'&&PROBS.some(p=>(p.t||[]).includes(x.t)&&itemOn(p))))
     add({k:'new',u:x.u,t:x.t,h:`Unit ${x.u}: ${x.name}`,why:S.plan?'Because you marked it as learned but haven’t practiced it here yet.':'Because you haven’t practiced it here yet.',go:'practice:T'+x.t,b:'Practice this topic',l:'learn:'+x.u+':'+x.t,lb:'Read the lesson'});
   // 6. formulas due
-  const d=due().length;if(d)add({k:'formulas',u:null,t:null,h:`Review ${d} formula${d>1?'s':''}`,why:`Because ${d} formula${d>1?'s are':' is'} due today.`,go:'formulas',b:'Start review'});
+  const d=due().length;if(d)add({k:'formulas',u:null,t:null,h:`Review ${d} formula${d>1?'s':''}`,why:`Because ${d} formula${d>1?'s are':' is'} due today.`,go:'formulas:go',b:'Start review'});
   // 7. read ahead in the unit you are learning now
   const now=nowUnits()[0],nx=now&&TOPICS[now.n].find(([t])=>!topicOn(t));
   if(nx)add({k:'ahead',u:now.n,t:nx[0],h:`Read ahead: ${nx[1]}`,why:`Because it’s the next topic in Unit ${now.n}.`,go:'learn:'+now.n+':'+nx[0],b:'Open lesson'});
@@ -2300,20 +2304,20 @@ view.today=()=>{const L0=S.last,contShown=!!(L0&&L0.r==='practice'&&Date.now()-L
      solid=lt.filter(x=>x.m.lvl==='strong').length;
      return `<div class="rings"><div class="ring"><span class="flame ${sk?'lit':'off'}" aria-hidden="true"></span><div><b>${sk}</b><span>day streak</span></div></div>
      <div class="ring goal">${ring(todayN/10)}<div><b>${todayN}/10</b><span>problems today</span></div></div>
-     <div class="ring">${ring(settled)}<div><b>${Math.round(settled*100)}%</b><span>formulas settled · ${d} due</span></div></div>
-     <div class="ring">${ring(lt.length?solid/lt.length:0)}<div><b>${solid}/${lt.length}</b><span>topics solid</span></div></div></div>`})()}
+     <div class="ring">${ring(settled)}<div><b>${Math.round(settled*100)}%</b><span>formula cards known · ${d} due today</span></div></div>
+     <div class="ring">${ring(lt.length?solid/lt.length:0)}<div><b>${solid} of ${lt.length}</b><span>learned topics solid</span></div></div></div>`})()}
   ${(()=>{const L=S.last;if(!L||!L.r||Date.now()-L.t>14*DAY)return '';const ended=L.r==='practice'&&!/^(frq|journal|review|retry)/.test(String(L.a))&&!(liveSet()&&normMode(P.smode)===normMode(L.a));
      return `<div class="card continue"><p class="note">Pick up where you left off:</p><b style="flex:1 1 12em">${esc(ended?L.l.replace(/ \(question.*\)$/,'')+'. That set has ended, so this starts a new one.':L.l)}</b><button class="hl" data-go="${L.r+(L.a?':'+L.a:'')}">${ended?'Start a new set':'Continue'}</button></div>`})()}
   ${nextHtml(top,{lbl:'Study next'})}
   ${then.length?`<div class="card thenlist"><p class="lbl">After that</p><ul>${then.map(x=>`<li data-next="${x.k}:${x.t||x.u||''}"><span><b>${x.h}</b> <span class="muted">${x.why}</span></span><button type="button" data-go="${x.go}">${x.b}</button></li>`).join('')}</ul></div>`:''}
   <div class="card alsolist"><p class="lbl">Also today</p><ul>
-   <li><span><b>Formulas:</b> ${d?d+' due':'all caught up'}</span><button type="button" class="${d?'hl':''}" data-go="formulas">${d?'Start review':'Cram anyway'}</button></li>
+   <li><span><b>Formulas:</b> ${d?d+' card'+(d>1?'s':'')+' due today':'none due today'}</span><button type="button" class="${d?'hl':''}" data-go="formulas:${d?'go':'all'}">${d?'Start review':'Review anyway'}</button></li>
    <li><span><b>Practice:</b> ${prefs().size}-question mixed set</span>${liveSet()&&P.smode==='mix'&&!contShown?`<button type="button" data-go="practice:mix">Continue set · question ${Math.min(P.i+(P.checked?0:1),P.size)} of ${P.size}</button>`:liveSet()?`<button type="button" data-go="practice:new:mix">Start a new set</button>`:`<button type="button" data-go="practice:mix">Start set</button>`}</li>
    <li><span><b>Lesson:</b> Unit ${lessonU}: ${esc(UNITS[lessonU-1].title)}</span><button type="button" data-go="learn:${lessonU}">Open lesson</button></li></ul></div>
   <section class="card progress" id="tprog"><h2>Progress</h2>
-   <p class="pwhere"><b>${esc(whereText())}</b>. That covers ${nIn} of ${CARDS.length} formulas and ${pIn} of ${PROBS.length} practice problems. <button type="button" class="linkish" data-go="course">${S.plan?'Update where I am':'Set where I am'}</button></p>
+   <p class="pwhere"><b>${esc(whereText())}</b>. That covers ${nIn} of ${CARDS.length} formulas and ${pIn} of ${PROBS.length} practice problems. <button type="button" class="linkish" data-go="course">Set where I am</button></p>
    ${work.length?`<p class="pshaky"><b>To work on:</b> ${work.length} topic${work.length>1?'s':''} (${work.slice(0,2).map(x=>`Unit ${x.u}: ${esc(x.n)}`).join('; ')}${work.length>2?`; and ${work.length-2} more`:''}). <button type="button" class="linkish" data-go="gaps:home">See them in Find my gaps</button></p>`:''}
-   <p class="muted ptip">Bar = practice accuracy (last 20 tries; red under 60%). Open a unit to see its topics. A topic’s level also uses its flashcards and its gap checks.</p>
+   <p class="muted ptip">Bar = practice accuracy (last 20 tries; red under 60%). Open a unit to see its topics. A topic’s level also uses its formula cards and its gap checks.</p>
    <div class="bars">${(()=>{const row=u=>{const a=acc(u.n),p=a.p==null?0:Math.round(a.p*100),off=!unitOn(u.n),ts=TOPICS[u.n];
      return `<details class="punit${off?' off':''}" data-pu="${u.n}"><summary class="bar"><span>${u.n}. ${esc(u.title)}${plan(u.n)==='now'?' <span class="tag">now</span>':''}</span><span class="t"><i class="${a.n&&p<60?'lo':''}" style="width:${a.n?p:0}%"></i></span><span class="v">${a.n?p+'% · '+a.n+(a.n===1?' try':' tries'):'not tried'} · ${Math.round(cardPct(u.n)*100)}% cards</span></summary>
      <div class="mtops">${ts.map(([t,n])=>{const on=topicOn(t),m=tmastery(t);return `<button type="button" class="mt ${on?m.lvl:'new'}" data-go="practice:T${t}" title="${esc(n)}: ${on?lvlName(m):'not learned yet'}${m.n?' ('+m.ok+'/'+m.n+')':''}"><span class="dot" aria-hidden="true"></span>${esc(n)}<span class="sr"> · ${on?lvlName(m):'not learned yet'}${m.n?', '+m.ok+' of '+m.n+' right':''}</span></button>`}).join('')}</div></details>`};
@@ -2326,7 +2330,7 @@ view.course=()=>{
   const nIn=CARDS.filter(itemOn).length,pIn=PROBS.filter(itemOn).length;
   const qu=(nowUnits()[0]||UNITS.find(u=>plan(u.n)==='not')||UNITS[9]).n;
   app.innerHTML=`<h1>My course</h1>
-  <p>Tell the lab what you've learned. Flashcards, mixed practice, AI problems and the tutor only use topics you've marked as learned, so nothing shows up before your class gets to it.</p>
+  <p>Mark what you have learned in class. Formula review, practice, AI problems and the Tutor only use topics marked as learned. So nothing shows up before your class gets to it.</p>
   <div class="card setup"><h2>Quick set</h2><p class="muted" style="margin-top:0">Pick the unit you're on and the last topic you've covered. Earlier units count as learned, later ones as not started. You can fine-tune below.</p>
    <div class="quick"><label>I'm on<select id="qu">${UNITS.map(u=>`<option value="${u.n}" ${u.n===qu?'selected':''}>Unit ${u.n}: ${esc(u.title)}</option>`).join('')}</select></label>
    <label>and I've learned up to<select id="qt"></select></label><button class="pri" id="qset">Set my place</button></div>
@@ -2384,7 +2388,7 @@ function oldLearn(jump){const u=UNITS[learnU-1],L=LESSONS[u.n];
   <div class="lesson pop">
    <div class="card" id="ls-q"><span class="tag">Unit ${u.n}</span><h2 style="margin:8px 0 0">${esc(u.title)}</h2>
     <p class="lbl">The question this unit answers</p><p class="bigq">${L.q}</p>
-    ${plan(u.n)==='now'?`<p class="scope">You're learning this unit now: ${learned(u.n).length} of ${TOPICS[u.n].length} topics marked as learned. <a href="#course">Update</a></p>`:plan(u.n)==='not'?`<p class="scope">You haven't started this unit in class yet. Reading ahead is fine; it won't show up in your reviews until you mark it as learned. <a href="#course">Update</a></p>`:''}
+    ${plan(u.n)==='now'?`<p class="scope">You're learning this unit now: ${learned(u.n).length} of ${TOPICS[u.n].length} topics learned. <a href="#course">Set where I am</a></p>`:plan(u.n)==='not'?`<p class="scope">You haven't started this unit in class yet. You can read ahead. It won't show up in your reviews until you mark it as learned. <a href="#course">Set where I am</a></p>`:''}
     <details class="tbooks"><summary>Topics in this unit and their textbook sections</summary><ol>${TOPICS[u.n].map(([t,n])=>`<li>${esc(n)} <span class="tbk">(Textbook ${TBOOK[t]||''})</span></li>`).join('')}</ol></details>
     <nav class="secnav" aria-label="Lesson sections">${secs.slice(1).map(([id,t])=>`<button type="button" data-sec="${id}">${t}</button>`).join('')}</nav></div>
    <section class="card" id="ls-idea"><h2>The core idea</h2>${paras(L.core)}</section>
@@ -2434,13 +2438,13 @@ function bindLearnCommon(){
   bindWhy(app);
   app.querySelectorAll('[data-viz]').forEach((el,i)=>{const f=window.VIZ&&window.VIZ[el.dataset.viz];if(!f){el.innerHTML='<p class="muted">This diagram didn’t load.</p>';return}try{f(el)}catch(e){el.innerHTML='<p class="muted">This diagram didn’t load.</p>';return}
     const cap=el.nextElementSibling,svg=el.querySelector('svg');if(cap&&svg){cap.id='vcap'+i;svg.setAttribute('aria-label','Interactive diagram');svg.setAttribute('aria-describedby',cap.id)}});
-  app.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{setTopic(b.dataset.mark,true);render();toast('Marked as covered in class. It now counts in your formulas and practice.')})}
+  app.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{setTopic(b.dataset.mark,true);render();toast('Marked as learned. It now counts in your formulas and practice.')})}
 /* Where to start in a unit: the first topic that matters now and isn't solid yet. */
 /* Where to start in a unit: the shared "What to do next" helper's first step in this unit, with the same reason.
    With no step in this unit, the first topic that matters now and isn't solid yet. Returns [topic, reason, step]. */
 function startTopic(TU){const x=nextInUnit(TU.n);if(x)return[x.t,x.why,x];
   const ord=TU.order,p=plan(TU.n),lv=t=>tmastery(t).lvl;
-  if(p==='now'){const a=ord.find(t=>topicOn(t)&&lv(t)!=='strong');if(a)return[a,'Because it’s the first topic you’ve covered in class that isn’t solid yet.'];const b=ord.find(t=>!topicOn(t));if(b)return[b,'Because it’s the next topic your class will reach.'];}
+  if(p==='now'){const a=ord.find(t=>topicOn(t)&&lv(t)!=='strong');if(a)return[a,'Because it’s the first topic you’ve learned that isn’t solid yet.'];const b=ord.find(t=>!topicOn(t));if(b)return[b,'Because it’s the next topic your class will reach.'];}
   if(p==='done'){const a=ord.find(t=>lv(t)!=='strong');if(a)return[a,'Because it’s the first topic that isn’t solid yet.']}
   return[ord[0],'Because it’s the start of the unit.']}
 const PHONE=()=>matchMedia('(max-width:600px)').matches;
@@ -2511,13 +2515,13 @@ function unitMapView(TU){const u=UNITS[TU.n-1],[st,why,stx]=startTopic(TU),k0=TU
   const linkHtml=t=>{const m=t.match(/^((?:Back|Ahead) to Units? )([\d and]+):/);const first=m&&parseInt(m[2],10);
     return `<li>${m?`<b>${m[1]}${m[2]}:</b>`+t.slice(m[0].length):t}${first&&first!==u.n?` <button type="button" data-go="learn:${first}">Open Unit ${first}</button>`:''}</li>`};
   let num=0;
-  const item=t=>{num++;const T=TU.t[t],ms=tmastery(t),on=topicOn(t);return `<li class="road-i${t===st?' start':''}"><button type="button" class="road-b" data-go="learn:${u.n}:${t}"><span class="rn" aria-hidden="true">${num}</span><span class="rt">${t===st?`<span class="startlbl">Start here</span><span class="sr-only"> (${esc(why)})</span>`:''}<b>Topic ${num}: ${TNAME[t]}</b><span class="rl">${T.line}</span><span class="rbk">Textbook ${bookNums(T.book)}</span></span><span class="rs"><span class="mt ${ms.lvl}"><span class="dot" aria-hidden="true"></span>${lvlName(ms)}</span>${plan(u.n)==='now'?`<span class="rc">${on?'Covered in class':'Not covered yet'}</span>`:''}</span></button>${rmDetails(u.n,t)}</li>`};
+  const item=t=>{num++;const T=TU.t[t],ms=tmastery(t),on=topicOn(t);return `<li class="road-i${t===st?' start':''}"><button type="button" class="road-b" data-go="learn:${u.n}:${t}"><span class="rn" aria-hidden="true">${num}</span><span class="rt">${t===st?`<span class="startlbl">Start here</span><span class="sr-only"> (${esc(why)})</span>`:''}<b>Topic ${num}: ${TNAME[t]}</b><span class="rl">${T.line}</span><span class="rbk">Textbook ${bookNums(T.book)}</span></span><span class="rs"><span class="mt ${ms.lvl}"><span class="dot" aria-hidden="true"></span>${lvlName(ms)}</span>${plan(u.n)==='now'?`<span class="rc">${on?'Learned':'Not learned yet'}</span>`:''}</span></button>${rmDetails(u.n,t)}</li>`};
   app.innerHTML=`<h1>Learn</h1>${learnChips()}
   <div class="secbar" id="secbar" aria-hidden="true"><span class="sb-u">Unit ${u.n}</span><span class="sb-s" id="sbs">Roadmap</span><span class="sb-p"><i id="readp"></i></span></div>
   <div class="lesson pop">
    <div class="card" id="ls-q" data-name="The question"><p class="tmeta"><span class="tag">Unit ${u.n} · ${TU.order.length} topics</span><span class="book">Textbook: ${TU.book}</span></p><h2 style="margin:8px 0 0">${esc(u.title)}</h2>
     <p class="bigq">${TU.q}</p>
-    ${plan(u.n)==='now'?`<p class="scope">You’re learning this unit now: ${learned(u.n).length} of ${TOPICS[u.n].length} topics covered in class. <a href="#course">Update</a></p>`:plan(u.n)==='not'?`<p class="scope">You haven’t started this unit in class yet. Reading ahead is fine; it won’t show up in your reviews until you mark it as learned. <a href="#course">Update</a></p>`:''}
+    ${plan(u.n)==='now'?`<p class="scope">You’re learning this unit now: ${learned(u.n).length} of ${TOPICS[u.n].length} topics learned. <a href="#course">Set where I am</a></p>`:plan(u.n)==='not'?`<p class="scope">You haven’t started this unit in class yet. You can read ahead. It won’t show up in your reviews until you mark it as learned. <a href="#course">Set where I am</a></p>`:''}
     <div class="row" style="margin-top:14px"><button class="pri" data-go="learn:${u.n}:${st}">Start here: Topic ${k0} →</button></div><p class="muted startwhy" style="margin:6px 0 0;font-size:15px">${stx?`<b>${stx.h}.</b> `:''}${why}</p></div>
    <section class="card" id="ls-map"><h2>Roadmap</h2><p>${TU.map}</p>
     ${rmKey(TU)}
@@ -2526,7 +2530,7 @@ function unitMapView(TU){const u=UNITS[TU.n-1],[st,why,stx]=startTopic(TU),k0=TU
    ${Object.keys(GAP).some(t=>TU.t[t])?`<section class="card" id="ls-gaps" data-name="Find your gaps"><h2>Find what you’re missing</h2><p>Short concept checks, one idea per question. Each wrong answer links to the exact rule, proof step or example that fixes it, and you get a gap list at the end. The checks are in <b>Practice → Find my gaps</b>.</p>
     <div class="row"><button class="pri" data-go="gaps:mix:${u.n}">Check all of Unit ${u.n}</button><button data-go="gaps:home">Find my gaps</button></div></section>`:''}
    <section class="card" id="ls-form"><h2>Formula sheet</h2><p class="muted">Every formula in this unit, grouped in class order. Open a group, then tap Why? to see where a formula comes from.</p>${catSheet(u.n,true)}
-    <div class="row" style="margin-top:12px"><button data-go="formulas:${u.n}">Drill Unit ${u.n} formulas</button><button data-go="practice:${u.n}">Practice all of Unit ${u.n}</button></div></section>
+    <div class="row" style="margin-top:12px"><button data-go="formulas:${u.n}">Review Unit ${u.n} formulas</button><button data-go="practice:${u.n}">Practice all of Unit ${u.n}</button></div></section>
    <section class="card" id="ls-link"><h2>How this unit connects</h2><ul class="links">${TU.link.map(linkHtml).join('')}</ul></section>
   </div>`;
   bindLearnCommon();rmBind(TU)}
@@ -2541,7 +2545,7 @@ function topicView(TU,t){const u=UNITS[TU.n-1],T=TU.t[t],ord=TU.order,k=ord.inde
      ${x.exam?`<p class="lbl">On the AP exam</p><p>${x.exam}</p>`:''}</div></details>`),
     ...T.der.map(d=>`<details class="deep" id="${d.id||''}" tabindex="-1"><summary>Where it comes from: ${d.name}</summary><ol class="wsteps">${d.steps.split(' ¶ ').map(x=>`<li>${x}</li>`).join('')}</ol></details>`),
     T.check.length?`<details class="deep"><summary>Explain it in your own words (${T.check.length} question${T.check.length>1?'s':''})</summary><p class="muted">Answer each one out loud or on paper before you open it.</p>${T.check.map(([q,a])=>`<details class="chk"><summary>${q}</summary><div class="ans">${a}</div><button type="button" data-ask="${esc('Here is a conceptual question from my AP Calc BC lesson on '+TNAME[t]+': '+q+' I want to answer it in my own words first. Ask me for my explanation, then tell me what I got right and what I missed.')}">Explain it back to the tutor</button></details>`).join('')}</details>`:''].join('');
-  const status=pl==='now'?(topicOn(t)?'<span class="rc">Covered in class</span>':'<span class="rc">Not marked as covered in class</span>'):pl==='not'?'<span class="rc">Unit not started in class</span>':'';
+  const status=pl==='now'?(topicOn(t)?'<span class="rc">Learned</span>':'<span class="rc">Not learned yet</span>'):pl==='not'?'<span class="rc">Unit not started</span>':'';
   app.innerHTML=`<h1>Learn</h1>${learnChips()}
   <div class="secbar" id="secbar" aria-hidden="true"><span class="sb-u">Unit ${u.n} · ${k+1}/${ord.length}</span><span class="sb-s" id="sbs">What you’ll learn</span><span class="sb-p"><i id="readp"></i></span></div>
   <div class="lesson pop topic">
@@ -2562,10 +2566,10 @@ function topicView(TU,t){const u=UNITS[TU.n-1],T=TU.t[t],ord=TU.order,k=ord.inde
     <p class="lbl">Now study it</p><div class="row acts">
      <button class="pri" data-go="practice:T${t}">Practice this topic</button>
      ${GAP[t]?`<button data-go="gaps:${u.n}:${t}">Check this topic for gaps</button>`:''}
-     ${cards.length?`<button data-go="formulas:T${t}">Review its flashcards (${cards.length})</button>`:`<button data-go="formulas:${u.n}">Drill Unit ${u.n} formulas</button>`}
+     ${cards.length?`<button data-go="formulas:T${t}">Review its formula cards (${cards.length})</button>`:`<button data-go="formulas:${u.n}">Review Unit ${u.n} formulas</button>`}
      <button data-ask="${esc(ask)}">Ask the tutor to explain</button>
      ${frqs.map(q=>`<button data-go="practice:frq:${q.id}">Free response: ${esc(q.title)}</button>`).join('')}
-     ${pl==='now'&&!topicOn(t)?`<button data-mark="${t}">I’ve covered this in class</button>`:''}</div>
+     ${pl==='now'&&!topicOn(t)?`<button data-mark="${t}">Mark as learned</button>`:''}</div>
     <div class="tpnav">${prev?`<button type="button" id="tpprev" data-go="learn:${u.n}:${prev}">← Topic ${k}: ${TNAME[prev]}</button>`:`<button type="button" id="tpprev" data-go="learn:${u.n}">← Unit ${u.n} roadmap</button>`}${next?`<button type="button" class="pri" id="tpnext" data-go="learn:${u.n}:${next}">Topic ${k+2}: ${TNAME[next]} →</button>`:`<button type="button" class="pri" id="tpnext" data-go="learn:${u.n}">Done: back to the roadmap →</button>`}</div></section>
   </div>`;
   bindLearnCommon();
@@ -2581,35 +2585,55 @@ let fq=[],fi=0,fshow=false,fdone=0,fUnit=null,fwhy=false,fOut=false;
 const fTopic=()=>typeof fUnit==='string'&&fUnit[0]==='T'?fUnit.slice(1):null;
 const fCat=()=>typeof fUnit==='string'&&fUnit[0]==='K'?FCATS.find(k=>k.id===fUnit.slice(1))||null:null;
 const fLabel=()=>fTopic()?'Topic: '+TNAME[fTopic()]:fCat()?'Group: '+fCat().title:'Unit '+fUnit;
-let fBank=null;
+let fBank=null,fGo=false;
 function startFlash(u){fUnit=u||null;fOut=false;const tp=fTopic(),kc=fCat(),inU=c=>!isX(c)&&(tp?c.t.includes(tp):kc?kc.ids.includes(c.id):c.u===+u);let pool=u?CARDS.filter(c=>inU(c)&&itemOn(c)):CARDS.filter(itemOn);
   if(u&&!pool.length){pool=CARDS.filter(inU);fOut=true}
   let q=pool.filter(c=>!S.cards[c.id]||S.cards[c.id].due<=Date.now());if(!q.length&&u)q=pool.slice();
   fq=q.sort(()=>Math.random()-.5).slice(0,20);fi=0;fshow=false;fdone=0}
-/* Formula bank: every formula of a unit, in collapsible groups (route formulas:B<unit>). */
+/* Formulas start area: what is due, one Start button, and nothing starts before it is pressed (like the Practice start page). */
+function fStartView(){const dn=due().length,none=!CARDS.some(itemOn),live=fq.length>0&&fi<fq.length&&fi>0,u0=nowUnits()[0]?.n||1;
+  app.innerHTML=`<h1>Formulas</h1>
+  ${live?`<div class="card pcont"><p class="lbl">Review in progress</p><p style="margin:4px 0 0"><b>Formula review${fUnit?' · '+esc(fLabel()):''}</b> · card ${fi+1} of ${fq.length}</p><div class="row" style="margin-top:10px"><button type="button" class="hl" id="fcont" data-go="formulas:cont">Continue</button></div></div>`:''}
+  <div class="card pstart fstart"><h2 class="ph">Formula review</h2>
+   <p class="fdue"><b>${none?'No formulas yet':dn?dn+' card'+(dn>1?'s':'')+' due today':'No cards due today'}</b></p>
+   <p class="muted" style="margin-top:4px">${dn>20?'One review has up to 20 cards. ':''}Cards you know come back less often. Older units come back too, so you don’t forget them.</p>
+   ${none?`<p>You haven’t marked any topics as learned yet.</p><div class="row"><button type="button" class="hl" data-go="course">Set where I am</button></div>`
+   :`<div class="row"><button type="button" class="pri" id="fstart" data-go="formulas:${dn?'go':'all'}">${dn?'Start review':'Review anyway'}</button>${dn?'<button type="button" data-go="formulas:all">Review all learned formulas</button>':''}</div>`}
+   <div class="row fone" style="margin-top:12px"><label>Or one unit <select id="fsu">${UNITS.map(u=>`<option value="${u.n}" ${u.n===u0?'selected':''}>Unit ${u.n}: ${esc(u.title)}</option>`).join('')}</select></label><button type="button" id="fsgo">Review this unit</button></div>
+   <p class="scope">Only formulas from what you’ve learned (${esc(whereText())}). <a href="#course">Set where I am</a></p></div>
+  <p class="plinks"><button type="button" class="linkish" data-go="formulas:B">Formula sheet: every formula by unit and group →</button></p>`;
+  app.querySelector('#fsgo').onclick=()=>goTo('formulas',app.querySelector('#fsu').value)}
+/* Formula sheet: every formula of a unit, in collapsible groups (route formulas:B<unit>). */
 function bankView(){const u=fBank,ks=catsOf(u).map(k=>k.ids.filter(x=>!isX(CBYID[x]))).filter(x=>x.length),n=ks.reduce((a,k)=>a+k.length,0);
-  app.innerHTML=`<h1>Formulas</h1><div class="row"><button type="button" data-go="formulas:F">← Flashcards</button></div>
-  <section class="card pop" id="fbank"><h2 data-head tabindex="-1">Formula bank · Unit ${u}: ${esc(UNITS[u-1].title)}</h2>
+  app.innerHTML=`<h1>Formulas</h1><div class="row"><button type="button" data-go="formulas:F">← Formula review</button></div>
+  <section class="card pop" id="fbank"><h2 data-head tabindex="-1">Formula sheet · Unit ${u}: ${esc(UNITS[u-1].title)}</h2>
    <div class="chips learnchips" role="group" aria-label="Choose a unit">${UNITS.map(x=>`<button type="button" data-bu="${x.n}" aria-pressed="${x.n===u}"${unitOn(x.n)?'':' class="off"'}>Unit ${x.n}</button>`).join('')}</div>
-   <p class="muted">${n} formulas in ${ks.length} groups, in the order you meet them in class. Open a group, tap Why? for where a formula comes from, or drill just that group.</p>
+   <p class="muted">${n} formulas in ${ks.length} groups, in the order you meet them in class. Open a group, tap Why? to see where a formula comes from, or review just that group.</p>
    ${catSheet(u,true)}
-   <div class="row" style="margin-top:12px"><button class="pri" data-go="formulas:${u}">Drill all of Unit ${u}</button><button data-go="learn:${u}">Go to the Unit ${u} lesson</button></div></section>`;
+   <div class="row" style="margin-top:12px"><button class="pri" data-go="formulas:${u}">Review all of Unit ${u}</button><button data-go="learn:${u}">Go to the Unit ${u} lesson</button></div></section>`;
   bindWhy(app);app.querySelectorAll('[data-bu]').forEach(b=>b.onclick=()=>goTo('formulas','B'+b.dataset.bu))}
 view.formulas=(arg)=>{if(typeof arg==='string'&&arg[0]==='B'){fBank=+arg.slice(1)||fBank||nowUnits()[0]?.n||1;return bankView()}
-  if(arg==='F')fBank=null;else if(arg!==undefined&&arg!==null){fBank=null;startFlash(arg)}else if(fBank)return bankView();
-  if((arg==null||arg==='F')&&fi>=fq.length&&!fdone)startFlash();
+  /* No arg or F: the start area. go: start the cards due today. all: review all learned formulas. cont: go on with the review
+     in progress. A unit, topic (T…) or group (K…): start that review at once. */
+  if(arg==='F'){fBank=null;fGo=false}
+  else if(arg==='go'){fBank=null;startFlash();fGo=true}
+  else if(arg==='all'){fBank=null;fUnit=null;fOut=false;fq=CARDS.filter(itemOn).sort(()=>Math.random()-.5).slice(0,20);fi=0;fdone=0;fshow=false;fwhy=false;fGo=true}
+  else if(arg==='cont'){fBank=null;fGo=fq.length>0&&(fi<fq.length||fdone>0)}
+  else if(arg!==undefined&&arg!==null){fBank=null;startFlash(arg);fGo=true}
+  else if(fBank)return bankView();
+  if(!fGo)return fStartView();
   const c=fq[fi];
   if(!c){const none=!CARDS.some(itemOn);const next=CARDS.filter(x=>itemOn(x)&&S.cards[x.id]).map(x=>S.cards[x.id].due).sort((a,b)=>a-b)[0];
-    app.innerHTML=`<h1>Formulas</h1><div class="card flash ${fdone?'stamped':''}">${fdone?'<span class="stamp" aria-hidden="true">ALL<br>DONE</span>':''}<p class="note" ${fdone?'style="padding-right:90px"':''}>${fdone?'Session done — '+fdone+' cards reviewed.':none?'You haven\u2019t marked any topics as learned yet.':'Nothing due right now.'}</p>${none?'<button class="hl" data-go="course">Set where I am</button>':''}<p class="muted">${next?'Next card due '+new Date(next).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})+'.':''}</p><div class="row" ${none?'hidden':''}><button class="pri" id="cram">Cram all learned formulas</button><button data-go="practice:mix">Go practice</button></div></div>
-    <p><button type="button" class="linkish" data-go="formulas:B">Browse the formula bank: every formula by unit and group →</button></p>`;
+    app.innerHTML=`<h1>Formulas</h1><div class="card flash ${fdone?'stamped':''}">${fdone?'<span class="stamp" aria-hidden="true">ALL<br>DONE</span>':''}<p class="note" ${fdone?'style="padding-right:90px"':''}>${fdone?'Session done — '+fdone+' cards reviewed.':none?'You haven\u2019t marked any topics as learned yet.':'Nothing due today.'}</p>${none?'<button class="hl" data-go="course">Set where I am</button>':''}<p class="muted">${next?'Next card due '+new Date(next).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})+'.':''}</p><div class="row" ${none?'hidden':''}><button class="pri" id="cram">Review all learned formulas</button><button data-go="practice:mix">Go practice</button></div></div>
+    <p><button type="button" class="linkish" data-go="formulas:B">Formula sheet: every formula by unit and group →</button></p>`;
     app.querySelector('#cram').onclick=()=>{fq=CARDS.filter(itemOn).sort(()=>Math.random()-.5).slice(0,20);fi=0;fdone=0;fshow=false;render()};return}
   const st=S.cards[c.id]||{box:0};
-  app.innerHTML=`<h1>Formulas</h1><p class="muted">Card ${fi+1} of ${fq.length}${fUnit?' · '+fLabel()+' only':''} · Box ${st.box+1} of 6 · <button type="button" class="linkish" data-go="formulas:B${c.u}">Formula bank</button></p>
-  <p class="scope">${fOut?(fTopic()?'You haven\u2019t marked this topic as learned, so this drill uses its cards anyway.':fCat()?'You haven\u2019t marked the topics behind this group as learned, so this drill uses all of its cards.':'You haven\u2019t marked any Unit '+fUnit+' topics as learned, so this drill uses the whole unit.'):'Only formulas from what you\u2019ve learned ('+esc(whereText())+').'} <a href="#course">Change</a></p>
+  app.innerHTML=`<h1>Formulas</h1><p class="muted">Card ${fi+1} of ${fq.length}${fUnit?' · '+fLabel()+' only':''} · Card strength ${st.box+1} of 6 · <button type="button" class="linkish" data-go="formulas:B${c.u}">Formula sheet</button></p>
+  <p class="scope">${fOut?(fTopic()?'You haven\u2019t marked this topic as learned, so this review uses its cards anyway.':fCat()?'You haven\u2019t marked the topics behind this group as learned, so this review uses all of its cards.':'You haven\u2019t marked any Unit '+fUnit+' topics as learned, so this review uses the whole unit.'):'Only formulas from what you\u2019ve learned ('+esc(whereText())+').'} <a href="#course">Set where I am</a></p>
   <div class="card flash pop"><span class="tag">Unit ${c.u} · ${esc(UNITS[c.u-1].title)}</span><div class="front">${c.f}</div>
   ${fshow?`<div class="back">${c.b}</div>${fwhy&&WHY[c.id]?`<div class="whytxt" id="whytxt">${WHY[c.id]} ${whyGo(c.id)}</div>`:''}<div class="row">${WHY[c.id]?`<button id="whyb" aria-expanded="${fwhy}">${fwhy?'Hide why':'Why?'}</button>`:''}<button id="miss" style="border-color:var(--red);color:var(--red)">Missed it</button><button id="close">Almost</button><button class="pri" id="got">Got it</button></div>`
   :`<p class="note">Say it or write it first. Then check.</p><button class="hl" id="show">Show answer</button>`}</div>
-  <p class="muted swipehint">${fshow?'Swipe the card right for Got it, left for Missed it. ':'Tap the card to show the answer. '}Keys: space = show, W = why, 1 / 2 / 3 = missed / almost / got it. <button type="button" class="linkish" data-keys>All shortcuts</button></p>`;
+  <p class="muted swipehint">${fshow?'Swipe the card right for Got it, left for Missed it. ':'Tap the card to show the answer. '}Keys: space = show, W = why, 1 / 2 / 3 = missed / almost / got it. <button type="button" class="linkish" data-keys>All keys</button></p>`;
   const grade=g=>{const s=S.cards[c.id]||{box:0};s.box=g===0?0:g===1?Math.max(0,s.box):Math.min(5,s.box+1);s.due=Date.now()+(g===0?0:BOXES[s.box]*DAY);s.r=Date.now();S.cards[c.id]=s;
     if(g===0)fq.push(c);fi++;fdone++;fshow=false;fwhy=false;save();render()};
   const q=id=>app.querySelector(id);
@@ -2661,7 +2685,7 @@ function prefs(){const d={what:'mix',u:(nowUnits()[0]||{}).n||1,t:'',lvl:'all',c
 function setPrefs(o){S.pprefs=Object.assign(prefs(),o);saveLocal()}
 const prefMode=p=>p.what==='review'?'review':p.what==='frq'?'frq':p.what==='unit'?(p.t?'T'+p.t:String(p.u)):'mix';
 function applyPrefs(){const p=prefs();P.lvl=p.lvl;P.calc=p.calc;P.timed=p.timed;P.psize=+p.size}
-const setName=m=>{m=String(m);return m==='mix'?'Mixed set':m==='review'?'Mistake review':m==='retry'?'Retry the ones you missed':m[0]==='C'?'Unit '+m.slice(1)+' Challenge test':m[0]==='T'?'Topic: '+(TNAME[m.slice(1)]||''):'Unit '+m+(UNITS[+m-1]?': '+UNITS[+m-1].title:'')};
+const setName=m=>{m=String(m);return m==='mix'?'Mixed set':m==='review'?'Review mistakes':m==='retry'?'Retry the ones you missed':m[0]==='C'?'Unit '+m.slice(1)+' Challenge test':m[0]==='T'?'Topic: '+(TNAME[m.slice(1)]||''):'Unit '+m+(UNITS[+m-1]?': '+UNITS[+m-1].title:'')};
 /* How many different questions a unit or topic set can use with the level and calculator filters. */
 function poolN(m){const b=lvBase(m).base,f=b.filter(lvlOk);return (f.length?f:b).length}
 function startSet(mode){P.lvlNote='';P.psNote='';let m0=String(mode);
@@ -2815,10 +2839,10 @@ const FRQS=(window.FRQS||[]).map(q=>Object.assign({},q,{stem:lt(q.stem),parts:q.
 let FR={id:null,ans:{},res:null,self:false,busy:false,err:'',ctrl:null};
 const frqPts=q=>q.parts.reduce((n,p)=>n+p.pts.length,0);
 const frqOn=q=>q.t.every(topicOn);
-function frqView(){const q=FRQS.find(x=>x.id===FR.id);const sel=`<select id="pm" aria-label="Problem set"><option value="mix">Mixed · weighted to weak units</option><option value="review">Mistake review · ${mjDue().length} due</option><option value="frq" selected>Free response (AP-style, graded)</option>${UNITS.map(u=>`<option value="${u.n}">Unit ${u.n}: ${esc(u.title)}</option>`).join('')}</select>`;
+function frqView(){const q=FRQS.find(x=>x.id===FR.id);const sel=`<select id="pm" aria-label="Problem set"><option value="mix">Mixed · more from the units you miss most</option><option value="review">Review mistakes · ${mjDue().length} due today</option><option value="frq" selected>Free response (AP-style, graded)</option>${UNITS.map(u=>`<option value="${u.n}">Unit ${u.n}: ${esc(u.title)}</option>`).join('')}</select>`;
   const bind=()=>{const pm=app.querySelector('#pm');if(pm)pm.onchange=e=>render(e.target.value)};
   if(!FRQS.length){app.innerHTML=`<h1>Free response</h1><div class="card empty"><p class="note" style="margin-top:0">The free-response questions didn’t load.</p><p>Reload the page to try again. Multiple-choice practice still works.</p><button data-go="practice:mix">Multiple choice</button></div>`;return}
-  if(!q){const rows=FRQS.map(x=>{const on=frqOn(x),r=(S.frq||{})[x.id];return `<button type="button" class="frqrow ${on?'':'off'}" data-frq="${x.id}"><b>${esc(x.title)}</b><span class="muted">Unit ${x.u} · ${frqPts(x)} points · ${x.calc?'calculator active':'no calculator'}${r?' · best '+r.best+'/'+frqPts(x):''}${on?'':' · uses topics you haven’t marked yet'}</span></button>`}).join('');
+  if(!q){const rows=FRQS.slice().sort((a,b)=>a.u-b.u||String(a.title).localeCompare(String(b.title))).map(x=>{const on=frqOn(x),r=(S.frq||{})[x.id];return `<button type="button" class="frqrow ${on?'':'off'}" data-frq="${x.id}"><b>${esc(x.title)}</b><span class="muted">Unit ${x.u} · ${frqPts(x)} points · ${x.calc?'calculator active':'no calculator'}${r?' · best '+r.best+'/'+frqPts(x):''}${on?'':' · not learned yet'}</span></button>`}).join('');
     app.innerHTML=`<h1>Free response</h1><div class="row"><button type="button" class="linkish" data-go="practice:start">← All practice choices</button></div>
     <p>Real AP free-response questions are graded point by point, and many points are for <b>justification</b>: naming the theorem, stating its conditions, and giving the reason in a sentence. Write a full answer to each part, then let the tutor grade it against the rubric, or grade it yourself.</p>
     <div class="frqlist">${rows}</div>`;bind();
@@ -2826,7 +2850,7 @@ function frqView(){const q=FRQS.find(x=>x.id===FR.id);const sel=`<select id="pm"
   const total=frqPts(q),graded=FR.res||FR.self;
   const score=FR.res?FR.res.parts.reduce((n,p)=>n+p.points.filter(x=>x.earned).length,0):FR.self?Object.values(FR.selfPts||{}).filter(Boolean).length:0;
   app.innerHTML=`<h1>${esc(q.title)}</h1><div class="row"><button type="button" id="frqback">All free-response questions</button><span class="tag">Unit ${q.u} · ${total} points · ${q.calc?'calculator active':'no calculator'}</span>${q.level?` <span class="lvtag lv3">${esc(q.level)}</span>`:''}</div>
-  ${frqOn(q)?'':`<p class="scope">This one uses topics you haven’t marked as learned yet. <a href="#course">Update</a></p>`}
+  ${frqOn(q)?'':`<p class="scope">This one uses topics you haven’t marked as learned yet. <a href="#course">Set where I am</a></p>`}
   <div class="card frq">${q.fig?`<div class="viz" data-viz="${esc(q.fig)}"></div>`:''}<p class="stem">${q.stem}</p>
   ${q.parts.map((p,i)=>{const L='abcdef'[i],gr=FR.res&&FR.res.parts[i];return `<section class="fpart"><p><b>(${L})</b> ${p.q}</p>
     <textarea id="fa${i}" aria-label="Your answer to part ${L}" placeholder="Show your work and write your reason in a sentence." ${graded?'readonly':''}>${esc(FR.ans[i]||'')}</textarea>
@@ -2917,7 +2941,7 @@ function startView(){
    <div class="row prow"><label>Calculator <select id="cv"><option value="any">Any</option><option value="calc" ${pr.calc==='calc'?'selected':''} ${cnt.calc.calc?'':'disabled'}>Calculator active${cnt.calc.calc?'':' (none yet)'}</option><option value="nocalc" ${pr.calc==='nocalc'?'selected':''} ${cnt.calc.nocalc?'':'disabled'}>No calculator${cnt.calc.nocalc?'':' (none yet)'}</option></select></label>
    ${test?'':`<label>Set size <select id="psz">${PSIZES.map(z=>`<option value="${z}" ${+pr.size===z?'selected':''}>${z} questions</option>`).join('')}</select></label>`}</div>`:''}
    <label class="row pclock"><input type="checkbox" id="tm" ${pr.timed?'checked':''}> <span><b>AP clock</b> <span class="muted">2 min a question (3 min for calculator and Challenge)</span></span></label></div>`}
-  ${qs?`<p class="scope">${pr.what==='unit'&&!PROBS.some(p=>(pr.t?(p.t||[]).includes(pr.t):p.u===pr.u)&&itemOn(p))?`You haven’t marked any of this ${pr.t?'topic':'unit'}’s ${pr.t?'parts':'topics'} as learned, so these problems may use things you haven’t covered.`:`Only problems on topics you’ve learned (${esc(whereText())}).`} <a href="#course">Change</a></p>`:''}
+  ${qs?`<p class="scope">${pr.what==='unit'&&!PROBS.some(p=>(pr.t?(p.t||[]).includes(pr.t):p.u===pr.u)&&itemOn(p))?`You haven’t marked any of this ${pr.t?'topic':'unit'}’s ${pr.t?'parts':'topics'} as learned, so these problems may use things you haven’t covered.`:`Only problems on topics you’ve learned (${esc(whereText())}).`} <a href="#course">Set where I am</a></p>`:''}
   <div class="row"><button type="button" class="pri" id="pstart">${pr.what==='frq'?'Open free response':'Start'}</button></div></div>
   <p class="plinks"><button type="button" class="linkish" data-go="practice:journal">Mistake journal${open?' ('+open+')':''}</button> · <button type="button" class="linkish" data-go="fast">Fast routes</button></p>`;
   const q=id=>app.querySelector(id),re=()=>render('start');
@@ -2931,7 +2955,7 @@ function startView(){
   if(q('#pend'))q('#pend').onclick=()=>{P.cur=null;P.smode=null;P.set=[];P.i=0;P.score=0;P.checked=false;P.acted=true;savePS();re();q('#pstart')?.focus()};
   q('#pstart').onclick=()=>{const p=prefs();if(p.what==='review'&&!mjDue().length)setPrefs({what:'mix'});render(prefMode(prefs())==='frq'?'frq':'go');window.scrollTo(0,0);focusHead()}}
 function fastBox(p){const pr=!p.ai&&FASTP[p.id],F=pr&&FAST[pr.s];if(!F)return '';
-  return `<div class="fastr"><p class="lbl">⚡ Fast route: ${F.name}</p><p>${pr.fast}</p><p class="fspot"><b>How to spot it:</b> ${F.spot}</p><p>Rule: ${gLink(F.rule)} · ${fastBtn(F.id,'all about this shortcut')}</p></div>`}
+  return `<div class="fastr"><p class="lbl">⚡ Fast route: ${F.name}</p><p>${pr.fast}</p><p class="fspot"><b>How to spot it:</b> ${F.spot}</p><p>Rule: ${gLink(F.rule)} · ${fastBtn(F.id,'all about this fast route')}</p></div>`}
 /* Journal filters (kept only while the page is open): due now, unit, type (mistake, hint, method). */
 let JF={due:false,u:'',k:''};
 const mjKind=e=>e.kind==='method'?'method':mjHint(e,probById(e.pid))?'hint':'mistake';
@@ -2939,11 +2963,11 @@ function journalView(){const all0=mjList().sort((a,b)=>(a.fixed?1:0)-(b.fixed?1:
   const now=Date.now(),us=[...new Set(all0.map(e=>probById(e.pid).u))].sort((a,b)=>a-b);if(JF.u&&!us.includes(+JF.u))JF.u='';
   const all=all0.filter(e=>(!JF.due||(!e.fixed&&e.due<=now))&&(!JF.u||probById(e.pid).u===+JF.u)&&(!JF.k||mjKind(e)===JF.k)),on=JF.due||JF.u||JF.k;
   const KN={mistake:'Mistakes',hint:'Right with a hint',method:'Method'},cnt=k=>all0.filter(e=>mjKind(e)===k).length;
-  const filt=all0.length?`<div class="jfilt" role="group" aria-label="Filter the journal"><button type="button" id="jfdue" aria-pressed="${JF.due}">Due now (${due})</button>
+  const filt=all0.length?`<div class="jfilt" role="group" aria-label="Filter the journal"><button type="button" id="jfdue" aria-pressed="${JF.due}">Due today (${due})</button>
    <label><span class="sr-only">Unit</span><select id="jfu"><option value="">All units</option>${us.map(u=>`<option value="${u}" ${+JF.u===u?'selected':''}>Unit ${u} (${all0.filter(e=>probById(e.pid).u===u).length})</option>`).join('')}</select></label>
    <label><span class="sr-only">Type</span><select id="jfk"><option value="">All types</option>${Object.entries(KN).map(([k,n])=>`<option value="${k}" ${JF.k===k?'selected':''}>${n} (${cnt(k)})</option>`).join('')}</select></label>
    <span class="muted" aria-live="polite">${on?`Showing ${all.length} of ${all0.length}`:`${all0.length} entr${all0.length>1?'ies':'y'}`}</span>${on?'<button type="button" class="linkish" id="jfclr">Show all</button>':''}</div>`:'';
-  const when=e=>e.fixed?'Fixed ✓':e.due<=Date.now()?'Due now':'Next try '+new Date(e.due).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+  const when=e=>e.fixed?'Fixed ✓':e.due<=Date.now()?'Due today':'Next try '+new Date(e.due).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
   app.innerHTML=`<h1>Mistake journal</h1><p>Every problem you miss lands here, so you can try it again.</p>
   <details class="jhow"><summary>How the journal works</summary><p>Each entry shows the wrong answer you picked and why it was tempting. Retry it the next day, then after 3 and 7 days. Three unaided wins and it's fixed. A <span class="htag">Right with a hint</span> entry is a problem you got right only after a hint: it comes back the same way. A <span class="ftag">Method</span> entry is a problem you solved the slow way: it comes back the same way, and three fast solves fix it.</p></details>
   <div class="row"><button class="pri" data-go="practice:review" ${due?'':'disabled'}>Review ${due} due mistake${due===1?'':'s'}</button><button data-go="practice:start">Back to practice</button></div>
@@ -2966,7 +2990,7 @@ function journalView(){const all0=mjList().sort((a,b)=>(a.fixed?1:0)-(b.fixed?1:
   app.querySelectorAll('#jfclr,#jfclr2').forEach(x=>x.onclick=()=>{JF={due:false,u:'',k:''};re();app.querySelector('#jfdue')?.focus()})}
 function showResults(){const set=P.set,n=set.length||1,per={},miss=[...new Set(set.filter(a=>!a.ok).map(a=>a.id))].filter(id=>probById(id));P.lastMiss=miss;set.forEach(a=>{per[a.u]=per[a.u]||[0,0];per[a.u][1]++;if(a.ok)per[a.u][0]++});
   const avg=Math.round(set.reduce((s,a)=>s+(a.s||0),0)/n),hints=set.filter(a=>a.ok&&a.hint).length,pct=P.score/n;
-  app.innerHTML=`<h1>${P.mode==='review'?'Mistake review done':P.mode==='retry'?'Retry done':'Set complete'}: ${P.score}/${set.length}</h1><p class="note">${pct>=.8?'Exam-ready on these. Keep the streak going.':pct>=.5?'Solid base. The misses below are your next study targets.':'Good — now you know exactly what to work on. Read the lesson, then retry.'}</p>
+  app.innerHTML=`<h1>${P.mode==='review'?'Mistakes reviewed':P.mode==='retry'?'Retry done':'Set complete'}: ${P.score}/${set.length}</h1><p class="note">${pct>=.8?'You know these well. Keep going.':pct>=.5?'Good start. Study the ones you missed (below) next.':'Now you know what to work on. Read the lesson, then try again.'}</p>
   <div class="card stamped"><span class="stamp" aria-hidden="true">${pct>=.8?'EXAM<br>READY':'SET<br>DONE'}</span><p style="padding-right:96px">${avg<45?`Average <b>${avg} s</b> per question. The AP pace is about 2 min, so take your time.`:`Average time per question: <b>${avg} s</b> ${avg>120?'(AP pace is about 2 min — speed comes with reps)':'(on AP pace)'}`}</p>
   ${hints?`<p class="muted">${hints} of your correct answers used a hint. They count here, but your unit accuracy only counts unaided answers.</p>`:''}
   <table class="sheet"><tbody>${Object.entries(per).map(([u,[a,b]])=>`<tr><td>Unit ${u}: ${esc(UNITS[u-1].title)}</td><td>${a}/${b} ${a<b?`<button data-go="learn:${u}" style="margin-left:10px">Review lesson</button>`:''}</td></tr>`).join('')}</tbody></table>
@@ -2999,12 +3023,14 @@ function sys(){const done=UNITS.filter(u=>plan(u.n)==='done').map(u=>u.n+'. '+u.
   return 'You are a patient, encouraging AP Calculus BC tutor for a high-school student. Their struggles: not fully understanding concepts, not having formulas memorized, and needing more exam practice. Where they are in the course — '+covered+'. '+(()=>{const ns=nextSteps().slice(0,3).filter(x=>x.k!=='setup');return ns.length?' What the lab suggests they do next (the same list the lab shows them): '+ns.map(x=>plainOf(x.h)+' ('+plainOf(x.why)+')').join('; ')+'.':''})()+'\nMode — '+MODES[T.mode][1]+'\nFormat: short paragraphs separated by blank lines, numbered steps when solving, **bold** for key terms. Write ALL math in LaTeX inside $...$ (inline) or $$...$$ (display). Keep it under 250 words unless the student asks for more. Tie ideas to how they appear on the AP exam.'}
 function askTutor(text,mode){text=String(text).replace(/&lt;/g,'<');if(mode)T.mode=mode;location.hash='tutor';setTimeout(()=>{const ta=document.getElementById('ta');if(ta){ta.value=text;send()}},50)}
 view.tutor=()=>{
-  app.innerHTML=`<h1>Tutor</h1><p class="muted">Help me understand builds intuition and asks you to explain ideas back. Explain gives worked examples. Guide me asks questions instead of answering. Check my work grades FRQ answers. Quiz me drills you.</p>
-  <div class="chips" role="group" aria-label="Tutor mode">${Object.entries(MODES).map(([k,v])=>`<button data-m="${k}" aria-pressed="${T.mode===k}">${v[0]}</button>`).join('')}</div>
-  ${aiReady()?'':'<div class="card"><p>The AI tutor isn’t available in this view (it needs you signed in to Claude). Lessons, flashcards and practice all still work.</p></div>'}
-  <div class="log" id="log">${T.hist.length?'':`<div class="msg a"><p>Try one of these:</p><div class="chips">${(T.mode==='understand'?['What is a limit really saying?','Why does the Fundamental Theorem of Calculus work?','Why does the harmonic series diverge if its terms go to 0?','Why is the derivative of sin x equal to cos x?']:['Why does the chain rule work?','When do I use disks vs washers?','How do I pick a convergence test?','Walk me through a related-rates problem']).map(s=>`<button data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`}</div>
+  const ai=aiReady(),na=ai?'':' disabled title="Needs AI"';
+  app.innerHTML=`<h1>Tutor</h1>
+  ${ai?'':'<div class="card aioff" role="status"><p><b>The AI tutor is off here.</b> It needs you signed in to Claude. Lessons, formula cards and practice all still work.</p></div>'}
+  <p class="muted">Pick a mode. <b>Help me understand</b>: the why behind an idea. <b>Explain</b>: worked examples. <b>Guide me</b>: questions instead of answers. <b>Check my work</b>: grades your free-response answers. <b>Quiz me</b>: quick questions.</p>
+  <div class="chips" role="group" aria-label="Tutor mode${ai?'':' (needs AI)'}">${Object.entries(MODES).map(([k,v])=>`<button data-m="${k}" aria-pressed="${T.mode===k}"${na}>${v[0]}</button>`).join('')}</div>
+  <div class="log" id="log">${T.hist.length?'':`<div class="msg a"><p>Try one of these:</p><div class="chips">${(T.mode==='understand'?['What is a limit really saying?','Why does the Fundamental Theorem of Calculus work?','Why does the harmonic series diverge if its terms go to 0?','Why is the derivative of sin x equal to cos x?']:['Why does the chain rule work?','When do I use disks vs washers?','How do I pick a convergence test?','Walk me through a related-rates problem']).map(s=>`<button data-s="${esc(s)}"${na}>${esc(s)}</button>`).join('')}</div>${ai?'':'<p class="muted" style="margin:6px 0 0">These need AI.</p>'}</div>`}</div>
   <textarea id="ta" placeholder="${T.mode==='check'?'Paste the problem and your work…':T.mode==='understand'?'Ask why something is true, or what an idea really means…':'Ask a question…'}" aria-label="Message"></textarea>
-  <div class="row" style="margin-top:8px"><button class="pri" id="send" ${aiReady()?'':'disabled'}>Send</button><button id="stop" hidden>Stop</button><button id="clear">New conversation</button><span class="muted">Ctrl + Enter to send</span></div>`;
+  <div class="row" style="margin-top:8px"><button class="pri" id="send"${na}>Send</button><button id="stop" hidden>Stop</button><button id="clear">New conversation</button><span class="muted">${ai?'Ctrl + Enter to send':'Send needs AI'}</span></div>`;
   const log=app.querySelector('#log');
   T.hist.forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.role==='user'?'u':'a');d.innerHTML=fmt(m.content);log.appendChild(d)});
   tex(log);log.scrollTop=log.scrollHeight;
@@ -3064,9 +3090,9 @@ function ruleGo(b){if(route==='gaps'||route==='fast')backTo={r:route,a:null,y:sc
 function trackLast(sec,secName){let L=null;
   if(route==='learn'&&TL[learnU]&&learnT){const k=TL[learnU].order.indexOf(learnT)+1;L={r:'learn',a:learnU+':'+learnT+(sec?':'+sec:''),l:`Unit ${learnU}, Topic ${k}: ${TNAME[learnT]}`+(secName?` · ${secName}`:'')}}
   else if(route==='learn')L={r:'learn',a:learnU+(sec?':'+sec:''),l:`Unit ${learnU} ${TL[learnU]?'roadmap':'lesson'}: ${UNITS[learnU-1].title}`+(secName?` · ${secName}`:'')};
-  else if(route==='formulas'&&fBank)L={r:'formulas',a:'B'+fBank,l:`Formula bank · Unit ${fBank}`};
-  else if(route==='formulas'&&fq.length&&fi<fq.length)L={r:'formulas',a:fUnit?String(fUnit):'',l:`Flashcards${fUnit?' · '+fLabel():''}`};
-  else if(route==='practice'&&!P.showJ&&(P.onQ||(P.mode==='frq'&&P.screen==='frq'))){const m=P.mode;L={r:'practice',a:m==='frq'&&FR.id?'frq:'+FR.id:m,l:m==='frq'?'Free response'+(FR.id?': '+(FRQS.find(x=>x.id===FR.id)||{}).title:''):m==='mix'?'Mixed practice set'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m==='review'?'Mistake review':m==='retry'?'Retry the ones you missed':String(m)[0]==='C'?'Unit '+String(m).slice(1)+' Challenge test'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m[0]==='T'?'Practice: '+(TNAME[m.slice(1)]||''):'Unit '+m+' practice'}}
+  else if(route==='formulas'&&fBank)L={r:'formulas',a:'B'+fBank,l:`Formula sheet · Unit ${fBank}`};
+  else if(route==='formulas'&&fq.length&&fi<fq.length)L={r:'formulas',a:'cont',l:`Formula review${fUnit?' · '+fLabel():''}`};
+  else if(route==='practice'&&!P.showJ&&(P.onQ||(P.mode==='frq'&&P.screen==='frq'))){const m=P.mode;L={r:'practice',a:m==='frq'&&FR.id?'frq:'+FR.id:m,l:m==='frq'?'Free response'+(FR.id?': '+(FRQS.find(x=>x.id===FR.id)||{}).title:''):m==='mix'?'Mixed practice set'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m==='review'?'Review mistakes':m==='retry'?'Retry the ones you missed':String(m)[0]==='C'?'Unit '+String(m).slice(1)+' Challenge test'+(P.cur&&!P.results?` (question ${Math.min(P.i+1,P.size)} of ${P.size})`:''):m[0]==='T'?'Practice: '+(TNAME[m.slice(1)]||''):'Unit '+m+' practice'}}
   if(!L)return;L.t=Date.now();const o=S.last;if(o&&o.r===L.r&&o.a===L.a&&o.l===L.l&&L.t-o.t<6e4)return;S.last=L;saveLocal()}
 /* Lesson navigation: sticky section bar with reading progress, foldable sections, J/K keys. */
 const FOLD={};let lessonSecs=[],secRAF=0;
@@ -3102,14 +3128,14 @@ const setHdr=()=>document.documentElement.style.setProperty('--hdr',(document.qu
 const FKEYS=['c','plan','topic','u','m','why','sec','s'];
 function focusKey(el){if(el.id)return '#'+CSS.escape(el.id);for(const k of FKEYS)if(el.dataset[k]!=null)return `[data-${k}="${CSS.escape(el.dataset[k])}"]`;if(el.dataset.go)return `[data-go="${CSS.escape(el.dataset.go)}"]`;return null}
 function restoreFocus(k){if(!k)return;const ok=e=>e&&!e.disabled&&e.offsetParent!==null;let el=app.querySelector(k);
-  if(!ok(el))el=['#next','#check:not([disabled])','#got','#show','[data-c]:not([disabled])','#cram','button'].map(x=>app.querySelector(x)).find(ok);
+  if(!ok(el))el=['#next','#check:not([disabled])','#got','#show','[data-c]:not([disabled])','#fcont','#fstart','#cram','button'].map(x=>app.querySelector(x)).find(ok);
   if(el)el.focus({preventScroll:true})}
 function goTo(r,a){if(location.hash==='#'+r){render(a);window.scrollTo(0,0);focusHead()}else{pendingArg=a;location.hash=r}}
 function focusHead(){const h=app.querySelector('[data-head]')||app.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 let pendingArg=null;
 /* The Practice tab opens practice questions, also when the journal is open on the same page. */
 document.getElementById('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#practice'&&location.hash==='#practice'){e.preventDefault();P.showJ=false;P.screen='start';render();window.scrollTo(0,0);focusHead()}});
-window.addEventListener('hashchange',()=>{const a=pendingArg;pendingArg=null;if(a==null&&location.hash==='#practice'){P.showJ=false;P.screen='start'}if(a==null&&location.hash==='#formulas')fBank=null;render(a);window.scrollTo(0,0);if(!document.getElementById('ta')||document.activeElement!==document.getElementById('ta'))focusHead()});
+window.addEventListener('hashchange',()=>{const a=pendingArg;pendingArg=null;if(a==null&&location.hash==='#practice'){P.showJ=false;P.screen='start'}if(a==null&&location.hash==='#formulas'){fBank=null;fGo=false}render(a);window.scrollTo(0,0);if(!document.getElementById('ta')||document.activeElement!==document.getElementById('ta'))focusHead()});
 document.addEventListener('keydown',e=>{const t=e.target,typing=/TEXTAREA|SELECT|INPUT/.test(t.tagName)||t.isContentEditable;
   if(e.key==='Escape'&&document.body.classList.contains('focusmode')&&!document.getElementById('keys').open){setFocusMode(false);return}
   if(typing||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,b=id=>document.getElementById(id),onBtn=/^(BUTTON|A|SUMMARY|SELECT)$/.test(t.tagName);
@@ -3163,7 +3189,7 @@ function sTerms(q){let s=' '+normS(q)+' ';const terms=[],used=new Set();
 const wordRe=alt=>new RegExp('(^| )'+alt.replace(/ /g,' ')+(alt.length<3?'( |$)':''));
 let SIDX=null;
 const unitTopic=(u,t)=>{const TU=TL[u];const k=TU?TU.order.indexOf(t)+1:0;return `Unit ${u}`+(k?`, Topic ${k}: ${TNAME[t]}`:'')};
-const SGROUPS=[['topic','Topics'],['fast','Fast routes'],['rule','Rules and proofs'],['ex','Worked examples'],['myth','Common mistakes'],['card','Formulas'],['mj','Your mistake journal'],['prob','Practice problems']];
+const SGROUPS=[['topic','Topics'],['fast','Fast routes'],['rule','Rules and proofs'],['ex','Worked examples'],['myth','Common mistakes'],['card','Formulas'],['mj','Mistake journal'],['prob','Practice problems']];
 function buildIdx(){const E=[];const add=(type,title,sub,text,go,extra={})=>E.push(Object.assign({type,title,sub,go,nt:normS(title),nx:normS(title+' '+sub+' '+text)},extra));
   for(const u of UNITS){const TU=TL[u.n],L=LESSONS[u.n];
     for(const [t,name] of TOPICS[u.n]||[]){const T=TU&&TU.t[t];
@@ -3182,7 +3208,7 @@ function buildIdx(){const E=[];const add=(type,title,sub,text,go,extra={})=>E.pu
 function sSearch(q){if(!SIDX)buildIdx();const terms=sTerms(q);if(!terms.length)return [];
   const live=[...SIDX];
   for(const e of mjList()){const p=probById(e.pid);if(!p)continue;const q=p.ai?esc(p.q):p.q;
-    live.push({type:'mj',title:q,sub:`Unit ${p.u} · ${e.kind==='method'?'method · ':''}${e.fixed?'fixed':e.due<=Date.now()?'due now':'in your journal'}`,go:{r:'practice',a:'journal',flash:'#'+mjAnchor(e)},nt:normS(q),nx:normS(q+' '+p.c.join(' ')+' '+(p.t||[]).map(t=>TNAME[t]||'').join(' ')+' '+UNITS[p.u-1].title)})}
+    live.push({type:'mj',title:q,sub:`Unit ${p.u} · ${e.kind==='method'?'method · ':''}${e.fixed?'fixed':e.due<=Date.now()?'due today':'in your journal'}`,go:{r:'practice',a:'journal',flash:'#'+mjAnchor(e)},nt:normS(q),nx:normS(q+' '+p.c.join(' ')+' '+(p.t||[]).map(t=>TNAME[t]||'').join(' ')+' '+UNITS[p.u-1].title)})}
   for(const p of PROBS){const tn=(p.t||[]).map(t=>TNAME[t]||'').join(' ');
     live.push({type:'prob',title:p.q,sub:`Unit ${p.u} · ${LEVEL[p.d]||''}${p.k?' · calculator':''}${tn?' · '+TNAME[p.t[0]]:''}`,go:{r:'practice',a:'one:'+p.id},nt:normS(p.q),nx:normS(p.q+' '+p.c.join(' ')+' '+tn+' '+UNITS[p.u-1].title)})}
   const out=[];for(const e of live){let sc=0,ok=true;
@@ -3192,8 +3218,11 @@ function sSearch(q){if(!SIDX)buildIdx();const terms=sTerms(q);if(!terms.length)r
   /* Best match: the one result whose title has every word; when several do, the one whose title is the search itself,
      or the only topic (or the only fast route) among them. No best match when it isn't clear. */
   const max=terms.length*3,top=res.filter(r=>r.sc===max),core=t=>t.replace(/^unit \d+( topic \d+)? /,'').trim(),nq=normS(q).trim();
-  const ex=top.filter(r=>core(r.nt)===nq||terms.length===1&&terms[0].some(a=>core(r.nt)===a));
-  let best=top.length===1?top[0]:ex.length===1?ex[0]:null;
+  const exq=top.filter(r=>core(r.nt)===nq),exa=top.filter(r=>terms.length===1&&terms[0].some(a=>core(r.nt)===a));
+  /* a topic whose title holds the search as a phrase ("p-series" → Integral Test and p-Series) beats a title that only
+     matches another name for it ("p-integrals") */
+  const ph=new RegExp('(^| )'+nq.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'( |$)'),tph=top.filter(r=>r.type==='topic'&&ph.test(core(r.nt)));
+  let best=top.length===1?top[0]:exq.length===1?exq[0]:tph.length===1?tph[0]:exa.length===1?exa[0]:null;
   /* several titles have every word: a single topic wins, else a single fast route (they are the main pages) */
   if(!best)for(const ty of ['topic','fast']){const c=top.filter(r=>r.type===ty);if(c.length===1){best=c[0];break}if(c.length>1)break}
   res.best=best;return res}
@@ -3357,13 +3386,13 @@ function gapPatterns(u){const ts=Object.keys(GAP).filter(t=>parseInt(t,10)===u),
   const sl={};for(const t of ts){const r=R[t];if(!r)continue;for(const [k,s] of Object.entries(r.slip||{}))if(s&&r.r[k]===0)(sl[s]=sl[s]||[]).push(t)}
   for(const [s,list] of Object.entries(sl).sort((a,b)=>b[1].length-a[1].length))if(list.length>=2&&SLIP[s])out.push(`In ${list.length} of your wrong answers, the mistake was ${SLIP[s]} (${[...new Set(list)].map(t=>'Topic '+tnum(t)).join(', ')}). Watch for it on every problem.`);
   for(const t of ts){const ms=mastery(t),r=R[t],gaps=r?Object.values(r.r).filter(x=>x===0).length:0;
-    if(r&&!gaps&&ms.lvl==='weak')out.push(`Topic ${tnum(t)} (${TNAME[t]}): you know the ideas, but practice is shaky (${ms.ok} of ${ms.n} right recently). The gap may be in carrying out the steps. Redo a worked example, then practice.`);
+    if(r&&!gaps&&ms.lvl==='weak')out.push(`Topic ${tnum(t)} (${TNAME[t]}): you know the ideas, but practice is weak (${ms.ok} of ${ms.n} right recently). The gap may be in carrying out the steps. Redo a worked example, then practice.`);
     else if(r&&gaps&&ms.lvl==='strong')out.push(`Topic ${tnum(t)} (${TNAME[t]}): practice looks solid, but the check found ${gaps} gap${gaps>1?'s':''}. Easier questions can hide a gap that a harder one will expose.`);
-    else if(!r&&ms.lvl==='weak')out.push(`Topic ${tnum(t)} (${TNAME[t]}): practice says it’s shaky (${ms.ok} of ${ms.n} right recently). Run its gap check to find out which idea is missing.`)}
+    else if(!r&&ms.lvl==='weak')out.push(`Topic ${tnum(t)} (${TNAME[t]}): practice says it’s weak (${ms.ok} of ${ms.n} right recently). Run its gap check to find out which idea is missing.`)}
   const mj=mjList().filter(e=>e.kind!=="method"&&!e.fixed&&!mjHint(e,probById(e.id))&&probById(e.id)&&probById(e.id).u===u),by={};for(const e of mj){const p=probById(e.id);const t=(p.t||[])[0];if(t&&ts.includes(t))(by[t]=by[t]||[]).push(e)}
-  for(const [t,es] of Object.entries(by))if(es.length>=2){const due=es.filter(e=>e.due<=Date.now()).length;out.push(`${es.length} mistakes in your journal are from Topic ${tnum(t)} (${TNAME[t]})${due?`, and ${due} ${due>1?'are':'is'} due now`:''}. Two or more misses on one topic usually point to one missing idea.`)}
+  for(const [t,es] of Object.entries(by))if(es.length>=2){const due=es.filter(e=>e.due<=Date.now()).length;out.push(`${es.length} mistakes in your journal are from Topic ${tnum(t)} (${TNAME[t]})${due?`, and ${due} ${due>1?'are':'is'} due today`:''}. Two or more misses on one topic usually point to one missing idea.`)}
   const ids=new Set(PROBS.filter(p=>p.u===u).map(p=>p.id)),at=S.att.filter(a=>ids.has(a.id)).slice(-20);
-  if(at.length>=5){const avg=at.reduce((n,a)=>n+(a.s||0),0)/at.length;if(avg>150)out.push(`Your last ${at.length} Unit ${u} practice questions took ${Math.round(avg/6)/10} minutes each on average. The AP pace is about 2 minutes. Slow questions often mean a rule you have to rebuild each time: put it on a flashcard.`)}
+  if(at.length>=5){const avg=at.reduce((n,a)=>n+(a.s||0),0)/at.length;if(avg>150)out.push(`Your last ${at.length} Unit ${u} practice questions took ${Math.round(avg/6)/10} minutes each on average. The AP pace is about 2 minutes. Slow questions often mean a rule you have to rebuild each time: review its formula card.`)}
   return methPatterns(u).concat(out)}
 /* Method patterns: the slow way (or a first step that doesn't work) 2 or more times in the last 10 answers about one shortcut. */
 function methPatterns(u){const out=[];
@@ -3397,10 +3426,10 @@ function gapHome(){GS.done=null;const us=gapUnits(),R=S.gap||{},all=mixTopics('a
      :`<p class="gnx2"><b>No gaps found yet.</b> Start with a check of everything you’ve learned, below.</p>`:''}</section>
   <section class="card" id="gmix"><h2>Start a check</h2><p class="row gmixrow">${startMix}</p>
    ${us.map(u=>{const ts=Object.keys(GAP).filter(t=>parseInt(t,10)===u),on=ts.filter(topicOn),off=ts.filter(t=>!topicOn(t));
-    const trow=t=>{const ms=mastery(t);return `<li><div><b>Topic ${tnum(t)}: ${TNAME[t]}</b><span class="muted">${gapWhen(t)||'Not checked yet'} · practice: <span class="mt ${ms.lvl} mini"><span class="dot" aria-hidden="true"></span>${lvlName(ms)}</span></span></div><button class="small" data-go="gaps:${u}:${t}">${R[t]?'Check again':'Check'}</button></li>`};
+    const trow=t=>{const ms=tmastery(t);return `<li><div><b>Topic ${tnum(t)}: ${TNAME[t]}</b><span class="muted">${gapWhen(t)||'Not checked yet'} · level: <span class="mt ${ms.lvl} mini"><span class="dot" aria-hidden="true"></span>${lvlName(ms)}</span></span></div><button class="small" data-go="gaps:${u}:${t}">${R[t]?'Check again':'Check'}</button></li>`};
     return `<h3 class="gunit">${uTitle(u)}</h3><div class="row"><button data-go="gaps:mix:${u}">Check all of Unit ${u} (${Math.min(MIXN,qcount(ts))} questions)</button><button type="button" class="linkish" data-go="cmap:${u}">See Unit ${u} on the roadmap</button></div>
     <details class="gone" id="gone"${PHONE()?'':' open'}><summary>Or check one topic (${ts.length})</summary><ol class="gtopics">${on.map(trow).join('')}</ol>${off.length?`<details class="goff"><summary>Not learned yet (${off.length} topic${off.length>1?'s':''})</summary><ol class="gtopics">${off.map(trow).join('')}</ol></details>`:''}</details>`}).join('')}</section>
-  <section class="card" id="gaplist"><h2>Your gap list</h2>${done.length?`<p class="muted gtip">Tap a gap to see how to fix it. Fast routes are shortcuts that save time on the exam.</p>`+us.map(u=>{const ts=done.filter(t=>parseInt(t,10)===u);
+  <section class="card" id="gaplist"><h2>Your gap list</h2>${done.length?`<p class="muted gtip">Tap a gap to see how to fix it. Fast routes save time on the exam.</p>`+us.map(u=>{const ts=done.filter(t=>parseInt(t,10)===u);
    return ts.length?`${us.length>1?`<h3 class="gunit">${uTitle(u)}</h3>`:''}${ts.map(t=>`<h4 class="gtop">${us.length>1?'':`Unit ${u}, `}Topic ${tnum(t)}: ${TNAME[t]} <span class="muted">${gapWhen(t)}</span></h4><p class="grm">${rmLink(t)}</p>${gapList(t,null,null,false)}`).join('')}`:''}).join(''):'<p class="muted">Nothing yet. Run a check above, and its ideas show up here.</p>'}</section>
   ${fastSection()}
   <section class="card" id="gpat"><h2>Patterns</h2>${pat.length>3?patHtml(pat.slice(0,3))+`<details class="gmore"><summary>Show all ${pat.length} patterns</summary>${patHtml(pat.slice(3))}</details>`:patHtml(pat)}</section>
@@ -3487,7 +3516,7 @@ function rmDetails(u,t){const T=TL[u].t[t],G=GAP[t];if(!T.boxes.length)return ''
   const gapsSr=[ib?`${ib} idea gap${ib>1?'s':''}`:'',mb?`${mb} method gap${mb>1?'s':''}`:''].filter(Boolean).join(' and ');
   return `<details class="rmd" id="rm-${t}" data-t="${t}" tabindex="-1" ${open?'open':''}><summary><span class="rmh">Rules and ideas</span> <span class="muted">· ${nb} rule${nb>1?'s':''}${ni?`, ${ni} idea${ni>1?'s':''}`:''}</span>${bad?` <span class="rgap"><span aria-hidden="true">${bad} ⚠</span><span class="sr-only">, ${gapsSr}</span></span>`:''}${ni&&unc?` <span class="muted">· ${unc===ni?'not checked yet':unc+' not checked'}</span>`:''}</summary>
    <ul class="cmrules">${T.boxes.map(bx=>{const l=boxLvl(t,bx),ids=ideasOf(t,bx),ig=ids.filter(i=>ideaLvl(t,i.key)==='weak').length,fg=Object.values(FAST).some(F=>F.rule===u+':'+t+':'+bx.id&&methGap(F.id)),gap=l==='weak'||ig||fg;
-    return `<li>${mdot(l,l==='weak'?'Gap or shaky':LVL[l])}<div>${gLink(u+':'+t+':'+bx.id,noBtn(bx.h))}${ids.length?`<details class="cmfold" ${gap?'data-gap':''}><summary>${ids.length} idea${ids.length>1?'s':''}${ig?` <span class="gtag">⚠ ${ig} gap${ig>1?'s':''}</span>`:''}</summary><ul class="cmideas">${ids.map(i=>{const il=ideaLvl(t,i.key);
+    return `<li>${mdot(l,l==='weak'?'Weak, or a gap':LVL[l])}<div>${gLink(u+':'+t+':'+bx.id,noBtn(bx.h))}${ids.length?`<details class="cmfold" ${gap?'data-gap':''}><summary>${ids.length} idea${ids.length>1?'s':''}${ig?` <span class="gtag">⚠ ${ig} gap${ig>1?'s':''}</span>`:''}</summary><ul class="cmideas">${ids.map(i=>{const il=ideaLvl(t,i.key);
      return `<li>${mdot(il,CMLBL[il])}<div>${gLink(i.box,i.name)}${il==='new'?' <span class="ntag">not checked</span>':il==='weak'?' <span class="gtag">⚠ gap</span>':''}</div></li>`}).join('')}</ul></details>`:''}${rmFast(u+':'+t+':'+bx.id)}</div></li>`}).join('')}</ul>
    ${G?`<p class="rmck"><button type="button" class="linkish" data-go="gaps:${u}:${t}">${R?'Check this topic again':'Check this topic for gaps'}</button></p>`:''}</details>`}
 /* The fast routes whose rule is this box, with their method status: a method gap shows right next to its rule. */
@@ -3495,8 +3524,8 @@ const rmFast=g=>Object.values(FAST).filter(F=>F.rule===g).map(F=>{const st=methS
   return `<p class="rmfast">⚡ ${fastBtn(F.id,'Fast route: '+F.name)} ${st?(st.v==='fast'?'<span class="ftag">✓ fast</span>':'<span class="gtag">⚠ method gap</span>'):'<span class="ntag">not tried</span>'}</p>`}).join('');
 function rmKey(TU){const u=TU.n,ts=TU.order.filter(t=>TU.t[t]&&TU.t[t].boxes.length);if(!ts.length)return '';const all=!!RMO[u]&&ts.every(t=>RMO[u].has(t));
   return `<div class="rmkey"><div class="row"><button type="button" id="rmall" aria-expanded="${all}">${all?'Hide all rules and ideas':'Show all rules and ideas'}</button></div>
-   <ul class="cmleg" aria-label="What the dots mean"><li>${mdot('strong','Solid')} Solid</li><li>${mdot('mid','Getting there')} Getting there</li><li>${mdot('weak','Shaky, or gap found')} Shaky, or gap found</li><li>${mdot('few','Under 3 tries')} Under 3 tries</li><li>${mdot('new','Not practiced or checked yet')} Not practiced or checked yet</li></ul>
-   <p class="muted rmnote">Tap a topic to open its lesson, or open “Rules and ideas” under it. A topic’s dot uses your practice, flashcards and gap checks. An idea’s dot comes from your last gap check. A rule’s dot uses its ideas and your practice on that topic.</p></div>`}
+   <ul class="cmleg" aria-label="What the dots mean"><li>${mdot('strong','Solid')} Solid</li><li>${mdot('mid','Getting there')} Getting there</li><li>${mdot('weak','Weak, or a gap')} Weak, or a gap</li><li>${mdot('few','Under 3 tries')} Under 3 tries</li><li>${mdot('new','Not tried yet')} Not tried yet</li></ul>
+   <p class="muted rmnote">Tap a topic to open its lesson, or open “Rules and ideas” under it. A topic’s dot uses your practice, formula cards and gap checks. An idea’s dot comes from your last gap check. A rule’s dot uses its ideas and your practice on that topic.</p></div>`}
 function rmBind(TU){const u=TU.n,set=RMO[u]=RMO[u]||new Set(),ds=[...app.querySelectorAll('details.rmd')],b=app.querySelector('#rmall');
   const upd=()=>{if(!b)return;const all=ds.every(d=>d.open);b.textContent=all?'Hide all rules and ideas':'Show all rules and ideas';b.setAttribute('aria-expanded',String(all))};
   ds.forEach(d=>d.addEventListener('toggle',()=>{if(d.open){if(PHONE())ds.forEach(o=>{if(o!==d&&o.open){o.open=false;set.delete(o.dataset.t)}});set.add(d.dataset.t)}else set.delete(d.dataset.t);upd()}));
@@ -3507,7 +3536,7 @@ function cmapAlias(arg){const u=+String(arg||'').split(':')[0]||gapUnits()[0]||6
 /* ---------- FAST ROUTES page (under Practice → Find my gaps). fast:<shortcut id> jumps to one. ---------- */
 view.fast=(arg)=>{const fs=Object.values(FAST),sid=arg&&FAST[arg]?arg:null;gCur=null;
   app.innerHTML=`<h1>Fast routes</h1>
-  <div class="card"><p>A fast route is a shortcut you can use on the AP exam instead of a longer computation. For each one: what it is, how to spot it, and the slow way people often take instead.</p>
+  <div class="card"><p>A fast route is a quicker way to solve a kind of AP problem, instead of a long computation. For each one: what it is, how to spot it, and the slow way people often take instead.</p>
    <div class="row"><button data-go="gaps:home">Back to Find my gaps</button></div></div>
   ${fs.map(F=>`<section class="card fastc" id="fr-${F.id}" tabindex="-1"><h2>${F.name}</h2><p class="muted">${fastStat(F.id)} Unit ${F.u}, Topic ${tnum(F.topic)}: ${TNAME[F.topic]}</p>
    <p class="lbl">What it is</p><p>${F.what}</p>
