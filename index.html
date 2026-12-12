@@ -453,6 +453,44 @@ details.mjd{margin:6px 0 2px}details.mjd>summary{cursor:pointer;font-weight:700;
 .fone label{display:flex;flex-direction:column;gap:4px;flex:1 1 16em}.fone select{width:100%;max-width:100%}
 @media (max-width:600px){.ring{align-items:flex-start}.ring svg{margin-top:3px}}
 .aioff{border-left:4px solid var(--amber)}.aioff p{margin:0}.fstart .fdue{font-size:20px;margin:0}
+/* ---------- Scratch pad: test-paper mode ---------- */
+.padbtn{white-space:nowrap}
+#pad[hidden]{display:none}
+body.padmode{overflow:hidden;overscroll-behavior:none}
+body.padmode header,body.padmode .skip,body.padmode .exitfocus,body.padmode .backchip,body.padmode .pvseg,body.padmode #app h1,body.padmode .qbtns,
+body.padmode .qnote,body.padmode .scope,body.padmode #gen,body.padmode #why,body.padmode #genmsg,body.padmode #app [data-go],body.padmode #app .linkish,
+body.padmode #frqback,body.padmode #pm,body.padmode .padbtn,body.padmode .lvtag,body.padmode .calctag,body.padmode .hintnote,body.padmode .secnav{display:none!important}
+body.padmode main#app{position:fixed;top:0;left:0;right:0;height:var(--qh,46vh);overflow:auto;overscroll-behavior:contain;max-width:none;margin:0;z-index:40;
+  padding:8px max(12px,calc((100% - 860px)/2)) 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+body.padmode #app .card{margin-top:6px!important;padding:12px 14px}
+body.padmode #app .qbar{margin:0 0 4px;position:static}
+body.padmode #app .choices button{padding-top:6px;padding-bottom:6px}
+body.padmode #app .prob>.tag,body.padmode #app .frq~*{display:none}
+body.padmode #app .choices{gap:6px}body.padmode #app .choices button{min-height:0;font-size:16px}
+
+body.padmode .frq section.fpart:not(.padon){display:none}
+#pad{position:fixed;left:0;right:0;bottom:0;top:var(--qh,46vh);z-index:41;display:flex;flex-direction:column;background:var(--card)}
+.padgrip{flex:none;height:20px;display:flex;align-items:center;justify-content:center;cursor:row-resize;touch-action:none;background:var(--tint);border-bottom:1px solid var(--line)}
+.padgrip span{width:46px;height:5px;border-radius:3px;background:var(--soft);opacity:.6}
+.padgrip.on span,.padgrip:focus-visible span{background:var(--pen);opacity:1}
+.padbar{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;padding:4px 8px;border-bottom:1px solid var(--line);background:var(--card)}
+.padtools,.padparts{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.padparts[hidden]{display:none}
+.padparts .lbl{margin:0 2px 0 0;font-size:13px}
+.padbar button{min-width:40px;min-height:40px;padding:2px 6px;border-radius:8px;font-size:19px;line-height:1;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.padparts button{font-size:15px;font-weight:700}
+.padbar button[aria-pressed="true"]{border-color:var(--pen);background:var(--tint);box-shadow:inset 0 -3px 0 var(--pen)}
+.padbar [data-pt="r"][aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 -3px 0 var(--red)}
+.padbar button:disabled{opacity:.35}
+.padask{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;background:light-dark(#fff6d6,#38341c);border-bottom:1px solid var(--line)}
+.padask[hidden]{display:none}
+.padask button{min-height:38px}
+.padsheet{flex:1 1 auto;position:relative;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:none;background:var(--bg)}
+#padcv{display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair;
+  background-color:var(--bg);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);background-size:24px 24px}
+#pad.erasing #padcv{cursor:cell}
+.padlabel{position:absolute;top:6px;left:10px;font:700 15px/1 "Kalam",cursive;color:var(--pen);opacity:.75;pointer-events:none}
+@media (max-width:600px){.padbar{padding:3px 6px}.padbar button{min-width:38px;min-height:38px;font-size:18px}}
 </style>
 </head>
 <body>
@@ -463,8 +501,8 @@ details.mjd{margin:6px 0 2px}details.mjd>summary{cursor:pointer;font-weight:700;
 <nav id="nav" aria-label="Main"><a href="#today">Today</a><a href="#learn">Learn</a><a href="#formulas">Formulas</a><a href="#practice">Practice</a><a href="#tutor">Tutor</a></nav>
 </div></header>
 <dialog class="keys" id="keys" aria-labelledby="keysh"><h2 id="keysh">Keyboard shortcuts</h2>
-<h3>Anywhere</h3><dl><dt><kbd>/</kbd></dt><dd>Search all units</dd><dt><kbd>?</kbd></dt><dd>Show this list</dd><dt><kbd>Esc</kbd></dt><dd>Close it, or leave focus mode</dd></dl>
-<h3>Practice</h3><dl><dt><kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd></dt><dd>Pick an answer</dd><dt><kbd>Enter</kbd></dt><dd>Check, then next problem</dd><dt><kbd>H</kbd></dt><dd>Hint</dd><dt><kbd>F</kbd></dt><dd>Focus mode on or off</dd></dl>
+<h3>Anywhere</h3><dl><dt><kbd>/</kbd></dt><dd>Search all units</dd><dt><kbd>?</kbd></dt><dd>Show this list</dd><dt><kbd>Esc</kbd></dt><dd>Close it, or leave focus mode or the scratch pad</dd></dl>
+<h3>Practice</h3><dl><dt><kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd></dt><dd>Pick an answer</dd><dt><kbd>Enter</kbd></dt><dd>Check, then next problem</dd><dt><kbd>H</kbd></dt><dd>Hint</dd><dt><kbd>F</kbd></dt><dd>Focus mode on or off</dd><dt><kbd>S</kbd></dt><dd>Scratch pad open or closed (also in gap checks and free response)</dd></dl>
 <h3>Formula review</h3><dl><dt><kbd>Space</kbd></dt><dd>Show the answer</dd><dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Missed it / Almost / Got it</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Missed it / Got it (or swipe the card)</dd><dt><kbd>W</kbd></dt><dd>Why?</dd></dl>
 <h3>Lessons</h3><dl><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next / previous section</dd><dt><kbd>N</kbd> <kbd>P</kbd></dt><dd>Next / previous topic</dd></dl>
 <form method="dialog" class="row" style="margin-top:16px"><button class="pri">Close</button></form></dialog>
@@ -2173,8 +2211,8 @@ try{const r=JSON.parse(localStorage.getItem('calcbc')||'null');if(r&&r.cards)S=O
 let cloud=null,saveT=null,syncNote='';
 function toast(html,cls){document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast '+(cls||'');t.setAttribute('role','status');t.innerHTML=html;document.body.appendChild(t);setTimeout(()=>t.remove(),3800)}
 const ring=(p,cls)=>{const r=22,c=2*Math.PI*r;return `<svg viewBox="0 0 52 52" aria-hidden="true"><circle class="bg" cx="26" cy="26" r="${r}"/><circle class="fg" cx="26" cy="26" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${c.toFixed(1)}" data-off="${(c*(1-Math.max(0,Math.min(1,p)))).toFixed(1)}"/></svg>`};
-/* pprefs (Stage C) is the newest field: keep it last in the saved copy, after meth. */
-function keepOrder(){if(S&&'pprefs' in S&&Object.keys(S).pop()!=='pprefs'){const v=S.pprefs;delete S.pprefs;S.pprefs=v}}
+/* pprefs (Stage C) and sk (scratch pad sketches, step 6) are the newest fields: keep them last in the saved copy, in that order. */
+function keepOrder(){if(!S)return;const ks=Object.keys(S),want=['pprefs','sk'].filter(f=>f in S);if(ks.slice(-want.length).join()===want.join())return;for(const f of want){const v=S[f];delete S[f];S[f]=v}}
 function saveLocal(){keepOrder();try{localStorage.setItem('calcbc',JSON.stringify(S))}catch(e){}}
 function pushCloud(){clearTimeout(saveT);saveT=null;keepOrder();if(cloud)cloud.set({json:JSON.stringify(S),updated:S.updated}).catch(()=>{syncNote='is saved in this browser. (The last sync to your account failed; it will retry on your next change.)'})}
 function save(){S.updated=Date.now();if(!S.days.includes(today())){S.days.push(today());const n=streak();if(n>=2)setTimeout(()=>toast(`<span class="flame" aria-hidden="true"></span>${n}-day streak! Keep it going.`,'streak'),300)}S.days=S.days.slice(-120);keepOrder();
@@ -2801,7 +2839,7 @@ view.practice=(arg)=>{P.onQ=false;if(arg&&askFirst(arg)){P.showJ=false;clearInte
   app.innerHTML=`<h1 class="sr-only">Practice: ${esc(setName(P.mode))}</h1>
   <div class="qbar" role="group" aria-label="${esc(setName(P.mode))}"><span class="qpos">Question ${fin?Math.min(P.i+(P.checked?0:1),P.size)+' of '+P.size:P.i+(P.checked?0:1)}</span><span class="qsc" aria-live="polite">Score ${P.score}/${P.i}</span><span class="timer" id="clock" role="timer" aria-label="Time left on this question"></span><span class="qbtns"><button type="button" id="focusb" aria-pressed="${document.body.classList.contains('focusmode')}">Focus</button><button type="button" class="linkish qset" data-go="practice:start">Settings</button></span></div>
   ${notes.length?`<p class="scope qnote" role="status">${notes.map(esc).join(' ')}</p>`:''}
-  <div class="card prob pop" style="margin-top:14px"><span class="tag">Unit ${p.u} · ${esc(UNITS[p.u-1].title)}${p.ai?' · AI-made':''}</span>${p.ai?'':` <span class="lvtag lv${p.d}" title="${esc(LDESC[p.d])}">${LEVEL[p.d]}</span>${p.k?' <span class="calctag">Calculator active</span>':' <span class="calctag no">No calculator</span>'}`}
+  <div class="card prob pop" style="margin-top:14px" data-sk="p:${esc(String(p.id))}"${P.checked?' data-solved':''}><span class="tag">Unit ${p.u} · ${esc(UNITS[p.u-1].title)}${p.ai?' · AI-made':''}</span>${p.ai?'':` <span class="lvtag lv${p.d}" title="${esc(LDESC[p.d])}">${LEVEL[p.d]}</span>${p.k?' <span class="calctag">Calculator active</span>':' <span class="calctag no">No calculator</span>'}`}
    <div class="q" id="pq">${p.ai?esc(p.q):p.q}</div>
    <div class="choices" role="group" aria-labelledby="pq">${P.order.map((ci,k)=>{const cls=P.checked?(ci===p.a?'right':ci===P.pick?'wrong':''):'';return `<button data-c="${ci}" aria-pressed="${P.pick===ci}" class="${cls}" ${P.checked?'disabled':''}><span class="l">${L[k]}</span><span>${p.ai?esc(p.c[ci]):p.c[ci]}</span></button>`}).join('')}</div>
    ${P.hint&&!P.checked?`<div class="hint">Hint: ${p.ai?esc(p.h):p.h}</div>`:''}
@@ -2851,7 +2889,7 @@ function frqView(){const q=FRQS.find(x=>x.id===FR.id);const sel=`<select id="pm"
   const score=FR.res?FR.res.parts.reduce((n,p)=>n+p.points.filter(x=>x.earned).length,0):FR.self?Object.values(FR.selfPts||{}).filter(Boolean).length:0;
   app.innerHTML=`<h1>${esc(q.title)}</h1><div class="row"><button type="button" id="frqback">All free-response questions</button><span class="tag">Unit ${q.u} · ${total} points · ${q.calc?'calculator active':'no calculator'}</span>${q.level?` <span class="lvtag lv3">${esc(q.level)}</span>`:''}</div>
   ${frqOn(q)?'':`<p class="scope">This one uses topics you haven’t marked as learned yet. <a href="#course">Set where I am</a></p>`}
-  <div class="card frq">${q.fig?`<div class="viz" data-viz="${esc(q.fig)}"></div>`:''}<p class="stem">${q.stem}</p>
+  <div class="card frq" data-sk="f:${q.id}" data-parts="${q.parts.length}"${graded?' data-solved':''}>${q.fig?`<div class="viz" data-viz="${esc(q.fig)}"></div>`:''}<p class="stem">${q.stem}</p>
   ${q.parts.map((p,i)=>{const L='abcdef'[i],gr=FR.res&&FR.res.parts[i];return `<section class="fpart"><p><b>(${L})</b> ${p.q}</p>
     <textarea id="fa${i}" aria-label="Your answer to part ${L}" placeholder="Show your work and write your reason in a sentence." ${graded?'readonly':''}>${esc(FR.ans[i]||'')}</textarea>
     ${graded?`<div class="rubric"><p class="lbl">Rubric · ${p.pts.length} point${p.pts.length>1?'s':''}</p><ul>${p.pts.map(([d,ex,lose],j)=>{const g=gr&&gr.points[j];return `<li class="${g?(g.earned?'got':'miss'):''}">${FR.self?`<label><input type="checkbox" data-pt="${i}-${j}" ${(FR.selfPts||{})[i+'-'+j]?'checked':''}> `:g?`<span class="mark" aria-label="${g.earned?'Earned':'Not earned'}">${g.earned?'✓':'✗'}</span> `:''}<b>${d}</b>${FR.self?'</label>':''}<div class="earn"><span class="lbl">Wording that earns it</span> ${ex}</div>${lose?`<div class="lose"><span class="lbl">How this point is often lost</span> ${lose}</div>`:''}${g&&g.feedback?`<div class="fb">${esc(g.feedback)}</div>`:''}</li>`}).join('')}</ul>${gr&&gr.comment?`<p class="fb">${esc(gr.comment)}</p>`:''}</div>`:''}
@@ -3060,7 +3098,7 @@ function render(arg){document.getElementById('backchip')?.remove();let h=(locati
   const ae=document.activeElement,fk=ae&&app.contains(ae)?focusKey(ae):null;
   const wh=document.getElementById('where');if(wh){wh.textContent=whereText()==='Not set'?'Set where I am':whereText();wh.dataset.short=whereShort();wh.setAttribute('aria-current',route==='course'?'page':'false')}
   if(route!=='practice'&&document.body.classList.contains('focusmode'))setFocusMode(false);
-  view[route](arg);foldApply(app);if(route==='practice'||route==='gaps'||route==='fast')pvMount();tex(app);restoreFocus(fk);
+  view[route](arg);foldApply(app);if(route==='practice'||route==='gaps'||route==='fast')pvMount();tex(app);padSync();restoreFocus(fk);
   app.querySelectorAll('h2').forEach(h=>{if(h.querySelector('.mk')||!h.firstChild)return;const sp=document.createElement('span');sp.className='mk';while(h.firstChild&&!(h.firstChild.nodeType===1&&h.firstChild.classList.contains('fold')))sp.appendChild(h.firstChild);h.prepend(sp)});
   requestAnimationFrame(()=>app.querySelectorAll('.ring .fg').forEach(c=>c.style.strokeDashoffset=c.dataset.off));
   trackLast();if(route==='learn')initLessonNav();
@@ -3137,10 +3175,12 @@ let pendingArg=null;
 document.getElementById('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#practice'&&location.hash==='#practice'){e.preventDefault();P.showJ=false;P.screen='start';render();window.scrollTo(0,0);focusHead()}});
 window.addEventListener('hashchange',()=>{const a=pendingArg;pendingArg=null;if(a==null&&location.hash==='#practice'){P.showJ=false;P.screen='start'}if(a==null&&location.hash==='#formulas'){fBank=null;fGo=false}render(a);window.scrollTo(0,0);if(!document.getElementById('ta')||document.activeElement!==document.getElementById('ta'))focusHead()});
 document.addEventListener('keydown',e=>{const t=e.target,typing=/TEXTAREA|SELECT|INPUT/.test(t.tagName)||t.isContentEditable;
+  if(e.key==='Escape'&&PAD.open&&!document.querySelector('dialog[open]')){e.preventDefault();padClose();return}
   if(e.key==='Escape'&&document.body.classList.contains('focusmode')&&!document.getElementById('keys').open){setFocusMode(false);return}
   if(typing||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,b=id=>document.getElementById(id),onBtn=/^(BUTTON|A|SUMMARY|SELECT)$/.test(t.tagName);
   if(k==='?'){e.preventDefault();openKeys();return}
   if(k==='/'){e.preventDefault();openSearch();return}
+  if((k==='s'||k==='S')&&(PAD.open||padCard())&&!(padCard()&&padCard().hasAttribute('data-solved')&&!PAD.open)){e.preventDefault();padToggle();return}
   if(route==='formulas'){if(k===' '&&b('show')){e.preventDefault();b('show').click()}
     else if((k==='w'||k==='W')&&b('whyb'))b('whyb').click();else if((k==='1'||k==='ArrowLeft')&&b('miss'))b('miss').click();else if(k==='2'&&b('close'))b('close').click();else if((k==='3'||k==='ArrowRight')&&b('got'))b('got').click()}
   else if(route==='practice'&&app.querySelector('.prob')){const i='abcd'.indexOf(k.toLowerCase()),j='1234'.indexOf(k),n=i>=0?i:j;
@@ -3159,6 +3199,130 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-keys]'))openKey
 addEventListener('load',()=>{if(!window.katex||!window.renderMathInElement){document.body.classList.add('nokatex');const d=document.createElement('div');d.className='banner';d.setAttribute('role','status');d.textContent='Math formatting couldn’t load (check your connection), so formulas show as plain text like $x^2$. Everything else works. Reload to try again.';document.querySelector('main').before(d)}});
 /* On a reload the browser would restore the old scroll height even if the view is different, and the section
    tracker would then save the wrong section. So the app restores the saved section itself. */
+/* ---------- SCRATCH PAD (test-paper mode) ----------
+   On a question screen (practice, Review mistakes, gap check, "Best first step" drill, free response) the question card
+   carries data-sk="<key>" (and data-solved once Check is pressed or the free response is graded). padSync() runs after
+   every render: it adds the "Scratch pad" button, loads that question's sketch, deletes it when the question is solved,
+   and closes the pad on any other screen. A sketch is saved in S.sk[key]={t,s:[stroke]} as pen lines, not pictures:
+   a stroke is {c:'b'|'r', p:[x,y,x,y,…]} in sheet pixels. Free response keeps one sketch per part (key f:<id>:<part>). */
+const SK_CAP=150000,SK_ONE=80000;
+const PAD={open:false,base:null,key:null,parts:0,part:0,strokes:[],undo:[],redo:[],solved:false,tool:'b',y0:0};
+/* for tests and debugging: what the pad holds now */
+function padState(){return {open:PAD.open,key:PAD.key,n:PAD.strokes.length,tool:PAD.tool,part:PAD.part,parts:PAD.parts,undo:PAD.undo.length,redo:PAD.redo.length,solved:PAD.solved,strokes:PAD.strokes}}
+function skSave(){S.updated=Date.now();saveLocal();clearTimeout(saveT);saveT=setTimeout(pushCloud,1500)}
+/* Keep the sketch of the open question; if all sketches are over the cap, drop the oldest other unsolved one. */
+function skPut(){if(PAD.solved||!PAD.key)return true;if(!S.sk)S.sk={};
+  if(!PAD.strokes.length){if(S.sk[PAD.key]){delete S.sk[PAD.key];if(!Object.keys(S.sk).length)delete S.sk;skSave()}return true}
+  const one={t:Date.now(),s:PAD.strokes};if(JSON.stringify(one).length>SK_ONE)return false;
+  S.sk[PAD.key]=one;let dropped=0;
+  while(JSON.stringify(S.sk).length>SK_CAP){const old=Object.entries(S.sk).filter(([k])=>k!==PAD.key).sort((a,b)=>(a[1].t||0)-(b[1].t||0))[0];if(!old)break;delete S.sk[old[0]];dropped++}
+  if(dropped)toast(`Sketch space is full, so your oldest unsolved sketch${dropped>1?'es were':' was'} removed.`);
+  skSave();return true}
+function padCard(){return app.querySelector('[data-sk]')}
+function padSync(){const card=padCard();
+  if(!card){if(PAD.open)padClose();PAD.base=PAD.key=null;return}
+  const base=card.dataset.sk,np=+card.dataset.parts||0,solved=card.hasAttribute('data-solved');
+  if(base!==PAD.base){PAD.base=base;PAD.part=0}
+  PAD.parts=np;if(PAD.part>=Math.max(1,np))PAD.part=0;const key=np?base+':'+PAD.part:base;
+  if(solved&&S.sk){const ks=np?Array.from({length:np},(_,i)=>base+':'+i):[key];let ch=false;ks.forEach(k=>{if(S.sk[k]){delete S.sk[k];ch=true}});
+    if(ch){if(!Object.keys(S.sk).length)delete S.sk;skSave()}}
+  if(key!==PAD.key){PAD.key=key;PAD.strokes=solved?[]:((S.sk&&S.sk[key]&&S.sk[key].s)||[]).map(s=>({c:s.c,p:s.p.slice()}));PAD.undo=[];PAD.redo=[]}
+  PAD.solved=solved;
+  if(!solved){const ck=card.querySelector('#check,#gcheck,#fgrade,#fself'),row=ck?ck.parentElement:card;
+    if(!row.querySelector('.padbtn')){const b=document.createElement('button');b.type='button';b.className='padbtn';b.innerHTML='<span aria-hidden="true">✏️</span> Scratch pad';b.title='Scratch pad (S)';b.onclick=()=>padOpen();row.appendChild(b)}}
+  if(np)card.querySelectorAll('section.fpart').forEach((s,i)=>s.classList.toggle('padon',i===PAD.part));
+  if(PAD.open){padBar();padDraw()}}
+function padOpen(){if(PAD.open||!padCard())return;PAD.open=true;PAD.y0=scrollY;
+  document.body.classList.add('padmode');document.documentElement.style.setProperty('--qh',Math.round(innerHeight*.6)+'px');
+  const need=[...app.children].reduce((m,c)=>c.offsetParent?Math.max(m,c.offsetTop+c.offsetHeight):m,0)+16;document.documentElement.style.setProperty('--qh',Math.max(160,Math.min(Math.round(innerHeight*.6),need))+'px');let d=document.getElementById('pad');if(!d){d=padBuild();document.body.appendChild(d)}
+  d.hidden=false;padBar();padSize();app.scrollTop=0;const on=app.querySelector('section.fpart.padon');if(on&&PAD.parts)app.scrollTop=Math.max(0,on.offsetTop-60);
+  document.getElementById('padtools').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true})}
+function padClose(){if(!PAD.open)return;PAD.open=false;skPut();document.body.classList.remove('padmode');const d=document.getElementById('pad');if(d)d.hidden=true;padAsk(false);
+  window.scrollTo(0,PAD.y0);const b=app.querySelector('.padbtn');if(b)b.focus({preventScroll:true})}
+const padToggle=()=>PAD.open?padClose():padOpen();
+function padBuild(){const d=document.createElement('section');d.id='pad';d.setAttribute('aria-label','Scratch pad');
+  d.innerHTML=`<div class="padgrip" id="padgrip" role="separator" aria-orientation="horizontal" aria-label="Drag to change the size of the question and the paper" tabindex="0"><span></span></div>
+  <div class="padbar"><span class="padparts" id="padparts" role="group" aria-label="Sketch for part"></span>
+   <span class="padtools" id="padtools" role="toolbar" aria-label="Scratch pad tools">
+    <button type="button" data-pt="b" aria-label="Blue pen" title="Blue pen"><span aria-hidden="true">✏️</span></button>
+    <button type="button" data-pt="r" aria-label="Red pen" title="Red pen"><span aria-hidden="true">🔴</span></button>
+    <button type="button" data-pt="e" aria-label="Eraser" title="Eraser: touch a line to remove it"><span aria-hidden="true">🧽</span></button>
+    <button type="button" id="padundo" aria-label="Undo" title="Undo"><span aria-hidden="true">↶</span></button>
+    <button type="button" id="padredo" aria-label="Redo" title="Redo"><span aria-hidden="true">↷</span></button>
+    <button type="button" id="padclear" aria-label="Clear the sketch" title="Clear"><span aria-hidden="true">🗑</span></button>
+    <button type="button" id="padx" aria-label="Close the scratch pad (Esc)" title="Close (Esc)"><span aria-hidden="true">✕</span></button></span></div>
+  <div class="padask" id="padask" hidden role="alertdialog" aria-label="Clear the sketch?"><span>Clear this sketch?</span><button type="button" class="pri" id="padyes">Clear</button><button type="button" id="padno">Cancel</button></div>
+  <div class="padsheet" id="padsheet"><span class="padlabel" id="padlabel" aria-hidden="true"></span><canvas id="padcv" aria-label="Graph paper for your working. Draw with a finger, a stylus or the mouse."></canvas></div>`;
+  const q=s=>d.querySelector(s);
+  d.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{PAD.tool=b.dataset.pt;padBar()});
+  q('#padundo').onclick=padUndo;q('#padredo').onclick=padRedo;q('#padx').onclick=padClose;
+  q('#padclear').onclick=()=>{if(PAD.strokes.length)padAsk(true)};q('#padno').onclick=()=>padAsk(false);
+  q('#padyes').onclick=()=>{PAD.undo.push({k:'clear',s:PAD.strokes});PAD.redo=[];PAD.strokes=[];padAsk(false);padDraw();skPut();padBar()};
+  padGrip(q('#padgrip'));padPen(q('#padcv'),q('#padsheet'));
+  new ResizeObserver(()=>{if(PAD.open)padSize()}).observe(q('#padsheet'));return d}
+function padAsk(on){const a=document.getElementById('padask');if(!a)return;a.hidden=!on;if(on)a.querySelector('#padno').focus()}
+function padBar(){const d=document.getElementById('pad');if(!d)return;
+  d.querySelectorAll('[data-pt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pt===PAD.tool)));
+  d.querySelector('#padundo').disabled=!PAD.undo.length;d.querySelector('#padredo').disabled=!PAD.redo.length;d.querySelector('#padclear').disabled=!PAD.strokes.length;
+  const pp=d.querySelector('#padparts');pp.hidden=!PAD.parts;
+  pp.innerHTML=PAD.parts?'<span class="lbl">Part</span>'+Array.from({length:PAD.parts},(_,i)=>`<button type="button" data-pp="${i}" aria-pressed="${i===PAD.part}" aria-label="Sketch for part ${'abcdef'[i]}">(${'abcdef'[i]})</button>`).join(''):'';
+  pp.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>padPart(+b.dataset.pp));
+  d.querySelector('#padlabel').textContent=PAD.parts?`Part (${'abcdef'[PAD.part]})`:'';
+  d.classList.toggle('erasing',PAD.tool==='e')}
+function padPart(i){if(i===PAD.part)return;skPut();PAD.part=i;PAD.key=null;padSync();
+  const on=app.querySelector('section.fpart.padon');if(on)app.scrollTop=Math.max(0,on.offsetTop-60);document.getElementById('padsheet').scrollTop=0}
+/* The sheet: as wide as the pad, at least twice as tall as what shows, so there is room to write. */
+function padSize(){const sh=document.getElementById('padsheet'),cv=document.getElementById('padcv');if(!sh||!cv)return;
+  const w=sh.clientWidth,mh=PAD.strokes.reduce((m,s)=>{for(let i=1;i<s.p.length;i+=2)m=Math.max(m,s.p[i]);return m},0),h=Math.max(sh.clientHeight*2,900,mh+200),r=devicePixelRatio||1;
+  if(cv._w!==w||cv._h!==h||cv._r!==r){cv._w=w;cv._h=h;cv._r=r;cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*r);cv.height=Math.round(h*r)}padDraw()}
+/* the theme's blue and red pens (the CSS colors use light-dark(), so read them back as plain colors) */
+function padColor(c){let e=document.getElementById('padink');if(!e){e=document.createElement('i');e.id='padink';e.hidden=true;document.body.appendChild(e)}
+  e.style.color=c==='r'?'var(--red)':'var(--pen)';return getComputedStyle(e).color||(c==='r'?'#d23a3c':'#1f4fd1')}
+function padLine(x,s,from,col){const p=s.p;x.strokeStyle=col||padColor(s.c);x.lineWidth=2.6;x.lineCap='round';x.lineJoin='round';x.beginPath();
+  const i0=Math.max(0,from-2);x.moveTo(p[i0],p[i0+1]);if(p.length===2)x.lineTo(p[0]+.1,p[1]+.1);for(let i=i0+2;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.stroke()}
+function padDraw(){const cv=document.getElementById('padcv');if(!cv||!cv._w)return;const x=cv.getContext('2d');x.setTransform(cv._r,0,0,cv._r,0,0);x.clearRect(0,0,cv._w,cv._h);
+  const cb=padColor('b'),cr=padColor('r');PAD.strokes.forEach(s=>padLine(x,s,0,s.c==='r'?cr:cb));padBar()}
+function padUndo(){const a=PAD.undo.pop();if(!a)return;
+  if(a.k==='add')PAD.strokes.pop();else if(a.k==='erase')a.s.slice().sort((m,n)=>m.i-n.i).forEach(e=>PAD.strokes.splice(e.i,0,e.s));else if(a.k==='clear')PAD.strokes=a.s;
+  PAD.redo.push(a);padDraw();skPut()}
+function padRedo(){const a=PAD.redo.pop();if(!a)return;
+  if(a.k==='add')PAD.strokes.push(a.s);else if(a.k==='erase'){const gone=new Set(a.s.map(e=>e.s));PAD.strokes=PAD.strokes.filter(s=>!gone.has(s))}else if(a.k==='clear'){a.s=PAD.strokes;PAD.strokes=[]}
+  PAD.undo.push(a);padDraw();skPut()}
+/* Drag the line between the question and the paper (or use the arrow keys on it). */
+function padGrip(g){let on=null;const set=y=>{y=Math.max(110,Math.min(innerHeight-150,Math.round(y)));document.documentElement.style.setProperty('--qh',y+'px')};
+  g.addEventListener('pointerdown',e=>{e.preventDefault();on=e.pointerId;g.setPointerCapture(on);g.classList.add('on')});
+  g.addEventListener('pointermove',e=>{if(e.pointerId===on)set(e.clientY)});
+  const up=e=>{if(e.pointerId===on){on=null;g.classList.remove('on')}};g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);
+  g.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();set(document.getElementById('pad').getBoundingClientRect().top+(e.key==='ArrowUp'?-36:36))}})}
+/* Drawing: one finger, a stylus or the mouse draws; two fingers move the sheet up and down. The page never scrolls or zooms. */
+function padPen(cv,sheet){const pts=new Map();let cur=null,pan=null,er=null;
+  const at=e=>{const r=cv.getBoundingClientRect();return [Math.round(e.clientX-r.left),Math.round(e.clientY-r.top)]};
+  const erase=(x,y)=>{const hit=[];PAD.strokes.forEach((s,i)=>{for(let j=0;j<s.p.length;j+=2){const dx=s.p[j]-x,dy=s.p[j+1]-y;if(dx*dx+dy*dy<=196){hit.push(i);break}
+      if(j+3<s.p.length){const ax=s.p[j],ay=s.p[j+1],bx=s.p[j+2],by=s.p[j+3],L=(bx-ax)**2+(by-ay)**2,t=L?Math.max(0,Math.min(1,((x-ax)*(bx-ax)+(y-ay)*(by-ay))/L)):0,qx=ax+t*(bx-ax)-x,qy=ay+t*(by-ay)-y;if(qx*qx+qy*qy<=196){hit.push(i);break}}}});
+    if(!hit.length)return;for(let k=hit.length-1;k>=0;k--){const i=hit[k];er.push({i,s:PAD.strokes[i]});PAD.strokes.splice(i,1)}padDraw()};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();padAsk(false);try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    pts.set(e.pointerId,e.clientY);
+    if(e.pointerType==='touch'&&pts.size>=2){if(cur){cur=null;padDraw()}if(er&&er.length){er.slice().reverse().forEach(x=>PAD.strokes.splice(x.i,0,x.s));padDraw()}er=null;pan=[...pts.values()].reduce((a,b)=>a+b,0)/pts.size;return}
+    if(pts.size>1)return;const [x,y]=at(e);
+    if(PAD.tool==='e'){er=[];erase(x,y);return}
+    cur={c:PAD.tool,p:[x,y]};const c=cv.getContext('2d');c.setTransform(cv._r,0,0,cv._r,0,0);padLine(c,cur,0)});
+  cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;e.preventDefault();pts.set(e.pointerId,e.clientY);
+    if(pan!=null){const m=[...pts.values()].reduce((a,b)=>a+b,0)/pts.size;sheet.scrollTop-=m-pan;pan=m;return}
+    const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    for(const v of (evs.length?evs:[e])){const [x,y]=at(v);
+      if(er){erase(x,y);continue}
+      if(!cur)continue;const p=cur.p,lx=p[p.length-2],ly=p[p.length-1];if((x-lx)**2+(y-ly)**2<4)continue;p.push(x,y);
+      const c=cv.getContext('2d');c.setTransform(cv._r,0,0,cv._r,0,0);padLine(c,cur,p.length-2)}});
+  const end=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
+    if(pan!=null){if(!pts.size)pan=null;else pan=[...pts.values()].reduce((a,b)=>a+b,0)/pts.size;return}
+    if(er){if(er.length){PAD.undo.push({k:'erase',s:er});PAD.redo=[];skPut()}er=null;padBar();return}
+    if(cur){const s=cur;cur=null;PAD.strokes.push(s);if(!skPut()){PAD.strokes.pop();padDraw();toast('This sketch is full. Erase or clear some lines to keep drawing.');return}
+      PAD.undo.push({k:'add',s});PAD.redo=[];padBar();if(s.p.some((v,i)=>i%2&&v>cv._h-150))padSize()}};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  /* no page scroll, zoom or long-press menu from the sheet */
+  ['touchstart','touchmove'].forEach(t=>cv.addEventListener(t,e=>e.preventDefault(),{passive:false}));cv.addEventListener('contextmenu',e=>e.preventDefault())}
+addEventListener('resize',()=>{if(!PAD.open)return;const v=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--qh'),10)||0;
+  if(v>innerHeight-150)document.documentElement.style.setProperty('--qh',Math.max(110,innerHeight-150)+'px')});
 /* ---------- SEARCH ----------
    One box (the / key or the Search button) over topics, rules and proofs, worked examples, common mistakes,
    formulas, your mistake journal and practice problems, in every unit. Words are matched from their start,
@@ -3453,7 +3617,7 @@ function gapRun(){const n=GS.items.length;if(GS.phase==='done')return gapDone();
   const q=tr?G.tricky:G.qs[it.qi],order=tr?GS.tord:it.co,pick=tr?GS.tpick:GS.pick,checked=tr?GS.tchecked:GS.checked,c=pick!=null?q.ch[pick]:null;
   const idea=tr?null:G.ideas.find(x=>x.key===q.key),where=GS.kind==='mix'?` · Unit ${parseInt(t,10)}, Topic ${tnum(t)}: ${TNAME[t]}`:'';
   app.innerHTML=`${head}<p class="muted" aria-live="polite">${tr?`Tricky question · optional · doesn’t count toward your gap list${where}`:`Question ${GS.i+1} of ${n}${where} · one idea: ${idea?idea.name:''}`}</p>
-  <div class="card prob gq ${tr?'tricky':''}">${tr?'<span class="tag trk">Tricky · optional</span>':''}<div class="q" id="gqq">${q.q}</div>
+  <div class="card prob gq ${tr?'tricky':''}" data-sk="g:${t}|${tr?'tricky':q.key}"${checked?' data-solved':''}>${tr?'<span class="tag trk">Tricky · optional</span>':''}<div class="q" id="gqq">${q.q}</div>
    <div class="choices" role="group" aria-labelledby="gqq">${order.map((ci,k)=>{const cls=checked?(q.ch[ci].ok?'right':ci===pick?'wrong':''):'';return `<button data-gc="${ci}" aria-pressed="${pick===ci}" class="${cls}" ${checked?'disabled':''}><span class="l">${LL[k]}</span><span>${q.ch[ci].t}</span></button>`}).join('')}</div>
    <div aria-live="polite">${checked?`<p class="verdict ${c.ok?'ok':'no'}">${c.ok?'Right.':'Not quite. The answer is '+LL[order.findIndex(ci=>q.ch[ci].ok)]+'.'}</p>
     ${c.ok?`<p>${c.why}</p>`:`<div class="gapbox"><p class="lbl">${tr?'What went wrong':'The gap'}</p><p>${c.why}</p>${c.link?`<p class="lbl">Fix it</p><p>${gLink(c.link)}</p>`:''}${tr?'':`<p class="muted">The right answer: ${q.ch.find(x=>x.ok).why}</p>`}</div>`}
@@ -3469,7 +3633,7 @@ function gapNext(n){if(GS.phase==='tricky'){GS.phase='done';gapSave()}else if(GS
 function drillRun(it,n,head){const F=FAST[it.d],q=F.drills[it.di],order=it.co,pick=GS.pick,checked=GS.checked,c=pick!=null?q.ch[pick]:null;gCur=F.topic;
   const fc=q.ch.find(x=>x.kind==='fast'),fi=order.findIndex(ci=>q.ch[ci].kind==='fast'),where=GS.kind==='mix'?` · Unit ${F.u}, Topic ${tnum(F.topic)}`:'';
   app.innerHTML=`${head}<p class="muted" aria-live="polite">${GS.kind==='drill'?'':`Question ${GS.i+1} of ${n}${where} · `}best first step: ${F.name}</p>
-  <div class="card prob gq drill"><p class="dhead"><span class="tag dtag">⚡ Best first step</span> <span class="muted">Don’t solve it. Just choose the first move.</span></p><div class="q" id="gqq">${q.q}</div>
+  <div class="card prob gq drill" data-sk="d:${it.d}:${it.di}"${checked?' data-solved':''}><p class="dhead"><span class="tag dtag">⚡ Best first step</span> <span class="muted">Don’t solve it. Just choose the first move.</span></p><div class="q" id="gqq">${q.q}</div>
    <div class="choices" role="group" aria-labelledby="gqq">${order.map((ci,k)=>{const x=q.ch[ci],cls=checked?(x.kind==='fast'?'right':ci===pick?(x.kind==='slow'?'slow':'wrong'):''):'';
      return `<button data-gc="${ci}" aria-pressed="${pick===ci}" class="${cls}" ${checked?'disabled':''}><span class="l">${LL[k]}</span><span>${x.t}</span></button>`}).join('')}</div>
    <div aria-live="polite">${checked?`<p class="verdict ${c.kind==='fast'?'ok':'no'}">${c.kind==='fast'?'Best first step.':c.kind==='slow'?`That works, but it’s the slow way. The fast first step is ${LL[fi]}.`:`That first step doesn’t work. The fast first step is ${LL[fi]}.`}</p><p>${c.why}</p>
