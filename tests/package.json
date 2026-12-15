@@ -1,0 +1,8 @@
+{
+  "name": "calc-bc-lab-tests",
+  "private": true,
+  "type": "module",
+  "description": "Tests for Calc BC Lab. Run: npm install, then npm test (from this folder).",
+  "scripts": { "test": "node run.mjs" },
+  "devDependencies": { "jsdom": "^24.0.0", "katex": "0.16.9" }
+}

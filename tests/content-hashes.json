@@ -1,0 +1,14 @@
+{
+ "note": "Fingerprints of the lesson files, and of index.html outside the Tutor code, before the Simpler Tutor step (Dec 2026).",
+ "files": {
+  "lessons.js": "424f8f4905ee1def9f162e725fc7194cfe49bd8d59e1729ab7e5a5712c37727e",
+  "topics.js": "19b6cd50f31953a8be2a7e76e8be9373260a7ed861d6edc8aa2c8ec034624c9b",
+  "why.js": "ee3f3c843f2c795bcd802fe142d6e07f9ea7552b75dd19d78cc3a90e1715fe7e",
+  "formulas.js": "194b779281c339cb7a43565ddd41a88afbc9fcb8f1db1e1c6cfb4c74d62a0573",
+  "viz.js": "c24b08f94d9054e36bf77756630c8a59bbb3dcc15ff837f14fd02b40b8159317",
+  "frq.js": "2ae54f1ec505e3edfa8a8447e389a14eed971fc984cfb39db7950181fcda305a",
+  "gaps.js": "ae6a21bdfcdb215fea745fefa4cb4fcb78ef15bc199d8bf05d9f9c85379f50e4",
+  "fast.js": "3b02ebfd123bdf2bd2761492b7db3dc1d01d1f508cac4ff2a5ad57310f8c87c0"
+ },
+ "indexOutsideTutor": "8bca0bdb9ca94be41d4b863dfc6dbf266f430c29a4321339137ea7940005dd12"
+}

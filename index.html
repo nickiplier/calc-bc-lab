@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calc BC Lab</title>
+<meta name="claude:search" content="A study app for AP Calculus BC laid out like a graph-paper notebook, with lessons by unit, formula cards, practice sets and free-response practice. Its AI tutor teaches any problem step by step like a teacher, checks your work, or quizzes you; you type math the normal way, like x^2 or sqrt(x), and see it as real math.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@400;700&display=swap">
@@ -491,6 +492,46 @@ body.padmode .frq section.fpart:not(.padon){display:none}
 #pad.erasing #padcv{cursor:cell}
 .padlabel{position:absolute;top:6px;left:10px;font:700 15px/1 "Kalam",cursive;color:var(--pen);opacity:.75;pointer-events:none}
 @media (max-width:600px){.padbar{padding:3px 6px}.padbar button{min-width:38px;min-height:38px;font-size:18px}}
+/* tutor: modes, message box, math buttons, lesson steps, quick replies */
+.mdesc{margin:-8px 0 14px}
+.modes{margin-bottom:10px}
+.trow{display:flex;justify-content:flex-end;margin:-6px 0 0}
+.trow .tclear{font-size:14px;min-height:36px;padding:4px 12px;border-color:var(--line)}
+.cmp{position:sticky;bottom:0;z-index:5;display:grid;gap:8px;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:10px;margin-top:10px;box-shadow:0 -4px 0 var(--bg)}
+.cbar{display:flex;gap:8px;align-items:flex-end}
+.cbar textarea{flex:1;min-width:0;width:auto;min-height:46px;max-height:160px;resize:none;overflow-y:auto;line-height:1.4;padding:10px 12px;font-size:17px}
+.cbar button{flex:none;min-height:46px}
+.cbar .mtog{font-size:17px;padding:4px 10px;justify-content:center;border-color:var(--line)}
+.cbar .mtog[aria-expanded=true]{background:var(--pen);border-color:var(--pen);color:var(--bg)}
+.cmp .kbd{margin:-2px 0 0;font-size:13px}
+.tprev{padding:6px 10px;border:1.5px dashed var(--pen);border-radius:10px;background:var(--card);overflow-x:auto;overflow-y:hidden;max-width:100%;font-size:18px}
+.tprev .tpl{font-size:12px;color:var(--soft);font-weight:700;margin-right:6px}
+.msg .pm{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+.mkp{border-bottom:1.5px solid var(--line);padding-bottom:8px}
+.mtabs{display:flex;gap:6px;margin-bottom:8px}
+.mtabs button{flex:1;justify-content:center;font-size:14px;min-height:38px;padding:4px 8px;border-color:var(--line)}
+.mtabs button[aria-pressed=true]{background:var(--pen);border-color:var(--pen);color:var(--bg)}
+.mkeys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.mkey{font-weight:400;font-size:17px;padding:2px 4px;min-height:44px;border-color:var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;touch-action:manipulation}
+.mkey:active{background:var(--tint)}
+.tsteps{margin:4px 0 14px;padding:12px 16px}.tsh{margin:0 0 8px}
+.tsteps ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.tsteps li{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--soft)}
+.tsteps .dot{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700}
+.tsteps li.ok{color:var(--ink)}.tsteps li.ok .dot{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.tsteps li.now{color:var(--ink);font-weight:700}.tsteps li.now .dot{background:var(--hl);border-color:var(--ink);color:var(--hlink)}
+.tnow{font-weight:400}
+.qr{display:flex;gap:6px;margin:-4px 0 12px;overflow-x:auto}.qr button{flex:none;font-size:14px;padding:6px 12px;border-color:var(--pen);color:var(--pen)}
+@media(hover:none){.kbd{display:none}}
+@media(max-width:600px){
+ .log{max-height:none}.msg{max-width:100%}
+ .tsteps{padding:10px 12px}.tsteps ol{gap:6px}.tsteps .tl{display:none}.tsteps .dot{width:22px;height:22px}
+ .cmp{padding:8px;border-radius:12px;margin-inline:-4px}
+ .cbar{gap:6px}.cbar button{padding:4px 10px}
+ .mkeys{gap:5px}.mkey{min-height:42px;font-size:15px}
+ .mtabs button{font-size:13px;padding:4px 6px}
+}
+@media(min-width:601px){.tnow{display:none}}
 </style>
 </head>
 <body>
@@ -3048,45 +3089,205 @@ async function genProb(){if(P.gen||!sample)return;const tp=String(P.mode)[0]==='
   catch(e){P.genMsg=e&&e.code==='rate_limited'?'Too many requests — try again in a minute.':e&&e.code==='not_granted'?'AI access was not allowed.':'That one came back garbled — try again.'}
   P.gen=false;if(route==='practice')render()}
 
-let T={mode:'understand',hist:[],busy:false,ctrl:null};
-const MODES={understand:['Help me understand','UNDERSTANDING MODE. Focus on why, not on procedures. Start from the question the idea answers and the intuition behind it, using an everyday analogy or a picture described in words; only then connect it to the formal statement or formula. Explain why things are true (a short, readable proof sketch is welcome) and how the idea connects to earlier and later units. Avoid long computations; a tiny example is fine if it builds intuition. End every explanation by asking the student to explain the idea back in their own words, with one focused prompt, and then stop and wait. When they answer, say specifically what they got right, gently correct any gap or misconception (and why the wrong idea is tempting), and ask one deeper "why" question.'],
-  explain:['Explain','Explain clearly with intuition first, then the math, then one short worked example. Check understanding with one question at the end.'],
-  socratic:['Guide me','Socratic mode: do NOT give the final answer. Ask one guiding question at a time and wait. Give a small hint only if the student is stuck twice.'],
-  check:['Check my work','The student will paste their work for a problem (often an FRQ). Find the first error, say exactly why it is wrong, and grade it like an AP FRQ reader: note missing justifications, units, notation, and what earns or loses each point.'],
-  quiz:['Quiz me','Quiz mode: ask one exam-style question at a time on the topic the student names (or their weak units), wait for the answer, grade it briefly, then ask the next.']};
+/* ---------- MATH INPUT ----------
+   The question box is a plain text box, so the phone's own keyboard always works. Math is typed the normal way
+   (x^2, sqrt(x), 1/(x+1), e^(2x), pi, lim_(x→0)) and shows as real math in a preview above the box and in the chat.
+   The math buttons are only helpers: each one types plain text at the cursor, and ‸ marks where the cursor lands.
+   The tutor gets exactly what was typed. */
+const MKEYS=[
+  ['Basics',[['x²','^2','squared'],['xⁿ','^(‸)','power'],['√x','sqrt(‸)','square root'],['a/b','(‸)/()','fraction'],['( )','(‸)','parentheses'],['|x|','|‸|','absolute value'],
+    ['π','π','pi'],['eˣ','e^(‸)','e to the power'],['∞','∞','infinity'],['≤','≤','less than or equal'],['≥','≥','greater than or equal'],['≠','≠','not equal']]],
+  ['Calculus',[['lim','lim_(x→‸) ','limit'],['→','→','approaches'],['d/dx','d/dx ','derivative of'],['dy/dx','dy/dx','dy over dx'],['f′(x)',"f'(‸)",'f prime'],['n!','n!','factorial'],
+    ['∫','∫ ‸ dx','integral'],['∫ₐᵇ','∫_(‸)^() ','integral from a to b'],['Σ','Σ_(n=1)^(∞) ‸','sum'],['aₙ','a_n','a sub n'],['Δ','Δ','delta'],['±','±','plus or minus']]],
+  ['Trig and logs',[['sin','sin(‸)','sine'],['cos','cos(‸)','cosine'],['tan','tan(‸)','tangent'],['sec','sec(‸)','secant'],['csc','csc(‸)','cosecant'],['cot','cot(‸)','cotangent'],
+    ['arcsin','arcsin(‸)','arcsine'],['arctan','arctan(‸)','arctangent'],['ln','ln(‸)','natural log'],['log','log(‸)','log'],['θ','θ','theta'],['°','°','degrees']]]];
+/* Plain math to LaTeX, for showing only. It never changes what is sent. */
+const MNAMES={sin:'\\sin',cos:'\\cos',tan:'\\tan',sec:'\\sec',csc:'\\csc',cot:'\\cot',arcsin:'\\arcsin',arccos:'\\arccos',arctan:'\\arctan',
+  sinh:'\\sinh',cosh:'\\cosh',tanh:'\\tanh',ln:'\\ln',log:'\\log',exp:'\\exp',lim:'\\lim',max:'\\max',min:'\\min',
+  pi:'\\pi',theta:'\\theta',alpha:'\\alpha',beta:'\\beta',gamma:'\\gamma',delta:'\\delta',lambda:'\\lambda',sigma:'\\sigma',phi:'\\phi',omega:'\\omega',mu:'\\mu',rho:'\\rho',epsilon:'\\varepsilon',
+  inf:'\\infty',infinity:'\\infty',int:'\\int',sum:'\\sum',sqrt:'\\sqrt'};
+const MFUNC=new Set(['sin','cos','tan','sec','csc','cot','arcsin','arccos','arctan','sinh','cosh','tanh','ln','log','exp','max','min']);
+const MSYM={'π':'\\pi','θ':'\\theta','∞':'\\infty','≤':'\\le ','≥':'\\ge ','≠':'\\ne ','→':'\\to ','∫':'\\int ','Σ':'\\sum ','∑':'\\sum ','±':'\\pm ','Δ':'\\Delta ','·':'\\cdot ','×':'\\times ','÷':'\\div ',
+  '°':'^{\\circ}','α':'\\alpha','β':'\\beta','λ':'\\lambda','σ':'\\sigma','δ':'\\delta','ε':'\\varepsilon','φ':'\\phi','ω':'\\omega','μ':'\\mu','′':"'",'−':'-','≈':'\\approx '};
+function plainTex(src){const s=String(src);let i=0;
+  const peek=()=>s[i],eat=()=>s[i++];
+  function group(){/* s[i]==='(' : read to the matching ) */let d=0,j=i;for(;j<s.length;j++){if(s[j]==='(')d++;else if(s[j]===')'){d--;if(!d)break}}
+    if(j>=s.length)return null;const inner=s.slice(i+1,j);i=j+1;return inner}
+  function operand(){/* the thing after ^ _ / √ */while(s[i]===' ')i++;if(i>=s.length)return '';
+    if(s[i]==='('){const g=group();if(g!=null)return plainTex(g)}
+    if(s[i]==='-'||s[i]==='−'){i++;return '-'+operand()}
+    const a=atom();return a?a.t:''}
+  function post(a){/* ^ and _ right after an atom */for(;;){if(s[i]==='^'){i++;a.t+='^{'+operand()+'}';a.g=false}else if(s[i]==='_'){i++;a.t+='_{'+operand()+'}';a.g=false}else if(s[i]==="'"||s[i]==='′'){i++;a.t+="'"}else return a}}
+  function atom(){const c=s[i];if(c==null)return null;
+    if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;let t=s.slice(i,j);i=j;
+      const m=/^[a-zA-Z]+/.exec(s.slice(i));if(m&&!MNAMES[m[0].toLowerCase()]&&!MFUNC.has(m[0].toLowerCase())&&m[0].length<=2){t+=m[0];i+=m[0].length}return {t}}
+    if(/[a-zA-Z]/.test(c)){let j=i;while(j<s.length&&/[a-zA-Z]/.test(s[j]))j++;const w=s.slice(i,j),lw=w.toLowerCase();
+      let name=MNAMES[lw]?w:null;if(!name){for(const f of Object.keys(MNAMES).sort((a,b)=>b.length-a.length))if(lw.startsWith(f)&&MFUNC.has(f)){name=w.slice(0,f.length);break}}
+      if(!name){i=j;return {t:w}}
+      i+=name.length;const ln=name.toLowerCase();
+      if(ln==='sqrt'){while(s[i]===' ')i++;return {t:'\\sqrt{'+operand()+'}'}}
+      let t=MNAMES[ln]+' ';
+      if(MFUNC.has(ln)){while(s[i]==='^'||s[i]==='_'){const k=eat();t+=k+'{'+operand()+'}'}
+        if(s[i]==='('){const g=group();if(g!=null)t+='\\left('+plainTex(g)+'\\right)';else{i++;t+='('}}}
+      return {t}}
+    if(c==='('){const g=group();if(g!=null)return {t:'\\left('+plainTex(g)+'\\right)',inner:g,g:true};i++;return {t:'('}}
+    if(c==='|'){const j=s.indexOf('|',i+1);if(j>i+1){const inner=s.slice(i+1,j);i=j+1;return {t:'\\left|'+plainTex(inner)+'\\right|'}}i++;return {t:'\\vert '}}
+    if(c==='√'){i++;return {t:'\\sqrt{'+operand()+'}'}}
+    if(c==='-'&&s[i+1]==='>'){i+=2;return {t:'\\to ',op:true}}
+    if(c==='<'&&s[i+1]==='='){i+=2;return {t:'\\le ',op:true}}
+    if(c==='>'&&s[i+1]==='='){i+=2;return {t:'\\ge ',op:true}}
+    if(c==='!'&&s[i+1]==='='){i+=2;return {t:'\\ne ',op:true}}
+    if(c==='*'){i++;return {t:'\\cdot ',op:true}}
+    if(MSYM[c]){i++;return {t:MSYM[c],op:/\\(le|ge|ne|to|pm|cdot|times|div|approx) $/.test(MSYM[c])}}
+    if(/[+\-=<>,!:;]/.test(c)){i++;return {t:c,op:true}}
+    if(/[{}]/.test(c)){i++;return {t:'\\'+c}}
+    if(/[#$%&~_^\\]/.test(c)){i++;return {t:'\\'+({'\\':'backslash ','~':'sim ','^':'wedge ','_':'_'}[c]||c)}}
+    if(c===')'){i++;return {t:')'}}
+    i++;return {t:c}}
+  return run()
+  function run(){const out=[];
+    while(i<s.length){if(s[i]===' '){i++;out.push({t:' ',sp:true});continue}
+      if(s[i]==='/'&&out.length){i++;let k=out.length-1;while(k>=0&&out[k].sp)k--;const num=k>=0&&!out[k].op?out.splice(k):null;
+        if(!num){out.push({t:'/'});continue}const n=num.filter(x=>!x.sp)[0];
+        while(s[i]===' ')i++;let den='';
+        if(s[i]==='('){const g=group();den=g!=null?plainTex(g):'('}else{const a=atom();den=a?post(a).t:''}
+        const nt=n.g&&n.inner!=null?plainTex(n.inner):n.t;out.push(post({t:'\\frac{'+nt+'}{'+den+'}'}));continue}
+      const a=atom();if(!a)break;out.push(post(a))}
+    return out.map(x=>x.t).join('').replace(/\s+/g,' ').trim()}}
+/* Split a message into words and math. A piece counts as math if it has math signs or digits and no long plain word,
+   or it is a known math name, or a single letter (not "a" or "I" in a sentence). */
+const MSTRONG=/[0-9^_=<>≤≥≠→∫Σ∑∞π√θ|()+*\/'′±Δ°−-]/;
+function isMathWord(w,next){if(!w)return false;const lw=w.toLowerCase();
+  if(MNAMES[lw]||/^(dx|dy|dt|du|dr|dθ)$/.test(lw))return true;
+  if(/^[a-zA-Z]$/.test(w))return !(/^[aAI]$/.test(w)&&next&&/^[a-zA-Z]{2,}/.test(next));
+  if(!MSTRONG.test(w))return false;
+  const runs=w.match(/[a-zA-Z]{3,}/g)||[];return runs.every(r=>{const l=r.toLowerCase();return MNAMES[l]||MFUNC.has(l)||[...MFUNC].some(f=>l.startsWith(f)&&l.length-f.length<=2)})}
+const MSHOW=/[\^_\/√∫Σ∑∞π≤≥≠→θ|*Δ±°]|sqrt|<=|>=|!=|->|\b(lim|int|sum|pi|theta|inf|infinity|sin|cos|tan|sec|csc|cot|ln|log|arcsin|arctan|arccos)\b/i;
+function mathParts(text){/* [{m:bool,s:string}] with spaces kept */const parts=[],toks=String(text).split(/(\s+)/);
+  for(let k=0;k<toks.length;k++){const t=toks[k];if(!t)continue;if(/^\s+$/.test(t)){parts.push({sp:true,s:t});continue}
+    const m=/^([\s\S]*?)([?.,;:!]*)$/.exec(t);let core=m[1],tail=m[2];if(!core){core=t;tail=''}
+    if(/[(|]/.test(core)&&tail&&/[!]/.test(tail)){core=t;tail=''}
+    const nx=(toks.slice(k+1).find(x=>x&&!/^\s+$/.test(x))||'');
+    if(isMathWord(core,nx)){parts.push({m:true,s:core});if(tail)parts.push({m:false,s:tail})}else parts.push({m:false,s:t})}
+  /* join neighbouring math pieces (with the spaces between them) */
+  const out=[];for(let k=0;k<parts.length;k++){const p=parts[k];
+    if(p.sp){const prev=out[out.length-1],nxt=parts[k+1];if(prev&&prev.m&&nxt&&nxt.m){prev.s+=p.s;continue}out.push({m:false,s:p.s});continue}
+    const prev=out[out.length-1];if(p.m&&prev&&prev.m&&/\s$/.test(prev.s)){prev.s+=p.s;continue}out.push({m:p.m,s:p.s})}
+  return out}
+function hasMath(text){return mathParts(text).some(p=>p.m&&MSHOW.test(p.s))}
+/* One math piece as HTML: KaTeX if it renders cleanly, else the plain text. */
+function mathHtml(src){const t=plainTex(src);if(window.katex&&t){try{return '<span class="pm">'+katex.renderToString(t,{throwOnError:true,strict:'ignore'})+'</span>'}catch(e){}}return esc(src)}
+/* A typed message as HTML: words as words, math as math. Text that already uses $…$ goes through the usual formatter. */
+function richHtml(text){text=String(text);if(/\$[^$]+\$/.test(text)||/\\[a-zA-Z]+/.test(text))return fmt(text);
+  return text.split(/\n{2,}/).map(par=>'<p>'+par.split('\n').map(line=>mathParts(line).map(p=>p.m?mathHtml(p.s):esc(p.s)).join('')).join('<br>')+'</p>').join('')}
+
+let T={mode:'teach',hist:[],busy:false,ctrl:null,text:'',keysOn:false,ktab:0};
+const TEACH="TEACHER MODE. You are the student's own teacher, sitting beside them one on one. Teach the way a great teacher does in office hours: break the problem down, teach the idea each step needs, and let the student do the work. Never hand over a full solution up front.\nWhen the student brings a new problem: in one or two sentences, say what kind of problem it is and the big idea or theorem that cracks it, so they see the strategy. Then lay out a short plan of 2 to 6 steps (the PLAN line below). Then teach only step 1: a short explanation of the concept that step needs and why it works (an intuition, a picture in words or a tiny example), then ask the student to do step 1 themselves with one clear question, and stop.\nWhen the student answers a step: if it is right, say exactly what was right and why it works in a sentence or two, then teach and hand them the next step the same way. If it is partly right or wrong, point to the exact spot, name the misconception if it is a common one, and give a hint or a guiding question, not the answer; let them try again. If they are stuck twice, or ask you to show the step, show that step fully with the reason for each move, then hand them the next step. If they ask why, explain the idea behind the step, then come back to the step. If their math is ambiguous (for example missing parentheses), say how you read it and ask if that is what they meant.\nWhen the last step is done: recap the whole solution in a few short numbered lines, the key idea in one sentence, the formula worth remembering, and the mistake students most often make on this type of AP question; then offer a similar problem for them to try alone.\nIf they ask about an idea rather than a problem (what something means, or why it is true): start from the question the idea answers and the intuition behind it, with an everyday picture in words, then connect it to the formula; teach it as a plan of small ideas, each explained and then checked with a question, and ask them to say the idea back in their own words at the end.\nIf they ask you to explain a solution they have already seen: explain it a different way, intuition first, with the key steps and the reason for each, name the concept to review, and end with one question that checks they got it (no PLAN line needed).\nHidden progress lines (the app turns them into a step tracker; the student never sees them): when a new problem starts, begin your reply with one line exactly like [[PLAN: Spot the form | Choose u | Rewrite the integral | Integrate and substitute back]] with each step 2 to 6 plain words and no brackets. Begin every reply in a lesson with [[STEP n]], n being the step the student is working on now, or [[STEP done]] once the problem is finished. Put the PLAN line first and the STEP line right after it.\nEach reply: warm and encouraging, reacting to what the student actually wrote; one step at a time; under 150 words (this overrides any longer limit, except the final recap may run to 200); end with exactly one question or task for the student.";
+/* Three modes that don't overlap: learn it (teach), check it (check), practise it (quiz).
+   Old names still work for links from other pages: understand, explain and socratic all open Teach me. */
+const MODES={teach:['Teach me',TEACH],
+  check:['Check my work','The student will paste a problem and their work (often an FRQ). Find the first error, say exactly why it is wrong, and grade it like an AP FRQ reader: note missing justifications, units, notation, and what earns or loses each point. If the work is all correct, say so and say what would make it full marks on the exam.'],
+  quiz:['Quiz me','Quiz mode: ask one exam-style question at a time on the topic the student names (or their weak units if they name none), wait for the answer, grade it briefly with the reason, then ask the next.']};
+const MODE_OLD={understand:'teach',explain:'teach',socratic:'teach'};
+const modeOf=m=>MODES[m]?m:(MODE_OLD[m]||'teach');
+const MDESC={teach:'Ask about any problem or idea. I break it into small steps and teach each one, and you do the work.',
+  check:'Paste a problem and your work. I find the first mistake and grade it like the AP exam.',
+  quiz:'Name a topic. I ask exam-style questions one at a time and check each answer.'};
+const TPH={teach:'Type your question…',check:'Paste the problem and your work…',quiz:'Topic, like series or related rates…'};
 function sys(){const done=UNITS.filter(u=>plan(u.n)==='done').map(u=>u.n+'. '+u.title).join('; ')||'none';
   const now=nowUnits().map(u=>'Unit '+u.n+' ('+u.title+'): learned so far: '+(learned(u.n).map(x=>x[1]).join(', ')||'nothing yet')+'; not yet learned: '+(TOPICS[u.n].filter(([t])=>!topicOn(t)).map(x=>x[1]).join(', ')||'nothing')).join(' | ')||'none';
   const notyet=UNITS.filter(u=>plan(u.n)==='not').map(u=>u.n).join(', ')||'none';
   const covered='fully learned units: '+done+'. Currently learning: '+now+'. Not started: units '+notyet+'. Build on what they have learned; avoid relying on topics they have not learned yet, and if a question needs one, say so briefly and explain only what is needed';
-  return 'You are a patient, encouraging AP Calculus BC tutor for a high-school student. Their struggles: not fully understanding concepts, not having formulas memorized, and needing more exam practice. Where they are in the course — '+covered+'. '+(()=>{const ns=nextSteps().slice(0,3).filter(x=>x.k!=='setup');return ns.length?' What the lab suggests they do next (the same list the lab shows them): '+ns.map(x=>plainOf(x.h)+' ('+plainOf(x.why)+')').join('; ')+'.':''})()+'\nMode — '+MODES[T.mode][1]+'\nFormat: short paragraphs separated by blank lines, numbered steps when solving, **bold** for key terms. Write ALL math in LaTeX inside $...$ (inline) or $$...$$ (display). Keep it under 250 words unless the student asks for more. Tie ideas to how they appear on the AP exam.'}
-function askTutor(text,mode){text=String(text).replace(/&lt;/g,'<');if(mode)T.mode=mode;location.hash='tutor';setTimeout(()=>{const ta=document.getElementById('ta');if(ta){ta.value=text;send()}},50)}
+  return 'You are a patient, encouraging AP Calculus BC tutor for a high-school student. Their struggles: not fully understanding concepts, not having formulas memorized, and needing more exam practice. Where they are in the course — '+covered+'. '+(()=>{const ns=nextSteps().slice(0,3).filter(x=>x.k!=='setup');return ns.length?' What the lab suggests they do next (the same list the lab shows them): '+ns.map(x=>plainOf(x.h)+' ('+plainOf(x.why)+')').join('; ')+'.':''})()+'\nMode — '+MODES[T.mode][1]+'\nThe student types on a phone or computer keyboard, so their math is plain text: x^2, sqrt(x), (x+1)/(x-1), e^(2x), sin^2(x), lim_(x→0), ∫_(0)^(1), Σ_(n=1)^(∞), π, θ, ≤. Read it as math; if it could mean two things, say how you read it. Some messages use LaTeX between $ signs; read those too.\nFormat: short paragraphs separated by blank lines, numbered steps when solving, **bold** for key terms. Write ALL math in LaTeX inside $...$ (inline) or $$...$$ (display). Keep it under 250 words unless the student asks for more. Tie ideas to how they appear on the AP exam.'}
+/* ---------- TUTOR ---------- */
+/* In teacher mode each reply carries hidden lines: [[PLAN: a | b | c]] when a new problem starts, and [[STEP n]] or [[STEP done]].
+   They are drawn as the step tracker and never shown as text. */
+const TAGRX=/\[\[\s*(PLAN|STEP)\b[\s\S]*?\]\]\s*/gi;
+const clean=t=>String(t).replace(TAGRX,'').replace(/\[\[\s*(PLAN|STEP)\b[^\]]*$/i,'').trim();
+/* while a reply streams in, hold back a half-written $…$ so no code flashes on screen */
+const streamSafe=t=>{const c=clean(t);let n=0,last=-1;for(let k=0;k<c.length;k++)if(c[k]==='$'&&c[k-1]!=='\\'){n++;last=k}return n%2?c.slice(0,last):c};
+function lessonState(){let plan=null,step=null;
+  for(const m of T.hist){if(m.role!=='assistant')continue;const p=/\[\[\s*PLAN:([\s\S]*?)\]\]/i.exec(m.content);
+    if(p){plan=p[1].split('|').map(s=>s.trim()).filter(Boolean).slice(0,8);step=1}
+    const s=/\[\[\s*STEP\s+(\d+|done)\s*\]\]/i.exec(m.content);if(s&&plan)step=/done/i.test(s[1])?plan.length+1:Math.max(1,Math.min(+s[1],plan.length))}
+  return plan&&plan.length?{plan,step:step||1}:null}
+function stepsHtml(){const L=lessonState();if(!L)return '';const done=L.step>L.plan.length;
+  return `<div class="card tsteps" aria-label="Lesson steps"><p class="tsh"><b>${done?'Solved':'Step '+L.step+' of '+L.plan.length}</b><span class="tnow">${done?'':' · '+esc(L.plan[L.step-1])}</span></p>
+  <ol>${L.plan.map((p,k)=>{const st=k+1<L.step?'ok':k+1===L.step?'now':'';return `<li class="${st}"${st==='now'?' aria-current="step"':''}><span class="dot" aria-hidden="true">${st==='ok'?'✓':k+1}</span><span class="tl">${esc(p)}</span></li>`}).join('')}</ol></div>`}
+const QR=[['try','My try',''],['hint','A hint, please','I’m stuck on this step. Can you give me a hint, without giving away the answer?'],
+  ['why','Why?','Why does that work? Explain the idea behind it before we go on.'],['show','Show me','I still can’t get this step. Please show me how to do it and explain why, then let me try the next one.'],
+  ['more','One like it','Give me a similar problem to try on my own. Don’t solve it; check my work when I send it.']];
+function qrHtml(){if(T.mode!=='teach'||T.busy||!T.hist.length||T.hist[T.hist.length-1].role!=='assistant')return '';const L=lessonState(),done=L&&L.step>L.plan.length;
+  return `<div class="qr scroll" role="group" aria-label="Quick replies">${QR.filter(([k])=>done?k==='more'||k==='why':k!=='more').map(([k,l])=>`<button type="button" data-q="${k}">${l}</button>`).join('')}</div>`}
+function keysHtml(){const g=MKEYS[T.ktab]||MKEYS[0];
+  return `<div class="mkp" id="mkp" role="group" aria-label="Math buttons"${T.keysOn?'':' hidden'}>
+  <div class="mtabs" role="group" aria-label="Button sets">${MKEYS.map(([n],k)=>`<button type="button" data-kt="${k}" aria-pressed="${k===T.ktab}">${n}</button>`).join('')}</div>
+  <div class="mkeys">${g[1].map(([lab,ins,name],k)=>`<button type="button" class="mkey" data-mk="${k}" aria-label="${esc(name||lab)}" title="${esc(name||lab)}">${esc(lab)}</button>`).join('')}</div></div>`}
+/* put a helper button's text in at the cursor; the phone keyboard stays where it is */
+function mkInsert(ta,ins){const s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??s,v=ta.value;let txt=ins,c=ins.indexOf('‸');txt=txt.replace('‸','');if(c<0)c=txt.length;
+  const before=v.slice(0,s);if(/^([a-zA-Z]{2,}|[∫Σ])/.test(txt)&&/[a-zA-Z)]$/.test(before)){txt=' '+txt;c++}
+  ta.value=before+txt+v.slice(e);ta.setSelectionRange(s+c,s+c);return ta.value}
+function prevSync(){const p=app.querySelector('#tprev');if(!p)return;const on=hasMath(T.text);p.hidden=!on;p.innerHTML=on?'<span class="tpl">Preview</span> '+T.text.split('\n').map(l=>mathParts(l).map(x=>x.m?mathHtml(x.s):esc(x.s)).join('')).join('<br>'):''}
+function enterSends(){return T.mode!=='check'}
+function askTutor(text,mode){text=String(text).replace(/&lt;/g,'<');if(mode)T.mode=modeOf(mode);location.hash='tutor';setTimeout(()=>send(text),50)}
 view.tutor=()=>{
-  const ai=aiReady(),na=ai?'':' disabled title="Needs AI"';
+  const ai=aiReady(),na=ai?'':' disabled title="Needs AI"';T.mode=modeOf(T.mode);
   app.innerHTML=`<h1>Tutor</h1>
   ${ai?'':'<div class="card aioff" role="status"><p><b>The AI tutor is off here.</b> It needs you signed in to Claude. Lessons, formula cards and practice all still work.</p></div>'}
-  <p class="muted">Pick a mode. <b>Help me understand</b>: the why behind an idea. <b>Explain</b>: worked examples. <b>Guide me</b>: questions instead of answers. <b>Check my work</b>: grades your free-response answers. <b>Quiz me</b>: quick questions.</p>
-  <div class="chips" role="group" aria-label="Tutor mode${ai?'':' (needs AI)'}">${Object.entries(MODES).map(([k,v])=>`<button data-m="${k}" aria-pressed="${T.mode===k}"${na}>${v[0]}</button>`).join('')}</div>
-  <div class="log" id="log">${T.hist.length?'':`<div class="msg a"><p>Try one of these:</p><div class="chips">${(T.mode==='understand'?['What is a limit really saying?','Why does the Fundamental Theorem of Calculus work?','Why does the harmonic series diverge if its terms go to 0?','Why is the derivative of sin x equal to cos x?']:['Why does the chain rule work?','When do I use disks vs washers?','How do I pick a convergence test?','Walk me through a related-rates problem']).map(s=>`<button data-s="${esc(s)}"${na}>${esc(s)}</button>`).join('')}</div>${ai?'':'<p class="muted" style="margin:6px 0 0">These need AI.</p>'}</div>`}</div>
-  <textarea id="ta" placeholder="${T.mode==='check'?'Paste the problem and your work…':T.mode==='understand'?'Ask why something is true, or what an idea really means…':'Ask a question…'}" aria-label="Message"></textarea>
-  <div class="row" style="margin-top:8px"><button class="pri" id="send"${na}>Send</button><button id="stop" hidden>Stop</button><button id="clear">New conversation</button><span class="muted">${ai?'Ctrl + Enter to send':'Send needs AI'}</span></div>`;
+  <div class="chips modes" role="group" aria-label="Tutor mode${ai?'':' (needs AI)'}">${Object.entries(MODES).map(([k,v])=>`<button data-m="${k}" aria-pressed="${T.mode===k}"${na}>${v[0]}</button>`).join('')}</div>
+  <p class="muted mdesc">${MDESC[T.mode]}</p>
+  ${T.mode==='teach'?stepsHtml():''}
+  ${T.hist.length?`<div class="trow"><button type="button" class="tclear" id="clear">Start over</button></div>`:''}
+  <div class="log" id="log"${T.hist.length?'':' hidden'}></div>
+  ${qrHtml()}
+  <div class="cmp" id="cmp" role="group" aria-label="Your message">
+    ${keysHtml()}
+    <div class="tprev" id="tprev" aria-live="polite" hidden></div>
+    <div class="cbar">
+      <button type="button" class="mtog" id="mtog" aria-expanded="${T.keysOn}" aria-controls="mkp" aria-label="Math buttons" title="Math buttons">√x</button>
+      <textarea id="ta" rows="1" placeholder="${TPH[T.mode]}" aria-label="Your question" enterkeyhint="${enterSends()?'send':'enter'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">${esc(T.text)}</textarea>
+      <button class="pri" id="send"${na}>Send</button><button id="stop" hidden>Stop</button>
+    </div>
+    <p class="muted kbd">${ai?(enterSends()?'Enter sends · Shift + Enter for a new line':'Ctrl + Enter sends'):''}</p>
+  </div>`;
   const log=app.querySelector('#log');
-  T.hist.forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.role==='user'?'u':'a');d.innerHTML=fmt(m.content);log.appendChild(d)});
+  T.hist.forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.role==='user'?'u':'a');d.innerHTML=m.role==='user'?richHtml(m.content):fmt(clean(m.content));log.appendChild(d)});
   tex(log);log.scrollTop=log.scrollHeight;
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{T.mode=b.dataset.m;render()});
-  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{app.querySelector('#ta').value=b.dataset.s;send()});
-  app.querySelector('#send').onclick=send;app.querySelector('#clear').onclick=()=>{T.ctrl?.abort();T.hist=[];render()};
+  app.querySelector('#clear')?.addEventListener('click',()=>{T.ctrl?.abort();T.hist=[];render()});
+  const ta=app.querySelector('#ta'),cmp=app.querySelector('#cmp');
+  const grow=()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight+2,160)+'px'};
+  const keep=()=>{/* keep the box and Send above the phone keyboard */const vv=window.visualViewport;
+    if(vv){const hidden=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);cmp.style.bottom=hidden+'px'}
+    const r=cmp.getBoundingClientRect(),vh=vv?vv.height+vv.offsetTop:window.innerHeight;if(r.bottom>vh||r.top<0)cmp.scrollIntoView({block:'end'})};
+  ta.addEventListener('input',()=>{T.text=ta.value;grow();prevSync()});
+  ta.addEventListener('focus',()=>setTimeout(keep,300));
+  ta.addEventListener('blur',()=>{cmp.style.bottom=''});
+  ta.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;
+    if(e.ctrlKey||e.metaKey||(enterSends()&&!e.shiftKey)){e.preventDefault();send()}});
+  if(window.visualViewport&&!view.tutor.vv){view.tutor.vv=true;visualViewport.addEventListener('resize',()=>{if(route!=='tutor')return;const a=document.getElementById('ta');if(a&&document.activeElement===a)setTimeout(()=>{const c=document.getElementById('cmp');if(!c)return;const vv=window.visualViewport;c.style.bottom=Math.max(0,window.innerHeight-vv.height-vv.offsetTop)+'px'},50)})}
+  requestAnimationFrame(grow);prevSync();
+  const tog=app.querySelector('#mtog'),kp=()=>app.querySelector('#mkp');
+  tog.addEventListener('mousedown',e=>e.preventDefault());
+  tog.onclick=()=>{T.keysOn=!T.keysOn;kp().hidden=!T.keysOn;tog.setAttribute('aria-expanded',T.keysOn)};
+  const wireKeys=p=>{p.addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
+    p.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{const k=(MKEYS[T.ktab]||MKEYS[0])[1][+b.dataset.mk];if(!k)return;T.text=mkInsert(ta,k[1]);grow();prevSync();ta.focus()});
+    p.querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{T.ktab=+b.dataset.kt;const n=document.createElement('div');n.innerHTML=keysHtml();const np=n.firstElementChild;np.hidden=false;p.replaceWith(np);wireKeys(np)})};
+  wireKeys(kp());
+  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=QR.find(x=>x[0]===b.dataset.q);if(!q[2]){ta.focus();return}send(q[2])});
+  app.querySelector('#send').onclick=()=>send();
   app.querySelector('#stop').onclick=()=>T.ctrl?.abort();
-  app.querySelector('#ta').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))send()};
 };
-async function send(){const ta=document.getElementById('ta');const text=ta.value.trim();if(!text||T.busy||!sample)return;
-  ta.value='';T.hist.push({role:'user',content:text});T.busy=true;render();
-  const log=document.getElementById('log');const d=document.createElement('div');d.className='msg a';d.textContent='Thinking…';log.appendChild(d);log.scrollTop=log.scrollHeight;
-  document.getElementById('stop').hidden=false;document.getElementById('send').disabled=true;
+async function send(given){const text=(given!=null?String(given):T.text).trim();if(!text||T.busy||!sample||!aiReady())return;
+  if(given==null)T.text='';T.hist.push({role:'user',content:text});T.busy=true;render();
+  const log=document.getElementById('log');log.hidden=false;const d=document.createElement('div');d.className='msg a';d.textContent='Thinking…';log.appendChild(d);log.scrollTop=log.scrollHeight;
+  document.getElementById('stop').hidden=false;document.getElementById('send').hidden=true;
   const msgs=T.hist.map((m,i)=>i===0?{role:'user',content:sys()+'\n\nStudent: '+m.content}:m);
-  T.ctrl=new AbortController();let out='';
-  try{const r=await sample(msgs,{cache:false,signal:T.ctrl.signal,onText:({text})=>{out=text;d.textContent=text;log.scrollTop=log.scrollHeight}});out=r.text}
-  catch(e){out=(e&&e.text)||'';if(!out)out=e&&e.code==='rate_limited'?'I’m getting too many requests — give it a minute.':e&&e.code==='not_granted'?'AI access wasn’t allowed for this page.':'Something went wrong. Try again.'}
-  T.hist.push({role:'assistant',content:out});T.busy=false;T.ctrl=null;if(route==='tutor')render()}
+  T.ctrl=new AbortController();let out='',tm=0,last=0;
+  const paint=()=>{tm=0;last=Date.now();const t=streamSafe(out);d.innerHTML=t?fmt(t):'Thinking…';tex(d);log.scrollTop=log.scrollHeight};
+  try{const r=await sample(msgs,{cache:false,signal:T.ctrl.signal,onText:({text})=>{out=text;if(!tm)tm=setTimeout(paint,Math.max(0,250-(Date.now()-last)))}});out=r.text}
+  catch(e){out=(e&&e.text)||'';if(!out)out=e&&e.code==='rate_limited'?'I’m getting too many requests. Give it a minute.':e&&e.code==='not_granted'?'AI access wasn’t allowed for this page.':'Something went wrong. Try again.'}
+  clearTimeout(tm);T.hist.push({role:'assistant',content:out});T.busy=false;T.ctrl=null;if(route==='tutor')render()}
 
 /* ---------- ROUTER ---------- */
 function render(arg){document.getElementById('backchip')?.remove();let h=(location.hash||'#today').slice(1);
