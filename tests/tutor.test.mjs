@@ -68,3 +68,11 @@ test('the Tutor saves nothing new to your progress',async()=>{const p=await open
   const before=p.w.localStorage.getItem('calcbc');await p.typePhone(p.$('#ta'),'x^2');p.key(p.$('#ta'),'Enter');await sleep(250);
   const after=p.w.localStorage.getItem('calcbc');const keys=s=>s?Object.keys(JSON.parse(s)):[];
   assert.deepEqual(keys(after).filter(k=>k!=='updated'&&k!=='days'),keys(before).filter(k=>k!=='updated'&&k!=='days'));p.close()});
+
+test('math buttons: ✕ hides them, √x brings them back, and the choice is kept while the page is open',async()=>{const p=await openApp({width:375,hash:'#tutor'});
+  p.$('#mtog').click();assert.ok(!p.$('#mkp').hidden);assert.ok(p.$('#mkp [data-mx]'),'a ✕ button');
+  p.$('#mkp [data-mx]').click();assert.ok(p.$('#mkp').hidden,'✕ hides them');assert.equal(p.$('#mtog').getAttribute('aria-expanded'),'false');
+  await p.go('#today');await p.go('#tutor');assert.ok(p.$('#mkp').hidden,'still hidden after leaving and coming back');
+  p.$('#mtog').click();await p.go('#today');await p.go('#tutor');assert.ok(!p.$('#mkp').hidden,'shown again, and that is kept too');
+  assert.deepEqual(p.$$('#mkp [data-kt] .tshort').map(x=>x.textContent),['Basic','Calc','Trig'],'short set names for the one-row view');
+  assert.deepEqual(p.errors,[]);p.close()});

@@ -514,6 +514,32 @@ body.padmode .frq section.fpart:not(.padon){display:none}
 .mkeys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .mkey{font-weight:400;font-size:17px;padding:2px 4px;min-height:44px;border-color:var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;touch-action:manipulation}
 .mkey:active{background:var(--tint)}
+.mtabs .mx{flex:0 0 auto;order:9;min-width:40px;padding:4px 8px;font-size:15px;color:var(--soft)}
+.mtabs .tshort{display:none}
+/* Tutor with the phone keyboard open: it fits the part of the screen the keyboard doesn't cover (visualViewport).
+   Only the answer and the message box show; the answer gets all the space that is left.
+   The math buttons become one row that scrolls sideways (same buttons, no grid). */
+body.kbfit{overflow:hidden}
+body.kbfit>header,body.kbfit .skip,body.kbfit .backchip,body.kbfit .toast,body.kbfit .exitfocus{display:none!important}
+body.kbfit main#app{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);margin:0;max-width:none;padding:6px 8px;z-index:40;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+body.kbfit main#app>*:not(#log):not(#cmp){display:none!important}
+body.kbfit #log{flex:1 1 auto;min-height:0;max-height:none;margin:0 0 6px;gap:8px;overscroll-behavior:contain}
+body.kbfit #log[hidden]{display:none}
+body.kbfit #cmp{position:static!important;flex:0 0 auto;margin:auto 0 0;padding:6px;gap:5px;box-shadow:none}
+body.kbfit .cmp .kbd{display:none}
+.tprev .tsep{display:none}
+body.kbfit .tprev{padding:2px 8px;font-size:16px;white-space:nowrap;overflow-y:hidden}
+body.kbfit .tprev .tbr{display:none}body.kbfit .tprev .tsep{display:inline;color:var(--soft)}
+body.kbfit .mkp{display:flex;gap:5px;align-items:center;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;padding:0 0 5px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+body.kbfit .mkp[hidden]{display:none}
+body.kbfit .mtabs,body.kbfit .mkeys{display:contents}
+body.kbfit .mtabs button{flex:0 0 auto;font-size:13px;min-height:38px;padding:2px 8px}
+body.kbfit .mtabs .tlong{display:none}body.kbfit .mtabs .tshort{display:inline}
+body.kbfit .mtabs .mx{order:-1;position:sticky;left:0;z-index:1;background:var(--card);min-width:36px}
+body.kbfit .mkey{flex:0 0 auto;min-width:42px;min-height:38px;padding:2px 6px}
+body.kbfit .mkeys .mkey:first-child{margin-left:4px}
+body.kbfit .cbar textarea{padding:7px 10px;min-height:40px}
+body.kbfit .cbar button{min-height:40px}
 .tsteps{margin:4px 0 14px;padding:12px 16px}.tsh{margin:0 0 8px}
 .tsteps ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
 .tsteps li{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--soft)}
@@ -3101,6 +3127,7 @@ const MKEYS=[
     ['∫','∫ ‸ dx','integral'],['∫ₐᵇ','∫_(‸)^() ','integral from a to b'],['Σ','Σ_(n=1)^(∞) ‸','sum'],['aₙ','a_n','a sub n'],['Δ','Δ','delta'],['±','±','plus or minus']]],
   ['Trig and logs',[['sin','sin(‸)','sine'],['cos','cos(‸)','cosine'],['tan','tan(‸)','tangent'],['sec','sec(‸)','secant'],['csc','csc(‸)','cosecant'],['cot','cot(‸)','cotangent'],
     ['arcsin','arcsin(‸)','arcsine'],['arctan','arctan(‸)','arctangent'],['ln','ln(‸)','natural log'],['log','log(‸)','log'],['θ','θ','theta'],['°','°','degrees']]]];
+const MSHORT=['Basic','Calc','Trig'];
 /* Plain math to LaTeX, for showing only. It never changes what is sent. */
 const MNAMES={sin:'\\sin',cos:'\\cos',tan:'\\tan',sec:'\\sec',csc:'\\csc',cot:'\\cot',arcsin:'\\arcsin',arccos:'\\arccos',arctan:'\\arctan',
   sinh:'\\sinh',cosh:'\\cosh',tanh:'\\tanh',ln:'\\ln',log:'\\log',exp:'\\exp',lim:'\\lim',max:'\\max',min:'\\min',
@@ -3221,13 +3248,13 @@ function qrHtml(){if(T.mode!=='teach'||T.busy||!T.hist.length||T.hist[T.hist.len
   return `<div class="qr scroll" role="group" aria-label="Quick replies">${QR.filter(([k])=>done?k==='more'||k==='why':k!=='more').map(([k,l])=>`<button type="button" data-q="${k}">${l}</button>`).join('')}</div>`}
 function keysHtml(){const g=MKEYS[T.ktab]||MKEYS[0];
   return `<div class="mkp" id="mkp" role="group" aria-label="Math buttons"${T.keysOn?'':' hidden'}>
-  <div class="mtabs" role="group" aria-label="Button sets">${MKEYS.map(([n],k)=>`<button type="button" data-kt="${k}" aria-pressed="${k===T.ktab}">${n}</button>`).join('')}</div>
+  <div class="mtabs" role="group" aria-label="Button sets">${MKEYS.map(([n],k)=>`<button type="button" data-kt="${k}" aria-pressed="${k===T.ktab}" aria-label="${esc(n)}"><span class="tlong">${n}</span><span class="tshort" aria-hidden="true">${MSHORT[k]||n}</span></button>`).join('')}<button type="button" class="mx" data-mx aria-label="Hide math buttons" title="Hide math buttons">✕</button></div>
   <div class="mkeys">${g[1].map(([lab,ins,name],k)=>`<button type="button" class="mkey" data-mk="${k}" aria-label="${esc(name||lab)}" title="${esc(name||lab)}">${esc(lab)}</button>`).join('')}</div></div>`}
 /* put a helper button's text in at the cursor; the phone keyboard stays where it is */
 function mkInsert(ta,ins){const s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??s,v=ta.value;let txt=ins,c=ins.indexOf('‸');txt=txt.replace('‸','');if(c<0)c=txt.length;
   const before=v.slice(0,s);if(/^([a-zA-Z]{2,}|[∫Σ])/.test(txt)&&/[a-zA-Z)]$/.test(before)){txt=' '+txt;c++}
   ta.value=before+txt+v.slice(e);ta.setSelectionRange(s+c,s+c);return ta.value}
-function prevSync(){const p=app.querySelector('#tprev');if(!p)return;const on=hasMath(T.text);p.hidden=!on;p.innerHTML=on?'<span class="tpl">Preview</span> '+T.text.split('\n').map(l=>mathParts(l).map(x=>x.m?mathHtml(x.s):esc(x.s)).join('')).join('<br>'):''}
+function prevSync(){const p=app.querySelector('#tprev');if(!p)return;const on=hasMath(T.text);p.hidden=!on;p.innerHTML=on?'<span class="tpl">Preview</span> '+T.text.split('\n').map(l=>mathParts(l).map(x=>x.m?mathHtml(x.s):esc(x.s)).join('')).join('<br class="tbr"><span class="tsep" aria-hidden="true"> | </span>'):'';if(on&&document.body.classList.contains('kbfit'))p.scrollLeft=p.scrollWidth}
 function enterSends(){return T.mode!=='check'}
 function askTutor(text,mode){text=String(text).replace(/&lt;/g,'<');if(mode)T.mode=modeOf(mode);location.hash='tutor';setTimeout(()=>send(text),50)}
 view.tutor=()=>{
@@ -3256,25 +3283,29 @@ view.tutor=()=>{
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{T.mode=b.dataset.m;render()});
   app.querySelector('#clear')?.addEventListener('click',()=>{T.ctrl?.abort();T.hist=[];render()});
   const ta=app.querySelector('#ta'),cmp=app.querySelector('#cmp');
-  const grow=()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight+2,160)+'px'};
-  const keep=()=>{/* keep the box and Send above the phone keyboard */const vv=window.visualViewport;
+  const grow=tGrow;
+  const keep=()=>{/* keep the box and Send above the phone keyboard */if(document.body.classList.contains('kbfit'))return;const vv=window.visualViewport;
     if(vv){const hidden=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);cmp.style.bottom=hidden+'px'}
     const r=cmp.getBoundingClientRect(),vh=vv?vv.height+vv.offsetTop:window.innerHeight;if(r.bottom>vh||r.top<0)cmp.scrollIntoView({block:'end'})};
   ta.addEventListener('input',()=>{T.text=ta.value;grow();prevSync()});
-  ta.addEventListener('focus',()=>setTimeout(keep,300));
-  ta.addEventListener('blur',()=>{cmp.style.bottom=''});
+  ta.addEventListener('focus',()=>{tFit(true);setTimeout(keep,300)});
+  ta.addEventListener('blur',()=>{cmp.style.bottom='';setTimeout(tFit,150)});
+  log.addEventListener('scroll',()=>{T.stick=log.scrollTop+log.clientHeight>=log.scrollHeight-24},{passive:true});T.stick=true;
   ta.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;
     if(e.ctrlKey||e.metaKey||(enterSends()&&!e.shiftKey)){e.preventDefault();send()}});
   if(window.visualViewport&&!view.tutor.vv){view.tutor.vv=true;visualViewport.addEventListener('resize',()=>{if(route!=='tutor')return;const a=document.getElementById('ta');if(a&&document.activeElement===a)setTimeout(()=>{const c=document.getElementById('cmp');if(!c)return;const vv=window.visualViewport;c.style.bottom=Math.max(0,window.innerHeight-vv.height-vv.offsetTop)+'px'},50)})}
   requestAnimationFrame(grow);prevSync();
   const tog=app.querySelector('#mtog'),kp=()=>app.querySelector('#mkp');
   tog.addEventListener('mousedown',e=>e.preventDefault());
-  tog.onclick=()=>{T.keysOn=!T.keysOn;kp().hidden=!T.keysOn;tog.setAttribute('aria-expanded',T.keysOn)};
+  tog.onclick=()=>{T.keysOn=!T.keysOn;kp().hidden=!T.keysOn;tog.setAttribute('aria-expanded',T.keysOn);tKeep()};
   const wireKeys=p=>{p.addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
+    p.querySelector('[data-mx]').onclick=()=>{T.keysOn=false;p.hidden=true;tog.setAttribute('aria-expanded','false');if(document.activeElement!==ta)tog.focus();tKeep()};
     p.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{const k=(MKEYS[T.ktab]||MKEYS[0])[1][+b.dataset.mk];if(!k)return;T.text=mkInsert(ta,k[1]);grow();prevSync();ta.focus()});
-    p.querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{T.ktab=+b.dataset.kt;const n=document.createElement('div');n.innerHTML=keysHtml();const np=n.firstElementChild;np.hidden=false;p.replaceWith(np);wireKeys(np)})};
+    p.querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{T.ktab=+b.dataset.kt;const n=document.createElement('div');n.innerHTML=keysHtml();const np=n.firstElementChild;np.hidden=false;p.replaceWith(np);wireKeys(np);np.scrollLeft=0})};
   wireKeys(kp());
   app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=QR.find(x=>x[0]===b.dataset.q);if(!q[2]){ta.focus();return}send(q[2])});
+  /* Send and Stop keep the focus in the box, so the phone keyboard stays open */
+  app.querySelectorAll('#send,#stop').forEach(x=>x.addEventListener('mousedown',e=>{if(document.activeElement===ta)e.preventDefault()}));
   app.querySelector('#send').onclick=()=>send();
   app.querySelector('#stop').onclick=()=>T.ctrl?.abort();
 };
@@ -3284,10 +3315,32 @@ async function send(given){const text=(given!=null?String(given):T.text).trim();
   document.getElementById('stop').hidden=false;document.getElementById('send').hidden=true;
   const msgs=T.hist.map((m,i)=>i===0?{role:'user',content:sys()+'\n\nStudent: '+m.content}:m);
   T.ctrl=new AbortController();let out='',tm=0,last=0;
-  const paint=()=>{tm=0;last=Date.now();const t=streamSafe(out);d.innerHTML=t?fmt(t):'Thinking…';tex(d);log.scrollTop=log.scrollHeight};
+  const paint=()=>{tm=0;last=Date.now();const t=streamSafe(out);d.innerHTML=t?fmt(t):'Thinking…';tex(d);tKeep()};
   try{const r=await sample(msgs,{cache:false,signal:T.ctrl.signal,onText:({text})=>{out=text;if(!tm)tm=setTimeout(paint,Math.max(0,250-(Date.now()-last)))}});out=r.text}
   catch(e){out=(e&&e.text)||'';if(!out)out=e&&e.code==='rate_limited'?'I’m getting too many requests. Give it a minute.':e&&e.code==='not_granted'?'AI access wasn’t allowed for this page.':'Something went wrong. Try again.'}
   clearTimeout(tm);T.hist.push({role:'assistant',content:out});T.busy=false;T.ctrl=null;if(route==='tutor')render()}
+
+/* ---------- TUTOR ON A PHONE WITH THE KEYBOARD OPEN ----------
+   While you type on a phone (the text box has focus), body.kbfit makes the Tutor fit the part of the screen
+   the keyboard doesn't cover (visualViewport): the answer gets all the space that is left above the message box. */
+const TFIT=window.matchMedia?matchMedia('(max-width:700px),(pointer:coarse)'):{matches:false};
+/* the text box grows with what you type: up to 3 lines on a phone (then it scrolls), up to 160px on bigger screens */
+function tGrow(){const ta=document.getElementById('ta');if(!ta)return;const cs=getComputedStyle(ta);
+  let lh=parseFloat(cs.lineHeight);if(!(lh>5))lh=(parseFloat(cs.fontSize)||17)*1.4;
+  const bd=(parseFloat(cs.borderTopWidth)||0)+(parseFloat(cs.borderBottomWidth)||0),pad=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0);
+  const max=TFIT.matches?Math.ceil(lh*3+pad+bd):160;
+  ta.style.height='auto';const want=ta.scrollHeight+bd,h=Math.min(want,max);ta.style.height=h+'px';ta.style.overflowY=want>h+1?'auto':'hidden';tKeep()}
+/* keep the newest part of the answer in view */
+function tKeep(force){const log=document.getElementById('log');if(log&&!log.hidden&&(force||T.stick!==false))log.scrollTop=log.scrollHeight}
+function tFit(force){const b=document.body;if(!b)return;const vv=window.visualViewport,ta=document.getElementById('ta'),cmp=document.getElementById('cmp'),ae=document.activeElement;
+  const on=route==='tutor'&&!!ta&&TFIT.matches&&(ae===ta||!!(cmp&&ae&&cmp.contains(ae)&&b.classList.contains('kbfit')));
+  if(on){const r=document.documentElement.style;r.setProperty('--vvt',Math.round(vv?vv.offsetTop:0)+'px');r.setProperty('--vvh',Math.round(vv?vv.height:innerHeight)+'px')}
+  if(on!==b.classList.contains('kbfit')){b.classList.toggle('kbfit',on);tGrow();tKeep(true)}
+  else if(on){tGrow();if(force)tKeep(true)}}
+if(window.visualViewport){visualViewport.addEventListener('resize',()=>tFit());visualViewport.addEventListener('scroll',()=>tFit())}
+addEventListener('resize',()=>tFit());
+/* other tabs: the fit turns off (it runs after the page is drawn) */
+addEventListener('hashchange',()=>setTimeout(tFit,0));
 
 /* ---------- ROUTER ---------- */
 function render(arg){document.getElementById('backchip')?.remove();let h=(location.hash||'#today').slice(1);
