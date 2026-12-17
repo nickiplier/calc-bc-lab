@@ -610,7 +610,7 @@ const FORM_SRC = String.raw`
 2f :: $\frac{d}{dx}a^x$ :: $a^x\ln a$
 2d :: $\frac{d}{dx}\ln x$ :: $\frac1x$
 2f :: $\frac{d}{dx}\log_a x$ :: $\frac{1}{x\ln a}$
-3a :: Chain rule :: $\frac{d}{dx}f(g(x))=f'(g(x))\,g'(x)$
+3a :: Chain rule :: $\frac{d}{dx}f(g(x))=f'(g(x))\,g'(x)$, or $\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$
 3c :: Derivative of an inverse function :: $\displaystyle(f^{-1})'(a)=\frac{1}{f'\!\left(f^{-1}(a)\right)}$
 3c :: $\frac{d}{dx}\arcsin x$ :: $\displaystyle\frac{1}{\sqrt{1-x^2}}$
 3c :: $\frac{d}{dx}\arccos x$ :: $\displaystyle-\frac{1}{\sqrt{1-x^2}}$
@@ -622,7 +622,7 @@ const FORM_SRC = String.raw`
 5a :: Mean Value Theorem :: $f$ continuous on $[a,b]$, differentiable on $(a,b)$ $\Rightarrow$ $f'(c)=\dfrac{f(b)-f(a)}{b-a}$ for some $c$ in $(a,b)$
 5a :: Extreme Value Theorem :: $f$ continuous on $[a,b]$ $\Rightarrow$ $f$ has an absolute max and min on $[a,b]$
 5b :: First derivative test (relative max) :: $f'$ changes from positive to negative at $c$
-5c :: Second derivative test :: $f'(c)=0$ and $f''(c)<0\Rightarrow$ rel. max; $f''(c)>0\Rightarrow$ rel. min
+5c :: Second derivative test :: $f'(c)=0$ and $f''(c)<0\Rightarrow$ rel. max; $f''(c)>0\Rightarrow$ rel. min; $f''(c)=0\Rightarrow$ the test tells you nothing
 5c :: Point of inflection :: Where $f''$ changes sign (equivalently, $f'$ changes from increasing to decreasing or back)
 6b :: Fundamental Theorem, part 2 :: $\displaystyle\int_a^bf(x)\,dx=F(b)-F(a)$ where $F'=f$
 6b :: $\displaystyle\frac{d}{dx}\int_a^{g(x)}f(t)\,dt$ :: $f(g(x))\,g'(x)$
@@ -661,10 +661,10 @@ const FORM_SRC = String.raw`
 10e :: Ratio test :: $L=\lim\left|\frac{a_{n+1}}{a_n}\right|$: $L<1$ converges abs.; $L>1$ diverges; $L=1$ inconclusive
 10e :: Absolute vs conditional convergence :: Absolute: $\sum|a_n|$ converges. Conditional: $\sum a_n$ converges but $\sum|a_n|$ diverges
 10f :: Taylor series of $f$ about $x=a$ :: $\displaystyle\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n$
-10f :: Lagrange error bound :: $|R_n(x)|\le\dfrac{\max|f^{(n+1)}|}{(n+1)!}|x-a|^{n+1}$
-10h :: Maclaurin series for $e^x$ :: $1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots$
-10h :: Maclaurin series for $\sin x$ :: $x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots$
-10h :: Maclaurin series for $\cos x$ :: $1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\cdots$
+10f :: Lagrange error bound :: $|R_n(x)|\le\dfrac{M}{(n+1)!}|x-a|^{n+1}$, where $M\ge|f^{(n+1)}(z)|$ for every $z$ between $a$ and $x$
+10h :: Maclaurin series for $e^x$ :: $1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots$ for all $x$
+10h :: Maclaurin series for $\sin x$ :: $x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots$ for all $x$
+10h :: Maclaurin series for $\cos x$ :: $1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\cdots$ for all $x$
 10h :: Maclaurin series for $\frac{1}{1-x}$ :: $1+x+x^2+x^3+\cdots$ for $|x|<1$
 10h :: Maclaurin series for $\ln(1+x)$ :: $x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\cdots$ for $-1<x\le1$
 `;
@@ -2240,8 +2240,9 @@ const FCATS=(window.FORM_CATS||'').trim().split('\n').filter(Boolean).map(l=>{co
 const catsOf=u=>FCATS.filter(k=>k.u===+u);
 /* A new card (c72+) only counts toward mastery once you've seen it, so adding cards never lowers a saved score. */
 const counted=c=>!isX(c)&&(+c.id.slice(1)<72||!!S.cards[c.id]);
-/* Extra cards: in the textbook but not on the AP exam (CED). Hidden from the bank and reviews unless S.xtra is on. IDs stay. */
-const XTRA=new Set(['c87','c88','c89','c117']);
+/* Extra cards: in the textbook but not on the AP exam (CED). Hidden from the bank and reviews unless S.xtra is on. IDs stay.
+   c87-c89 and c117 (arccot, arcsec, arccsc) were Extra until Dec 2026; they are normal cards now. */
+const XTRA=new Set(['c212']);
 const isX=c=>!!c&&XTRA.has(c.id)&&!S.xtra;
 const PROBS = PROB_SRC.trim().split(/\n---\n/).map((b,i)=>{const o={id:'p'+i};
   for(const l of b.trim().split('\n')){const k=l.slice(0,1),v=lt(l.slice(3));if(k==='u')o.u=+v;else if(k==='q')o.q=v;else if(k==='c')o.c=v.split(' || ');else if(k==='a')o.a=+v;else if(k==='h')o.h=v;else if(k==='s')o.s=v;else if(k==='t')o.t=v.split(',');else if(k==='w')o.w=v.split(' || ');

@@ -11,14 +11,14 @@ class Loader extends ResourceLoader{fetch(url){
   const u=new URL(url);if(u.host==='calc.test'){const f=path.join(ROOT,u.pathname);if(fs.existsSync(f))return Promise.resolve(fs.readFileSync(f))}
   return Promise.resolve(Buffer.from(''))}}
 export const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-/* opts: {ai:false|true, theme:'light'|'dark', hash:'#tutor', width:375, reply:(msgs)=>string} */
+/* opts: {storage:{key:value} saved before the page loads, ai:false|true, theme:'light'|'dark', hash:'#tutor', width:375, reply:(msgs)=>string} */
 export async function openApp(opts={}){const errors=[];const vc=new VirtualConsole();
   vc.on('error',(...a)=>errors.push('console.error: '+a.map(String).join(' ')));
   vc.on('jsdomError',e=>{const m=String(e&&e.message||e);if(/Could not parse CSS stylesheet|Not implemented: (navigation|HTMLCanvasElement|window\.scrollTo)/.test(m))return;errors.push('page error: '+m+(e&&e.detail?' '+(e.detail.stack||e.detail):''))});
   const html=fs.readFileSync(path.join(ROOT,'index.html'),'utf8').replace(/<html([^>]*)>/,(m,a)=>'<html'+a.replace(/\sdata-theme="[^"]*"/,'')+' data-theme="'+(opts.theme||'light')+'">');
   const sent=[];
   const dom=new JSDOM(html,{url:'https://calc.test/index.html'+(opts.hash||''),runScripts:'dangerously',resources:new Loader(),pretendToBeVisual:true,virtualConsole:vc,
-    beforeParse(w){const W=opts.width||1024;Object.defineProperty(w,'innerWidth',{value:W,configurable:true});Object.defineProperty(w,'innerHeight',{value:opts.height||800,configurable:true});
+    beforeParse(w){const W=opts.width||1024;if(opts.storage)for(const [k,v] of Object.entries(opts.storage))w.localStorage.setItem(k,v);Object.defineProperty(w,'innerWidth',{value:W,configurable:true});Object.defineProperty(w,'innerHeight',{value:opts.height||800,configurable:true});
       if(!w.CSS)w.CSS={};if(!w.CSS.escape)w.CSS.escape=s=>String(s).replace(/[^a-zA-Z0-9_-]/g,c=>'\\'+c);
       w.matchMedia=q=>({matches:/max-width:\s*(\d+)/.test(q)?W<=+q.match(/max-width:\s*(\d+)/)[1]:/hover:\s*none/.test(q)?W<600:false,media:q,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}});
       w.HTMLDialogElement&&(w.HTMLDialogElement.prototype.showModal=function(){this.open=true},w.HTMLDialogElement.prototype.show=function(){this.open=true},w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'))});

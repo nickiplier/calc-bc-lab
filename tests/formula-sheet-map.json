@@ -1,0 +1,1647 @@
+{
+"note": "Every formula row of ap-formula-sheet.md, matched to the lab cards that hold it, or the reason it is not added. Made Dec 17, 2026.",
+"rows": [
+{
+"row": 0,
+"starts": "$a^m a^n = a^{m+n}$, $\\ (a^m)^n = a^{mn}",
+"cards": [
+"c197"
+]
+},
+{
+"row": 1,
+"starts": "$\\ln(ab) = \\ln a + \\ln b$, $\\ \\ln\\frac{a",
+"cards": [
+"c198"
+]
+},
+{
+"row": 2,
+"starts": "$e^{\\ln x} = x$ (for $x>0$), $\\ \\ln(e^x)",
+"cards": [
+"c199"
+]
+},
+{
+"row": 3,
+"starts": "$\\log_b x = \\dfrac{\\ln x}{\\ln b}$, $\\qua",
+"cards": [
+"c200"
+]
+},
+{
+"row": 4,
+"starts": "$\\sin\\theta$",
+"cards": [
+"c201"
+]
+},
+{
+"row": 5,
+"starts": "$\\cos\\theta$",
+"cards": [
+"c201"
+]
+},
+{
+"row": 6,
+"starts": "$\\tan\\theta$",
+"cards": [
+"c201"
+]
+},
+{
+"row": 7,
+"starts": "$\\tan x = \\frac{\\sin x}{\\cos x}$, $\\ \\co",
+"cards": [
+"c202"
+]
+},
+{
+"row": 8,
+"starts": "$\\sin^2 x + \\cos^2 x = 1$",
+"cards": [
+"c203"
+]
+},
+{
+"row": 9,
+"starts": "$1 + \\tan^2 x = \\sec^2 x$, $\\quad 1 + \\c",
+"cards": [
+"c203"
+]
+},
+{
+"row": 10,
+"starts": "$\\sin 2x = 2\\sin x\\cos x$",
+"cards": [
+"c204"
+]
+},
+{
+"row": 11,
+"starts": "$\\cos 2x = \\cos^2 x - \\sin^2 x = 2\\cos^2",
+"cards": [
+"c204"
+]
+},
+{
+"row": 12,
+"starts": "$\\sin^2 x = \\dfrac{1-\\cos 2x}{2}$, $\\qua",
+"cards": [
+"c205"
+]
+},
+{
+"row": 13,
+"starts": "$\\arcsin x$ ($\\sin^{-1}x$)",
+"cards": [
+"c206"
+]
+},
+{
+"row": 14,
+"starts": "$\\arccos x$ ($\\cos^{-1}x$)",
+"cards": [
+"c206"
+]
+},
+{
+"row": 15,
+"starts": "$\\arctan x$ ($\\tan^{-1}x$)",
+"cards": [
+"c206"
+]
+},
+{
+"row": 16,
+"starts": "Circle",
+"cards": [
+"c207"
+]
+},
+{
+"row": 17,
+"starts": "Sphere",
+"cards": [
+"c207"
+]
+},
+{
+"row": 18,
+"starts": "Right circular cylinder",
+"cards": [
+"c207"
+]
+},
+{
+"row": 19,
+"starts": "Right circular cone",
+"cards": [
+"c207"
+]
+},
+{
+"row": 20,
+"starts": "Rectangular box",
+"cards": [
+"c207"
+]
+},
+{
+"row": 21,
+"starts": "Triangle",
+"cards": [
+"c208"
+]
+},
+{
+"row": 22,
+"starts": "Trapezoid",
+"cards": [
+"c208"
+]
+},
+{
+"row": 23,
+"starts": "Right triangle",
+"cards": [
+"c209"
+]
+},
+{
+"row": 24,
+"starts": "Similar triangles",
+"cards": [
+"c209"
+]
+},
+{
+"row": 25,
+"starts": "Average rate of change: $\\dfrac{f(b) - f",
+"cards": [
+"c78"
+]
+},
+{
+"row": 26,
+"starts": "$\\displaystyle\\lim_{x\\to c} f(x) = L$ ex",
+"cards": [
+"c72"
+]
+},
+{
+"row": 27,
+"starts": "Limit laws (1.5): $\\lim(f\\pm g)=\\lim f \\",
+"cards": [
+"c73"
+]
+},
+{
+"row": 28,
+"starts": "Direct substitution: if $f$ is continuou",
+"cards": [
+"c158"
+]
+},
+{
+"row": 29,
+"starts": "If substitution gives $\\frac00$: factor ",
+"cards": [
+"c159"
+]
+},
+{
+"row": 30,
+"starts": "$\\displaystyle\\lim_{x\\to0}\\frac{\\sin x}{",
+"cards": [
+"c1",
+"c160"
+]
+},
+{
+"row": 31,
+"starts": "$\\displaystyle\\lim_{x\\to0}\\frac{1-\\cos x",
+"cards": [
+"c2"
+]
+},
+{
+"row": 32,
+"starts": "**Squeeze theorem** (1.8): if $g(x) \\le ",
+"cards": [
+"c74"
+]
+},
+{
+"row": 33,
+"starts": "**Continuity at $x=c$** (1.11): (1) $f(c",
+"cards": [
+"c0"
+]
+},
+{
+"row": 34,
+"starts": "Discontinuities (1.10): removable (hole)",
+"cards": [
+"c75"
+]
+},
+{
+"row": 35,
+"starts": "Removing a discontinuity (1.13): define ",
+"cards": [
+"c161"
+]
+},
+{
+"row": 36,
+"starts": "Vertical asymptote $x = c$ (1.14): $\\lim",
+"cards": [
+"c76"
+]
+},
+{
+"row": 37,
+"starts": "Horizontal asymptote $y = L$ (1.15): $\\l",
+"cards": [
+"c77"
+]
+},
+{
+"row": 38,
+"starts": "Rational function $\\frac{p(x)}{q(x)}$ as",
+"cards": [
+"c4"
+]
+},
+{
+"row": 39,
+"starts": "Growth order as $x\\to\\infty$: $\\ln x \\ll",
+"cards": [
+"c162"
+]
+},
+{
+"row": 40,
+"starts": "**Intermediate Value Theorem** (1.16): i",
+"cards": [
+"c3"
+]
+},
+{
+"row": 41,
+"starts": "**Derivative definition** (2.2): $f'(x) ",
+"cards": [
+"c5"
+]
+},
+{
+"row": 42,
+"starts": "Alternate form at a point: $f'(a) = \\dis",
+"cards": [
+"c79"
+]
+},
+{
+"row": 43,
+"starts": "Estimate from a table (2.3): $f'(a) \\app",
+"cards": [
+"c163"
+]
+},
+{
+"row": 44,
+"starts": "Tangent line at $x=a$ (2.2): $y - f(a) =",
+"cards": [
+"c20"
+]
+},
+{
+"row": 45,
+"starts": "Differentiable ⇒ continuous (2.4); the c",
+"cards": [
+"c80"
+]
+},
+{
+"row": 46,
+"starts": "Constant: $\\frac{d}{dx}[c] = 0$ (2.6)",
+"cards": [
+"c82"
+]
+},
+{
+"row": 47,
+"starts": "**Power rule** (2.5): $\\frac{d}{dx}[x^n]",
+"cards": [
+"c81"
+]
+},
+{
+"row": 48,
+"starts": "Constant multiple, sum, difference (2.6)",
+"cards": [
+"c82"
+]
+},
+{
+"row": 49,
+"starts": "$\\frac{d}{dx}[\\sin x] = \\cos x$, $\\quad ",
+"cards": [
+"c83",
+"c84"
+]
+},
+{
+"row": 50,
+"starts": "$\\frac{d}{dx}[e^x] = e^x$, $\\quad \\frac{",
+"cards": [
+"c85",
+"c13"
+]
+},
+{
+"row": 51,
+"starts": "$\\frac{d}{dx}[a^x] = a^x\\ln a$, $\\quad \\",
+"cards": [
+"c12",
+"c14"
+]
+},
+{
+"row": 52,
+"starts": "$\\frac{d}{dx}[\\ln\\lvert x\\rvert] = \\frac",
+"cards": [
+"c164"
+]
+},
+{
+"row": 53,
+"starts": "**Product rule** (2.8): $(fg)' = f'g + f",
+"cards": [
+"c6"
+]
+},
+{
+"row": 54,
+"starts": "**Quotient rule** (2.9): $\\left(\\dfrac f",
+"cards": [
+"c7"
+]
+},
+{
+"row": 55,
+"starts": "$\\frac{d}{dx}[\\tan x] = \\sec^2 x$, $\\qua",
+"cards": [
+"c8",
+"c11"
+]
+},
+{
+"row": 56,
+"starts": "$\\frac{d}{dx}[\\sec x] = \\sec x\\tan x$, $",
+"cards": [
+"c9",
+"c10"
+]
+},
+{
+"row": 57,
+"starts": "**Chain rule** (3.1): $\\frac{d}{dx}[f(g(",
+"cards": [
+"c15"
+]
+},
+{
+"row": 58,
+"starts": "Chain-rule forms: $\\frac{d}{dx}[u^n] = n",
+"cards": [
+"c165"
+]
+},
+{
+"row": 59,
+"starts": "**Implicit differentiation** (3.2): diff",
+"cards": [
+"c86"
+]
+},
+{
+"row": 60,
+"starts": "**Inverse function derivative** (3.3): i",
+"cards": [
+"c16"
+]
+},
+{
+"row": 61,
+"starts": "$\\frac{d}{dx}[\\arcsin x] = \\dfrac{1}{\\sq",
+"cards": [
+"c17",
+"c18"
+]
+},
+{
+"row": 62,
+"starts": "$\\frac{d}{dx}[\\arctan x] = \\dfrac{1}{1+x",
+"cards": [
+"c19",
+"c87"
+]
+},
+{
+"row": 63,
+"starts": "$\\frac{d}{dx}[\\text{arcsec}\\, x] = \\dfra",
+"cards": [
+"c88",
+"c89"
+]
+},
+{
+"row": 64,
+"starts": "Higher-order derivatives (3.6): $f''(x) ",
+"cards": [
+"c90"
+]
+},
+{
+"row": 65,
+"starts": "Second derivative implicitly: differenti",
+"cards": [
+"c90"
+]
+},
+{
+"row": 66,
+"starts": "$f'(a)$ = instantaneous rate of change a",
+"cards": [
+"c91"
+]
+},
+{
+"row": 67,
+"starts": "Straight-line motion (4.2): $v(t) = x'(t",
+"cards": [
+"c23"
+]
+},
+{
+"row": 68,
+"starts": "Speed $= \\lvert v(t)\\rvert$",
+"cards": [
+"c92"
+]
+},
+{
+"row": 69,
+"starts": "Speeding up when $v$ and $a$ have the **",
+"cards": [
+"c22"
+]
+},
+{
+"row": 70,
+"starts": "Particle at rest: $v = 0$; changes direc",
+"cards": [
+"c93"
+]
+},
+{
+"row": 71,
+"starts": "**Related rates** (4.4, 4.5): write an e",
+"cards": [
+"c94"
+]
+},
+{
+"row": 72,
+"starts": "**Linearization** (4.6): $L(x) = f(a) + ",
+"cards": [
+"c20"
+]
+},
+{
+"row": 73,
+"starts": "Tangent line estimate is an **underestim",
+"cards": [
+"c95"
+]
+},
+{
+"row": 74,
+"starts": "**L'Hôpital's Rule** (4.7): if $\\lim \\fr",
+"cards": [
+"c21"
+]
+},
+{
+"row": 75,
+"starts": "**Mean Value Theorem** (5.1): if $f$ is ",
+"cards": [
+"c24"
+]
+},
+{
+"row": 76,
+"starts": "Rolle's Theorem (special case of MVT): i",
+"cards": [
+"c167"
+]
+},
+{
+"row": 77,
+"starts": "**Extreme Value Theorem** (5.2): if $f$ ",
+"cards": [
+"c25"
+]
+},
+{
+"row": 78,
+"starts": "Critical point (5.2): $f'(c) = 0$ or $f'",
+"cards": [
+"c96"
+]
+},
+{
+"row": 79,
+"starts": "Increasing where $f' > 0$; decreasing wh",
+"cards": [
+"c97"
+]
+},
+{
+"row": 80,
+"starts": "**First derivative test** (5.4): $f'$ ch",
+"cards": [
+"c26",
+"c98"
+]
+},
+{
+"row": 81,
+"starts": "**Candidates test / closed interval meth",
+"cards": [
+"c100"
+]
+},
+{
+"row": 82,
+"starts": "Concave up where $f'' > 0$ ($f'$ increas",
+"cards": [
+"c99"
+]
+},
+{
+"row": 83,
+"starts": "Point of inflection: $f''$ changes sign ",
+"cards": [
+"c28"
+]
+},
+{
+"row": 84,
+"starts": "**Second derivative test** (5.7): $f'(c)",
+"cards": [
+"c27"
+]
+},
+{
+"row": 85,
+"starts": "Reading $f$ from the graph of $f'$ (5.9)",
+"cards": [
+"c169"
+]
+},
+{
+"row": 86,
+"starts": "**Optimization** (5.10, 5.11): write the",
+"cards": [
+"c168"
+]
+},
+{
+"row": 87,
+"starts": "Implicit relations (5.12): horizontal ta",
+"cards": [
+"c166"
+]
+},
+{
+"row": 88,
+"starts": "Area under a rate = accumulated change (",
+"cards": [
+"c137"
+]
+},
+{
+"row": 89,
+"starts": "Equal subintervals: $\\Delta x = \\dfrac{b",
+"cards": [
+"c101",
+"c155"
+]
+},
+{
+"row": 90,
+"starts": "Left sum: $\\Delta x\\,[f(x_0) + f(x_1) + ",
+"cards": [
+"c101"
+]
+},
+{
+"row": 91,
+"starts": "Right sum: $\\Delta x\\,[f(x_1) + f(x_2) +",
+"cards": [
+"c102"
+]
+},
+{
+"row": 92,
+"starts": "Midpoint sum: $\\Delta x\\,\\sum f\\left(\\fr",
+"cards": [
+"c103"
+]
+},
+{
+"row": 93,
+"starts": "**Trapezoidal sum**: $\\dfrac{\\Delta x}{2",
+"cards": [
+"c104",
+"c38"
+]
+},
+{
+"row": 94,
+"starts": "$f$ increasing: left sum underestimates,",
+"cards": [
+"c105"
+]
+},
+{
+"row": 95,
+"starts": "$f$ concave up: trapezoid overestimates,",
+"cards": [
+"c105"
+]
+},
+{
+"row": 96,
+"starts": "Definite integral as a limit (6.3): $\\di",
+"cards": [
+"c106",
+"c155"
+]
+},
+{
+"row": 97,
+"starts": "**FTC part 1** (6.4): $\\dfrac{d}{dx}\\dis",
+"cards": [
+"c110"
+]
+},
+{
+"row": 98,
+"starts": "With chain rule: $\\dfrac{d}{dx}\\displays",
+"cards": [
+"c30"
+]
+},
+{
+"row": 99,
+"starts": "Both limits variable: $\\dfrac{d}{dx}\\dis",
+"cards": [
+"c170"
+]
+},
+{
+"row": 100,
+"starts": "Accumulation function (6.5): if $F(x) = ",
+"cards": [
+"c156"
+]
+},
+{
+"row": 101,
+"starts": "**FTC part 2** (6.7): $\\displaystyle\\int",
+"cards": [
+"c29"
+]
+},
+{
+"row": 102,
+"starts": "Net change: $f(b) = f(a) + \\displaystyle",
+"cards": [
+"c137"
+]
+},
+{
+"row": 103,
+"starts": "$\\int_a^a f(x)\\,dx = 0$, $\\quad \\int_b^a",
+"cards": [
+"c107"
+]
+},
+{
+"row": 104,
+"starts": "$\\int_a^b f(x)\\,dx + \\int_b^c f(x)\\,dx =",
+"cards": [
+"c108"
+]
+},
+{
+"row": 105,
+"starts": "$\\int_a^b kf(x)\\,dx = k\\int_a^b f(x)\\,dx",
+"cards": [
+"c109"
+]
+},
+{
+"row": 106,
+"starts": "Graph geometry: $\\int_a^b f$ = (area abo",
+"cards": [
+"c171"
+]
+},
+{
+"row": 107,
+"starts": "Odd $f$: $\\int_{-a}^{a} f(x)\\,dx = 0$; e",
+"cards": [
+"c172"
+]
+},
+{
+"row": 108,
+"starts": "$\\int x^n\\,dx$ ($n \\ne -1$)",
+"cards": [
+"c111"
+]
+},
+{
+"row": 109,
+"starts": "$\\int \\frac1x\\,dx$",
+"cards": [
+"c31"
+]
+},
+{
+"row": 110,
+"starts": "$\\int e^x\\,dx$",
+"cards": [
+"c112"
+]
+},
+{
+"row": 111,
+"starts": "$\\int a^x\\,dx$",
+"cards": [
+"c36"
+]
+},
+{
+"row": 112,
+"starts": "$\\int \\sin x\\,dx$",
+"cards": [
+"c114"
+]
+},
+{
+"row": 113,
+"starts": "$\\int \\cos x\\,dx$",
+"cards": [
+"c113"
+]
+},
+{
+"row": 114,
+"starts": "$\\int \\sec^2 x\\,dx$",
+"cards": [
+"c32"
+]
+},
+{
+"row": 115,
+"starts": "$\\int \\csc^2 x\\,dx$",
+"cards": [
+"c115"
+]
+},
+{
+"row": 116,
+"starts": "$\\int \\sec x\\tan x\\,dx$",
+"cards": [
+"c33"
+]
+},
+{
+"row": 117,
+"starts": "$\\int \\csc x\\cot x\\,dx$",
+"cards": [
+"c116"
+]
+},
+{
+"row": 118,
+"starts": "$\\int \\tan x\\,dx$",
+"cards": [
+"c123"
+]
+},
+{
+"row": 119,
+"starts": "$\\int \\cot x\\,dx$",
+"cards": [
+"c124"
+]
+},
+{
+"row": 120,
+"starts": "$\\int \\sec x\\,dx$",
+"cards": [
+"c174"
+]
+},
+{
+"row": 121,
+"starts": "$\\int \\csc x\\,dx$",
+"cards": [
+"c175"
+]
+},
+{
+"row": 122,
+"starts": "$\\int \\dfrac{dx}{\\sqrt{a^2 - x^2}}$",
+"cards": [
+"c35",
+"c118"
+]
+},
+{
+"row": 123,
+"starts": "$\\int \\dfrac{dx}{a^2 + x^2}$",
+"cards": [
+"c34",
+"c119"
+]
+},
+{
+"row": 124,
+"starts": "$\\int \\dfrac{dx}{x\\sqrt{x^2 - a^2}}$",
+"cards": [
+"c117",
+"c173"
+]
+},
+{
+"row": 125,
+"starts": "$\\int \\dfrac{u'(x)}{u(x)}\\,dx$",
+"cards": [
+"c122"
+]
+},
+{
+"row": 126,
+"starts": "**u-substitution** (6.9): $\\int f(g(x))\\",
+"cards": [
+"c120"
+]
+},
+{
+"row": 127,
+"starts": "Definite integrals with substitution: $\\",
+"cards": [
+"c121"
+]
+},
+{
+"row": 128,
+"starts": "Long division (6.10): if deg top ≥ deg b",
+"cards": [
+"c128"
+]
+},
+{
+"row": 129,
+"starts": "Completing the square (6.10): $x^2 + bx ",
+"cards": [
+"c129"
+]
+},
+{
+"row": 130,
+"starts": "**[BC] Integration by parts** (6.11): $\\",
+"cards": [
+"c37"
+]
+},
+{
+"row": 131,
+"starts": "[BC] Choosing $u$ (LIATE): Log, Inverse ",
+"cards": [
+"c176"
+]
+},
+{
+"row": 132,
+"starts": "[BC] Tabular method: for $x^n\\cdot$(some",
+"cards": [
+"c177"
+]
+},
+{
+"row": 133,
+"starts": "[BC] Common results: $\\int \\ln x\\,dx = x",
+"cards": [
+"c178"
+]
+},
+{
+"row": 134,
+"starts": "**[BC] Partial fractions, linear factors",
+"cards": [
+"c126",
+"c127"
+]
+},
+{
+"row": 135,
+"starts": "[BC] Example: $\\int\\frac{dx}{(x-a)(x-b)}",
+"cards": [
+"c179"
+]
+},
+{
+"row": 136,
+"starts": "**[BC] Improper integral, infinite limit",
+"cards": [
+"c39"
+]
+},
+{
+"row": 137,
+"starts": "[BC] Improper integral, infinite discont",
+"cards": [
+"c130"
+]
+},
+{
+"row": 138,
+"starts": "[BC] $p$-integrals: $\\displaystyle\\int_1",
+"cards": [
+"c131",
+"c180"
+]
+},
+{
+"row": 139,
+"starts": "Verifying a solution (7.2): substitute $",
+"cards": [
+"c132"
+]
+},
+{
+"row": 140,
+"starts": "Slope field (7.3, 7.4): at each point $(",
+"cards": [
+"c133"
+]
+},
+{
+"row": 141,
+"starts": "**[BC] Euler's method** (7.5): $x_{n+1} ",
+"cards": [
+"c43"
+]
+},
+{
+"row": 142,
+"starts": "**Separation of variables** (7.6): $\\fra",
+"cards": [
+"c40"
+]
+},
+{
+"row": 143,
+"starts": "Particular solution (7.7): use the initi",
+"cards": [
+"c40"
+]
+},
+{
+"row": 144,
+"starts": "**Exponential model** (7.8): $\\dfrac{dy}",
+"cards": [
+"c41",
+"c135"
+]
+},
+{
+"row": 145,
+"starts": "Half-life or doubling time: $t = \\dfrac{",
+"cards": [
+"c181"
+]
+},
+{
+"row": 146,
+"starts": "Newton's law of cooling (a common separa",
+"cards": [
+"c182"
+]
+},
+{
+"row": 147,
+"starts": "**[BC] Logistic model** (7.9): $\\dfrac{d",
+"cards": [
+"c183"
+]
+},
+{
+"row": 148,
+"starts": "[BC] Same model, other form: $\\dfrac{dP}",
+"cards": [
+"c42"
+]
+},
+{
+"row": 149,
+"starts": "[BC] If $k > 0$, $a > 0$ and $y(0) > 0$,",
+"cards": [
+"c183",
+"c42"
+]
+},
+{
+"row": 150,
+"starts": "[BC] $y$ grows fastest when $y = \\dfrac{",
+"cards": [
+"c183",
+"c42"
+]
+},
+{
+"row": 151,
+"starts": "[BC] Solution (nice to know): $y = \\dfra",
+"cards": [
+"c184"
+]
+},
+{
+"row": 152,
+"starts": "**Average value** (8.1): $f_{\\text{avg}}",
+"cards": [
+"c44"
+]
+},
+{
+"row": 153,
+"starts": "Mean Value Theorem for integrals: $f(c) ",
+"cards": [
+"c185"
+]
+},
+{
+"row": 154,
+"starts": "Position from velocity (8.2): $x(t) = x(",
+"cards": [
+"c136"
+]
+},
+{
+"row": 155,
+"starts": "Displacement $= \\displaystyle\\int_a^b v(",
+"cards": [
+"c50"
+]
+},
+{
+"row": 156,
+"starts": "**Total distance** $= \\displaystyle\\int_",
+"cards": [
+"c50"
+]
+},
+{
+"row": 157,
+"starts": "Accumulation in context (8.3): amount at",
+"cards": [
+"c137"
+]
+},
+{
+"row": 158,
+"starts": "**Area between curves, in $x$** (8.4): $",
+"cards": [
+"c45"
+]
+},
+{
+"row": 159,
+"starts": "**Area between curves, in $y$** (8.5): $",
+"cards": [
+"c138"
+]
+},
+{
+"row": 160,
+"starts": "Curves that cross (8.6): split at inters",
+"cards": [
+"c139"
+]
+},
+{
+"row": 161,
+"starts": "**Volume by cross sections** (8.7, 8.8):",
+"cards": [
+"c48"
+]
+},
+{
+"row": 162,
+"starts": "**Disc method** (8.9, 8.10): $V = \\pi\\di",
+"cards": [
+"c46",
+"c141",
+"c140"
+]
+},
+{
+"row": 163,
+"starts": "**Washer method** (8.11, 8.12): $V = \\pi",
+"cards": [
+"c47"
+]
+},
+{
+"row": 164,
+"starts": "**[BC] Arc length** (8.13): $L = \\displa",
+"cards": [
+"c49"
+]
+},
+{
+"row": 165,
+"starts": "[BC] Arc length in $y$: $L = \\displaysty",
+"cards": [
+"c188"
+]
+},
+{
+"row": 166,
+"starts": "Square",
+"cards": [
+"c187"
+]
+},
+{
+"row": 167,
+"starts": "Rectangle with height $h$",
+"cards": [
+"c187"
+]
+},
+{
+"row": 168,
+"starts": "Rectangle with height $k$ times the base",
+"cards": [
+"c187"
+]
+},
+{
+"row": 169,
+"starts": "Equilateral triangle",
+"cards": [
+"c187"
+]
+},
+{
+"row": 170,
+"starts": "Isosceles right triangle, leg $= s$",
+"cards": [
+"c187"
+]
+},
+{
+"row": 171,
+"starts": "Isosceles right triangle, hypotenuse $= ",
+"cards": [
+"c187"
+]
+},
+{
+"row": 172,
+"starts": "Semicircle, diameter $= s$",
+"cards": [
+"c187"
+]
+},
+{
+"row": 173,
+"starts": "Slope (9.1): $\\dfrac{dy}{dx} = \\dfrac{dy",
+"cards": [
+"c51"
+]
+},
+{
+"row": 174,
+"starts": "Horizontal tangent: $\\frac{dy}{dt} = 0$ ",
+"cards": [
+"c189"
+]
+},
+{
+"row": 175,
+"starts": "Second derivative (9.2): $\\dfrac{d^2y}{d",
+"cards": [
+"c52"
+]
+},
+{
+"row": 176,
+"starts": "Arc length (9.3): $L = \\displaystyle\\int",
+"cards": [
+"c54"
+]
+},
+{
+"row": 177,
+"starts": "Position (9.4): $\\vec r(t) = \\langle x(t",
+"cards": [
+"c142",
+"c143"
+]
+},
+{
+"row": 178,
+"starts": "Velocity: $\\vec v(t) = \\vec r\\,'(t) = \\l",
+"cards": [
+"c142"
+]
+},
+{
+"row": 179,
+"starts": "**Speed** (9.6) $= \\lvert\\vec v(t)\\rvert",
+"cards": [
+"c53"
+]
+},
+{
+"row": 180,
+"starts": "Integrate each component (9.5): $\\int\\ve",
+"cards": [
+"c143"
+]
+},
+{
+"row": 181,
+"starts": "Position at time $b$: $\\vec r(b) = \\vec ",
+"cards": [
+"c143"
+]
+},
+{
+"row": 182,
+"starts": "Displacement $= \\displaystyle\\int_a^b\\ve",
+"cards": [
+"c143",
+"c54"
+]
+},
+{
+"row": 183,
+"starts": "Slope of the path: $\\dfrac{dy}{dx} = \\df",
+"cards": [
+"c51"
+]
+},
+{
+"row": 184,
+"starts": "Conversions (9.7): $x = r\\cos\\theta$, $\\",
+"cards": [
+"c55",
+"c144"
+]
+},
+{
+"row": 185,
+"starts": "$\\dfrac{dy}{d\\theta} = \\dfrac{dr}{d\\thet",
+"cards": [
+"c146"
+]
+},
+{
+"row": 186,
+"starts": "Slope (9.7): $\\dfrac{dy}{dx} = \\dfrac{dy",
+"cards": [
+"c57"
+]
+},
+{
+"row": 187,
+"starts": "Meaning of $\\frac{dr}{d\\theta}$: the dis",
+"cards": [
+"c190"
+]
+},
+{
+"row": 188,
+"starts": "Second derivative (9.7): $\\dfrac{d^2y}{d",
+"cards": [
+"c191"
+]
+},
+{
+"row": 189,
+"starts": "**Polar area** (9.8): $A = \\dfrac12\\disp",
+"cards": [
+"c56"
+]
+},
+{
+"row": 190,
+"starts": "**Area between polar curves** (9.9): $A ",
+"cards": [
+"c145"
+]
+},
+{
+"row": 191,
+"starts": "Partial sum (10.1): $S_n = \\displaystyle",
+"cards": [
+"c147"
+]
+},
+{
+"row": 192,
+"starts": "**Geometric series** (10.2): $\\displayst",
+"cards": [
+"c58"
+]
+},
+{
+"row": 193,
+"starts": "**Harmonic series** (10.5): $\\displaysty",
+"cards": [
+"c60"
+]
+},
+{
+"row": 194,
+"starts": "**$p$-series** (10.5): $\\displaystyle\\su",
+"cards": [
+"c60"
+]
+},
+{
+"row": 195,
+"starts": "Alternating harmonic series: $\\displayst",
+"cards": [
+"c192"
+]
+},
+{
+"row": 196,
+"starts": "**$n$th term test for divergence** (10.3",
+"cards": [
+"c59"
+]
+},
+{
+"row": 197,
+"starts": "**Integral test** (10.4)",
+"cards": [
+"c148"
+]
+},
+{
+"row": 198,
+"starts": "**Direct comparison** (10.6)",
+"cards": [
+"c149"
+]
+},
+{
+"row": 199,
+"starts": "**Limit comparison** (10.6)",
+"cards": [
+"c150"
+]
+},
+{
+"row": 200,
+"starts": "**Alternating series test** (10.7)",
+"cards": [
+"c61"
+]
+},
+{
+"row": 201,
+"starts": "**Ratio test** (10.8)",
+"cards": [
+"c63"
+]
+},
+{
+"row": 202,
+"starts": "If $\\sum\\lvert a_n\\rvert$ converges, the",
+"cards": [
+"c151",
+"c64"
+]
+},
+{
+"row": 203,
+"starts": "If $\\sum a_n$ converges but $\\sum\\lvert ",
+"cards": [
+"c64"
+]
+},
+{
+"row": 204,
+"starts": "**Alternating series error bound** (10.1",
+"cards": [
+"c62"
+]
+},
+{
+"row": 205,
+"starts": "**Lagrange error bound** (10.12): $\\lver",
+"cards": [
+"c66"
+]
+},
+{
+"row": 206,
+"starts": "**Taylor polynomial** (10.11) centered a",
+"cards": [
+"c152"
+]
+},
+{
+"row": 207,
+"starts": "Maclaurin = Taylor centered at $c = 0$",
+"cards": [
+"c65"
+]
+},
+{
+"row": 208,
+"starts": "Coefficient of $(x-c)^n$ is $\\dfrac{f^{(",
+"cards": [
+"c193"
+]
+},
+{
+"row": 209,
+"starts": "Power series (10.13): $\\displaystyle\\sum",
+"cards": [
+"c213"
+]
+},
+{
+"row": 210,
+"starts": "**Radius of convergence** (10.13): use t",
+"cards": [
+"c153"
+]
+},
+{
+"row": 211,
+"starts": "**Interval of convergence**: from $(c - ",
+"cards": [
+"c153"
+]
+},
+{
+"row": 212,
+"starts": "Term-by-term differentiation and integra",
+"cards": [
+"c154"
+]
+},
+{
+"row": 213,
+"starts": "Substitution (10.15): replace $x$ by $-x",
+"cards": [
+"c154"
+]
+},
+{
+"row": 214,
+"starts": "$\\dfrac{1}{1-x}$",
+"cards": [
+"c70"
+]
+},
+{
+"row": 215,
+"starts": "$\\dfrac{1}{1+x}$",
+"cards": [
+"c194"
+]
+},
+{
+"row": 216,
+"starts": "$\\dfrac{1}{1+x^2}$",
+"cards": [
+"c195"
+]
+},
+{
+"row": 217,
+"starts": "$e^x$",
+"cards": [
+"c67"
+]
+},
+{
+"row": 218,
+"starts": "$\\sin x$",
+"cards": [
+"c68"
+]
+},
+{
+"row": 219,
+"starts": "$\\cos x$",
+"cards": [
+"c69"
+]
+},
+{
+"row": 220,
+"starts": "$\\ln(1+x)$",
+"cards": [
+"c71"
+]
+},
+{
+"row": 221,
+"starts": "$\\arctan x$",
+"cards": [
+"c196"
+]
+},
+{
+"row": 222,
+"starts": "Differentials: $dy = f'(x)\\,dx$",
+"cards": [
+"c210"
+]
+},
+{
+"row": 223,
+"starts": "Newton's method: $x_{n+1} = x_n - \\dfrac",
+"notAdded": "Newton's method is not on the AP exam, and you don't need it to understand any BC topic."
+},
+{
+"row": 224,
+"starts": "Other indeterminate forms ($0\\cdot\\infty",
+"cards": [
+"c212"
+]
+},
+{
+"row": 225,
+"starts": "Simpson's rule ($n$ even): $\\dfrac{\\Delt",
+"notAdded": "Simpson's rule is not on the AP exam. AP uses Riemann and trapezoidal sums only."
+},
+{
+"row": 226,
+"starts": "Shell method: $V = 2\\pi\\displaystyle\\int",
+"notAdded": "The shell method is not on the AP exam. Disks and washers always work for AP volume questions."
+},
+{
+"row": 227,
+"starts": "Work: $W = \\displaystyle\\int_a^b F(x)\\,d",
+"notAdded": "Work and Hooke's law are physics applications that are not on the AP exam."
+},
+{
+"row": 228,
+"starts": "Trig substitution: $\\sqrt{a^2 - x^2}$ → ",
+"notAdded": "Trig substitution is not on the AP exam. The AP integrals that need it are given as arcsin/arctan forms (cards c118, c119)."
+},
+{
+"row": 229,
+"starts": "Root test: $L = \\displaystyle\\lim_{n\\to\\",
+"notAdded": "The root test is not on the AP exam. The ratio test (c63) does the same job on AP questions."
+},
+{
+"row": 230,
+"starts": "Binomial series: $(1+x)^k = 1 + kx + \\df",
+"notAdded": "The binomial series is not on the AP exam. AP builds new series from the five known ones (c154)."
+},
+{
+"row": 231,
+"starts": "Polar arc length: $L = \\displaystyle\\int",
+"notAdded": "Polar arc length is not on the AP exam (BC tests polar slope and polar area only)."
+},
+{
+"row": 232,
+"starts": "Vector magnitude $\\lvert\\langle a, b\\ran",
+"cards": [
+"c211"
+]
+}
+]
+}

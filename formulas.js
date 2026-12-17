@@ -4,7 +4,7 @@
    FORM_CATS: display groups per unit, in class order. "id || title || textbook sections || card ids in display order". */
 window.FORM_MORE = String.raw`
 1a :: One-sided limits and the two-sided limit :: $\lim_{x\to a}f(x)=L$ exactly when $\lim_{x\to a^-}f(x)=L$ and $\lim_{x\to a^+}f(x)=L$
-1b :: Limit laws :: If $\lim f=A$ and $\lim g=B$: $\lim(f\pm g)=A\pm B$, $\;\lim fg=AB$, $\;\lim\frac fg=\frac AB$ (if $B\ne0$), $\;\lim kf=kA$
+1b :: Limit laws :: If $\lim f=A$ and $\lim g=B$: $\lim(f\pm g)=A\pm B$, $\;\lim fg=AB$, $\;\lim\frac fg=\frac AB$ (if $B\ne0$), $\;\lim kf=kA$, $\;\lim f^n=A^n$
 1b :: Squeeze Theorem :: If $g(x)\le f(x)\le h(x)$ near $a$ and $\lim_{x\to a}g(x)=\lim_{x\to a}h(x)=L$, then $\lim_{x\to a}f(x)=L$
 1c :: Types of discontinuity :: Removable (a hole: the limit exists but isn't $f(a)$); jump (the one-sided limits differ); infinite (a vertical asymptote)
 1d :: Vertical asymptote $x=a$ :: $\lim_{x\to a^-}f(x)$ or $\lim_{x\to a^+}f(x)$ is $\infty$ or $-\infty$
@@ -36,7 +36,7 @@ window.FORM_MORE = String.raw`
 6a :: Right Riemann sum :: $\Delta x\,[f(x_1)+f(x_2)+\dots+f(x_n)]$
 6a :: Midpoint Riemann sum :: $\Delta x\,[f(m_1)+f(m_2)+\dots+f(m_n)]$, where $m_i$ is the middle of the $i$th piece
 6a :: Trapezoidal sum, $n$ equal pieces :: $\dfrac{\Delta x}{2}\,[f(x_0)+2f(x_1)+\dots+2f(x_{n-1})+f(x_n)]$
-6a :: Over- or underestimate? :: Left and right sums: if $f$ is increasing, left is under and right is over (swap if decreasing). Trapezoid: concave up $\Rightarrow$ over; concave down $\Rightarrow$ under
+6a :: Over- or underestimate? :: Left and right sums: if $f$ is increasing, left is under and right is over (swap if decreasing). Trapezoid: concave up $\Rightarrow$ over; concave down $\Rightarrow$ under. Midpoint: the reverse (concave up $\Rightarrow$ under)
 6b :: Definite integral as a limit :: $\displaystyle\int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^nf(x_i^*)\,\Delta x$
 6b :: Zero width and reversed limits :: $\int_a^af(x)\,dx=0$, $\;\int_b^af(x)\,dx=-\int_a^bf(x)\,dx$
 6b :: Adding intervals :: $\int_a^bf(x)\,dx+\int_b^cf(x)\,dx=\int_a^cf(x)\,dx$
@@ -79,7 +79,7 @@ window.FORM_MORE = String.raw`
 9d :: Area between two polar curves :: $\dfrac12\displaystyle\int_\alpha^\beta\left(R^2-r^2\right)d\theta$ (outer curve $R$, inner curve $r$)
 9c :: $\frac{dx}{d\theta}$ and $\frac{dy}{d\theta}$ for $r=f(\theta)$ :: $\frac{dx}{d\theta}=f'(\theta)\cos\theta-f(\theta)\sin\theta$, $\;\frac{dy}{d\theta}=f'(\theta)\sin\theta+f(\theta)\cos\theta$
 10a :: Convergence of a series :: $\sum a_n$ converges to $S$ if its partial sums $S_n=a_1+\dots+a_n$ approach $S$
-10b :: Integral test :: If $f$ is positive, continuous and decreasing with $f(n)=a_n$, then $\sum a_n$ and $\int_1^\infty f(x)\,dx$ both converge or both diverge
+10b :: Integral test :: If $f$ is positive, continuous and decreasing for $x\ge N$ with $f(n)=a_n$, then $\sum a_n$ and $\int_N^\infty f(x)\,dx$ both converge or both diverge
 10c :: Direct comparison test :: If $0\le a_n\le b_n$: $\sum b_n$ converges $\Rightarrow\sum a_n$ converges; $\sum a_n$ diverges $\Rightarrow\sum b_n$ diverges
 10c :: Limit comparison test :: If $a_n,b_n>0$ and $\lim\frac{a_n}{b_n}=c$ with $0<c<\infty$, the two series both converge or both diverge
 10e :: Absolute convergence implies convergence :: If $\sum|a_n|$ converges, then $\sum a_n$ converges
@@ -89,6 +89,62 @@ window.FORM_MORE = String.raw`
 6a :: Limit of a Riemann sum as an integral :: $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}f\!\left(a+k\,\Delta x\right)\Delta x=\int_a^bf(x)\,dx$, with $\Delta x=\frac{b-a}{n}$
 6b :: Reading $g(x)=\int_a^xf(t)\,dt$ from the graph of $f$ :: $g'=f$ and $g''=f'$: $g$ increases where $f>0$, has a max where $f$ changes from $+$ to $-$, is concave up where $f$ increases, has an inflection point where $f$ turns around
 6b :: Integral across a hole or a jump :: A hole adds no area. At a jump at $c$, split: $\int_a^bf(x)\,dx=\int_a^cf(x)\,dx+\int_c^bf(x)\,dx$
+1b :: Direct substitution :: If $f$ is continuous at $c$, then $\lim_{x\to c}f(x)=f(c)$. Always try plugging in first
+1b :: Limits that start as $\frac00$ :: Factor and cancel, multiply by the conjugate, or simplify the complex fraction. Then plug in again
+1b :: $\displaystyle\lim_{x\to0}\frac{\sin kx}{kx}$ :: $1$, so $\displaystyle\lim_{x\to0}\frac{\sin kx}{x}=k$
+1c :: Removing a discontinuity :: If $\lim_{x\to c}f(x)=L$ exists, define (or redefine) $f(c)=L$. Then $f$ is continuous at $c$
+1d :: Growth order as $x\to\infty$ :: $\ln x\ll x^p\ (p>0)\ll e^x$. For example, $\displaystyle\lim_{x\to\infty}\frac{\ln x}{x^p}=0$ and $\displaystyle\lim_{x\to\infty}\frac{x^p}{e^x}=0$
+2a :: Estimating $f'(a)$ from a table :: Use the slope between the two table values closest to $a$, one on each side: $f'(a)\approx\dfrac{f(b)-f(c)}{b-c}$ with $c<a<b$
+2d :: $\frac{d}{dx}\ln|x|$ :: $\frac1x$ for every $x\ne0$
+3a :: Chain rule patterns :: $\frac{d}{dx}u^n=nu^{n-1}u'$, $\;\frac{d}{dx}e^u=e^u\,u'$, $\;\frac{d}{dx}\ln u=\frac{u'}{u}$, $\;\frac{d}{dx}\sin u=\cos u\cdot u'$
+3b :: Horizontal and vertical tangents of a curve :: Write $\frac{dy}{dx}=\frac ND$. Horizontal tangent: $N=0$ and $D\ne0$. Vertical tangent: $D=0$ and $N\ne0$. The point must be on the curve
+5a :: Rolle's Theorem :: $f$ continuous on $[a,b]$, differentiable on $(a,b)$, and $f(a)=f(b)$ $\Rightarrow$ $f'(c)=0$ for some $c$ in $(a,b)$
+5d :: Optimization, step by step :: Write the quantity as a function of one variable (use the constraint), find where its derivative is $0$ or undefined, then compare those values with the endpoints
+5e :: Reading $f$ from the graph of $f'$ :: $f$ increases where the graph of $f'$ is above the axis. $f$ has a max where $f'$ crosses from above to below, a min where it crosses from below to above, and an inflection point where $f'$ has a max or min
+6b :: FTC with both limits variable :: $\displaystyle\frac{d}{dx}\int_{h(x)}^{g(x)}f(t)\,dt=f(g(x))\,g'(x)-f(h(x))\,h'(x)$
+6b :: Integral from a graph :: $\int_a^bf(x)\,dx$ = (area above the $x$-axis) $-$ (area below it). Find the areas with triangles, rectangles and circles
+6b :: Odd and even functions on $[-a,a]$ :: Odd ($f(-x)=-f(x)$): $\displaystyle\int_{-a}^af(x)\,dx=0$. Even ($f(-x)=f(x)$): $\displaystyle\int_{-a}^af(x)\,dx=2\int_0^af(x)\,dx$
+6d :: $\int\frac{dx}{x\sqrt{x^2-a^2}}$ $(a>0)$ :: $\dfrac1a\operatorname{arcsec}\dfrac{|x|}{a}+C$
+6d :: $\int\sec x\,dx$ :: $\ln|\sec x+\tan x|+C$
+6d :: $\int\csc x\,dx$ :: $-\ln|\csc x+\cot x|+C$
+6e :: Choosing $u$ in integration by parts (LIATE) :: Pick $u$ from the first type in this list: Logs, Inverse trig, Algebraic (powers of $x$), Trig, Exponentials. The rest is $dv$
+6e :: Tabular method :: For $\int x^n\,g(x)\,dx$: differentiate $x^n$ down to $0$, integrate $g$ the same number of times, then multiply along the diagonals with signs $+,-,+,\dots$
+6e :: $\int\ln x\,dx$ and $\int xe^x\,dx$ :: $x\ln x-x+C$ and $(x-1)e^x+C$
+6f :: $\int\frac{dx}{(x-a)(x-b)}$ $(a\ne b)$ :: $\dfrac{1}{a-b}\ln\left|\dfrac{x-a}{x-b}\right|+C$
+6g :: $p$-integral $\int_0^1\frac{dx}{x^p}$ :: Converges to $\frac{1}{1-p}$ if $p<1$; diverges if $p\ge1$
+7d :: Half-life and doubling time :: For $y=y_0e^{kt}$: the time to double ($k>0$) or to halve ($k<0$) is $t=\dfrac{\ln2}{|k|}$
+7d :: Newton's law of cooling :: $\dfrac{dT}{dt}=k(T-A)\ \Rightarrow\ T=A+(T_0-A)e^{kt}$, where $A$ is the room temperature and $k<0$
+7d :: Logistic equation, other form :: $\dfrac{dy}{dt}=ky(a-y)$ with $k>0$: if $y(0)>0$, then $y\to a$ (the carrying capacity), and $y$ grows fastest when $y=\frac a2$
+7d :: Solution of the logistic equation :: If $\frac{dy}{dt}=ky(a-y)$, then $ {y=\dfrac{a}{1+Ce^{-akt}}}$. In the other form, if $\frac{dP}{dt}=kP\left(1-\frac PL\right)$, then $ {P=\dfrac{L}{1+Ce^{-kt}}}$
+8a :: Mean Value Theorem for integrals :: If $f$ is continuous on $[a,b]$, then $f(c)=\dfrac{1}{b-a}\displaystyle\int_a^bf(x)\,dx$ for some $c$ in $[a,b]$
+8b :: Velocity from acceleration :: $v(t)=v(a)+\displaystyle\int_a^ta(s)\,ds$
+8d :: Cross-section areas (side $s$ = distance between the curves) :: Square $s^2$; rectangle of height $h$: $sh$; rectangle with height $k$ times the base: $ks^2$; equilateral triangle $\frac{\sqrt3}4s^2$; isosceles right triangle with leg $s$: $\frac12s^2$, with hypotenuse $s$: $\frac14s^2$; semicircle with diameter $s$: $\frac\pi8s^2$
+8e :: Arc length of $x=g(y)$ :: $\displaystyle\int_c^d\sqrt{1+[g'(y)]^2}\,dy$
+9a :: Horizontal and vertical tangents (parametric) :: Horizontal: $\frac{dy}{dt}=0$ and $\frac{dx}{dt}\ne0$. Vertical: $\frac{dx}{dt}=0$ and $\frac{dy}{dt}\ne0$
+9c :: What the sign of $\frac{dr}{d\theta}$ says :: If $r$ and $\frac{dr}{d\theta}$ have the same sign, the point moves away from the origin. Opposite signs: it moves toward the origin
+9c :: Polar $\frac{d^2y}{dx^2}$ :: $\dfrac{\frac{d}{d\theta}\left(\frac{dy}{dx}\right)}{dx/d\theta}$
+10d :: Alternating harmonic series :: $1-\frac12+\frac13-\frac14+\cdots=\ln2$. It converges, but only conditionally
+10f :: Derivatives from a Taylor series :: If the coefficient of $(x-c)^n$ is $a_n$, then $f^{(n)}(c)=n!\,a_n$
+10h :: Maclaurin series for $\frac{1}{1+x}$ :: $1-x+x^2-x^3+\cdots$ for $|x|<1$
+10h :: Maclaurin series for $\frac{1}{1+x^2}$ :: $1-x^2+x^4-x^6+\cdots$ for $|x|<1$
+10h :: Maclaurin series for $\arctan x$ :: $x-\dfrac{x^3}{3}+\dfrac{x^5}{5}-\cdots$ for $-1\le x\le1$
+2c :: Exponent rules :: $a^ma^n=a^{m+n}$, $\;(a^m)^n=a^{mn}$, $\;a^{-n}=\frac1{a^n}$, $\;a^{m/n}=\sqrt[n]{a^m}$
+2d :: Log rules :: $\ln(ab)=\ln a+\ln b$, $\;\ln\frac ab=\ln a-\ln b$, $\;\ln a^p=p\ln a$ (for $a,b>0$)
+2d :: $e$ and $\ln$ undo each other :: $e^{\ln x}=x$ for $x>0$, $\;\ln e^x=x$, $\;\ln1=0$, $\;\ln e=1$
+2f :: Change of base :: $\log_bx=\dfrac{\ln x}{\ln b}$, $\;a^x=e^{x\ln a}$
+1b :: Unit-circle values :: At $0,\frac\pi6,\frac\pi4,\frac\pi3,\frac\pi2$: $\sin$ is $0,\frac12,\frac{\sqrt2}2,\frac{\sqrt3}2,1$ and $\cos$ is the same list backward. $\tan\frac\pi6=\frac{\sqrt3}3$, $\tan\frac\pi4=1$, $\tan\frac\pi3=\sqrt3$. $\sin\pi=0$, $\cos\pi=-1$
+2f :: Quotient and reciprocal identities :: $\tan x=\frac{\sin x}{\cos x}$, $\;\cot x=\frac{\cos x}{\sin x}$, $\;\sec x=\frac1{\cos x}$, $\;\csc x=\frac1{\sin x}$
+2f :: Pythagorean identities :: $\sin^2x+\cos^2x=1$, $\;1+\tan^2x=\sec^2x$, $\;1+\cot^2x=\csc^2x$
+9c :: Double-angle identities :: $\sin2x=2\sin x\cos x$, $\;\cos2x=\cos^2x-\sin^2x=2\cos^2x-1=1-2\sin^2x$
+9d :: Power-reduction identities :: $\sin^2x=\dfrac{1-\cos2x}{2}$, $\;\cos^2x=\dfrac{1+\cos2x}{2}$
+3c :: Ranges of the inverse trig functions :: $\arcsin x$ is in $\left[-\frac\pi2,\frac\pi2\right]$; $\;\arccos x$ is in $[0,\pi]$; $\;\arctan x$ is in $\left(-\frac\pi2,\frac\pi2\right)$
+4c :: Area and volume formulas :: Circle $A=\pi r^2$, $C=2\pi r$. Sphere $V=\frac43\pi r^3$, $S=4\pi r^2$. Cylinder $V=\pi r^2h$, side area $2\pi rh$. Cone $V=\frac13\pi r^2h$. Box $V=lwh$, $S=2(lw+lh+wh)$
+4c :: Triangles and trapezoids :: Triangle $A=\frac12bh$; equilateral triangle with side $s$: $A=\frac{\sqrt3}4s^2$; trapezoid $A=\frac12(b_1+b_2)h$
+4c :: Right and similar triangles :: $a^2+b^2=c^2$. In similar triangles, matching sides have the same ratio
+4d :: Differentials :: $dy=f'(x)\,dx$: a small change $dx$ in $x$ changes $y$ by about $dy$
+9b :: Length of a vector :: $|\langle a,b\rangle|=\sqrt{a^2+b^2}$. Unit vector in the direction of $\vec v$: $\dfrac{\vec v}{|\vec v|}$
+4e :: Other indeterminate forms :: $0\cdot\infty$ and $\infty-\infty$: rewrite as one fraction. $1^\infty$, $0^0$, $\infty^0$: take $\ln$ first, then use L'Hôpital. Example: $\lim_{n\to\infty}\left(1+\frac1n\right)^n=e$
+10g :: Power series centered at $x=c$ :: $\displaystyle\sum_{n=0}^\infty a_n(x-c)^n=a_0+a_1(x-c)+a_2(x-c)^2+\cdots$
 `;
 window.WHY_MORE = String.raw`
 c72 :: "The limit is $L$" means the outputs close in on $L$ from both sides. If the left side heads to one value and the right side to another, there's no single target, so the two-sided limit doesn't exist.
@@ -177,6 +233,62 @@ c154 :: A known series is just an equation between functions. Replace $x$ by som
 c155 :: The sum is a right Riemann sum: $\Delta x$ is the width, $a+k\Delta x$ is the right edge of piece $k$, and the last edge is $a+n\Delta x=b$. Riemann sums of a continuous function go to the integral as the widths go to $0$.
 c156 :: FTC part 1 gives $g'=f$. Differentiate again: $g''=f'$. Then the Unit 5 rules for $g$ (sign of $g'$, slope of $g'$) become rules about the graph of $f$.
 c157 :: Changing $f$ at one point changes only one term of a Riemann sum, and that term is a height times $\Delta x\to0$. So a hole changes nothing, and at a jump each side is a normal integral.
+c158 :: Continuous means the graph has no break at $c$, so the value the graph heads to is the value that is there.
+c159 :: $\frac00$ only says \"more work needed\". Away from $x=c$ the new form is the same function, and the limit never uses $x=c$ itself, so the limit doesn't change.
+c160 :: Put $u=kx$. As $x\to0$, $u\to0$ too, so this is $\lim_{u\to0}\frac{\sin u}{u}=1$. Then $\frac{\sin kx}{x}=k\cdot\frac{\sin kx}{kx}\to k$.
+c161 :: A hole is the only kind of break where the limit exists. Filling the hole with the limit value makes all three continuity conditions true.
+c162 :: Each time $x$ doubles, $\ln x$ only adds $\ln2$, a power $x^p$ is multiplied by $2^p$, and $e^x$ is squared. So the exponential wins, and the log loses.
+c163 :: The derivative is a slope. With only a table you can't take a limit, so you use the best secant slope the data gives: the one across $a$ with the shortest run.
+c164 :: For $x>0$ it is $\ln x$. For $x<0$ it is $\ln(-x)$, and the chain rule gives $\frac{1}{-x}\cdot(-1)=\frac1x$. Same answer on both sides.
+c165 :: Each one is \"derivative of the outside, with the inside left alone, times the derivative of the inside\". Learning these four saves time on the exam.
+c166 :: A horizontal line has slope $0$, so the top of the fraction is $0$. A vertical line has no slope, so the bottom is $0$. If both are $0$, the test tells you nothing.
+c167 :: It is the Mean Value Theorem when the two ends are at the same height: the secant line is flat, so some tangent line is flat too.
+c168 :: The biggest or smallest value on an interval can only be at a critical point or at an end. So checking those few numbers is enough.
+c169 :: The height of the $f'$ graph is the slope of $f$. Where $f'$ turns around, the slope of $f$ stops growing and starts shrinking (or the reverse), so the concavity changes.
+c170 :: Split at a constant: $\int_{h(x)}^{g(x)}=\int_a^{g(x)}-\int_a^{h(x)}$. Use FTC part 1 with the chain rule on each piece.
+c171 :: Each thin slice adds height $\times$ width. Where the graph is below the axis the height is negative, so that area counts as negative.
+c172 :: An odd graph has the same area below the axis on one side as above it on the other, so they cancel. An even graph is the same on both sides, so you get twice one side.
+c173 :: Put $x=au$. Then $\frac{dx}{x\sqrt{x^2-a^2}}=\frac1a\cdot\frac{du}{u\sqrt{u^2-1}}$, which is $\frac1a\operatorname{arcsec}|u|$. With $a=1$ this is the card $\int\frac{dx}{x\sqrt{x^2-1}}$.
+c174 :: Multiply by $\frac{\sec x+\tan x}{\sec x+\tan x}$. The top becomes $\sec^2x+\sec x\tan x$, which is the derivative of the bottom. So it is $\int\frac{u'}{u}\,dx=\ln|u|$.
+c175 :: Same trick as $\int\sec x$: multiply by $\frac{\csc x+\cot x}{\csc x+\cot x}$. The top is now minus the derivative of the bottom, which gives the minus sign.
+c176 :: You want $u$ to get simpler when you differentiate it, and $dv$ to be easy to integrate. Logs and inverse trig are hard to integrate but easy to differentiate, so they go first.
+c177 :: It is integration by parts done again and again, written in a table. Each new row is the next use of parts, and its sign flips each time.
+c178 :: Both are one step of parts. For $\ln x$: $u=\ln x$, $dv=dx$. For $xe^x$: $u=x$, $dv=e^x\,dx$. Check by differentiating the answer.
+c179 :: Partial fractions: $\frac{1}{(x-a)(x-b)}=\frac{1}{a-b}\left(\frac{1}{x-a}-\frac{1}{x-b}\right)$. Integrate each piece to a log, then combine the two logs.
+c180 :: It is the opposite of $\int_1^\infty$. Near $0$, a small power like $x^{-1/2}$ blows up slowly enough to have finite area, but $\frac1x$ and bigger powers don't.
+c181 :: Set $e^{kt}=2$ (or $\frac12$) and take $\ln$ of both sides. The answer doesn't depend on $y_0$: every doubling takes the same time.
+c182 :: The difference $T-A$ shrinks at a rate proportional to itself, so it decays exponentially. The temperature heads to the room temperature $A$.
+c183 :: This is the card $\frac{dP}{dt}=kP\left(1-\frac PL\right)$ written another way, with $a=L$. Its $k$ is a different number: $k_{\text{this card}}\cdot a=k_{\text{other card}}$.
+c184 :: Separate and use partial fractions. You rarely need it on the AP exam: the limit and the fastest growth come straight from the equation.
+c185 :: The average value is between the smallest and largest values of $f$. A continuous function hits every value in between (IVT), so it hits the average too.
+c186 :: Acceleration is the rate of change of velocity. Start value plus the total change (the integral of the rate) gives the new value.
+c187 :: These are ordinary area formulas written with $s$. For the semicircle the radius is $\frac s2$, so the area is $\frac12\pi\left(\frac s2\right)^2=\frac\pi8s^2$.
+c188 :: The same Pythagorean idea as for $y=f(x)$, with the roles of $x$ and $y$ swapped: a tiny piece has length $\sqrt{dy^2+dx^2}$.
+c189 :: The slope is $\frac{dy/dt}{dx/dt}$. A zero top gives slope $0$; a zero bottom gives no slope (a vertical line). If both are $0$, look closer.
+c190 :: The distance from the origin is $|r|$. When $r>0$, $|r|$ grows if $r$ grows. When $r<0$, $|r|$ grows if $r$ shrinks.
+c191 :: A polar curve is a parametric curve with $\theta$ as the parameter, so it is the same rule as parametric $\frac{d^2y}{dx^2}$: divide by $\frac{dx}{d\theta}$.
+c192 :: It passes the alternating series test, but $\sum\frac1n$ diverges, so the convergence is conditional. Putting $x=1$ in the series for $\ln(1+x)$ gives $\ln2$.
+c193 :: The Taylor coefficient is $a_n=\frac{f^{(n)}(c)}{n!}$. Multiply both sides by $n!$.
+c194 :: Put $-x$ in place of $x$ in $\frac{1}{1-x}=1+x+x^2+\cdots$.
+c195 :: Put $-x^2$ in place of $x$ in $\frac{1}{1-x}=1+x+x^2+\cdots$.
+c196 :: $\arctan x=\int_0^x\frac{dt}{1+t^2}$. Integrate the series for $\frac{1}{1+t^2}$ term by term. Both endpoints pass the alternating series test.
+c197 :: Rewrite roots and fractions as powers before you use the power rule. For example, $\frac{1}{\sqrt x}=x^{-1/2}$.
+c198 :: A log turns multiplying into adding. Expanding a log before you differentiate makes the derivative much easier.
+c199 :: $\ln x$ is the power you put on $e$ to get $x$. So putting that power on $e$ gives $x$ back.
+c200 :: Every log and every exponential can be written with $\ln$ and $e$. That is where the $\ln a$ in $\frac{d}{dx}a^x=a^x\ln a$ comes from.
+c201 :: They come from two triangles: half a square (sides $1,1,\sqrt2$) and half an equilateral triangle (sides $1,\sqrt3,2$). You need them without a calculator.
+c202 :: Every trig function is built from $\sin$ and $\cos$. Rewriting in $\sin$ and $\cos$ is often the first step to a derivative or an integral.
+c203 :: The first is the Pythagorean theorem on the unit circle. Divide it by $\cos^2x$ or by $\sin^2x$ to get the other two. Example: $\int\tan^2x\,dx=\int(\sec^2x-1)\,dx$.
+c204 :: They come from the sum formulas with both angles equal. The three forms of $\cos2x$ use $\sin^2x+\cos^2x=1$.
+c205 :: Solve the double-angle forms of $\cos2x$ for $\sin^2x$ and $\cos^2x$. You need them to integrate $\sin^2$ and $\cos^2$, which happens all the time in polar area.
+c206 :: $\sin$, $\cos$ and $\tan$ repeat, so each inverse picks one piece where the function goes up or down only once. These are those pieces.
+c207 :: Related rates and optimization problems start from one of these. They are not given on the AP exam, so learn them.
+c208 :: The equilateral triangle has height $\frac{\sqrt3}{2}s$ (Pythagorean theorem on half of it), so its area is $\frac12\cdot s\cdot\frac{\sqrt3}2s$.
+c209 :: Ladder and distance problems use the Pythagorean theorem. Shadow and cone-filling problems use similar triangles to write one length in terms of another.
+c210 :: This is the tangent line in other words. Not tested by itself, but the $du=g'(x)\,dx$ in $u$-substitution and the $dy$, $dx$ in separation of variables are differentials.
+c211 :: The Pythagorean theorem on the vector's two parts. Speed is the length of the velocity vector, so this is how you find speed.
+c212 :: L'Hôpital only works on $\frac00$ and $\frac\infty\infty$, so you first turn the limit into one of those. Not on the AP exam by itself, but it explains limits you meet in series, like $\left(1+\frac1n\right)^n\to e$.
+c213 :: It is a polynomial that never ends. A Taylor series is a power series whose coefficients are $a_n=\frac{f^{(n)}(c)}{n!}$. It may converge for some $x$ and not others: see radius and interval of convergence.
 `;
 window.WHY_LINK_MORE = {
   c72:'1:1a:pf-onesided',c73:'1:1b:pf-laws',c74:'1:thm-1',c75:'1:1c:pf-types',c76:'1:1d:pf-vasym',c77:'1:der-1',
@@ -193,65 +305,70 @@ window.WHY_LINK_MORE = {
   c136:'8:8b:pf-motion',c137:'8:8b:pf-rate',c138:'8:8c:pf-area',c139:'8:8c:pf-cross',c140:'8:8d:pf-axis',c141:'8:8d:pf-axis',
   c142:'9:9b:pf-vec',c143:'9:9b:pf-vec',c144:'9:9c:pf-polar',c145:'9:9d:pf-polar2',c146:'9:9c:pf-polslope',
   c147:'10:10a:pf-conv',c148:'10:thm-2',c149:'10:thm-3',c150:'10:thm-3',c151:'10:10e:pf-abs',c152:'10:der-0',c153:'10:10g:pf-roc',c154:'10:10h:pf-build',
-  c155:'6:6a:pf-rlim',c156:'6:6b:pf-accum',c157:'6:6b:pf-jump'
+  c155:'6:6a:pf-rlim',c156:'6:6b:pf-accum',c157:'6:6b:pf-jump',
+  c158:'1:1b:pf-laws',c159:'1:1b:pf-alg',c160:'1:1b:der-0',c161:'1:1c:pf-fix',c162:'1:1d:pf-growth',c163:'2:2a:pf-est',c164:'2:2d:pf-ln',c165:'3:3a:pf-layers',c166:'3:3b:pf-imp',c167:'5:thm-1',c168:'5:5d:pf-opt',c169:'5:5e:pf-read',c170:'6:6b:thm-0',c171:'6:6b:pf-def',c172:'6:6b:pf-props',c173:'6:6d:pf-aform',c174:'6:6d:pf-logderiv',c175:'6:6d:pf-logderiv',c176:'6:6e:der-0',c177:'6:6e:der-0',c178:'6:6e:der-0',c179:'6:6f:pf-pf',c180:'6:6g:pf-pint',c181:'7:der-1',c182:'7:7d:pf-cool',c183:'7:7d:der-2',c184:'7:7d:der-2',c185:'8:thm-0',c186:'8:8b:pf-motion',c187:'8:der-1',c188:'8:der-2',c189:'9:der-0',c190:'9:9c:pf-drdt',c191:'9:9c:pf-polslope',c192:'10:thm-4',c193:'10:der-0',c194:'10:10h:pf-build',c195:'10:10h:pf-build',c196:'10:10h:pf-build',c197:'2:der-0',c198:'2:2d:pf-ln',c199:'2:2d:pf-ln',c200:'2:2f:pf-base',c201:'1:1b:der-0',c202:'2:2f:pf-trig',c203:'2:2f:pf-trig',c204:'9:9c:pf-polar',c205:'9:der-3',c206:'3:der-2',c207:'4:4c:pf-plan',c208:'4:4c:pf-plan',c209:'4:4c:pf-plan',c210:'4:der-0',c211:'9:9b:pf-vec',c212:'4:4e:pf-again',c213:'10:10g:pf-roc'
 };
 window.FORM_CATS = String.raw`
 1-lim || What a limit means || 2.1, 2.2 || c72
-1-rules || Limit rules || 2.3 || c73 c74
-1-trig || Special trig limits || 2.3, 3.5 || c1 c2
-1-cont || Continuity || 2.6 || c0 c75
-1-asym || Asymptotes and limits at infinity || 2.4, 2.5 || c76 c77 c4
+1-rules || Limit rules || 2.3 || c73 c74 c158 c159
+1-trig || Special trig limits || 2.3, 3.5 || c1 c2 c160
+1-cont || Continuity || 2.6 || c0 c75 c161
+1-asym || Asymptotes and limits at infinity || 2.4, 2.5 || c76 c77 c4 c162
 1-ivt || Intermediate Value Theorem || 2.6 || c3
-2-def || Definition of the derivative || 3.1 || c78 c5 c79
+1-rev || Review: unit-circle values || precalculus || c201
+2-def || Definition of the derivative || 3.1 || c78 c5 c79 c163
 2-diff || Differentiability and continuity || 3.2 || c80
 2-basic || Basic rules: power, constant, sum || 3.3 || c81 c82
-2-sce || Derivatives of sin, cos, eˣ and ln x || 3.3, 3.5, 3.9 || c83 c84 c85 c13
+2-sce || Derivatives of sin, cos, eˣ and ln x || 3.3, 3.5, 3.9 || c83 c84 c85 c13 c164
 2-pq || Product and quotient rules || 3.4 || c6 c7
 2-trig || Derivatives of tan, sec, csc and cot || 3.5 || c8 c9 c10 c11
 2-exp || Exponentials and logs with any base || 3.9 || c12 c14
-3-chain || Chain rule || 3.7 || c15
-3-imp || Implicit differentiation || 3.8 || c86
+2-rev || Review: exponents, logs and trig identities || precalculus || c197 c198 c199 c200 c202 c203
+3-chain || Chain rule || 3.7 || c15 c165
+3-imp || Implicit differentiation || 3.8 || c86 c166
 3-inv || Inverse functions || 3.10 || c16
-3-invtrig || Inverse trig derivatives || 3.10 || c17 c18 c19 c87 c88 c89
+3-invtrig || Inverse trig derivatives || 3.10 || c17 c18 c19 c87 c88 c89 c206
 3-high || Higher-order derivatives || 3.3 || c90
 4-ctx || Rates in context || 3.6 || c91
 4-motion || Straight-line motion || 3.6 || c23 c92 c93 c22
 4-rr || Related rates || 3.11 || c94
-4-lin || Linearization || 4.5 || c20 c95
-4-lh || L'Hôpital's Rule || 4.7 || c21
-5-thm || Mean Value and Extreme Value Theorems || 4.6, 4.1 || c24 c25
+4-rev || Review: geometry for related rates || precalculus || c207 c208 c209
+4-lin || Linearization || 4.5 || c20 c95 c210
+4-lh || L'Hôpital's Rule || 4.7 || c21 c212
+5-thm || Mean Value and Extreme Value Theorems || 4.6, 4.1 || c24 c25 c167
 5-inc || Increasing, decreasing and the first derivative test || 4.2 || c96 c97 c26 c98
 5-conc || Concavity and the second derivative test || 4.2, 4.3 || c99 c27 c28
-5-abs || Absolute extrema and optimization || 4.1, 4.4 || c100
+5-abs || Absolute extrema and optimization || 4.1, 4.4 || c100 c168
+5-graphs || Connecting the graphs of f, f′ and f″ || 4.3 || c169
 6-sum || Riemann and trapezoidal sums || 5.2, 5.7 || c101 c102 c103 c38 c104 c105 c155
-6-def || Definite integrals and their properties || 5.3, 5.5 || c106 c107 c108 c109 c157
-6-ftc || Fundamental Theorem of Calculus || 5.4 || c110 c30 c29 c156
+6-def || Definite integrals and their properties || 5.3, 5.5 || c106 c107 c108 c109 c157 c171 c172
+6-ftc || Fundamental Theorem of Calculus || 5.4 || c110 c30 c29 c156 c170
 6-basic || Basic antiderivatives: powers, exponentials, logs || 5.1 || c111 c31 c112 c36
 6-trig || Trig integrals || 5.1 || c113 c114 c32 c115 c33 c116
-6-invtrig || Integrals that give inverse trig functions || 5.1, 5.6 || c35 c34 c117 c118 c119
-6-sub || Substitution || 5.6, 7.1 || c120 c121 c122 c123 c124
-6-ibp || Integration by parts || 7.2 || c37 c125
-6-pf || Partial fractions, long division, completing the square || 7.3, 7.1 || c126 c127 c128 c129
-6-imp || Improper integrals || 7.4 || c39 c130 c131
+6-invtrig || Integrals that give inverse trig functions || 5.1, 5.6 || c35 c34 c117 c118 c119 c173
+6-sub || Substitution || 5.6, 7.1 || c120 c121 c122 c123 c124 c174 c175
+6-ibp || Integration by parts || 7.2 || c37 c125 c176 c177 c178
+6-pf || Partial fractions, long division, completing the square || 7.3, 7.1 || c126 c127 c128 c129 c179
+6-imp || Improper integrals || 7.4 || c39 c130 c131 c180
 7-sf || Slope fields and verifying solutions || 8.1, 8.2 || c132 c133 c134
 7-euler || Euler's method || 8.2 || c43
 7-sep || Separation of variables || 8.3 || c40
-7-models || Exponential and logistic models || 8.3, 8.4 || c135 c41 c42
-8-avg || Average value || 5.5 || c44
-8-motion || Motion and accumulation || 6.1 || c136 c50 c137
+7-models || Exponential and logistic models || 8.3, 8.4 || c135 c41 c42 c181 c182 c183 c184
+8-avg || Average value || 5.5 || c44 c185
+8-motion || Motion and accumulation || 6.1 || c136 c50 c137 c186
 8-area || Area between curves || 6.2 || c45 c138 c139
-8-vol || Volumes: disks, washers, cross-sections || 6.3 || c48 c46 c141 c47 c140
-8-arc || Arc length || 6.5 || c49
-9-par || Parametric derivatives || 11.1, 11.2 || c51 c52
-9-vec || Parametric arc length and vector motion || 11.2, 11.6, 11.7 || c142 c53 c54 c143
-9-polar || Polar coordinates and slopes || 11.3, 11.4 || c55 c144 c57 c146
-9-parea || Polar area || 11.4 || c56 c145
+8-vol || Volumes: disks, washers, cross-sections || 6.3 || c48 c46 c141 c47 c140 c187
+8-arc || Arc length || 6.5 || c49 c188
+9-par || Parametric derivatives || 11.1, 11.2 || c51 c52 c189
+9-vec || Parametric arc length and vector motion || 11.2, 11.6, 11.7 || c142 c53 c54 c143 c211
+9-polar || Polar coordinates and slopes || 11.3, 11.4 || c55 c144 c57 c146 c190 c191 c204
+9-parea || Polar area || 11.4 || c56 c145 c205
 10-geo || Geometric series and the nth term test || 9.3, 9.4 || c147 c58 c59
 10-int || Integral test and p-series || 9.4 || c148 c60
 10-comp || Comparison tests || 9.5 || c149 c150
-10-alt || Alternating series || 9.6 || c61 c62
+10-alt || Alternating series || 9.6 || c61 c62 c192
 10-ratio || Ratio test; absolute vs conditional convergence || 9.5, 9.6 || c63 c64 c151
-10-taylor || Taylor polynomials and error || 10.1 || c152 c65 c66
-10-roc || Radius and interval of convergence || 10.2 || c153
-10-mac || Known Maclaurin series || 10.3, 10.4 || c67 c68 c69 c70 c71 c154
+10-taylor || Taylor polynomials and error || 10.1 || c152 c65 c66 c193
+10-roc || Radius and interval of convergence || 10.2 || c213 c153
+10-mac || Known Maclaurin series || 10.3, 10.4 || c67 c68 c69 c70 c71 c154 c194 c195 c196
 `;
