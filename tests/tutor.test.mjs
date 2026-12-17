@@ -58,7 +58,9 @@ test('Check my work: Enter adds a new line, Ctrl+Enter sends',async()=>{const p=
   p.key(ta,'Enter',{ctrlKey:true});await sleep(200);assert.equal(p.sent.length,1);assert.match(p.sent[0][0].content,/Mode — The student will paste a problem/);p.close()});
 
 test('buttons on other pages that ask the tutor open Teach me (the old "Help me understand" and "Explain" links)',async()=>{const p=await openApp({ai:true,hash:'#learn'});await sleep(30);
-  let ask=p.$('[data-ask]');if(!ask){const u=p.$$('[data-go^="learn:"]').find(b=>/^learn:\d+$/.test(b.dataset.go));u.click();await sleep(60);ask=p.$('[data-ask]')}
+  let ask=p.$('[data-ask]');
+  /* the "Ask the tutor" button is on a unit page (older lessons) or on a topic page (lessons taught topic by topic) */
+  for(const rx of [/^learn:\d+$/,/^learn:\d+:\w+$/]){if(ask)break;const u=p.$$('[data-go^="learn:"]').find(b=>rx.test(b.dataset.go));if(u){u.click();await sleep(80);ask=p.$('[data-ask]')}}
   assert.ok(ask,'an Ask the tutor button');ask.click();await sleep(400);
   assert.equal(p.d.location.hash,'#tutor');assert.equal(p.$('[data-m][aria-pressed="true"]').textContent,'Teach me');
   assert.equal(p.sent.length,1);assert.match(p.sent[0][0].content,/Mode — TEACHER MODE/);assert.ok(p.$('.msg.a'));

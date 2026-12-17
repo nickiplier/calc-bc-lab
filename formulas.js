@@ -179,20 +179,20 @@ c156 :: FTC part 1 gives $g'=f$. Differentiate again: $g''=f'$. Then the Unit 5 
 c157 :: Changing $f$ at one point changes only one term of a Riemann sum, and that term is a height times $\Delta x\to0$. So a hole changes nothing, and at a jump each side is a normal integral.
 `;
 window.WHY_LINK_MORE = {
-  c72:'1:idea',c73:'1:idea',c74:'1:thm-1',c75:'1:idea',c76:'1:idea',c77:'1:der-1',
-  c78:'2:idea',c79:'2:idea',c80:'2:thm-0',c81:'2:der-0',c82:'2:der-0',c83:'2:der-3',c84:'2:der-3',c85:'2:der-4',
-  c86:'3:idea',c87:'3:der-2',c88:'3:der-2',c89:'3:der-2',c90:'3:idea',
-  c91:'4:idea',c92:'4:idea',c93:'4:idea',c94:'4:der-1',c95:'4:der-0',
+  c72:'1:1a:pf-onesided',c73:'1:1b:pf-laws',c74:'1:thm-1',c75:'1:1c:pf-types',c76:'1:1d:pf-vasym',c77:'1:der-1',
+  c78:'2:2a:pf-def',c79:'2:2a:pf-def',c80:'2:thm-0',c81:'2:der-0',c82:'2:der-0',c83:'2:der-3',c84:'2:der-3',c85:'2:der-4',
+  c86:'3:3b:pf-imp',c87:'3:der-2',c88:'3:der-2',c89:'3:der-2',c90:'3:3d:pf-high',
+  c91:'4:4a:pf-ctx',c92:'4:4b:pf-pva',c93:'4:4b:pf-pva',c94:'4:der-1',c95:'4:der-0',
   c96:'5:thm-2',c97:'5:thm-2',c98:'5:thm-2',c99:'5:der-0',c100:'5:thm-0',
   c101:'6:6a:pf-sums',c102:'6:6a:pf-sums',c103:'6:6a:pf-sums',c104:'6:6a:pf-trap',c105:'6:6a:pf-over',
   c106:'6:6b:pf-def',c107:'6:6b:pf-props',c108:'6:6b:pf-props',c109:'6:6b:pf-props',c110:'6:thm-0',
   c111:'6:6c:pf-power',c112:'6:6c:pf-exp',c113:'6:6c:pf-trig',c114:'6:6c:pf-trig',c115:'6:6c:pf-trig',c116:'6:6c:pf-trig',c117:'6:6c:pf-invtrig',
   c118:'6:6d:pf-aform',c119:'6:6d:pf-aform',c120:'6:der-1',c121:'6:6d:pf-subdef',c122:'6:6d:pf-logderiv',c123:'6:6d:pf-logderiv',c124:'6:6d:pf-logderiv',
   c125:'6:6e:pf-ibpdef',c126:'6:6f:pf-pf',c127:'6:6f:pf-pf',c128:'6:6f:pf-div',c129:'6:6f:pf-sq',c130:'6:6g:pf-impdef',c131:'6:6g:pf-pint',
-  c132:'7:idea',c133:'7:see',c134:'7:see',c135:'7:der-1',
-  c136:'8:idea',c137:'8:idea',c138:'8:idea',c139:'8:idea',c140:'8:der-1',c141:'8:der-1',
-  c142:'9:der-2',c143:'9:der-2',c144:'9:idea',c145:'9:der-3',c146:'9:der-0',
-  c147:'10:idea',c148:'10:thm-2',c149:'10:thm-3',c150:'10:thm-3',c151:'10:thm-4',c152:'10:der-0',c153:'10:thm-5',c154:'10:der-2',
+  c132:'7:7a:pf-verify',c133:'7:7a:pf-field',c134:'7:7a:pf-field',c135:'7:der-1',
+  c136:'8:8b:pf-motion',c137:'8:8b:pf-rate',c138:'8:8c:pf-area',c139:'8:8c:pf-cross',c140:'8:8d:pf-axis',c141:'8:8d:pf-axis',
+  c142:'9:9b:pf-vec',c143:'9:9b:pf-vec',c144:'9:9c:pf-polar',c145:'9:9d:pf-polar2',c146:'9:9c:pf-polslope',
+  c147:'10:10a:pf-conv',c148:'10:thm-2',c149:'10:thm-3',c150:'10:thm-3',c151:'10:10e:pf-abs',c152:'10:der-0',c153:'10:10g:pf-roc',c154:'10:10h:pf-build',
   c155:'6:6a:pf-rlim',c156:'6:6b:pf-accum',c157:'6:6b:pf-jump'
 };
 window.FORM_CATS = String.raw`
