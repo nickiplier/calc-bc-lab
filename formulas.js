@@ -136,7 +136,7 @@ window.FORM_MORE = String.raw`
 2f :: Quotient and reciprocal identities :: $\tan x=\frac{\sin x}{\cos x}$, $\;\cot x=\frac{\cos x}{\sin x}$, $\;\sec x=\frac1{\cos x}$, $\;\csc x=\frac1{\sin x}$
 2f :: Pythagorean identities :: $\sin^2x+\cos^2x=1$, $\;1+\tan^2x=\sec^2x$, $\;1+\cot^2x=\csc^2x$
 9c :: Double-angle identities :: $\sin2x=2\sin x\cos x$, $\;\cos2x=\cos^2x-\sin^2x=2\cos^2x-1=1-2\sin^2x$
-9d :: Power-reduction identities :: $\sin^2x=\dfrac{1-\cos2x}{2}$, $\;\cos^2x=\dfrac{1+\cos2x}{2}$
+6d :: Power-reduction identities :: $\sin^2x=\dfrac{1-\cos2x}{2}$, $\;\cos^2x=\dfrac{1+\cos2x}{2}$
 3c :: Ranges of the inverse trig functions :: $\arcsin x$ is in $\left[-\frac\pi2,\frac\pi2\right]$; $\;\arccos x$ is in $[0,\pi]$; $\;\arctan x$ is in $\left(-\frac\pi2,\frac\pi2\right)$
 4c :: Area and volume formulas :: Circle $A=\pi r^2$, $C=2\pi r$. Sphere $V=\frac43\pi r^3$, $S=4\pi r^2$. Cylinder $V=\pi r^2h$, side area $2\pi rh$. Cone $V=\frac13\pi r^2h$. Box $V=lwh$, $S=2(lw+lh+wh)$
 4c :: Triangles and trapezoids :: Triangle $A=\frac12bh$; equilateral triangle with side $s$: $A=\frac{\sqrt3}4s^2$; trapezoid $A=\frac12(b_1+b_2)h$
@@ -280,7 +280,7 @@ c201 :: They come from two triangles: half a square (sides $1,1,\sqrt2$) and hal
 c202 :: Every trig function is built from $\sin$ and $\cos$. Rewriting in $\sin$ and $\cos$ is often the first step to a derivative or an integral.
 c203 :: The first is the Pythagorean theorem on the unit circle. Divide it by $\cos^2x$ or by $\sin^2x$ to get the other two. Example: $\int\tan^2x\,dx=\int(\sec^2x-1)\,dx$.
 c204 :: They come from the sum formulas with both angles equal. The three forms of $\cos2x$ use $\sin^2x+\cos^2x=1$.
-c205 :: Solve the double-angle forms of $\cos2x$ for $\sin^2x$ and $\cos^2x$. You need them to integrate $\sin^2$ and $\cos^2$, which happens all the time in polar area.
+c205 :: Solve the double-angle forms of $\cos2x$ for $\sin^2x$ and $\cos^2x$. This turns $\sin^2x$ and $\cos^2x$ into first powers of $\cos2x$, which you can integrate with a simple substitution. Example: $\int\sin^2x\,dx=\frac x2-\frac{\sin2x}{4}+C$. You use it a lot in polar area.
 c206 :: $\sin$, $\cos$ and $\tan$ repeat, so each inverse picks one piece where the function goes up or down only once. These are those pieces.
 c207 :: Related rates and optimization problems start from one of these. They are not given on the AP exam, so learn them.
 c208 :: The equilateral triangle has height $\frac{\sqrt3}{2}s$ (Pythagorean theorem on half of it), so its area is $\frac12\cdot s\cdot\frac{\sqrt3}2s$.
@@ -306,7 +306,7 @@ window.WHY_LINK_MORE = {
   c142:'9:9b:pf-vec',c143:'9:9b:pf-vec',c144:'9:9c:pf-polar',c145:'9:9d:pf-polar2',c146:'9:9c:pf-polslope',
   c147:'10:10a:pf-conv',c148:'10:thm-2',c149:'10:thm-3',c150:'10:thm-3',c151:'10:10e:pf-abs',c152:'10:der-0',c153:'10:10g:pf-roc',c154:'10:10h:pf-build',
   c155:'6:6a:pf-rlim',c156:'6:6b:pf-accum',c157:'6:6b:pf-jump',
-  c158:'1:1b:pf-laws',c159:'1:1b:pf-alg',c160:'1:1b:der-0',c161:'1:1c:pf-fix',c162:'1:1d:pf-growth',c163:'2:2a:pf-est',c164:'2:2d:pf-ln',c165:'3:3a:pf-layers',c166:'3:3b:pf-imp',c167:'5:thm-1',c168:'5:5d:pf-opt',c169:'5:5e:pf-read',c170:'6:6b:thm-0',c171:'6:6b:pf-def',c172:'6:6b:pf-props',c173:'6:6d:pf-aform',c174:'6:6d:pf-logderiv',c175:'6:6d:pf-logderiv',c176:'6:6e:der-0',c177:'6:6e:der-0',c178:'6:6e:der-0',c179:'6:6f:pf-pf',c180:'6:6g:pf-pint',c181:'7:der-1',c182:'7:7d:pf-cool',c183:'7:7d:der-2',c184:'7:7d:der-2',c185:'8:thm-0',c186:'8:8b:pf-motion',c187:'8:der-1',c188:'8:der-2',c189:'9:der-0',c190:'9:9c:pf-drdt',c191:'9:9c:pf-polslope',c192:'10:thm-4',c193:'10:der-0',c194:'10:10h:pf-build',c195:'10:10h:pf-build',c196:'10:10h:pf-build',c197:'2:der-0',c198:'2:2d:pf-ln',c199:'2:2d:pf-ln',c200:'2:2f:pf-base',c201:'1:1b:der-0',c202:'2:2f:pf-trig',c203:'2:2f:pf-trig',c204:'9:9c:pf-polar',c205:'9:der-3',c206:'3:der-2',c207:'4:4c:pf-plan',c208:'4:4c:pf-plan',c209:'4:4c:pf-plan',c210:'4:der-0',c211:'9:9b:pf-vec',c212:'4:4e:pf-again',c213:'10:10g:pf-roc'
+  c158:'1:1b:pf-laws',c159:'1:1b:pf-alg',c160:'1:1b:der-0',c161:'1:1c:pf-fix',c162:'1:1d:pf-growth',c163:'2:2a:pf-est',c164:'2:2d:pf-ln',c165:'3:3a:pf-layers',c166:'3:3b:pf-imp',c167:'5:thm-1',c168:'5:5d:pf-opt',c169:'5:5e:pf-read',c170:'6:6b:thm-0',c171:'6:6b:pf-def',c172:'6:6b:pf-props',c173:'6:6d:pf-aform',c174:'6:6d:pf-logderiv',c175:'6:6d:pf-logderiv',c176:'6:6e:der-0',c177:'6:6e:der-0',c178:'6:6e:der-0',c179:'6:6f:pf-pf',c180:'6:6g:pf-pint',c181:'7:der-1',c182:'7:7d:pf-cool',c183:'7:7d:der-2',c184:'7:7d:der-2',c185:'8:thm-0',c186:'8:8b:pf-motion',c187:'8:der-1',c188:'8:der-2',c189:'9:der-0',c190:'9:9c:pf-drdt',c191:'9:9c:pf-polslope',c192:'10:thm-4',c193:'10:der-0',c194:'10:10h:pf-build',c195:'10:10h:pf-build',c196:'10:10h:pf-build',c197:'2:der-0',c198:'2:2d:pf-ln',c199:'2:2d:pf-ln',c200:'2:2f:pf-base',c201:'1:1b:der-0',c202:'2:2f:pf-trig',c203:'2:2f:pf-trig',c204:'9:9c:pf-polar',c205:'6:6d',c206:'3:der-2',c207:'4:4c:pf-plan',c208:'4:4c:pf-plan',c209:'4:4c:pf-plan',c210:'4:der-0',c211:'9:9b:pf-vec',c212:'4:4e:pf-again',c213:'10:10g:pf-roc'
 };
 window.FORM_CATS = String.raw`
 1-lim || What a limit means || 2.1, 2.2 || c72
@@ -346,7 +346,7 @@ window.FORM_CATS = String.raw`
 6-basic || Basic antiderivatives: powers, exponentials, logs || 5.1 || c111 c31 c112 c36
 6-trig || Trig integrals || 5.1 || c113 c114 c32 c115 c33 c116
 6-invtrig || Integrals that give inverse trig functions || 5.1, 5.6 || c35 c34 c117 c118 c119 c173
-6-sub || Substitution || 5.6, 7.1 || c120 c121 c122 c123 c124 c174 c175
+6-sub || Substitution || 5.6, 7.1 || c120 c121 c122 c123 c124 c174 c175 c205
 6-ibp || Integration by parts || 7.2 || c37 c125 c176 c177 c178
 6-pf || Partial fractions, long division, completing the square || 7.3, 7.1 || c126 c127 c128 c129 c179
 6-imp || Improper integrals || 7.4 || c39 c130 c131 c180
@@ -362,7 +362,7 @@ window.FORM_CATS = String.raw`
 9-par || Parametric derivatives || 11.1, 11.2 || c51 c52 c189
 9-vec || Parametric arc length and vector motion || 11.2, 11.6, 11.7 || c142 c53 c54 c143 c211
 9-polar || Polar coordinates and slopes || 11.3, 11.4 || c55 c144 c57 c146 c190 c191 c204
-9-parea || Polar area || 11.4 || c56 c145 c205
+9-parea || Polar area || 11.4 || c56 c145
 10-geo || Geometric series and the nth term test || 9.3, 9.4 || c147 c58 c59
 10-int || Integral test and p-series || 9.4 || c148 c60
 10-comp || Comparison tests || 9.5 || c149 c150
