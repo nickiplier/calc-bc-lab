@@ -78,6 +78,20 @@ st: $\frac{64h+16h^2}{h}=64+16h$ for $h\ne0$. || Divide each term by $h$. A limi
 st: As $h\to0$, $64+16h\to64$. || $16h$ gets as small as you like. || Topic 2: [[limit laws|1:1b:pf-laws]]
 st: The speed at $t=2$ is $64$ feet per second. || The limit of average speeds over shorter and shorter intervals is the speed at one instant. || Unit 2 calls this the derivative
 chk: The averages $65.6$, $64.16$, $64.016$ for $h=0.1$, $0.01$, $0.001$ are all just above $64$, and with $h=-0.01$ you get $63.84$, just below. Both sides agree. ✓
+ex: An absolute value makes two sides || Find $\displaystyle\lim_{x\to2^-}\frac{x^2-4}{|x-2|}$, $\displaystyle\lim_{x\to2^+}\frac{x^2-4}{|x-2|}$ and $\displaystyle\lim_{x\to2}\frac{x^2-4}{|x-2|}$.
+plan: An absolute value has a different formula on each side of the point where its inside is $0$. So split at $x=2$, write each side without the bars, and find each one-sided limit on its own.
+st: $|x-2|=-(x-2)$ when $x<2$, and $|x-2|=x-2$ when $x>2$. || $|u|=u$ when $u\ge0$ and $|u|=-u$ when $u<0$. Left of $2$, $x-2$ is negative. || Definition of absolute value
+st: Left: $\frac{(x-2)(x+2)}{-(x-2)}=-(x+2)\to-4$. So $\lim_{x\to2^-}=-4$. || Factor the top, then cancel $x-2$, which is allowed because $x\ne2$. || [[One-sided limits|1:1a:pf-onesided]]
+st: Right: $\frac{(x-2)(x+2)}{x-2}=x+2\to4$. So $\lim_{x\to2^+}=4$. || The same cancel, with no minus sign this time. || [[One-sided limits|1:1a:pf-onesided]]
+st: $-4\ne4$, so $\lim_{x\to2}\frac{x^2-4}{|x-2|}$ does not exist. || The two-sided limit needs both sides to agree. || [[One-sided limits|1:1a:pf-onesided]]
+chk: $x=1.99$: $\frac{3.9601-4}{0.01}=-3.99$. $x=2.01$: $\frac{4.0401-4}{0.01}=4.01$. One side near $-4$, the other near $4$. ✓
+ap: "$\lim_{x\to2}\frac{x^2-4}{|x-2|}$ does not exist because $\lim_{x\to2^-}=-4$ and $\lim_{x\to2^+}=4$ are not equal."
+ex: A table for a new base || Estimate $\displaystyle\lim_{x\to0}\frac{2^x-1}{x}$ to three decimal places from a table.
+plan: Plugging in gives $\frac{1-1}{0}=\frac00$, so build a table with inputs closing in on $0$ from both sides. Keep shrinking the inputs until enough digits stop changing.
+st: Left: $x=-0.1$ gives $\approx0.6697$, $x=-0.01$ gives $\approx0.6908$, $x=-0.001$ gives $\approx0.6929$. || These inputs approach $0$ from below. Use a calculator for $2^x$. || [[Estimating from a table|1:1a:pf-table]]
+st: Right: $x=0.1$ gives $\approx0.7177$, $x=0.01$ gives $\approx0.6956$, $x=0.001$ gives $\approx0.6934$. || The same distances on the other side. || [[Estimating from a table|1:1a:pf-table]]
+st: The left values rise and the right values fall, and they trap the limit between $0.6929$ and $0.6934$. So $\lim_{x\to0}\frac{2^x-1}{x}\approx0.693$. || Both columns settle on the same digits, $0.693$. || [[What a limit means|1:1a:pf-lim]]
+chk: $\ln2\approx0.6931$. In Unit 2 you'll see why the limit is exactly $\ln2$: it is the slope of $2^x$ at $x=0$, just as the $e^x$ table above gave the slope $1$. ✓
 link: Ahead to Topic 2: algebra turns the estimates here into exact answers.
 link: Ahead to Topic 3: continuity is the case where the limit equals the value $f(a)$.
 link: Ahead to Unit 2: the speed of the ball is a derivative, the limit of average rates.
@@ -159,6 +173,38 @@ st: Multiply by $x^2\ge0$: $-x^2\le x^2\cos\frac1x\le x^2$. || Multiplying by a 
 st: $\lim_{x\to0}(-x^2)=0$ and $\lim_{x\to0}x^2=0$, so $\lim_{x\to0}x^2\cos\frac1x=0$. || Both walls go to $0$. || [[Squeeze Theorem|1:1b:thm-1]]
 chk: $x=0.01$: $|x^2\cos\frac1x|\le0.0001$, tiny no matter what $\cos100$ is. ✓
 ap: "Since $-x^2\le x^2\cos\frac1x\le x^2$ and $\lim_{x\to0}(-x^2)=\lim_{x\to0}x^2=0$, by the Squeeze Theorem $\lim_{x\to0}x^2\cos\frac1x=0$."
+ex: Combine fractions first || Find $\displaystyle\lim_{x\to0}\frac{\frac{1}{x+3}-\frac13}{x}$.
+plan: Plugging in gives $\frac{\frac13-\frac13}{0}=\frac00$. A fraction inside a fraction is hard to cancel, so combine the top into one fraction first. Then a factor of $x$ will show up and cancel.
+st: $\frac{1}{x+3}-\frac13=\frac{3-(x+3)}{3(x+3)}=\frac{-x}{3(x+3)}$. || Common denominator $3(x+3)$. Keep the parentheses so the minus sign hits all of $x+3$. || Algebra
+st: Dividing by $x$: $\frac{-x}{3(x+3)}\cdot\frac1x=\frac{-1}{3(x+3)}$ for $x\ne0$. || Dividing by $x$ is multiplying by $\frac1x$. The $x$ cancels because the limit never uses $x=0$. || [[Algebra for $\frac00$|1:1b:pf-alg]]
+st: $\displaystyle\lim_{x\to0}\frac{-1}{3(x+3)}=\frac{-1}{9}=-\frac19$. || The bottom is $9$, not $0$, so plug in. || [[Direct substitution|1:1b:pf-laws]]
+chk: $x=0.01$: $\frac{\frac{1}{3.01}-\frac13}{0.01}\approx-0.1107$, close to $-\frac19\approx-0.1111$. ✓ In Unit 2 you'll see this limit is the slope of $\frac1x$ at $x=3$: $-\frac{1}{3^2}=-\frac19$.
+ex: The root is on the bottom || Find $\displaystyle\lim_{x\to1}\frac{x-1}{\sqrt{x+3}-2}$.
+plan: Plugging in gives $\frac{0}{2-2}=\frac00$. The root is in the denominator this time, so multiply top and bottom by the conjugate of the denominator, $\sqrt{x+3}+2$.
+st: $\frac{x-1}{\sqrt{x+3}-2}\cdot\frac{\sqrt{x+3}+2}{\sqrt{x+3}+2}=\frac{(x-1)(\sqrt{x+3}+2)}{(x+3)-4}$. || $(\sqrt{x+3}-2)(\sqrt{x+3}+2)=(x+3)-4$ by difference of squares. Multiplying by a fraction equal to $1$ keeps the value. || [[Algebra for $\frac00$|1:1b:pf-alg]]
+st: The bottom is $x-1$, so for $x\ne1$ the fraction is $\sqrt{x+3}+2$. || $(x+3)-4=x-1$, the same as the top's factor. Cancel it. || [[Algebra for $\frac00$|1:1b:pf-alg]]
+st: $\displaystyle\lim_{x\to1}\left(\sqrt{x+3}+2\right)=\sqrt4+2=4$. || Nothing divides by $0$ now, so plug in. || [[Direct substitution|1:1b:pf-laws]]
+chk: $x=1.01$: $\frac{0.01}{\sqrt{4.01}-2}\approx4.0025$. ✓ Another way: $x-1=(x+3)-4=(\sqrt{x+3}-2)(\sqrt{x+3}+2)$, so the fraction is $\sqrt{x+3}+2$ directly.
+ex: Factor a cubic || Find $\displaystyle\lim_{x\to2}\frac{x^3-8}{x^2-x-2}$.
+plan: Plugging in gives $\frac{8-8}{4-2-2}=\frac00$. Both top and bottom are $0$ at $x=2$, so both have a factor $x-2$. Use the difference of cubes on top.
+st: $x^3-8=(x-2)(x^2+2x+4)$. || Difference of cubes: $a^3-b^3=(a-b)(a^2+ab+b^2)$ with $a=x$, $b=2$. || Factoring
+st: $x^2-x-2=(x-2)(x+1)$. || Two numbers that multiply to $-2$ and add to $-1$: $-2$ and $1$. || Factoring
+st: For $x\ne2$: $\frac{(x-2)(x^2+2x+4)}{(x-2)(x+1)}=\frac{x^2+2x+4}{x+1}$. || Cancel the shared factor; the limit never uses $x=2$. || [[Algebra for $\frac00$|1:1b:pf-alg]]
+st: $\displaystyle\lim_{x\to2}\frac{x^2+2x+4}{x+1}=\frac{4+4+4}{3}=4$. || The bottom is $3$, so plug in. || [[Direct substitution|1:1b:pf-laws]]
+chk: $x=2.01$: $\frac{8.120601-8}{4.0401-2.01-2}=\frac{0.120601}{0.0301}\approx4.007$. ✓
+ex: Sines on top and bottom || Find $\displaystyle\lim_{x\to0}\frac{\sin3x}{\sin7x}$.
+plan: It's $\frac00$, with a sine on top and on the bottom. Turn each sine into the special form $\frac{\sin u}{u}$ by giving it its own matching angle.
+st: $\frac{\sin3x}{\sin7x}=\frac{\sin3x}{3x}\cdot\frac{7x}{\sin7x}\cdot\frac{3x}{7x}$. || Multiply and divide by $3x$ and by $7x$. The three factors multiply back to the original. || Algebra
+st: As $x\to0$: $\frac{\sin3x}{3x}\to1$ and $\frac{7x}{\sin7x}=\frac{1}{\frac{\sin7x}{7x}}\to\frac11=1$. || The special limit with $3x$ and with $7x$ in the role of $x$. Both angles go to $0$ with $x$. || [[Trig limits|1:1b:der-0]]
+st: $\frac{3x}{7x}=\frac37$ for $x\ne0$, so the limit is $1\cdot1\cdot\frac37=\frac37$. || The $x$ cancels, and limits of products multiply. || [[Limit laws|1:1b:pf-laws]]
+chk: $x=0.01$: $\frac{\sin0.03}{\sin0.07}\approx0.4289$, and $\frac37\approx0.4286$. ✓ Shortcut to remember: near $0$, $\sin(kx)$ acts like $kx$.
+ex: Squeeze with given walls || For all $x$ near $4$, $4x-9\le f(x)\le x^2-4x+7$. Find $\displaystyle\lim_{x\to4}f(x)$.
+plan: You don't know a formula for $f$, only two walls. If both walls have the same limit at $4$, the Squeeze Theorem gives that limit to $f$.
+st: $\lim_{x\to4}(4x-9)=16-9=7$. || A polynomial: plug in. || [[Direct substitution|1:1b:pf-laws]]
+st: $\lim_{x\to4}(x^2-4x+7)=16-16+7=7$. || Plug in again. || [[Direct substitution|1:1b:pf-laws]]
+st: Both walls go to $7$, so $\lim_{x\to4}f(x)=7$. || $f$ is trapped between them, and the gap closes at $4$. || [[Squeeze Theorem|1:1b:thm-1]]
+chk: The walls really touch at $x=4$: $(x^2-4x+7)-(4x-9)=x^2-8x+16=(x-4)^2\ge0$, so the lower wall is never above the upper one, and the gap is $0$ exactly at $x=4$. ✓
+ap: "Since $4x-9\le f(x)\le x^2-4x+7$ near $x=4$ and $\lim_{x\to4}(4x-9)=\lim_{x\to4}(x^2-4x+7)=7$, by the Squeeze Theorem $\lim_{x\to4}f(x)=7$."
 link: Back to Topic 1: canceling works because the limit never uses the value at $a$.
 link: Ahead to Topic 3: direct substitution works exactly when the function is continuous at $a$.
 link: Ahead to Unit 2: the derivatives of $\sin x$ and $\cos x$ come from the two trig limits here.
@@ -229,6 +275,27 @@ st: $\lim_{x\to0}g(x)=\lim_{x\to0}\frac{\sin x}{x}=1$, so the limit exists. || T
 st: $\lim_{x\to0}g(x)=1=g(0)$, so $g$ is continuous at $x=0$. || All three conditions hold. || [[Continuity at a point|1:1c:pf-cont]]
 chk: Without the extra definition $g(0)=1$, there would be a removable discontinuity at $0$. The definition fills the hole with exactly the right value. ✓
 ap: "$\lim_{x\to0}g(x)=1$ and $g(0)=1$. Since $\lim_{x\to0}g(x)=g(0)$, $g$ is continuous at $x=0$."
+ex: Two holes, found with trig || $h(x)=\dfrac{\sin x}{x^2-\pi x}$. Find each discontinuity and say what type it is.
+plan: $h$ is a quotient of continuous functions, so it can only break where the bottom is $0$. At each of those points, find the limit: a finite limit means a hole, a blow-up means an asymptote. The top is $0$ at both points, so neither is an asymptote yet. Each one needs a closer look.
+st: $x^2-\pi x=x(x-\pi)=0$ at $x=0$ and $x=\pi$. || Factor out $x$. || [[Continuous functions|1:1c:pf-family]]
+st: At $x=0$: $h(x)=\frac{\sin x}{x}\cdot\frac{1}{x-\pi}\to1\cdot\frac{1}{-\pi}=-\frac1\pi$. A finite limit, so $x=0$ is a removable discontinuity. || Split off the special form $\frac{\sin x}{x}$. The other factor is continuous at $0$, so plug in. || [[Trig limits|1:1b:der-0]], [[types of discontinuity|1:1c:pf-types]]
+st: At $x=\pi$: $\sin x=-\sin(x-\pi)$, so $h(x)=-\frac{\sin(x-\pi)}{x-\pi}\cdot\frac1x$. || Shifting a sine by $\pi$ flips its sign. This rewrite makes an angle, $x-\pi$, that goes to $0$, so the special limit can be used. || Trig identity
+st: As $x\to\pi$, $\frac{\sin(x-\pi)}{x-\pi}\to1$ and $\frac1x\to\frac1\pi$, so $h(x)\to-\frac1\pi$. A finite limit again: $x=\pi$ is a removable discontinuity too. || The special limit with $u=x-\pi\to0$, then the product law. || [[Trig limits|1:1b:der-0]], [[types of discontinuity|1:1c:pf-types]]
+chk: $h(0.01)\approx-0.3193$ and $h(\pi+0.01)\approx-0.3173$, both close to $-\frac1\pi\approx-0.3183$. ✓ Neither point is an asymptote, because the top is $0$ there too.
+ex: Two constants, two switch points || $f(x)=x^2+a$ for $x<-1$, $f(x)=bx$ for $-1\le x\le2$, and $f(x)=x+4$ for $x>2$. Find $a$ and $b$ so that $f$ is continuous everywhere.
+plan: Each piece is a polynomial, so $f$ can only break at the switch points $x=-1$ and $x=2$. Each switch point gives one equation. Start with the one that has only one unknown.
+st: At $x=2$: the middle piece gives $f(2)=2b$, and the right piece heads to $2+4=6$. So $2b=6$ and $b=3$. || The right piece has no unknown, so this equation solves right away. The middle piece includes $x=2$ ($\le$), so it also gives the value. || [[Making a function continuous|1:1c:pf-fix]]
+st: At $x=-1$: the left piece heads to $(-1)^2+a=1+a$, and the middle piece gives $f(-1)=3(-1)=-3$. || Use $b=3$ from the step before. || [[Making a function continuous|1:1c:pf-fix]]
+st: $1+a=-3$, so $a=-4$. || Set the two sides equal and solve. || Algebra
+chk: With $a=-4$, $b=3$: at $x=-1$, left $1-4=-3$ and middle $-3$. At $x=2$, middle $6$ and right $6$. ✓
+ex: Justify with all three conditions || $f(x)=\dfrac{x^2-4}{x-2}$ for $x<2$, $f(2)=4$, and $f(x)=\sqrt{x+14}$ for $x>2$. Is $f$ continuous at $x=2$? Justify.
+plan: Different formulas on each side of $2$ means checking each one-sided limit separately. Then compare the limit with $f(2)$.
+st: $f(2)=4$, so $f(2)$ is defined. || Given. || [[Continuity at a point|1:1c:pf-cont]]
+st: Left: for $x<2$, $\frac{(x-2)(x+2)}{x-2}=x+2\to4$. So $\lim_{x\to2^-}f(x)=4$. || The left piece is $\frac00$ at $2$, so factor and cancel first. || [[Algebra for $\frac00$|1:1b:pf-alg]]
+st: Right: $\sqrt{x+14}\to\sqrt{16}=4$. So $\lim_{x\to2^+}f(x)=4$. || The square root is continuous where its inside is positive, so plug in. || [[Continuous functions|1:1c:pf-family]]
+st: Both sides are $4$, so $\lim_{x\to2}f(x)=4=f(2)$. $f$ is continuous at $x=2$. || All three conditions hold. || [[Continuity at a point|1:1c:pf-cont]]
+chk: $x=1.99$: $f=3.99$. $x=2.01$: $\sqrt{16.01}\approx4.0012$. Both close to $4$. ✓
+ap: "$\lim_{x\to2^-}f(x)=4$, $\lim_{x\to2^+}f(x)=4$, and $f(2)=4$. So $\lim_{x\to2}f(x)=f(2)$, and $f$ is continuous at $x=2$."
 link: Back to Topic 2: direct substitution is the same as continuity: $\lim_{x\to a}f(x)=f(a)$.
 link: Ahead to Topic 5 and Unit 5: the IVT, the Extreme Value Theorem and the Mean Value Theorem all need continuity on a closed interval.
 link: Ahead to Unit 2: differentiable implies continuous, but not the other way around.
@@ -293,6 +360,32 @@ st: $x\to\infty$: divide top and bottom by $e^x$: $\frac{3+4e^{-x}}{1-2e^{-x}}\t
 st: $x\to-\infty$: $e^x\to0$, so $\frac{3e^x+4}{e^x-2}\to\frac{0+4}{0-2}=-2$. || Plug in the limit of $e^x$. || [[Exponentials far out|1:1d:pf-growth]], [[limit laws|1:1b:pf-laws]]
 st: Horizontal asymptotes: $y=3$ (right) and $y=-2$ (left). || Each end has its own limit. || [[Horizontal asymptote|1:1d:der-1]]
 chk: $x=10$: $\frac{3(22026.5)+4}{22026.5-2}\approx3.0005$. $x=-10$: $\frac{3(0.0000454)+4}{0.0000454-2}\approx-2.0001$. ✓
+ex: A squared factor on the bottom || Find $\displaystyle\lim_{x\to1^-}\frac{x-4}{(x-1)^2}$ and $\displaystyle\lim_{x\to1^+}\frac{x-4}{(x-1)^2}$.
+plan: Plugging in gives $\frac{-3}{0}$: a nonzero number over $0$, so each side is $\infty$ or $-\infty$. The sign comes from the top's sign and the bottom's sign on each side.
+st: As $x\to1$, the top $x-4\to-3<0$. || Plug in. || [[Infinite limits|1:1d:pf-vasym]]
+st: $(x-1)^2>0$ on both sides of $1$. || A square is positive whenever its inside isn't $0$, whichever side you're on. || Signs
+st: Negative over a tiny positive number on both sides: $\lim_{x\to1^-}=-\infty$ and $\lim_{x\to1^+}=-\infty$. || The sign rule: (sign of top) $\times$ (sign of bottom). || [[Infinite limits|1:1d:pf-vasym]]
+st: Both sides agree, so we can write $\lim_{x\to1}\frac{x-4}{(x-1)^2}=-\infty$, and $x=1$ is a vertical asymptote. || The graph goes down on both sides of $x=1$. || [[Infinite limits|1:1d:pf-vasym]]
+chk: $x=1.001$: $\frac{-2.999}{0.000001}=-2{,}999{,}000$. $x=0.999$: $\approx-3{,}001{,}000$. Both hugely negative. ✓ Compare: with an odd power like $x-1$ the two sides would have opposite signs.
+ex: Higher degree on top, heading left || Find $\displaystyle\lim_{x\to-\infty}\frac{4x^3+x}{1-2x^2}$.
+plan: The top has degree $3$ and the bottom degree $2$, so the quotient grows without bound. Only the sign is left to find, and the leading terms decide it.
+st: Divide top and bottom by $x^2$: $\frac{4x+\frac1x}{\frac{1}{x^2}-2}$. || Divide by the highest power in the bottom. || [[Leading terms|1:1d:der-1]]
+st: As $x\to-\infty$, the top $4x+\frac1x\to-\infty$ and the bottom $\to0-2=-2$. || $\frac1x$ and $\frac1{x^2}$ go to $0$; $4x$ is hugely negative. || [[Leading terms|1:1d:der-1]]
+st: A hugely negative number over $-2$ is hugely positive: $\lim_{x\to-\infty}\frac{4x^3+x}{1-2x^2}=\infty$. || Negative divided by negative is positive. || Signs
+chk: The quotient acts like $\frac{4x^3}{-2x^2}=-2x$, which is positive and large when $x$ is very negative. At $x=-100$: $\frac{-4{,}000{,}100}{-19{,}999}\approx200$, and $-2(-100)=200$. ✓ No horizontal asymptote on this side.
+ex: A root minus a line || Find $\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+6x}-x\right)$.
+plan: Both terms grow without bound, so this is $\infty-\infty$, which doesn't tell you the answer. Multiply by the conjugate to turn the difference into a fraction, then compare leading terms.
+st: $\left(\sqrt{x^2+6x}-x\right)\cdot\frac{\sqrt{x^2+6x}+x}{\sqrt{x^2+6x}+x}=\frac{(x^2+6x)-x^2}{\sqrt{x^2+6x}+x}=\frac{6x}{\sqrt{x^2+6x}+x}$. || Difference of squares removes the root from the top, and the $x^2$ terms cancel. || [[Algebra for $\frac00$|1:1b:pf-alg]]
+st: For $x>0$, $\sqrt{x^2+6x}=x\sqrt{1+\frac6x}$. So the fraction is $\frac{6x}{x\sqrt{1+\frac6x}+x}=\frac{6}{\sqrt{1+\frac6x}+1}$. || Factor $x^2$ out of the root; $\sqrt{x^2}=x$ because $x>0$. Then divide top and bottom by $x$. || [[Roots far out|1:1d:pf-growth]]
+st: As $x\to\infty$, $\frac6x\to0$, so the limit is $\frac{6}{1+1}=3$. || The leftover terms with $x$ in a denominator vanish. || [[Leading terms|1:1d:der-1]]
+chk: $x=1000$: $\sqrt{1{,}006{,}000}-1000\approx2.9955$. ✓ Not $0$: the root is about $x+3$ far out, not about $x$.
+ex: Powers against exponentials || Find $\displaystyle\lim_{x\to\infty}\frac{x^4+3^x}{2\cdot3^x+\ln x}$.
+plan: Four kinds of terms are racing. The fastest one in sight is $3^x$, so divide every term by $3^x$ and use the growth-rate order $\ln x\ll x^p\ll a^x$.
+st: $\frac{x^4+3^x}{2\cdot3^x+\ln x}=\frac{\frac{x^4}{3^x}+1}{2+\frac{\ln x}{3^x}}$. || Dividing top and bottom by $3^x$ keeps the value. || Algebra
+st: $\frac{x^4}{3^x}\to0$, because any power grows slower than $a^x$ with $a>1$. || The growth-rate fact with $p=4$ and $a=3$. || [[Growth rates|1:1d:pf-growth]]
+st: $\frac{\ln x}{3^x}\to0$, because $\ln x$ is slower still. || $\ln x$ loses to every power, and every power loses to $3^x$. || [[Growth rates|1:1d:pf-growth]]
+st: The limit is $\frac{0+1}{2+0}=\frac12$. || Limit laws, with a bottom that isn't $0$. || [[Limit laws|1:1b:pf-laws]]
+chk: At $x=10$ the quotient is about $0.585$, because $x^4=10{,}000$ is still a sizable part of $3^{10}=59{,}049$. At $x=30$ it is $0.5000000$ to seven places. ✓ Far out, only the exponentials matter.
 link: Back to Topic 3: an infinite discontinuity is a vertical asymptote.
 link: Ahead to Unit 4: L'Hôpital's Rule handles $\frac\infty\infty$ and proves the growth-rate facts.
 link: Ahead to Unit 6: an improper integral is a limit at infinity of areas.
@@ -359,6 +452,27 @@ st: $62<70<75$, so $70$ is between $T(0)$ and $T(4)$. || Compare with the end va
 st: Yes: $T(c)=70$ for some $c$ in $[0,4]$. || Both conditions of the IVT hold. || [[The IVT|1:1e:thm-0]]
 chk: Would the answer change for $80$°F? Yes: $80$ isn't between $62$ and $75$, so the IVT says nothing. The temperature might reach $80$, or it might not. ✓
 ap: "Because $T$ is differentiable, it is continuous on $[0,4]$. Since $T(0)=62<70<75=T(4)$, by the Intermediate Value Theorem there is a time $c$ in $[0,4]$ with $T(c)=70$."
+ex: Count the times a value is hit || $f$ is continuous on $[0,8]$, with $f(0)=3$, $f(2)=7$, $f(5)=1$ and $f(8)=6$. What is the least number of solutions of $f(x)=4$ on $[0,8]$?
+plan: The target is $4$, not $0$. Go through consecutive entries and ask each time: is $4$ between these two values? Each yes guarantees a solution in that interval.
+st: $[0,2]$: $f$ goes from $3$ to $7$, and $3<4<7$. So $f(c)=4$ for some $c$ in $(0,2)$. || IVT with $k=4$ on $[0,2]$. $c$ isn't an endpoint, because neither $3$ nor $7$ equals $4$. || [[The IVT|1:1e:thm-0]]
+st: $[2,5]$: $f$ goes from $7$ to $1$, and $1<4<7$. Another solution in $(2,5)$. || The IVT works going down as well as up. || [[The IVT|1:1e:thm-0]]
+st: $[5,8]$: $f$ goes from $1$ to $6$, and $1<4<6$. A third solution in $(5,8)$. || Same test again. || [[The IVT|1:1e:thm-0]]
+st: The three open intervals don't overlap, so these are three different solutions. At least $3$. || A number can't be inside two of the intervals at once. || [[Zeros from a sign change|1:1e:pf-root]]
+chk: Shift down by $4$: $g(x)=f(x)-4$ has values $-1$, $3$, $-3$, $2$. Three sign changes, so at least three zeros of $g$, which are the solutions of $f(x)=4$. ✓
+ap: "$f$ is continuous on $[0,8]$. Since $f(0)<4<f(2)$, $f(5)<4<f(2)$ and $f(5)<4<f(8)$, the Intermediate Value Theorem gives a solution of $f(x)=4$ in each of $(0,2)$, $(2,5)$ and $(5,8)$, so there are at least three."
+ex: Where two graphs cross || Show that $2^x=3x$ has at least two solutions in $[0,4]$.
+plan: An equation with two sides becomes a zero problem: move everything to one side, $h(x)=2^x-3x$. Then look for sign changes, trying easy inputs.
+st: $h(x)=2^x-3x$ is continuous everywhere. || An exponential minus a polynomial; both are continuous everywhere. || [[Continuous functions|1:1c:pf-family]]
+st: $h(0)=1-0=1>0$, $h(1)=2-3=-1<0$, $h(4)=16-12=4>0$. || Try inputs where $2^x$ is easy to compute. You need a negative value between two positive ones. || Evaluate the function
+st: Sign change on $[0,1]$: a zero in $(0,1)$. Sign change on $[1,4]$: a zero in $(1,4)$. || IVT with $k=0$ on each interval. || [[Zeros from a sign change|1:1e:pf-root]]
+st: The intervals don't overlap, so there are at least two different solutions of $2^x=3x$. || Each zero of $h$ is a place where $2^x=3x$. || [[Zeros from a sign change|1:1e:pf-root]]
+chk: A calculator gives $x\approx0.458$ and $x\approx3.313$, one in each interval. ✓
+ex: When the IVT can't be used || $f(x)=\tan x$ on $\left[\frac\pi4,\frac{3\pi}4\right]$ has $f\left(\frac\pi4\right)=1$ and $f\left(\frac{3\pi}4\right)=-1$. Does the IVT guarantee a $c$ in this interval with $\tan c=0$? Is there one?
+plan: Before using the IVT, check its condition: continuous on the whole closed interval. $\tan x$ has trouble wherever $\cos x=0$.
+st: $\frac\pi2$ is inside $\left[\frac\pi4,\frac{3\pi}4\right]$, and $\tan x=\frac{\sin x}{\cos x}$ is undefined there because $\cos\frac\pi2=0$. || $\tan$ is continuous on its domain, but $\frac\pi2$ isn't in its domain. || [[Continuous functions|1:1c:pf-family]]
+st: So $f$ is not continuous on the interval, and the IVT guarantees nothing. || The IVT's condition fails, so its promise doesn't apply. || [[The IVT|1:1e:thm-0]]
+st: In fact there is no such $c$: $\tan x=0$ only where $\sin x=0$, which is $x=0,\pm\pi,\pm2\pi,\dots$, and none of these is in $\left[\frac\pi4,\frac{3\pi}4\right]$. || $\tan x$ is a fraction, and a fraction is $0$ only when its top is $0$. || Zeros of $\tan$
+chk: Near $\frac\pi2$, $\tan$ blows up: $\tan\left(\frac\pi2-0.01\right)\approx100$ and $\tan\left(\frac\pi2+0.01\right)\approx-100$. The graph gets from $1$ to $-1$ by jumping through infinity, not by crossing $0$. ✓
 link: Back to Topic 3: the IVT needs exactly continuity on the closed interval.
 link: Ahead to Unit 5: the Extreme Value Theorem has the same condition and is proved in a similar way. The Mean Value Theorem is built on top of it.
 link: Ahead to Unit 4: "is there a time when the velocity is $0$?" is the IVT applied to $v(t)$.
@@ -435,6 +549,27 @@ st: $8=2^3$, so this is $\frac{f(2+h)-f(2)}{h}$ with $f(x)=x^3$. || Match each p
 st: The limit is $f'(2)$. || That's what the definition says. || [[The derivative at a point|2:2a:pf-def]]
 st: $f'(x)=3x^2$, so $f'(2)=12$. || Power rule. || [[Power rule|2:der-0]]
 chk: Expanding: $(2+h)^3-8=12h+6h^2+h^3$, so the quotient is $12+6h+h^2\to12$. ✓
+ex: A definition with a fraction || Use the definition to find $f'(x)$ for $f(x)=\frac{1}{x+2}$.
+plan: Build the difference quotient. The top is a difference of two fractions, so combine them over one denominator. Then a factor $h$ cancels and you can let $h\to0$.
+st: $f(x+h)-f(x)=\frac{1}{x+h+2}-\frac{1}{x+2}$. || Replace every $x$ with $x+h$ in the first fraction. || [[The derivative as a function|2:2a:pf-func]]
+st: $=\frac{(x+2)-(x+h+2)}{(x+h+2)(x+2)}=\frac{-h}{(x+h+2)(x+2)}$. || A common denominator turns two fractions into one, and the top simplifies to $-h$. That $h$ is what will cancel the $h$ underneath. || Algebra
+st: $\frac{f(x+h)-f(x)}{h}=\frac{-1}{(x+h+2)(x+2)}$ for $h\ne0$. || Dividing by $h$ cancels the $h$ on top. Now plugging in $h=0$ no longer gives $\frac00$. || [[Algebra for $\frac00$|1:1b:pf-alg]]
+st: $f'(x)=\lim_{h\to0}\frac{-1}{(x+h+2)(x+2)}=-\frac{1}{(x+2)^2}$. || Let $h\to0$. || [[The derivative as a function|2:2a:pf-func]]
+chk: The quotient rule in Topic 5 gives $\frac{0\cdot(x+2)-1\cdot1}{(x+2)^2}=-\frac{1}{(x+2)^2}$. ✓ The slope is negative everywhere, and $\frac1{x+2}$ is falling on each side of its asymptote at $x=-2$. ✓
+ex: Average rate versus a derivative estimate || The temperature of a cup of coffee, $T(t)$ in °F, is measured at $t=0,3,7,12$ minutes: $T=180,\,164,\,150,\,141$. Find the average rate of change of $T$ over $[0,12]$, then estimate $T'(5)$. Give units and say what each number means.
+plan: The two questions sound alike but ask for different things. The average rate uses the endpoints of the whole interval. The estimate of $T'(5)$ uses the nearest data points on either side of $t=5$.
+st: Average rate $=\frac{T(12)-T(0)}{12-0}=\frac{141-180}{12}=-3.25$ °F per minute. || An average rate over $[a,b]$ is the secant slope between the two ends. || [[The derivative at a point|2:2a:pf-def]]
+st: Over the first $12$ minutes, the coffee cooled by $3.25$ °F per minute on average. || The sign is negative because the temperature fell. || Units
+st: $T'(5)\approx\frac{T(7)-T(3)}{7-3}=\frac{150-164}{4}=-3.5$ °F per minute. || $5$ sits between the data points $t=3$ and $t=7$. A secant that straddles $5$ is the best estimate the table allows. || [[Estimating from data|2:2a:pf-est]]
+st: At $t=5$ minutes, the coffee is cooling at about $3.5$ °F per minute. || A derivative is a rate at one instant. || [[Units of a derivative|2:2a:pf-func]]
+chk: Hot coffee cools fastest early on, so the rate near $t=5$ should be a bit steeper than the $12$-minute average. $-3.5$ is steeper than $-3.25$. ✓
+ap: "$T'(5)\approx\frac{T(7)-T(3)}{7-3}=\frac{150-164}{4}=-3.5$ °F per minute." Don't use $\frac{T(12)-T(0)}{12}$ for $T'(5)$: it isn't the nearest pair around $5$.
+ex: A derivative in disguise, second form || Find $\displaystyle\lim_{x\to\frac\pi6}\frac{\sin x-\frac12}{x-\frac\pi6}$.
+plan: Plugging in gives $\frac00$. The shape $\frac{f(x)-f(a)}{x-a}$ is the second form of the definition. Spot $f$ and $a$, then use a derivative rule.
+st: $\sin\frac\pi6=\frac12$, so the limit is $\lim_{x\to a}\frac{f(x)-f(a)}{x-a}$ with $f(x)=\sin x$ and $a=\frac\pi6$. || The number being subtracted on top is $f(a)$, and the bottom is $x-a$. || [[The derivative at a point|2:2a:pf-def]]
+st: So the limit is $f'\left(\frac\pi6\right)$. || That is what the second form of the definition says. || [[The derivative at a point|2:2a:pf-def]]
+st: $f'(x)=\cos x$, so $f'\left(\frac\pi6\right)=\cos\frac\pi6=\frac{\sqrt3}{2}$. || The sine rule from Topic 4. || [[Sine derivative|2:der-3]]
+chk: Numerically, at $x=\frac\pi6+0.001$ the quotient is about $0.8658$, and $\frac{\sqrt3}2\approx0.8660$. ✓
 link: Back to Unit 1: the derivative is a limit, and it always starts as $\frac00$.
 link: Ahead to Unit 4: derivatives in context, with units, and the tangent line as an approximation.
 link: Ahead to Unit 5: the Mean Value Theorem says some tangent slope equals the average slope.
@@ -495,6 +630,25 @@ st: For $x$ a little above $2$, $x^2-4>0$, so $f(x)=x^2-4$, with slope $2x\to4$.
 st: For $x$ a little below $2$, $x^2-4<0$, so $f(x)=4-x^2$, with slope $-2x\to-4$. || Inside is negative, so the absolute value flips the sign. || [[Piecewise differentiability|2:2b:pf-piece]]
 st: The slopes $4$ and $-4$ differ: a corner. $f$ is not differentiable at $2$, though it is continuous there. || Different one-sided slopes make a corner. || [[Where a derivative fails|2:2b:pf-fail]]
 chk: $|x^2-4|$ folds the part of the parabola below the axis upward, which makes a V-shaped corner at each zero, $x=\pm2$. ✓
+ex: Match a root to a parabola || $f(x)=a\sqrt x$ for $0<x<4$, and $f(x)=x^2+bx$ for $x\ge4$. Find $a$ and $b$ so that $f$ is differentiable at $x=4$.
+plan: Differentiable at the switch point needs two things: the pieces meet (continuity) and their slopes match. That gives two equations for the two unknowns.
+st: Continuity at $4$: $a\sqrt4=16+4b$, so $2a=16+4b$. || Plug $x=4$ into each piece and set them equal. || [[Piecewise differentiability|2:2b:pf-piece]]
+st: Slopes: the left piece has slope $\frac{a}{2\sqrt x}$, which is $\frac a4$ at $x=4$. The right piece has slope $2x+b$, which is $8+b$. So $\frac a4=8+b$, or $a=32+4b$. || Differentiate each piece with the power rule ($\sqrt x=x^{1/2}$) and evaluate at the switch point. || [[Power rule|2:der-0]], [[piecewise differentiability|2:2b:pf-piece]]
+st: Substitute: $2(32+4b)=16+4b$, so $64+8b=16+4b$, $b=-12$, and $a=32-48=-16$. || Solve the two equations together. || Algebra
+chk: Left piece $-16\sqrt x$ at $4$: value $-32$, slope $\frac{-16}{4}=-4$. Right piece $x^2-12x$ at $4$: value $16-48=-32$, slope $8-12=-4$. ✓
+ex: A product with $|x|$ that is smooth || Is $g(x)=x|x|$ differentiable at $x=0$? If so, find $g'(0)$.
+plan: $|x|$ has a corner at $0$, but multiplying by $x$ might flatten it. The rules don't apply to $|x|$ at $0$, so go back to the definition and check both sides.
+st: $\frac{g(0+h)-g(0)}{h}=\frac{h|h|-0}{h}=|h|$ for $h\ne0$. || The difference quotient at $a=0$. The $h$ cancels, leaving $|h|$. || [[The derivative at a point|2:2a:pf-def]]
+st: As $h\to0^+$, $|h|\to0$. As $h\to0^-$, $|h|\to0$. || A derivative is a two-sided limit, so check both sides. || [[One-sided limits|1:1a:pf-onesided]]
+st: Both sides agree, so $g$ is differentiable at $0$ and $g'(0)=0$. || Equal, finite one-sided limits mean the derivative exists. || [[Where a derivative fails|2:2b:pf-fail]]
+chk: $g(x)=x^2$ for $x\ge0$ and $-x^2$ for $x<0$. The slopes $2x$ and $-2x$ both go to $0$ at $x=0$, and the pieces meet at $0$. ✓ A corner in one factor doesn't always make a corner in the product.
+ex: Find every bad point || Where is $f(x)=\sqrt[3]{x-1}+|x+2|$ not differentiable? Name the kind of failure at each point.
+plan: Each piece is differentiable except at one spot: $\sqrt[3]{x-1}$ at $x=1$ and $|x+2|$ at $x=-2$. Check what happens to $f$ at each of those points.
+st: At $x=-2$: $\sqrt[3]{x-1}$ is smooth there, with slope $\frac{1}{3\sqrt[3]{9}}\approx0.16$. $|x+2|$ has slope $-1$ on the left and $1$ on the right. || Away from $x=1$ the cube root has an ordinary slope, $\frac13(x-1)^{-2/3}$. The absolute value switches formula where its inside is $0$. || [[Power rule|2:der-0]]
+st: So the slopes of $f$ are about $-0.84$ from the left and $1.16$ from the right. They differ: a corner. || Add the slopes of the two pieces on each side. Different finite one-sided slopes make a corner. || [[Where a derivative fails|2:2b:pf-fail]]
+st: At $x=1$: $|x+2|$ is smooth there (slope $1$), but the slope of $\sqrt[3]{x-1}$ is $\frac{1}{3(x-1)^{2/3}}\to\infty$ from both sides. So $f$ has a vertical tangent. || Adding a finite slope to an infinite one still gives an infinite slope. || [[Where a derivative fails|2:2b:pf-fail]]
+st: $f$ is not differentiable at $x=-2$ (corner) or $x=1$ (vertical tangent). It is continuous everywhere. || Neither failure is a break in the graph. || [[Differentiable implies continuous|2:thm-0]]
+chk: The cube root graph stands straight up as it passes through its center, which here is $x=1$. The V of $|x+2|$ has its point at $x=-2$. ✓
 link: Back to Unit 1: continuity is necessary for differentiability, never sufficient.
 link: Ahead to Unit 5: the Mean Value Theorem needs differentiable inside the interval, and corners are where it can fail.
 quiz: Which function is continuous at $x=0$ but not differentiable there? || $x^2$ || *$\sqrt[3]{x}$ || $\frac1x$ || $\sin x$ || $\sqrt[3]x$ is continuous everywhere, but at $0$ its tangent line is vertical: the difference quotient $h^{-2/3}$ goes to $\infty$. $x^2$ and $\sin x$ are differentiable at $0$, and $\frac1x$ isn't even continuous there.
@@ -553,6 +707,25 @@ st: $y'=3x^2-12x+9=3(x^2-4x+3)=3(x-1)(x-3)$. || Power rule, then factor. || [[Po
 st: $y'=0$ at $x=1$ and $x=3$. || A product is $0$ when a factor is. || [[Horizontal tangents|2:2c:pf-tan]]
 st: The points are $(1,4)$ and $(3,0)$. || Plug back into $y$. || Evaluate
 chk: $y=x(x-3)^2$, which touches the axis at $x=3$. A graph that touches and turns back has a horizontal tangent there. ✓
+ex: Split a fraction first || Find $\frac{dy}{dx}$ for $y=\dfrac{x^3-4\sqrt x+2}{x}$.
+plan: The bottom is a single term, so divide each term on top by $x$. Then every term is a power of $x$, and no quotient rule is needed.
+st: $y=x^2-4x^{-1/2}+2x^{-1}$. || $\frac{x^3}{x}=x^2$, $\frac{\sqrt x}{x}=x^{1/2-1}=x^{-1/2}$, $\frac{2}{x}=2x^{-1}$. || Exponent rules
+st: $\frac{dy}{dx}=2x+2x^{-3/2}-2x^{-2}$. || Power rule on each term: $-4\cdot\left(-\frac12\right)=2$ and $2\cdot(-1)=-2$. || [[Power rule|2:der-0]], [[sum rule|2:2c:pf-lin]]
+st: $\frac{dy}{dx}=2x+\frac{2}{x^{3/2}}-\frac{2}{x^2}$. || Back to fractions. || Exponent rules
+chk: At $x=1$: $2+2-2=2$. The quotient rule on the original also gives $\frac{(3-2+0)\cdot1-(1-4+2)\cdot1}{1}=1+1=2$ at $x=1$. ✓
+ex: Tangent and normal lines || For $f(x)=\dfrac{8}{\sqrt x}$, find the tangent line and the normal line at $x=4$.
+plan: Both lines go through the same point $(4,f(4))$. The tangent has slope $f'(4)$. The normal is perpendicular, so its slope is $-\frac{1}{f'(4)}$.
+st: $f(4)=\frac{8}{2}=4$. The point is $(4,4)$. || Plug in. || Evaluate
+st: $f(x)=8x^{-1/2}$, so $f'(x)=-4x^{-3/2}$ and $f'(4)=-\frac{4}{8}=-\frac12$. || Rewrite as a power, then the power rule. $4^{3/2}=8$. || [[Power rule|2:der-0]]
+st: Tangent: $y=4-\frac12(x-4)$. || Point-slope form with slope $f'(4)$. || [[Tangent lines|2:2c:pf-tan]]
+st: Normal: slope $-\frac{1}{-1/2}=2$, so $y=4+2(x-4)$. || Perpendicular slopes multiply to $-1$. || [[Normal lines|2:2c:pf-tan]]
+chk: $\left(-\frac12\right)(2)=-1$, so the lines are perpendicular. ✓ $f$ is falling, so a negative tangent slope makes sense. ✓
+ex: A tangent parallel to a line || At which points is the tangent to $y=x^3-3x^2+1$ parallel to the line $y=9x+2$?
+plan: Parallel lines have the same slope. The line has slope $9$, so set $y'=9$ and solve.
+st: $y'=3x^2-6x$. || Power rule. || [[Power rule|2:der-0]]
+st: $3x^2-6x=9$, so $x^2-2x-3=0$, $(x-3)(x+1)=0$, and $x=3$ or $x=-1$. || Set the slope equal to $9$, divide by $3$, and factor. || [[Tangent lines|2:2c:pf-tan]]
+st: The points are $(3,1)$ and $(-1,-3)$. || Plug each $x$ back into $y$, not into $y'$: you want points on the curve. || Evaluate
+chk: $y'(3)=27-18=9$ and $y'(-1)=3+6=9$. ✓
 link: Back to Topic 1: each rule is the limit definition, done once for a whole family.
 link: Ahead to Unit 6: running the power rule backward gives $\int x^n\,dx=\frac{x^{n+1}}{n+1}+C$.
 quiz: What is $\frac{d}{dx}\left(\frac{2}{\sqrt x}\right)$? || $\frac{1}{\sqrt x}$ || *$-\frac{1}{x^{3/2}}$ || $-\frac{2}{x^{3/2}}$ || $\frac{4}{\sqrt x}$ || $\frac{2}{\sqrt x}=2x^{-1/2}$, so the derivative is $2\cdot\left(-\frac12\right)x^{-3/2}=-x^{-3/2}$. Rewriting as a power first avoids the common sign slips.
@@ -611,6 +784,19 @@ plan: Set each derivative equal to the slope you want and solve.
 st: $\frac{d}{dx}(e^x-x)=e^x-1=0$ gives $e^x=1$, so $x=0$. The point is $(0,1)$. || Exponential rule and power rule. || [[Exponential derivative|2:der-4]]
 st: $\frac{d}{dx}\ln x=\frac1x=2$ gives $x=\frac12$. The point is $\left(\frac12,\ln\frac12\right)=\left(\frac12,-\ln2\right)$. || Log rule. || [[Log derivative|2:2d:pf-ln]]
 chk: $\ln x$ gets less steep as $x$ grows, and its slope is $1$ at $x=1$, so slope $2$ should come before $x=1$. ✓
+ex: Horizontal tangents on a trig graph || Find every point on $y=x-2\sin x$ with $0\le x\le2\pi$ where the tangent line is horizontal.
+plan: Horizontal means slope $0$. Differentiate, set the derivative to $0$, and solve with the unit circle on the given interval.
+st: $y'=1-2\cos x$. || The power rule on $x$, and $\frac{d}{dx}\sin x=\cos x$ times the constant $-2$. || [[Sine derivative|2:der-3]], [[sum rule|2:2c:pf-lin]]
+st: $1-2\cos x=0$ gives $\cos x=\frac12$, so $x=\frac\pi3$ or $x=\frac{5\pi}3$. || Cosine is $\frac12$ in the first and fourth quadrants. || [[Horizontal tangents|2:2c:pf-tan]]
+st: $y\left(\frac\pi3\right)=\frac\pi3-2\cdot\frac{\sqrt3}2=\frac\pi3-\sqrt3$ and $y\left(\frac{5\pi}3\right)=\frac{5\pi}3-2\left(-\frac{\sqrt3}2\right)=\frac{5\pi}3+\sqrt3$. || Plug back into $y$. $\sin\frac{5\pi}3$ is negative. || Unit circle
+st: The points are $\left(\frac\pi3,\frac\pi3-\sqrt3\right)$ and $\left(\frac{5\pi}3,\frac{5\pi}3+\sqrt3\right)$. || Points need both coordinates. || Evaluate
+chk: At $x=0$ the slope is $1-2=-1$, so the graph starts by falling. It must level off before it can rise, and $\frac\pi3$ is where. ✓
+ex: A tangent line through the origin || Find the tangent line to $y=\ln x$ that passes through the origin.
+plan: You don't know the point of tangency, so call it $(a,\ln a)$. Write the tangent line there, then require that $(0,0)$ is on it.
+st: The slope at $x=a$ is $\frac1a$, so the tangent is $y=\ln a+\frac1a(x-a)$. || The log rule, then point-slope form. || [[Log derivative|2:2d:pf-ln]], [[tangent lines|2:2c:pf-tan]]
+st: Put in $(0,0)$: $0=\ln a+\frac1a(0-a)=\ln a-1$, so $\ln a=1$ and $a=e$. || The line passes through the origin exactly when $x=0$ gives $y=0$. || Algebra
+st: The point is $(e,1)$ and the slope is $\frac1e$, so the line is $y=1+\frac1e(x-e)$, which simplifies to $y=\frac xe$. || Substitute $a=e$. || [[Tangent lines|2:2c:pf-tan]]
+chk: $y=\frac xe$ gives $0$ at $x=0$ and $1$ at $x=e$, matching $\ln e=1$. ✓
 link: Back to Unit 1: the trig derivatives use the two special trig limits, and the definition of $e$ uses $\lim\frac{e^h-1}{h}=1$.
 link: Ahead to Topic 6: $\tan$, $\sec$, $a^x$ and $\log_a x$ follow from these with the quotient rule and a change of base.
 link: Ahead to Unit 7: $y'=y$ is a differential equation, and $e^x$ is its solution.
@@ -662,6 +848,26 @@ st: $h'(2)=f'(2)g(2)+f(2)g'(2)=(-1)(4)+(3)(5)=11$. || Product rule. || [[Product
 st: $k'(2)=\frac{f'(2)g(2)-f(2)g'(2)}{g(2)^2}=\frac{-4-15}{16}=-\frac{19}{16}$. || Quotient rule. || [[Quotient rule|2:der-2]]
 chk: For the quotient: $f$ is falling and $g$ is rising, so $\frac fg$ should be falling. Its derivative is negative. ✓
 ap: Show the rule with the numbers in place, like $f'(2)g(2)+f(2)g'(2)=(-1)(4)+(3)(5)$, then the value.
+ex: A product of three || Find $\frac{d}{dx}\left(xe^x\sin x\right)$.
+plan: Use the product rule twice, or the three-factor pattern: differentiate one factor at a time while the other two stay put, then add.
+st: Group it as $x\cdot\left(e^x\sin x\right)$. Then $\frac{d}{dx}=1\cdot e^x\sin x+x\cdot\frac{d}{dx}\left(e^x\sin x\right)$. || Product rule with first factor $x$ and second factor $e^x\sin x$. || [[Product rule|2:der-1]]
+st: $\frac{d}{dx}\left(e^x\sin x\right)=e^x\sin x+e^x\cos x$. || The product rule again, on the second factor. || [[Product rule|2:der-1]], [[$e^x$|2:der-4]], [[$\sin x$|2:der-3]]
+st: So the derivative is $e^x\sin x+xe^x\sin x+xe^x\cos x=e^x\left(\sin x+x\sin x+x\cos x\right)$. || Substitute and factor out $e^x$. Each term has exactly one factor differentiated. || Algebra
+chk: Near $0$, $xe^x\sin x\approx x\cdot1\cdot x=x^2$, which has slope $0$ at $x=0$. The formula gives $e^0(0+0+0)=0$. ✓
+ex: A quotient that never falls || Find $\frac{dy}{dx}$ for $y=\dfrac{e^x}{x^2+1}$. Where is the tangent horizontal? Is the function ever decreasing?
+plan: Quotient rule. Then factor the top as far as possible, because a factored derivative shows its sign at a glance.
+st: Top $f=e^x$, $f'=e^x$. Bottom $g=x^2+1$, $g'=2x$. || The exponential rule and the power rule. || [[$e^x$|2:der-4]], [[power rule|2:der-0]]
+st: $y'=\frac{e^x(x^2+1)-e^x\cdot2x}{(x^2+1)^2}=\frac{e^x(x^2-2x+1)}{(x^2+1)^2}=\frac{e^x(x-1)^2}{(x^2+1)^2}$. || Low d-high minus high d-low, over low squared. Factor out $e^x$, and the rest is a perfect square. || [[Quotient rule|2:der-2]]
+st: $y'=0$ only at $x=1$, so the tangent is horizontal at $\left(1,\frac e2\right)$. || $e^x$ is never $0$, so only the square can be $0$. || [[Horizontal tangents|2:2c:pf-tan]]
+st: Every factor is positive or a square, so $y'\ge0$ everywhere. The function is never decreasing: it just pauses at $x=1$. || A function with no negative slopes never falls. || Reading slopes
+chk: $y(0)=1$, $y(1)\approx1.36$, $y(2)\approx1.48$: rising on both sides of $x=1$. ✓
+ex: Both rules from a table || $f(1)=2$, $f'(1)=-3$, $g(1)=4$, $g'(1)=1$. Let $h(x)=x^2f(x)$ and $k(x)=\dfrac{f(x)}{x+g(x)}$. Find $h'(1)$ and $k'(1)$.
+plan: Write each rule with letters first, then put in the numbers. In $k$, the bottom is $x+g(x)$, so its derivative is $1+g'(x)$, not just $g'(x)$.
+st: $h'(x)=2x\,f(x)+x^2f'(x)$, so $h'(1)=2(1)(2)+(1)(-3)=1$. || Product rule with first factor $x^2$. || [[Product rule|2:der-1]]
+st: $k'(x)=\frac{f'(x)\,(x+g(x))-f(x)\,(1+g'(x))}{(x+g(x))^2}$. || Quotient rule. The derivative of the bottom $x+g(x)$ is $1+g'(x)$. || [[Quotient rule|2:der-2]], [[sum rule|2:2c:pf-lin]]
+st: $k'(1)=\frac{(-3)(1+4)-(2)(1+1)}{(1+4)^2}=\frac{-15-4}{25}=-\frac{19}{25}$. || Plug in $x=1$ and the table values. || Evaluate
+chk: The top $f$ is falling and the bottom $x+g$ is rising at $x=1$, so $k$ should be falling. $k'(1)<0$. ✓
+ap: Show the rule with numbers in place: "$k'(1)=\frac{(-3)(5)-(2)(2)}{5^2}=-\frac{19}{25}$."
 link: Back to Topic 2: the product rule's corner term vanishes because differentiable functions are continuous.
 link: Ahead to Topic 6: the quotient rule gives the derivatives of $\tan$, $\sec$, $\csc$ and $\cot$.
 link: Ahead to Unit 6: integration by parts is the product rule run backward.
@@ -710,6 +916,18 @@ st: Top $f=\sec x$, $f'=\sec x\tan x$. Bottom $g=1+\tan x$, $g'=\sec^2x$. || The
 st: $y'=\frac{\sec x\tan x(1+\tan x)-\sec x\cdot\sec^2x}{(1+\tan x)^2}$. || Quotient rule. || [[Quotient rule|2:der-2]]
 st: Use $\sec^2x=1+\tan^2x$: the top is $\sec x(\tan x+\tan^2x-1-\tan^2x)=\sec x(\tan x-1)$. So $y'=\frac{\sec x(\tan x-1)}{(1+\tan x)^2}$. || Factor out $\sec x$ and simplify. || Pythagorean identity
 chk: At $x=\frac\pi4$, $\tan x=1$, so $y'=0$. That's a horizontal tangent, which a calculator graph confirms. ✓
+ex: A tangent line with $\sec x$ || Find the tangent line to $y=e^x\sec x$ at $x=0$.
+plan: Point and slope. The slope needs the product rule, with $\frac{d}{dx}\sec x=\sec x\tan x$.
+st: $y(0)=e^0\sec0=1\cdot1=1$. The point is $(0,1)$. || $\sec0=\frac1{\cos0}=1$. || Evaluate
+st: $y'=e^x\sec x+e^x\sec x\tan x=e^x\sec x(1+\tan x)$. || Product rule; then factor out $e^x\sec x$. || [[Product rule|2:der-1]], [[trig derivatives|2:2f:pf-trig]]
+st: $y'(0)=1\cdot1\cdot(1+0)=1$, so the tangent line is $y=1+x$. || $\tan0=0$. Point-slope form. || [[Tangent lines|2:2c:pf-tan]]
+chk: Near $0$, $\sec x\approx1$ (it's flat at its minimum there), so $y\approx e^x$, whose tangent at $0$ is $y=1+x$. ✓
+ex: A log in another base, over $x$ || Find $\frac{dy}{dx}$ for $y=\dfrac{\log_2x}{x}$, and find where the tangent is horizontal.
+plan: Quotient rule, with $\frac{d}{dx}\log_2x=\frac{1}{x\ln2}$. To simplify, write $\log_2x=\frac{\ln x}{\ln2}$ so both terms on top share the factor $\frac1{\ln2}$.
+st: $y'=\frac{\frac{1}{x\ln2}\cdot x-\log_2x\cdot1}{x^2}=\frac{\frac{1}{\ln2}-\frac{\ln x}{\ln2}}{x^2}$. || Quotient rule; then change of base, $\log_2x=\frac{\ln x}{\ln2}$. || [[Quotient rule|2:der-2]], [[other bases|2:2f:pf-base]]
+st: $y'=\frac{1-\ln x}{x^2\ln2}$. || Factor out $\frac1{\ln2}$. || Algebra
+st: $y'=0$ when $\ln x=1$, so $x=e$. The point is $\left(e,\frac{\log_2e}{e}\right)=\left(e,\frac{1}{e\ln2}\right)$. || A fraction is $0$ when its top is $0$; the bottom is positive for $x>0$. || [[Horizontal tangents|2:2c:pf-tan]]
+chk: $\frac{\log_2x}{x}$ is $\frac{1}{\ln2}$ times $\frac{\ln x}{x}$, so it has the same shape, and the base only stretches it up or down. That's why the horizontal tangent is at $x=e$ for any base. ✓
 link: Back to Topic 5: the four trig derivatives here are quotient rule results.
 link: Ahead to Unit 3: the chain rule extends all of these to $\sin(3x)$, $e^{x^2}$ and $\ln(\cos x)$.
 link: Ahead to Unit 6: each derivative here becomes an antiderivative.
@@ -792,6 +1010,27 @@ st: $\frac{d}{dx}e^{-x^2}=e^{-x^2}\cdot(-2x)$. || Outside $e^u$, inside $-x^2$. 
 st: Product rule: $1\cdot e^{-x^2}+x\cdot(-2x)e^{-x^2}$. || $(fg)'=f'g+fg'$. || [[Product rule|2:der-1]]
 st: $=e^{-x^2}(1-2x^2)$. || Factor out $e^{-x^2}$. || Algebra
 chk: The derivative is $0$ at $x=\pm\frac{1}{\sqrt2}$. The graph of $xe^{-x^2}$ peaks and dips there. ✓
+ex: Four layers || Find $\frac{d}{dx}\cos^3\left(\sqrt x\right)$.
+plan: Peel from the outside in: a cube, then $\cos$, then $\sqrt{\ }$. That's three layers on top of $x$, so the answer is a product of three factors.
+st: $\cos^3\left(\sqrt x\right)=\left[\cos\left(\sqrt x\right)\right]^3$. || Rewrite so the outside operation, the cube, is easy to see. || Notation
+st: Outside: $\frac{d}{du}u^3=3u^2$, giving $3\cos^2\left(\sqrt x\right)$. || The cube is the last thing done. Leave its inside, $\cos\sqrt x$, exactly as it was. || [[Chain rule, layer by layer|3:3a:pf-layers]]
+st: Next layer: $\frac{d}{dv}\cos v=-\sin v$, giving $-\sin\left(\sqrt x\right)$. || The cosine keeps its own inside, $\sqrt x$. || [[Sine and cosine derivatives|2:der-3]]
+st: Innermost: $\frac{d}{dx}x^{1/2}=\frac{1}{2\sqrt x}$. || The last layer is a power of $x$. || [[Power rule|2:der-0]]
+st: $\frac{d}{dx}\cos^3\left(\sqrt x\right)=3\cos^2\left(\sqrt x\right)\cdot\left(-\sin\sqrt x\right)\cdot\frac{1}{2\sqrt x}=-\dfrac{3\cos^2\left(\sqrt x\right)\sin\left(\sqrt x\right)}{2\sqrt x}$. || Multiply one factor per layer. || [[Chain rule|3:der-0]]
+chk: At $x=2$ the formula gives about $-0.02548$, and the slope estimate $\frac{f(2.000001)-f(1.999999)}{0.000002}$ also gives $-0.02548$. ✓
+ex: A table, both orders || $f(1)=2$, $f'(1)=-3$, $f(2)=4$, $f'(2)=6$, $g(1)=2$, $g'(1)=5$, $g(2)=1$, $g'(2)=-1$. Let $h(x)=f(g(x))$ and $k(x)=[g(x)]^3$. Find $h'(1)$ and $k'(2)$.
+plan: Write each chain rule as an expression first. Then find the inside value, because the outside derivative is taken there.
+st: $h'(x)=f'(g(x))\cdot g'(x)$, so $h'(1)=f'(g(1))\cdot g'(1)$. || Outside derivative at the inside, times the inside derivative. || [[Chain rule|3:der-0]]
+st: $g(1)=2$, so $h'(1)=f'(2)\cdot g'(1)=6\cdot5=30$. || Look up $g(1)$ first. Then $f'$ is read at $2$, not at $1$. || [[Chain rule|3:der-0]]
+st: $k'(x)=3[g(x)]^2\cdot g'(x)$, so $k'(2)=3[g(2)]^2\cdot g'(2)=3(1)^2(-1)=-3$. || The outside is a cube. The inside $g(x)$ stays inside the square. || [[Chain rule, layer by layer|3:3a:pf-layers]]
+chk: $f'(1)\cdot g'(1)=-15$ is the trap answer for $h'(1)$: it reads $f'$ at the wrong input. Building actual functions that match the table gives $h'(1)=30$ and $k'(2)=-3$. ✓
+ap: "$h'(1)=f'(g(1))\,g'(1)=f'(2)\cdot5=6\cdot5=30$." Show the middle expression, so a reader sees you evaluated $f'$ at $g(1)$.
+ex: A quotient with a chain inside || Find $\frac{d}{dx}\dfrac{x}{\sqrt{x^2+4}}$ and simplify.
+plan: The last operation is division, so start with the quotient rule. The bottom is a square root of an inside function, so its derivative needs the chain rule.
+st: $\frac{d}{dx}\sqrt{x^2+4}=\frac12\left(x^2+4\right)^{-1/2}\cdot2x=\dfrac{x}{\sqrt{x^2+4}}$. || Find the hard piece first. Outside: $u^{1/2}$. Inside: $x^2+4$, derivative $2x$. || [[Chain rule, layer by layer|3:3a:pf-layers]]
+st: $\dfrac{1\cdot\sqrt{x^2+4}-x\cdot\frac{x}{\sqrt{x^2+4}}}{x^2+4}$. || Quotient rule: (bottom)(top)$'$ $-$ (top)(bottom)$'$, over bottom squared. || [[Quotient rule|2:der-2]]
+st: Multiply top and bottom by $\sqrt{x^2+4}$: $\dfrac{\left(x^2+4\right)-x^2}{\left(x^2+4\right)^{3/2}}=\dfrac{4}{\left(x^2+4\right)^{3/2}}$. || This clears the small fraction inside the big one. || Algebra
+chk: The answer is always positive, so $\frac{x}{\sqrt{x^2+4}}$ should always increase. It does: it climbs from near $-1$ to near $1$. Writing it as the product $x\left(x^2+4\right)^{-1/2}$ and using the product rule gives the same result. ✓
 link: Back to Unit 2: every rule there now works with any inside function.
 link: Ahead to Unit 4: related rates are chain rules in time.
 link: Ahead to Unit 6: $u$-substitution undoes the chain rule.
@@ -855,6 +1094,42 @@ st: $\ln y=x\ln x$. || $\ln(x^x)=x\ln x$. || [[Logarithmic differentiation|3:3b:
 st: $\frac1y\frac{dy}{dx}=\ln x+x\cdot\frac1x=\ln x+1$. || Implicit on the left; product rule on the right. || [[Product rule|2:der-1]]
 st: $\frac{dy}{dx}=x^x(\ln x+1)$. || Multiply by $y=x^x$. || [[Logarithmic differentiation|3:3b:pf-logd]]
 chk: At $x=1$: $1\cdot(0+1)=1$. Numerically, $\frac{1.001^{1.001}-1}{0.001}\approx1.001$. ✓
+ex: A tangent line on a cubic curve || The point $(3,1)$ is on the curve $x^2y+y^3=10$. Find $\frac{dy}{dx}$ there and write the tangent line.
+plan: Differentiate both sides with respect to $x$. The term $x^2y$ is a product, so it needs the product rule, and every $y$ term gets a $\frac{dy}{dx}$.
+st: Check the point: $3^2(1)+1^3=10$. ✓ || The point has to be on the curve before its slope means anything. || Substitution
+st: $2xy+x^2\frac{dy}{dx}+3y^2\frac{dy}{dx}=0$. || Product rule on $x^2y$: $(x^2)'y+x^2y'$. Chain rule on $y^3$. The constant $10$ gives $0$. || [[Implicit differentiation|3:3b:pf-imp]]
+st: $\frac{dy}{dx}\left(x^2+3y^2\right)=-2xy$, so $\frac{dy}{dx}=\dfrac{-2xy}{x^2+3y^2}$. || Collect the $\frac{dy}{dx}$ terms on one side and factor it out. || Algebra
+st: At $(3,1)$: $\frac{dy}{dx}=\dfrac{-6}{9+3}=-\frac12$. Tangent: $y=1-\frac12(x-3)$. || Both coordinates go in, because the slope depends on $x$ and $y$. || [[Tangent lines|2:2c:pf-tan]]
+chk: Solving $9y+y^3=10$ numerically for $x$ just above and just below $3$ gives a slope of $-0.5000$. ✓
+ex: Horizontal and vertical tangents || On the curve $x^2-xy+y^2=3$, find every point with a horizontal tangent and every point with a vertical tangent.
+plan: Find $\frac{dy}{dx}$ as a fraction. Horizontal: top $=0$. Vertical: bottom $=0$. Each condition gives a line; intersect it with the curve to get actual points.
+st: $2x-\left(y+x\frac{dy}{dx}\right)+2y\frac{dy}{dx}=0$. || The product rule on $xy$ gives $y+x\frac{dy}{dx}$, and the minus sign applies to all of it. || [[Implicit differentiation|3:3b:pf-imp]]
+st: $\frac{dy}{dx}(2y-x)=y-2x$, so $\frac{dy}{dx}=\dfrac{y-2x}{2y-x}$. || Collect and solve. || Algebra
+st: Horizontal: $y-2x=0$, so $y=2x$. In the curve: $x^2-2x^2+4x^2=3$, so $x^2=1$. Points: $(1,2)$ and $(-1,-2)$. || The top is $0$ only on the line $y=2x$, and the point must also be on the curve. || [[Horizontal and vertical tangents|3:3b:pf-imp]]
+st: Vertical: $2y-x=0$, so $x=2y$. In the curve: $4y^2-2y^2+y^2=3$, so $y^2=1$. Points: $(2,1)$ and $(-2,-1)$. || Same method with the bottom. || [[Horizontal and vertical tangents|3:3b:pf-imp]]
+st: At $(1,2)$ and $(-1,-2)$ the bottom is $\pm3\ne0$. At $(2,1)$ and $(-2,-1)$ the top is $\mp3\ne0$. || If top and bottom were both $0$, the formula would say nothing at that point. || Check
+chk: The curve is a tilted ellipse, and an ellipse has exactly two horizontal and two vertical tangents. The four points come in opposite pairs, which matches the curve's symmetry through the origin. ✓
+ex: Second derivative on an ellipse || On $x^2+4y^2=8$, find $\frac{d^2y}{dx^2}$ in terms of $y$, and its value at $(2,1)$.
+plan: Find $\frac{dy}{dx}$, differentiate it with the quotient rule, substitute $\frac{dy}{dx}$ back in, then use the original equation to simplify.
+st: $2x+8y\frac{dy}{dx}=0$, so $\frac{dy}{dx}=-\dfrac{x}{4y}$. || Implicit differentiation, then solve. || [[Implicit differentiation|3:3b:pf-imp]]
+st: $\frac{d^2y}{dx^2}=-\dfrac{1\cdot4y-x\cdot4\frac{dy}{dx}}{16y^2}=-\dfrac{y-x\frac{dy}{dx}}{4y^2}$. || Quotient rule on $\frac{x}{4y}$. The $y$ in the bottom brings a $\frac{dy}{dx}$. Then divide top and bottom by $4$. || [[Second derivative, implicitly|3:3b:pf-imp2]]
+st: $y-x\left(-\dfrac{x}{4y}\right)=\dfrac{4y^2+x^2}{4y}=\dfrac{8}{4y}=\dfrac2y$. || Substitute $\frac{dy}{dx}$, then $x^2+4y^2=8$ from the curve. || [[Second derivative, implicitly|3:3b:pf-imp2]]
+st: $\frac{d^2y}{dx^2}=-\dfrac{2/y}{4y^2}=-\dfrac{1}{2y^3}$. At $(2,1)$: $-\frac12$. || Simplify, then put in $y=1$. || Algebra
+chk: The top half is $y=\frac12\sqrt{8-x^2}$. Differentiating that twice directly and putting in $x=2$ also gives $-\frac12$. Negative on the top half means concave down, as an ellipse's top should be. ✓
+ex: A variable base and a variable power || Find $\frac{dy}{dx}$ for $y=x^{\sin x}$, $x>0$, and its value at $x=\frac\pi2$.
+plan: The base and the exponent both change with $x$. The power rule needs a constant exponent and the exponential rule needs a constant base, so take $\ln$ first.
+st: $\ln y=\sin x\cdot\ln x$. || $\ln\left(b^p\right)=p\ln b$ brings the exponent down as a factor. || [[Logarithmic differentiation|3:3b:pf-logd]]
+st: $\frac1y\frac{dy}{dx}=\cos x\ln x+\dfrac{\sin x}{x}$. || Implicit on the left. Product rule on the right. || [[Product rule|2:der-1]]
+st: $\frac{dy}{dx}=x^{\sin x}\left(\cos x\ln x+\dfrac{\sin x}{x}\right)$. || Multiply by $y$, and write $y$ as the original function. || [[Logarithmic differentiation|3:3b:pf-logd]]
+st: At $x=\frac\pi2$: $\cos\frac\pi2=0$ and $\sin\frac\pi2=1$, so $\frac{dy}{dx}=\frac\pi2\left(0+\frac{2}{\pi}\right)=1$. || Put in the value at the end, after the formula is done. || Substitution
+chk: A numerical slope estimate at $x=\frac\pi2$ gives $0.99999\ldots$ ✓
+ex: A messy product, the easy way || Find $\frac{dy}{dx}$ at $x=1$ for $y=\dfrac{x^2(x+1)^3}{\sqrt{x^2+3}}$.
+plan: Three factors would need the product rule twice and the quotient rule once. Taking $\ln$ turns that into a sum of three simple terms.
+st: $y(1)=\dfrac{1\cdot8}{2}=4$. || You'll need $y$ itself at the end, so find it now. || Substitution
+st: $\ln y=2\ln x+3\ln(x+1)-\frac12\ln\left(x^2+3\right)$. || Log rules: products become sums, quotients become differences, powers become factors. || [[Logarithmic differentiation|3:3b:pf-logd]]
+st: $\frac1y\frac{dy}{dx}=\dfrac2x+\dfrac{3}{x+1}-\dfrac{x}{x^2+3}$. || Each $\ln$ term: (inside)$'$ over (inside). The last one is $\frac12\cdot\frac{2x}{x^2+3}$. || [[Chain rule|3:der-0]]
+st: At $x=1$: $\frac1y\frac{dy}{dx}=2+\frac32-\frac14=\frac{13}{4}$, so $\frac{dy}{dx}=4\cdot\frac{13}{4}=13$. || Multiply by $y(1)=4$. || [[Logarithmic differentiation|3:3b:pf-logd]]
+chk: A numerical slope estimate at $x=1$ gives $13.000$. ✓
 link: Back to Topic 1: every $y$ term is a composition, so the chain rule does all the work.
 link: Ahead to Topic 3: inverse functions are differentiated implicitly.
 link: Ahead to Unit 4: related rates are implicit differentiation with respect to time.
@@ -917,6 +1192,37 @@ plan: Use the inverse trig derivative on the outside, with the chain rule for th
 st: $\frac{d}{dx}\arctan(2x)=\frac{1}{1+(2x)^2}\cdot2=\frac{2}{1+4x^2}$. || Outside: $\frac{1}{1+u^2}$. Inside: $2x$, derivative $2$. || [[Inverse trig derivatives|3:der-2]]
 st: $\frac{d}{dx}\arcsin\sqrt x=\frac{1}{\sqrt{1-x}}\cdot\frac{1}{2\sqrt x}=\frac{1}{2\sqrt{x(1-x)}}$. || Outside: $\frac{1}{\sqrt{1-u^2}}$ with $u^2=x$. Inside: $\sqrt x$, derivative $\frac{1}{2\sqrt x}$. || [[Chain rule|3:der-0]]
 chk: Both derivatives are positive, as they should be: $\arctan$ and $\arcsin$ are increasing, and so are $2x$ and $\sqrt x$. ✓
+ex: Inverse of a function with a trig term || $f(x)=2x+\cos x$. Explain why $f$ has an inverse, and find $(f^{-1})'(1)$.
+plan: Show $f'>0$, so $f$ is one-to-one. Then find the input with output $1$ by inspection, and take the reciprocal slope there.
+st: $f'(x)=2-\sin x\ge2-1=1>0$. || $\sin x$ is never more than $1$, so $f$ is always increasing, never repeats an output, and has an inverse. || [[Inverse derivative|3:thm-0]]
+st: $f(0)=0+\cos0=1$, so $f^{-1}(1)=0$. || Try an easy input. You can't solve $2x+\cos x=1$ with algebra, and you don't need to. || [[Inverse derivative|3:thm-0]]
+st: $(f^{-1})'(1)=\dfrac{1}{f'(0)}=\dfrac{1}{2-\sin0}=\dfrac12$. || Reciprocal of $f$'s slope at the matching point $x=0$. || [[Inverse derivative|3:thm-0]]
+chk: Solving $2s+\cos s=v$ numerically for $v$ just above and below $1$ gives a slope of $0.5000$. ✓
+ex: Tangent line to an inverse || $f$ is one-to-one and differentiable, with $f(3)=-1$, $f'(3)=4$, $f(-1)=5$ and $f'(-1)=2$. Let $g=f^{-1}$. Write the tangent line to $g$ at $x=-1$.
+plan: A tangent line needs a point and a slope. The point is $\left(-1,g(-1)\right)$. The slope is $g'(-1)$, the reciprocal of $f'$ at the matching input.
+st: $f(3)=-1$, so $g(-1)=3$. The point is $(-1,3)$. || Inverse: swap input and output. || [[Inverse derivative|3:thm-0]]
+st: $g'(-1)=\dfrac{1}{f'(g(-1))}=\dfrac{1}{f'(3)}=\dfrac14$. || Use $f'$ at $3$, the matching input. || [[Inverse derivative|3:thm-0]]
+st: $y=3+\frac14(x+1)$. || Point-slope form. || [[Tangent lines|2:2c:pf-tan]]
+chk: The trap is $f'(-1)=2$: it's a slope of $f$ at $x=-1$, which has nothing to do with $g$ at $x=-1$. On $f$, the tangent at $(3,-1)$ has slope $4$; reflecting across $y=x$ gives the point $(-1,3)$ and slope $\frac14$. ✓
+ap: "$g(-1)=3$ since $f(3)=-1$, so $g'(-1)=\frac{1}{f'(3)}=\frac14$, and the tangent line is $y=3+\frac14(x+1)$."
+ex: Three inverse trig derivatives || Find $\frac{d}{dx}\arctan\left(e^x\right)$, $\frac{d}{dx}\arcsin\left(\frac x2\right)$ and $\frac{d}{dx}\arccos\left(x^2\right)$.
+plan: Each one is an inverse trig function of an inside. Use the inverse trig formula with $u$ in place of $x$, then multiply by $u'$.
+st: $\frac{d}{dx}\arctan\left(e^x\right)=\dfrac{1}{1+\left(e^x\right)^2}\cdot e^x=\dfrac{e^x}{1+e^{2x}}$. || Outside $\frac{1}{1+u^2}$ with $u=e^x$, times $u'=e^x$. || [[Inverse trig derivatives|3:der-2]]
+st: $\frac{d}{dx}\arcsin\left(\frac x2\right)=\dfrac{1}{\sqrt{1-\frac{x^2}{4}}}\cdot\dfrac12=\dfrac{1}{\sqrt{4-x^2}}$. || Outside $\frac{1}{\sqrt{1-u^2}}$, inside derivative $\frac12$. Then $\frac12\cdot\frac{1}{\sqrt{(4-x^2)/4}}=\frac12\cdot\frac{2}{\sqrt{4-x^2}}$. || [[Inverse trig derivatives|3:der-2]]
+st: $\frac{d}{dx}\arccos\left(x^2\right)=-\dfrac{1}{\sqrt{1-x^4}}\cdot2x=-\dfrac{2x}{\sqrt{1-x^4}}$. || The arccos formula has a minus sign. $\left(x^2\right)^2=x^4$. || [[Inverse trig derivatives|3:der-2]]
+chk: Read backward, the middle result says $\int\frac{dx}{\sqrt{4-x^2}}=\arcsin\frac x2+C$, the form you'll use in Unit 6. Each derivative also lives where its function does: $\arcsin\frac x2$ needs $|x|\le2$, and $\frac{1}{\sqrt{4-x^2}}$ is defined for $|x|<2$. ✓
+ex: Log rules first || Find $\frac{d}{dx}\ln\left(\dfrac{\sqrt{x^2+1}}{x}\right)$ for $x>0$.
+plan: Differentiating the quotient inside the $\ln$ is messy. Split the $\ln$ with log rules first, then each piece is a quick chain rule.
+st: $\ln\left(\dfrac{\sqrt{x^2+1}}{x}\right)=\frac12\ln\left(x^2+1\right)-\ln x$. || $\ln\frac AB=\ln A-\ln B$ and $\ln\sqrt A=\frac12\ln A$. || [[Logarithmic differentiation|3:3b:pf-logd]]
+st: $\frac12\cdot\dfrac{2x}{x^2+1}-\dfrac1x=\dfrac{x}{x^2+1}-\dfrac1x$. || $\frac{d}{dx}\ln u=\frac{u'}{u}$. || [[Derivative of $\ln x$|3:der-1]]
+st: $\dfrac{x^2-\left(x^2+1\right)}{x\left(x^2+1\right)}=-\dfrac{1}{x\left(x^2+1\right)}$. || Common denominator. || Algebra
+chk: The inside $\sqrt{1+\frac1{x^2}}$ shrinks as $x$ grows, so the $\ln$ should decrease. The answer is negative for every $x>0$. ✓
+ex: Bases other than $e$ || Find $\frac{d}{dx}\log_2\left(x^3+1\right)$ and $\frac{d}{dx}3^{x^2}$, then evaluate both at $x=1$.
+plan: Both are the $e$ and $\ln$ rules with a constant $\ln a$ attached, plus the chain rule for the inside.
+st: $\frac{d}{dx}\log_2\left(x^3+1\right)=\dfrac{3x^2}{\left(x^3+1\right)\ln2}$. || $\frac{d}{dx}\log_au=\frac{u'}{u\ln a}$, with $u=x^3+1$. || [[Other bases|2:2f:pf-base]]
+st: $\frac{d}{dx}3^{x^2}=3^{x^2}\ln3\cdot2x$. || $\frac{d}{dx}a^u=a^u\ln a\cdot u'$, with $u=x^2$. || [[Other bases|2:2f:pf-base]]
+st: At $x=1$: $\dfrac{3}{2\ln2}\approx2.164$ and $3\ln3\cdot2=6\ln3\approx6.592$. || Put in $x=1$. || Substitution
+chk: Writing $\log_2u=\frac{\ln u}{\ln 2}$ and $3^{x^2}=e^{x^2\ln3}$ and differentiating those gives the same two formulas. ✓
 link: Back to Topic 2: every inverse derivative here comes from implicit differentiation.
 link: Ahead to Unit 6: $\int\frac{dx}{1+x^2}=\arctan x+C$ and $\int\frac{dx}{\sqrt{1-x^2}}=\arcsin x+C$.
 quiz: $f(2)=5$ and $f'(2)=3$. What is the slope of $f^{-1}$ at $x=5$? || $3$ || $\frac15$ || *$\frac13$ || $-\frac13$ || The point $(2,5)$ on $f$ is $(5,2)$ on $f^{-1}$. Reflection swaps rise and run, so the slope there is $\frac13$.
@@ -962,6 +1268,25 @@ plan: Use the cycle of four for cosine and the $k^n$ pattern for the exponential
 st: $\cos x$ returns to itself every $4$ derivatives. $50=4\cdot12+2$, so the $50$th derivative equals the $2$nd: $-\cos x$. || $\cos\to-\sin\to-\cos\to\sin\to\cos$. || [[Patterns|3:3d:pf-pattern]]
 st: $\frac{d^{10}}{dx^{10}}e^{-2x}=(-2)^{10}e^{-2x}=1024e^{-2x}$. || Each derivative multiplies by $-2$. || [[Patterns|3:3d:pf-pattern]]
 chk: An even number of factors of $-2$ is positive. ✓
+ex: Second derivative with the chain rule || $f(x)=e^{-x^2}$. Find $f''(x)$ and $f''(0)$.
+plan: The first derivative needs the chain rule. It comes out as a product, so the second derivative needs the product rule.
+st: $f'(x)=e^{-x^2}\cdot(-2x)=-2x\,e^{-x^2}$. || Outside $e^u$, inside $-x^2$. || [[Chain rule|3:der-0]]
+st: $f''(x)=-2\cdot e^{-x^2}+(-2x)\cdot\left(-2x\,e^{-x^2}\right)$. || Product rule on $(-2x)\cdot e^{-x^2}$, reusing $f'$ for the derivative of $e^{-x^2}$. || [[Product rule|2:der-1]]
+st: $f''(x)=e^{-x^2}\left(4x^2-2\right)$, so $f''(0)=-2$. || Factor out $e^{-x^2}$. || [[Higher derivatives|3:3d:pf-high]]
+chk: $e^{-x^2}$ is the bell curve, which peaks at $x=0$, so it should be concave down there: $f''(0)<0$. ✓
+ex: Second derivative from a table || $h(x)=f\left(x^2\right)$. $f'(4)=3$ and $f''(4)=-1$. Find $h''(2)$.
+plan: Find $h'(x)$ with the chain rule. It's a product of two functions of $x$, so $h''$ needs the product rule, and the chain rule again inside it.
+st: $h'(x)=f'\left(x^2\right)\cdot2x$. || Outside $f$, inside $x^2$. || [[Chain rule|3:der-0]]
+st: $h''(x)=f''\left(x^2\right)\cdot2x\cdot2x+f'\left(x^2\right)\cdot2=4x^2f''\left(x^2\right)+2f'\left(x^2\right)$. || Product rule on $f'\left(x^2\right)\cdot2x$. The derivative of $f'\left(x^2\right)$ is $f''\left(x^2\right)\cdot2x$, by the chain rule again. || [[Product rule|2:der-1]]
+st: $h''(2)=4(4)f''(4)+2f'(4)=16(-1)+2(3)=-10$. || At $x=2$, the inside is $x^2=4$, so read $f'$ and $f''$ at $4$. || [[Higher derivatives|3:3d:pf-high]]
+chk: The common slip is $h''(x)=f''\left(x^2\right)\cdot2x$, which forgets the product rule and gives $-4$. Testing with a real function, $f(x)=3(x-4)-\frac12(x-4)^2$, gives $h''(2)=-10$. ✓
+ex: Patterns for a high derivative || Find $\frac{d^{25}}{dx^{25}}\sin(3x)$, and find $f^{(5)}(1)$ for $f(x)=\ln x$.
+plan: For $\sin(3x)$, each derivative multiplies by $3$, and the trig part cycles every four. For $\ln x$, take a few derivatives and look for the pattern.
+st: The trig part goes $\sin\to\cos\to-\sin\to-\cos\to\sin$. $25=4\cdot6+1$, so it lands where the $1$st derivative does: $\cos(3x)$. || Only the remainder after dividing by $4$ matters. || [[Patterns|3:3d:pf-pattern]]
+st: $\frac{d^{25}}{dx^{25}}\sin(3x)=3^{25}\cos(3x)$. || Each derivative brings out one factor of $3$ from the inside, so $25$ of them give $3^{25}$. || [[Chain rule|3:der-0]]
+st: $f'(x)=x^{-1}$, $f''(x)=-x^{-2}$, $f'''(x)=2x^{-3}$, $f^{(4)}(x)=-6x^{-4}$, $f^{(5)}(x)=24x^{-5}$. || Power rule each time. The exponent brings down $-1,-2,-3,-4$, so the signs alternate and the sizes grow like $1,1,2,6,24$. || [[Power rule|2:der-0]]
+st: $f^{(5)}(1)=24$. In general $f^{(n)}(x)=\dfrac{(-1)^{n-1}(n-1)!}{x^n}$. || Put in $x=1$. || [[Patterns|3:3d:pf-pattern]]
+chk: Small case: the $1$st derivative of $\sin(3x)$ is $3\cos(3x)$, and $25$ leaves the same remainder as $1$ when divided by $4$. For $\ln x$, the general formula with $n=5$ gives $\frac{(+1)\cdot4!}{x^5}=\frac{24}{x^5}$. Unit 10 uses this $\ln$ pattern to build the series for $\ln x$ around $x=1$. ✓
 link: Back to Topic 2: second derivatives of implicit curves.
 link: Ahead to Unit 4: acceleration is the second derivative of position.
 link: Ahead to Unit 5: the sign of $f''$ gives concavity and the second derivative test.
@@ -1023,6 +1348,20 @@ st: At $t=10$ years, the population is increasing at $300$ people per year. || T
 st: At $t=10$, the growth rate is decreasing at $20$ people per year per year. || The second derivative is how fast the growth rate changes. || [[Second derivatives in context|4:4a:pf-ctx2]]
 st: The town is still growing, but more slowly over time. || Positive $P'$, negative $P''$. || Reading signs
 chk: $P''<0$ doesn't mean the population shrinks; it means the growth slows. ✓
+ex: Average rate, instant rate, estimate || $A(t)$ is the number of acres a wildfire has burned, with $t$ in hours. $A(2)=50$, $A(6)=170$ and $A'(6)=22$. (a) Find the average rate of change of $A$ on $[2,6]$ and interpret it. (b) Interpret $A'(6)=22$. (c) Use $A'(6)$ to estimate $A(6.5)$.
+plan: An average rate uses two values of $A$ (a secant slope). An instant rate is $A'$ at one time. The estimate starts at the known value and adds rate times time.
+st: (a) $\frac{A(6)-A(2)}{6-2}=\frac{170-50}{4}=30$ acres per hour. || An average rate is (change in $A$) over (change in $t$). Its units are acres over hours, the same as for $A'$. || [[Average rates in context|4:4a:pf-ctx2]]
+st: From $t=2$ to $t=6$ hours, the burned area grew by an average of $30$ acres per hour. || An average rate describes a whole interval, so name the interval, not one instant. || [[Average rates in context|4:4a:pf-ctx2]]
+st: (b) At $t=6$ hours, the burned area is increasing at a rate of $22$ acres per hour. || A derivative describes one instant. Give all four parts: when, which way (positive means increasing), how much, units. || [[Interpreting a derivative|4:4a:pf-ctx]]
+st: (c) $A(6.5)\approx A(6)+A'(6)(0.5)=170+22(0.5)=181$ acres. || Over a short time the rate barely changes, so (rate) $\times$ (time) is about the change in $A$. || [[Tangent-line approximation|4:der-0]]
+chk: $30\ne22$ is fine: the fire spread faster on average over $[2,6]$ than it does right at $t=6$. An average and an instant rate answer different questions. ✓
+ap: "The average rate of change of $A$ over $2\le t\le6$ is $30$ acres per hour. At time $t=6$ hours, the area burned is increasing at a rate of $22$ acres per hour."
+ex: Draining, but more slowly || $h(t)$ is the depth of water in a tank, in feet, with $t$ in minutes. $h'(12)=-0.4$ and $h''(12)=0.05$. Interpret both values. At $t=12$, is the tank draining faster and faster, or more and more slowly?
+plan: $h'$ has units feet per minute. $h''$ has units feet per minute per minute. Then compare the signs of $h'$ and $h''$.
+st: At $t=12$ minutes, the depth is decreasing at $0.4$ feet per minute. || The negative sign of $h'(12)$ becomes the word "decreasing". In words, drop the minus sign. || [[Interpreting a derivative|4:4a:pf-ctx]]
+st: At $t=12$ minutes, the rate of change of the depth is increasing at $0.05$ feet per minute per minute. || $h''$ is the derivative of $h'$, so it talks about the rate, not the depth. Units: $h'$ units per minute. || [[Second derivatives in context|4:4a:pf-ctx2]]
+st: $h'(12)<0$ and $h''(12)>0$: the rate is negative and moving up toward $0$. So the tank is draining more and more slowly. || A rate of $-0.4$ that is increasing becomes something like $-0.35$: still draining, but slower. || Reading signs
+chk: Same idea as speed in motion: when the rate and its derivative have opposite signs, the size of the rate shrinks. ✓
 link: Back to Unit 2: every derivative is a limit of average rates.
 link: Ahead to Topic 2: velocity and acceleration are the derivatives you'll interpret most often.
 link: Ahead to Unit 8: integrating a rate gives the total change.
@@ -1072,6 +1411,23 @@ plan: The line has slope $-2$, so $a=-2$ always. Find where $v=0$, then compare 
 st: $v(t)=6-2t$, which is $0$ at $t=3$. The particle is at rest at $t=3$. || Line through $(0,6)$ with slope $\frac{-4-6}{5}=-2$. || [[Velocity|4:4b:pf-pva]]
 st: At $t=4$: $v=-2<0$ and $a=-2<0$. Same signs: speeding up. || Compare signs. || [[Speeding up or slowing down|4:4b:pf-speed]]
 chk: After $t=3$ the particle moves left faster and faster, since the velocity keeps decreasing below $0$. ✓
+ex: Motion with trig || A particle moves along the $x$-axis with $x(t)=t-2\sin t$ for $0\le t\le2\pi$. When is it moving left? When does it change direction? Is it speeding up or slowing down at $t=\frac\pi6$? At $t=\frac\pi2$?
+plan: Find $v=x'$ and its zeros, and make a sign chart. Then find $a=v'$ and compare the signs of $v$ and $a$ at each time.
+st: $v(t)=1-2\cos t$. It is $0$ when $\cos t=\frac12$: $t=\frac\pi3$ and $t=\frac{5\pi}{3}$. || Direction comes from the sign of $v$, and $v$ can only change sign where it is $0$ (it is continuous). || [[Velocity|4:4b:pf-pva]]
+st: $v<0$ on $\left(0,\frac\pi3\right)$, $v>0$ on $\left(\frac\pi3,\frac{5\pi}3\right)$, $v<0$ on $\left(\frac{5\pi}3,2\pi\right)$. || Test points: $v\left(\frac\pi6\right)=1-\sqrt3<0$, $v(\pi)=3>0$, $v\left(\frac{11\pi}6\right)=1-\sqrt3<0$. || Sign chart
+st: Moving left on $0<t<\frac\pi3$ and $\frac{5\pi}3<t<2\pi$. It changes direction at $t=\frac\pi3$ and $t=\frac{5\pi}3$. || Left means $v<0$. A turn is where $v$ actually changes sign, and it does at both zeros. || [[Direction|4:4b:pf-pva]]
+st: $a(t)=2\sin t$. At $t=\frac\pi6$: $v=1-\sqrt3\approx-0.73<0$ and $a=1>0$. Opposite signs: slowing down. || Speed is $|v|$. A positive $a$ pushes a negative $v$ toward $0$. || [[Speeding up or slowing down|4:4b:pf-speed]]
+st: At $t=\frac\pi2$: $v=1>0$ and $a=2>0$. Same signs: speeding up. || Both point the same way, so the speed grows. || [[Speeding up or slowing down|4:4b:pf-speed]]
+chk: $x\left(\frac\pi3\right)\approx-0.68$ and $x\left(\frac{5\pi}3\right)\approx6.97$: the particle backs up to about $-0.68$, runs right to about $6.97$, then backs up again. ✓
+ap: "The particle changes direction at $t=\frac\pi3$ because $v(t)$ changes sign there. At $t=\frac\pi6$ the particle is slowing down because $v\left(\frac\pi6\right)<0$ and $a\left(\frac\pi6\right)>0$."
+ex: At rest, but no turn || A particle has velocity $v(t)=(t-1)^2(t-3)$ for $0\le t\le4$. When is it at rest? When does it change direction? Is it speeding up or slowing down at $t=2$?
+plan: At rest means $v=0$. A change of direction needs a sign change of $v$, so check the sign on both sides of each zero. Then compare $v(2)$ and $a(2)$.
+st: $v=0$ at $t=1$ and $t=3$. The particle is at rest at both times. || A product is $0$ when a factor is $0$. || [[Velocity|4:4b:pf-pva]]
+st: $(t-1)^2\ge0$ always, so the sign of $v$ is the sign of $t-3$: $v<0$ on $[0,1)$ and $(1,3)$, and $v>0$ on $(3,4]$. || A squared factor never changes sign, so it can't make $v$ change sign. Only $t-3$ can. || Sign chart
+st: The particle changes direction only at $t=3$. At $t=1$ it pauses and keeps moving left. || $v=0$ without a sign change is a pause, not a turn. || [[Direction|4:4b:pf-pva]]
+st: $a(t)=2(t-1)(t-3)+(t-1)^2=(t-1)(3t-7)$. || Product rule, then factor out $(t-1)$. || [[Product rule|2:der-1]]
+st: $v(2)=(1)(-1)=-1<0$ and $a(2)=(1)(-1)=-1<0$. Same signs: speeding up. || Speeding up means $v$ and $a$ have the same sign. || [[Speeding up or slowing down|4:4b:pf-speed]]
+chk: Speed $|v|$ is $1$ at $t=2$ and about $1.185$ at $t=\frac73$, where $a=0$. So it was indeed getting faster at $t=2$. ✓
 link: Back to Unit 3: acceleration is the second derivative of position.
 link: Ahead to Unit 8: integrating velocity gives displacement, and integrating speed gives distance traveled.
 link: Ahead to Unit 9: motion in the plane uses the same ideas with vectors.
@@ -1130,6 +1486,30 @@ st: $\sec^2\theta\frac{d\theta}{dt}=-\frac{6}{x^2}\frac{dx}{dt}$. || Differentia
 st: At $x=8$: the distance to the plane is $10$, so $\cos\theta=\frac{8}{10}$ and $\sec^2\theta=\frac{100}{64}$. || Pythagoras: $\sqrt{8^2+6^2}=10$. || [[Plan|4:4c:pf-plan]]
 st: $\frac{100}{64}\frac{d\theta}{dt}=-\frac{6}{64}(-500)$, so $\frac{d\theta}{dt}=30$ radians per hour. || Substitute and solve. || Algebra
 chk: The plane is approaching, so the angle should be increasing: a positive rate. $30$ rad/h is about $0.5$ degrees per second. ✓
+ex: A moving shadow || A person $6$ ft tall walks away from a $15$ ft lamppost at $4$ ft/s. When the person is $10$ ft from the post, how fast is their shadow getting longer? How fast is the tip of the shadow moving?
+plan: Let $x$ be the person's distance from the post and $s$ the shadow's length. The lamp, the person's head and the shadow's tip make two similar right triangles. Given $\frac{dx}{dt}=4$.
+st: Similar triangles: $\frac{15}{x+s}=\frac{6}{s}$. || The big triangle has the post as its height and $x+s$ as its base. The small one has the person as its height and $s$ as its base. Same angles, so the ratios match. || [[Plan|4:4c:pf-plan]]
+st: Cross-multiply: $15s=6x+6s$, so $9s=6x$ and $s=\frac23x$. || Solving for $s$ first leaves one equation with only the two quantities you need. || Algebra
+st: $\frac{ds}{dt}=\frac23\cdot\frac{dx}{dt}=\frac23(4)=\frac83$ ft/s. || Differentiate both sides with respect to $t$. || [[Related rates|4:der-1]]
+st: The tip is at distance $x+s=\frac53x$ from the post, so it moves at $\frac53\cdot4=\frac{20}{3}$ ft/s. || The tip's position is a different quantity from the shadow's length. Write its own equation, then differentiate. || [[Related rates|4:der-1]]
+st: The shadow lengthens at $\frac83$ ft/s, and its tip moves at $\frac{20}3$ ft/s. The $10$ ft was never needed. || Both rates come from constant multiples of $x$, so they are the same at every distance. || Reading the result
+chk: At $x=10$: $s=\frac{20}3$, and $\frac{15}{10+20/3}=0.9=\frac{6}{20/3}$, so the triangles really are similar. Also $\frac{20}3=4+\frac83$: tip speed = walking speed + lengthening speed. ✓
+ex: Two cars, one approaching || Car A drives north away from an intersection at $40$ mph. Car B drives west toward the same intersection at $30$ mph. When A is $8$ mi north and B is $6$ mi east of the intersection, how fast is the distance between them changing?
+plan: Let $y$ be A's distance north and $x$ be B's distance east. The distance $D$ is the hypotenuse. Given $\frac{dy}{dt}=40$ and $\frac{dx}{dt}=-30$.
+st: $D^2=x^2+y^2$. || The roads meet at a right angle, so the Pythagorean theorem links the three distances. || [[Plan|4:4c:pf-plan]]
+st: $2D\frac{dD}{dt}=2x\frac{dx}{dt}+2y\frac{dy}{dt}$. || Differentiate with respect to $t$. Every changing letter gets its own rate. || [[Related rates|4:der-1]]
+st: At the instant: $D=\sqrt{6^2+8^2}=10$. || The original equation gives the value of $D$ that isn't stated. || [[Plan|4:4c:pf-plan]]
+st: $2(10)\frac{dD}{dt}=2(6)(-30)+2(8)(40)=-360+640=280$, so $\frac{dD}{dt}=14$ mph. || $\frac{dx}{dt}$ is negative because B's distance from the intersection is shrinking. The sign of a rate carries the direction. || Substitute
+st: The distance between the cars is increasing at $14$ mph. || Positive means increasing. A moving away wins over B closing in. || [[Interpreting a derivative|4:4a:pf-ctx]]
+chk: Over $0.001$ h, A goes to $8.04$ and B to $5.97$: $\sqrt{5.97^2+8.04^2}\approx10.014$, a change of about $0.014$ mi in $0.001$ h, or $14$ mph. ✓
+ex: A melting snowball, two rates || A snowball stays a sphere while its volume decreases at $10$ cm³/min. When its radius is $5$ cm, how fast is the radius changing? How fast is the surface area changing?
+plan: Link $V$ and $r$ to find $\frac{dr}{dt}$. Then link the surface area $S$ and $r$, and use that $\frac{dr}{dt}$.
+st: $V=\frac43\pi r^3$, so $\frac{dV}{dt}=4\pi r^2\frac{dr}{dt}$. || Differentiate with respect to $t$; the chain rule gives the factor $\frac{dr}{dt}$. || [[Related rates|4:der-1]]
+st: $-10=4\pi(25)\frac{dr}{dt}$, so $\frac{dr}{dt}=-\frac{10}{100\pi}=-\frac{1}{10\pi}\approx-0.0318$ cm/min. || $\frac{dV}{dt}=-10$ because the volume is decreasing. || Substitute
+st: $S=4\pi r^2$, so $\frac{dS}{dt}=8\pi r\frac{dr}{dt}$. || A second equation for the second quantity. Its rate also runs through $r$. || [[Related rates|4:der-1]]
+st: $\frac{dS}{dt}=8\pi(5)\left(-\frac{1}{10\pi}\right)=-4$ cm²/min. || Use the $\frac{dr}{dt}$ you just found. The $\pi$'s cancel. || Substitute
+st: The radius is shrinking at $\frac{1}{10\pi}$ cm/min, and the surface area is shrinking at $4$ cm²/min. || Negative rates mean decreasing. || [[Interpreting a derivative|4:4a:pf-ctx]]
+chk: $\frac{dV}{dt}=S\cdot\frac{dr}{dt}=100\pi\cdot\left(-\frac{1}{10\pi}\right)=-10$. The volume lost is the surface area times how fast the surface moves in. ✓
 link: Back to Unit 3: implicit differentiation, with $t$ in place of $x$.
 link: Ahead to Unit 9: parametric motion links $\frac{dx}{dt}$ and $\frac{dy}{dt}$ the same way.
 quiz: A circle's radius grows at $3$ cm/s. How fast is its area growing when $r=5$ cm? || $15\pi$ cm²/s || $10\pi$ cm²/s || *$30\pi$ cm²/s || $75\pi$ cm²/s || $A=\pi r^2$, so $\frac{dA}{dt}=2\pi r\frac{dr}{dt}=2\pi(5)(3)=30\pi$.
@@ -1180,6 +1560,20 @@ st: $\sin0=0$ and $\cos0=1$, so $L(x)=x$. || The tangent line at the origin. || 
 st: $\sin(0.1)\approx0.1$. || Plug in. || [[Tangent-line approximation|4:der-0]]
 st: On $(0,0.1)$, $(\sin x)''=-\sin x<0$: overestimate. || Concave down for small positive $x$. || [[Over or under|4:4d:pf-over]]
 chk: $\sin0.1=0.09983$, just under $0.1$. This is the famous "$\sin x\approx x$ for small $x$." ✓
+ex: Estimate from a slope formula || $y=f(x)$ satisfies $\frac{dy}{dx}=x^2+y$, and $f(1)=3$. Use the tangent line at $x=1$ to estimate $f(1.1)$. Is the estimate too high or too low?
+plan: The slope formula gives $f'(1)$ from the point $(1,3)$. For over or under, differentiate the slope formula to get $f''$, and use $y'$ again inside it.
+st: $f'(1)=1^2+3=4$. || The slope at a point comes from putting that point's $x$ and $y$ into $\frac{dy}{dx}$. || Slope at a point
+st: $L(x)=3+4(x-1)$, so $f(1.1)\approx3+4(0.1)=3.4$. || Start at the known value and add (slope) $\times$ (step). || [[Tangent-line approximation|4:der-0]]
+st: $\frac{d^2y}{dx^2}=2x+\frac{dy}{dx}=2x+x^2+y$. || Differentiate $x^2+y$ with respect to $x$. Since $y$ depends on $x$, its derivative is $\frac{dy}{dx}$, then substitute $x^2+y$ for it. || [[Implicit differentiation|3:3b:pf-imp]]
+st: At $(1,3)$: $f''=2+1+3=6>0$. Concave up, so $3.4$ is an underestimate. || A concave-up curve lies above its tangent line, so the line's value is too low. || [[Over or under|4:4d:pf-over]]
+chk: The exact solution here is $y=8e^{x-1}-x^2-2x-2$, which gives $f(1.1)\approx3.431$, a bit more than $3.4$. ✓
+ap: "$f(1.1)\approx3.4$. This is an underestimate because $\frac{d^2y}{dx^2}=6>0$ at $(1,3)$, so the graph of $f$ is concave up near $x=1$ and lies above its tangent line."
+ex: A power, estimated || Use a tangent line to estimate $(1.02)^{10}$. Is it too high or too low?
+plan: Pick $f(x)=x^{10}$ and $a=1$, where $f$ and $f'$ are easy.
+st: $f(1)=1$ and $f'(x)=10x^9$, so $f'(1)=10$. || Choose $a$ close to $1.02$ where you know the exact values. || [[Power rule|2:der-0]]
+st: $L(x)=1+10(x-1)$, so $(1.02)^{10}\approx1+10(0.02)=1.2$. || Plug $x=1.02$ into the tangent line. || [[Tangent-line approximation|4:der-0]]
+st: $f''(x)=90x^8>0$ for $x>0$. Concave up, so $1.2$ is an underestimate. || The curve bends up away from its tangent line. || [[Over or under|4:4d:pf-over]]
+chk: A calculator gives $(1.02)^{10}\approx1.219$, more than $1.2$. The estimate is close but low, as the concavity said. ✓
 link: Back to Unit 2: the tangent line equation.
 link: Ahead to Unit 5: concavity decides over or under.
 link: Ahead to Unit 7: Euler's method uses many short tangent-line steps.
@@ -1231,6 +1625,25 @@ plan: Differentiable means continuous, so $f\to0$ and $g\to0$: $\frac00$. Use th
 st: $\lim_{x\to3}f(x)=f(3)=0$ and $\lim_{x\to3}g(x)=0$. || Differentiable functions are continuous, so each limit is the value. || [[Differentiable implies continuous|2:thm-0]]
 st: $\lim_{x\to3}\frac{f(x)}{g(x)}=\frac{f'(3)}{g'(3)}=\frac{4}{-2}=-2$. || L'Hôpital, assuming $f'$ and $g'$ are continuous at $3$. || [[L'Hôpital's Rule|4:thm-0]]
 chk: Near $3$, $f\approx4(x-3)$ and $g\approx-2(x-3)$, so the ratio is about $-2$. ✓
+ex: Zero times infinity || Find $\displaystyle\lim_{x\to\infty}x\sin\left(\frac3x\right)$.
+plan: As $x\to\infty$, $x\to\infty$ and $\sin\frac3x\to0$: the form $\infty\cdot0$. L'Hôpital needs a fraction, so rewrite the product as a quotient first.
+st: $x\sin\left(\frac3x\right)=\dfrac{\sin(3/x)}{1/x}$. || Dividing by $\frac1x$ is the same as multiplying by $x$. Now the top and bottom both go to $0$. || Rewrite as a fraction
+st: Form check: $\sin\frac3x\to0$ and $\frac1x\to0$, so it is $\frac00$. || Write this down before using the rule. || [[L'Hôpital's Rule|4:thm-0]]
+st: $\displaystyle\lim_{x\to\infty}\frac{\cos(3/x)\cdot\left(-3/x^2\right)}{-1/x^2}=\lim_{x\to\infty}3\cos\left(\frac3x\right)=3\cos0=3$. || Differentiate the top with the chain rule and the bottom separately. The $-\frac{1}{x^2}$ factors cancel. || [[L'Hôpital's Rule|4:thm-0]]
+chk: $x=10^6$: $10^6\sin\left(3\times10^{-6}\right)\approx2.99999999999$. ✓
+ex: One to the infinity || Find $\displaystyle\lim_{x\to0^+}\left(1+\sin2x\right)^{1/x}$.
+plan: The base goes to $1$ and the power to $\infty$: the form $1^\infty$, which is not $1$. Take $\ln$ to bring the power down, find that limit, then undo the $\ln$.
+st: Let $y=(1+\sin2x)^{1/x}$. Then $\ln y=\dfrac{\ln(1+\sin2x)}{x}$. || $\ln\left(b^p\right)=p\ln b$ turns the power into a factor, and the expression becomes a fraction. || Log rules
+st: Form check: $\ln(1+0)=0$ on top and $0$ on the bottom, so it is $\frac00$. || Now L'Hôpital can be used on $\ln y$. || [[L'Hôpital's Rule|4:thm-0]]
+st: $\displaystyle\lim_{x\to0^+}\frac{\frac{2\cos2x}{1+\sin2x}}{1}=\frac{2\cdot1}{1+0}=2$. || Chain rule on top: $\frac{d}{dx}\ln u=\frac{u'}{u}$ with $u=1+\sin2x$, so $u'=2\cos2x$. || [[Derivative of $\ln x$|3:der-1]]
+st: $\ln y\to2$, so $y\to e^2\approx7.389$. || $y=e^{\ln y}$ and $e^x$ is continuous. The answer is $e^2$, not $2$. || Undo the $\ln$
+chk: $x=10^{-6}$: $\left(1+\sin\left(2\times10^{-6}\right)\right)^{10^6}\approx7.38904$, and $e^2\approx7.38906$. ✓
+ex: Infinity minus infinity || Find $\displaystyle\lim_{x\to0}\left(\frac1x-\frac{1}{\sin x}\right)$.
+plan: Near $0^+$ both terms blow up to $\infty$: the form $\infty-\infty$. Combine into one fraction, then use L'Hôpital, more than once if needed.
+st: $\dfrac1x-\dfrac1{\sin x}=\dfrac{\sin x-x}{x\sin x}$. || A common denominator turns a difference into one fraction. || Rewrite as a fraction
+st: Form check: top $\to0$, bottom $\to0$: $\frac00$. First use: $\displaystyle\lim_{x\to0}\frac{\cos x-1}{\sin x+x\cos x}$. || The bottom needs the product rule: $\frac{d}{dx}(x\sin x)=\sin x+x\cos x$. || [[L'Hôpital's Rule|4:thm-0]]
+st: Still $\frac{1-1}{0+0}=\frac00$. Second use: $\displaystyle\lim_{x\to0}\frac{-\sin x}{2\cos x-x\sin x}=\frac{0}{2}=0$. || Check the form again before each use. Bottom: $\cos x+(\cos x-x\sin x)$. || [[Using it again|4:4e:pf-again]]
+chk: $x=0.001$: $1000-\frac{1}{\sin0.001}\approx-0.000167$, very close to $0$. ✓
 link: Back to Unit 1: L'Hôpital is a faster way to handle many $\frac00$ limits, and it proves the growth-rate facts.
 link: Back to Topic 4: it's the tangent-line approximation applied to the top and bottom.
 link: Ahead to Unit 6: improper integrals often need L'Hôpital.
@@ -1315,6 +1728,34 @@ st: (a) $\frac1x$ is continuous on the closed interval $[1,4]$: yes. The max is 
 st: (b) The interval isn't closed, and near $0$ the values grow without bound: no max. || The EVT's conditions fail, and the conclusion fails too. || [[The EVT|5:thm-0]]
 st: (c) Not closed; $\tan x\to\infty$ as $x\to\frac\pi2^-$: no max. || The same failure. || [[The EVT|5:thm-0]]
 chk: When the conditions fail, the EVT says nothing. Here the conclusion actually fails as well. ✓
+ex: MVT with a log || $f(x)=\ln x$ on $[1,e]$. Find the $c$ that the Mean Value Theorem promises.
+plan: Check the conditions, compute the average rate, set $f'(c)$ equal to it, and make sure $c$ lands inside the interval.
+st: $\ln x$ is continuous on $[1,e]$ and differentiable on $(1,e)$, because it is defined and smooth for every $x>0$. || The MVT only promises a $c$ when both conditions hold, so state them first. || [[The MVT|5:thm-1]]
+st: $\frac{f(e)-f(1)}{e-1}=\frac{1-0}{e-1}=\frac{1}{e-1}$. || The average rate of change is the secant slope. $\ln e=1$ and $\ln1=0$. || [[The MVT|5:thm-1]]
+st: $f'(c)=\frac1c=\frac{1}{e-1}$, so $c=e-1\approx1.718$. || The tangent slope at $c$ must equal the secant slope. Flip both sides to solve. || [[Derivative of $\ln x$|3:der-1]]
+st: $1<1.718<e\approx2.718$, so $c$ is inside $(1,e)$. || The MVT's $c$ has to be strictly between the endpoints. Always check where your answer lands. || [[The MVT|5:thm-1]]
+chk: $f'(e-1)=\frac{1}{1.718}\approx0.582$, and the secant slope is $\frac{1}{e-1}\approx0.582$. ✓
+ex: Rolle's Theorem with trig || $f(x)=\sin x+\cos x$ on $\left[0,\frac\pi2\right]$. Show that Rolle's Theorem applies, and find the $c$.
+plan: Rolle's Theorem is the MVT when the two endpoint heights are equal. Then the secant slope is $0$, so you look for $f'(c)=0$.
+st: $f$ is continuous and differentiable everywhere, because $\sin x$ and $\cos x$ are. || Rolle's Theorem needs the same two conditions as the MVT. || [[The MVT|5:thm-1]]
+st: $f(0)=0+1=1$ and $f\left(\frac\pi2\right)=1+0=1$. The heights are equal. || That is the extra condition in Rolle's Theorem. It makes the secant line flat. || [[Rolle's Theorem|5:thm-1]]
+st: $f'(x)=\cos x-\sin x=0$ when $\cos x=\sin x$, so $\tan x=1$ and $c=\frac\pi4$. || Divide both sides by $\cos x$, which is not $0$ inside $\left(0,\frac\pi2\right)$. || [[Trig derivatives|2:der-3]]
+chk: $\frac\pi4\approx0.785$ is inside $(0,1.571)$, and $f\left(\frac\pi4\right)=\sqrt2\approx1.414$ is the top of the hump between two equal heights. ✓
+ex: When the MVT doesn't apply || $f(x)=x^{2/3}$ on $[-1,8]$. Does the MVT apply? Is there a $c$ in $(-1,8)$ where $f'(c)$ equals the average rate of change?
+plan: Check differentiability on the open interval first. Then test whether a $c$ happens to exist anyway.
+st: $f'(x)=\frac23x^{-1/3}=\frac{2}{3\sqrt[3]{x}}$, which does not exist at $x=0$. Since $0$ is inside $(-1,8)$, the MVT does not apply. || The MVT needs a slope at every point inside the interval. This graph has a cusp at $0$. || [[The MVT|5:thm-1]]
+st: Average rate: $\frac{f(8)-f(-1)}{8-(-1)}=\frac{4-1}{9}=\frac13$. || $8^{2/3}=\left(\sqrt[3]8\right)^2=4$ and $(-1)^{2/3}=\left(\sqrt[3]{-1}\right)^2=1$. || Secant slope
+st: For $c<0$, $f'(c)<0$, so it can't equal $\frac13$. For $c>0$: $\frac{2}{3\sqrt[3]c}=\frac13$ gives $\sqrt[3]c=2$, so $c=8$. || Solve as usual, then check where the solution lands. || Algebra
+st: $c=8$ is an endpoint, not inside $(-1,8)$. So no $c$ works. || When a condition of a theorem fails, its conclusion can fail too. || [[The MVT|5:thm-1]]
+chk: Just left of $0$ the slopes are very negative. For $0<x<8$ they are all more than $\frac13$, and they come down to exactly $\frac13$ only at $x=8$. So no tangent inside is parallel to the secant. ✓
+ex: MVT, IVT or EVT from a table || $g$ is differentiable, with $g(1)=4$, $g(3)=-2$ and $g(6)=7$. (a) Must $g'(c)=-3$ for some $c$ in $(1,3)$? (b) Must $g(c)=0$ for some $c$ in $(1,3)$? (c) Must $g'(c)=0$ for some $c$ in $(1,6)$?
+plan: A question about a value of $g'$ that is an average rate calls for the MVT. A question about a value of $g$ calls for the IVT. Part (c) needs the EVT.
+st: $g$ is differentiable, so it is also continuous. All three theorems can be used. || Differentiable implies continuous. || [[Differentiable implies continuous|2:thm-0]]
+st: (a) $\frac{g(3)-g(1)}{3-1}=\frac{-2-4}{2}=-3$. Yes: by the MVT, $g'(c)=-3$ for some $c$ in $(1,3)$. || $-3$ is the average rate on $[1,3]$, and the MVT turns an average rate into a slope. || [[The MVT|5:thm-1]]
+st: (b) $g(3)=-2<0<4=g(1)$. Yes: by the IVT, $g(c)=0$ for some $c$ in $(1,3)$. || $0$ is between the two heights, and $g$ is continuous. || [[The IVT|1:1e:thm-0]]
+st: (c) By the EVT, $g$ has an absolute min on $[1,6]$. It is at most $g(3)=-2$, which is lower than both $g(1)=4$ and $g(6)=7$. So the min is not at an endpoint: it is at some $c$ inside $(1,6)$. || The lowest point can't be an endpoint when a point in the middle is lower than both endpoints. || [[The EVT|5:thm-0]]
+st: At an interior min where $g$ is differentiable, $g'(c)=0$. So yes. || If the slope there were not $0$, $g$ would still be falling or rising, and it wouldn't be the lowest point. || [[The EVT|5:thm-0]]
+chk: The MVT on all of $[1,6]$ only gives $g'(c)=\frac{7-4}{5}=\frac35$. A slope of $0$ is not that average rate, which is why part (c) needs the EVT. ✓
 link: Back to Unit 1: the IVT is about values of $f$; the MVT is about values of $f'$.
 link: Ahead to Topic 2: the MVT is what makes "positive derivative means increasing" true.
 link: Ahead to Unit 6: the MVT proves the Fundamental Theorem of Calculus.
@@ -1370,6 +1811,28 @@ st: $2x+y+x\frac{dy}{dx}+2y\frac{dy}{dx}=0$, so $\frac{dy}{dx}=-\frac{2x+y}{x+2y
 st: $\frac{dy}{dx}=0$ when $y=-2x$. Then $x^2-2x^2+4x^2=27$, so $x^2=9$ and $x=\pm3$. || Top equals $0$; then substitute into the curve. || Algebra
 st: Points $(3,-6)$ and $(-3,6)$. The curve is a closed oval, so $y=6$ is its highest point and $y=-6$ its lowest. || A closed curve's top and bottom have horizontal tangents. || [[The EVT|5:thm-0]]
 chk: At both points $x+2y\ne0$, so the slope really is $0$, not $\frac00$. ✓
+ex: A peak and a valley with $e^x$ || $f(x)=x\,e^{-x^2/2}$. Find where $f$ increases and decreases, and classify the critical points.
+plan: Use the product rule, factor out the exponential (it is never $0$), and make a sign chart from what is left.
+st: $f'(x)=e^{-x^2/2}+x\cdot e^{-x^2/2}\cdot(-x)=\left(1-x^2\right)e^{-x^2/2}$. || Product rule. The chain rule gives $\frac{d}{dx}e^{-x^2/2}=-x\,e^{-x^2/2}$. || [[Product rule|2:der-1]]
+st: $e^{-x^2/2}>0$ always, so $f'=0$ only when $1-x^2=0$: $x=-1$ and $x=1$. $f'$ exists everywhere. || An exponential is never $0$ and never negative, so it can't make $f'=0$ and it never changes the sign. || [[Critical points|5:5b:pf-fdt]]
+st: Sign of $1-x^2$: negative for $x<-1$, positive for $-1<x<1$, negative for $x>1$. || Test $x=-2$, $0$ and $2$: you get $-3$, $1$ and $-3$. || Sign chart
+st: Decreasing on $(-\infty,-1)$ and $(1,\infty)$, increasing on $(-1,1)$. Relative min at $x=-1$, relative max at $x=1$. || $f'$ goes $-\to+$ at $-1$ and $+\to-$ at $1$. || [[First derivative test|5:5b:pf-fdt]]
+chk: $f(1)=e^{-1/2}\approx0.607$ and $f(-1)\approx-0.607$. $f$ is odd, so its max and min are mirror images. ✓
+ap: "$f$ has a relative maximum at $x=1$ because $f'$ changes from positive to negative there."
+ex: A trig sign chart on an interval || $f(x)=x-2\sin x$ on $[0,2\pi]$. Find where $f$ is increasing and decreasing, and classify the critical points.
+plan: Solve $f'=0$ inside the interval, then test one point in each piece.
+st: $f'(x)=1-2\cos x$. || The derivative of $\sin x$ is $\cos x$. || [[Trig derivatives|2:der-3]]
+st: $f'=0$ when $\cos x=\frac12$: $x=\frac\pi3$ and $x=\frac{5\pi}{3}$ in $(0,2\pi)$. || The two angles on the unit circle whose $x$-coordinate is $\frac12$. || Unit circle
+st: Test $x=\frac\pi6$: $1-2\cdot\frac{\sqrt3}{2}=1-\sqrt3<0$. Test $x=\pi$: $1-2(-1)=3>0$. Test $x=\frac{11\pi}{6}$: $1-\sqrt3<0$. || $f'$ is continuous, so it can only change sign at its zeros. One test point per piece is enough. || Sign chart
+st: Increasing on $\left(\frac\pi3,\frac{5\pi}{3}\right)$, decreasing on $\left(0,\frac\pi3\right)$ and $\left(\frac{5\pi}{3},2\pi\right)$. Relative min at $x=\frac\pi3$, relative max at $x=\frac{5\pi}{3}$. || $f'$ goes $-\to+$ at $\frac\pi3$ and $+\to-$ at $\frac{5\pi}{3}$. || [[First derivative test|5:5b:pf-fdt]]
+chk: $f\left(\frac\pi3\right)=\frac\pi3-\sqrt3\approx-0.685$ and $f\left(\frac{5\pi}{3}\right)=\frac{5\pi}{3}+\sqrt3\approx6.968$: low, then high. ✓
+ex: Critical points that aren't extrema || $f(x)=\sqrt[3]{x^2-4}$. Find all the critical points and classify each one.
+plan: Write $f'$ as one fraction. The top gives $f'=0$; the bottom gives $f'$ undefined. Then check the sign of $f'$ on each side.
+st: $f(x)=\left(x^2-4\right)^{1/3}$, so $f'(x)=\frac13\left(x^2-4\right)^{-2/3}\cdot2x=\frac{2x}{3\left(x^2-4\right)^{2/3}}$. || Power rule with the chain rule: the inside $x^2-4$ has derivative $2x$. || [[Chain rule|3:der-0]]
+st: Critical points: $x=0$ (the top is $0$), and $x=-2$ and $x=2$ (the bottom is $0$, but $f(\pm2)=0$ is defined). || Both kinds count as critical points. || [[Critical points|5:5b:pf-fdt]]
+st: The bottom is a cube root squared, so it is never negative. The sign of $f'$ is the sign of $2x$: negative for $x<0$, positive for $x>0$. || Only the top decides the sign. || Sign chart
+st: Relative min at $x=0$, where $f(0)=\sqrt[3]{-4}\approx-1.587$. At $x=\pm2$ there is no extremum, because $f'$ has the same sign on both sides. || $-\to+$ at $0$. At $-2$ it is $-\to-$, and at $2$ it is $+\to+$. || [[First derivative test|5:5b:pf-fdt]]
+chk: At $x=\pm2$ the graph crosses the $x$-axis with a vertical tangent and keeps going the same way. A critical point is only a candidate. ✓
 link: Back to Topic 1: the MVT is the proof behind the increasing test.
 link: Ahead to Topic 3: the second derivative test is a shortcut for this test.
 link: Ahead to Unit 6: an accumulation function $\int_a^xf(t)\,dt$ has derivative $f(x)$, so you read its extrema from the sign of $f$.
@@ -1421,6 +1884,28 @@ st: $f'(x)=4x^3-6x^2=2x^2(2x-3)$, so $f'(0)=0$. $f''(x)=12x^2-12x$, so $f''(0)=0
 st: Signs of $f'$ near $0$: $2x^2\ge0$ and $2x-3<0$, so $f'\le0$ on both sides. Neither max nor min. || $f'$ doesn't change sign. || [[First derivative test|5:5b:pf-fdt]]
 st: For $g=x^4$: $g''(0)=0$ too, but $g'=4x^3$ goes $-\to+$: a min. || Same test result, different answer. || [[First derivative test|5:5b:pf-fdt]]
 chk: $f''$ changes sign at $0$ ($12x(x-1)$: positive then negative), so $x=0$ is an inflection point of $f$, a flat one. ✓
+ex: Concavity of $x\,e^x$ || $f(x)=x\,e^x$. Find the intervals of concavity and the inflection point.
+plan: Differentiate twice with the product rule, factor out $e^x$, and look at the sign of what is left.
+st: $f'(x)=e^x+xe^x=(x+1)e^x$. || Product rule. || [[Product rule|2:der-1]]
+st: $f''(x)=e^x+(x+1)e^x=(x+2)e^x$. || Product rule again, on $(x+1)e^x$. || [[Higher derivatives|3:3d:pf-high]]
+st: $e^x>0$, so $f''$ has the sign of $x+2$: negative for $x<-2$, positive for $x>-2$. || The exponential never changes the sign. || [[Concavity|5:5c:pf-conc]]
+st: Concave down on $(-\infty,-2)$, concave up on $(-2,\infty)$. Inflection point at $\left(-2,-2e^{-2}\right)\approx(-2,-0.271)$. || $f''$ changes sign at $-2$, and $f$ is continuous there. || [[Concavity|5:5c:pf-conc]]
+chk: The minimum of $f$ is at $x=-1$, where $f'=0$. The inflection point is to its left, where the graph starts to flatten out toward the $x$-axis. ✓
+ex: Second derivative test with a fraction || $f(x)=x+\frac4x$. Find the critical points and classify them with the second derivative test.
+plan: Solve $f'=0$, then use the sign of $f''$ at each critical point. Keep in mind that $x=0$ is not in the domain.
+st: $f'(x)=1-\frac{4}{x^2}=0$ when $x^2=4$: $x=-2$ and $x=2$. || $f'$ is undefined at $x=0$, but so is $f$, so $0$ is not a critical point. || [[Critical points|5:5b:pf-fdt]]
+st: $f''(x)=\frac{8}{x^3}$. || $\frac{d}{dx}\left(-4x^{-2}\right)=8x^{-3}$. || [[Power rule|2:der-0]]
+st: $f''(2)=1>0$: relative min, $f(2)=4$. $f''(-2)=-1<0$: relative max, $f(-2)=-4$. || A flat spot where the graph is concave up is a valley; concave down is a peak. || [[Second derivative test|5:der-0]]
+chk: The relative max ($-4$) is lower than the relative min ($4$). That can happen because the graph breaks at $x=0$: "relative" only compares nearby points. ✓
+ap: "$f$ has a relative minimum at $x=2$ because $f'(2)=0$ and $f''(2)>0$."
+ex: An inflection point where $f''$ doesn't exist || $f(x)=x^{1/3}(x+4)$. Find the inflection points.
+plan: The candidates are where $f''=0$ and where $f''$ is undefined but $f$ is defined. Test the sign of $f''$ around each one.
+st: $f(x)=x^{4/3}+4x^{1/3}$, so $f'(x)=\frac43x^{1/3}+\frac43x^{-2/3}$. || Distribute first, then use the power rule term by term. || [[Power rule|2:der-0]]
+st: $f''(x)=\frac49x^{-2/3}-\frac89x^{-5/3}=\frac{4(x-2)}{9x^{5/3}}$. || Common denominator $9x^{5/3}$: $\frac49x^{-2/3}=\frac{4x}{9x^{5/3}}$. || Algebra
+st: Candidates: $x=2$ (the top is $0$) and $x=0$ (the bottom is $0$, but $f(0)=0$ is defined). || Both kinds of candidate count, just as for critical points. || [[Concavity|5:5c:pf-conc]]
+st: Signs: for $x<0$, $\frac{-}{-}>0$. For $0<x<2$, $\frac{-}{+}<0$. For $x>2$, $\frac{+}{+}>0$. || $x^{5/3}$ has the same sign as $x$, because a cube root keeps the sign. || Sign chart
+st: Inflection points at $(0,0)$ and at $\left(2,6\sqrt[3]2\right)\approx(2,7.56)$. || $f''$ changes sign at both, and $f$ is continuous at both. || [[Concavity|5:5c:pf-conc]]
+chk: At $x=0$, $f'$ is undefined too (because of the $x^{-2/3}$ term). The graph has a vertical tangent there and switches from a cup to a cap as it passes through. ✓
 link: Back to Unit 4: concavity decides whether a tangent-line estimate is too high or too low.
 link: Ahead to Topic 5: on a graph of $f'$, inflection points of $f$ are its peaks and valleys.
 link: Ahead to Unit 7: logistic growth is fastest at its inflection point.
@@ -1472,6 +1957,26 @@ st: $h=\frac{500}{\pi r^2}$, so $S(r)=2\pi r^2+\frac{1000}{r}$, $r>0$. || Substi
 st: $S'(r)=4\pi r-\frac{1000}{r^2}=0$ gives $r^3=\frac{250}{\pi}$, so $r=\sqrt[3]{\frac{250}{\pi}}\approx4.30$ cm. || Solve. || [[Optimization|5:5d:pf-opt]]
 st: $S'<0$ for smaller $r$ and $S'>0$ for larger $r$: the only critical point is a min, so it's the absolute min. || One critical point on an open interval. || [[Optimization|5:5d:pf-opt]]
 chk: Then $h=\frac{500}{\pi r^2}=2r\approx8.60$ cm: the cheapest can is as tall as it is wide. ✓
+ex: Candidates with trig || Find the absolute max and min of $f(x)=x+2\cos x$ on $[0,\pi]$.
+plan: Find the critical points inside the interval, then compare $f$ at those points and at both endpoints.
+st: $f'(x)=1-2\sin x=0$ when $\sin x=\frac12$: $x=\frac\pi6$ and $x=\frac{5\pi}{6}$. || Both are in $(0,\pi)$, and $f'$ exists everywhere. || [[Candidates test|5:5d:pf-cand]]
+st: $f(0)=2$, $f\left(\frac\pi6\right)=\frac\pi6+\sqrt3\approx2.256$, $f\left(\frac{5\pi}{6}\right)=\frac{5\pi}{6}-\sqrt3\approx0.886$, $f(\pi)=\pi-2\approx1.142$. || $\cos\frac\pi6=\frac{\sqrt3}{2}$ and $\cos\frac{5\pi}{6}=-\frac{\sqrt3}{2}$, so $2\cos x$ gives $\pm\sqrt3$. || [[Candidates test|5:5d:pf-cand]]
+st: Absolute max $\frac\pi6+\sqrt3$ at $x=\frac\pi6$. Absolute min $\frac{5\pi}{6}-\sqrt3$ at $x=\frac{5\pi}{6}$. || The largest and smallest of the four values. || [[Candidates test|5:5d:pf-cand]]
+chk: The endpoint $f(0)=2$ came close to winning ($2.256$ against $2$). That's why every endpoint goes in the table. ✓
+ex: The closest point on a curve || Find the point on $y=\sqrt x$ that is closest to $(3,0)$.
+plan: Minimize the distance. Its square has its minimum at the same point and has no square root, so minimize the square instead.
+st: A point on the curve is $\left(x,\sqrt x\right)$. Its squared distance to $(3,0)$ is $D(x)=(x-3)^2+\left(\sqrt x\right)^2=x^2-5x+9$, for $x\ge0$. || The distance formula, squared. The curve gives $y$ in terms of $x$, so there is only one variable. || [[Optimization|5:5d:pf-opt]]
+st: $D'(x)=2x-5=0$ at $x=\frac52$. || With the square root gone, the derivative is easy. || [[Optimization|5:5d:pf-opt]]
+st: $D''(x)=2>0$ on the whole domain, so $x=\frac52$ is the absolute min. || Concave up everywhere: the only critical point is the lowest point. || [[Optimization|5:5d:pf-opt]]
+st: The point is $\left(\frac52,\sqrt{\frac52}\right)\approx(2.5,1.581)$, at distance $\sqrt{D\left(\frac52\right)}=\sqrt{\frac{11}{4}}=\frac{\sqrt{11}}{2}\approx1.658$. || Take the square root at the end to get the distance itself. || Interpret
+chk: The point at $x=0$ is $3$ away, and the point at $x=3$ is $\sqrt3\approx1.732$ away. Both are farther than $1.658$. ✓
+ex: An open box || Cut equal squares of side $x$ from the corners of a $12$ in by $12$ in sheet, and fold up the sides to make an open box. What $x$ gives the largest volume?
+plan: Volume is the objective. The size of the sheet limits $x$, which gives a closed interval for the candidates test.
+st: The base is $(12-2x)$ by $(12-2x)$ and the height is $x$, so $V(x)=x(12-2x)^2$, with $0\le x\le6$. || Each side loses a square at both ends, and $x$ can't be more than half of $12$. || [[Optimization|5:5d:pf-opt]]
+st: $V'(x)=(12-2x)^2+x\cdot2(12-2x)(-2)=(12-2x)(12-2x-4x)=(12-2x)(12-6x)$. || Product rule (with the chain rule on $(12-2x)^2$), then factor out $(12-2x)$. || [[Product rule|2:der-1]]
+st: $V'=0$ at $x=6$ and $x=2$. Only $x=2$ is inside $(0,6)$. || $x=6$ is an endpoint, so it goes in the table as an endpoint. || [[Candidates test|5:5d:pf-cand]]
+st: $V(0)=0$, $V(2)=2\cdot8^2=128$, $V(6)=0$. The largest volume is $128$ in³, at $x=2$. || Compare the critical point with both endpoints. || [[Candidates test|5:5d:pf-cand]]
+chk: Try $x=1.9$: $1.9\cdot8.2^2\approx127.8$. Try $x=2.1$: $2.1\cdot7.8^2\approx127.8$. Both are a little less than $128$. ✓
 link: Back to Topic 1: the EVT guarantees the absolute extrema exist on a closed interval.
 link: Ahead to Unit 6: absolute extrema of an accumulation function, from a graph of its rate.
 link: Ahead to Unit 8: optimization problems with areas and volumes.
@@ -1520,6 +2025,21 @@ st: A's flat spots are at $x=\pm1$, exactly B's zeros. So B is A's derivative. |
 st: B's flat spot (its vertex) is at $x=0$, exactly C's zero. So C is B's derivative. || The same rule. || [[Matching graphs|5:5e:pf-match]]
 st: $f$ = A, $f'$ = B, $f''$ = C. || Degrees $3,2,1$ agree. || [[Power rule|2:der-0]]
 chk: A cubic's inflection is halfway between its extrema, at $x=0$, which is C's zero. ✓
+ex: A graph of $f'$ that touches the axis || The graph of $f'$ on $[-3,4]$ is below the axis on $(-3,-1)$ and crosses up through the axis at $x=-1$. It rises to a peak at $x=0$, then falls and touches the axis at $x=2$ without crossing, and rises again on $(2,4)$. Find the relative extrema and the inflection points of $f$.
+plan: Sign changes of $f'$ give the extrema of $f$. Places where $f'$ switches between rising and falling give the inflection points.
+st: $f'<0$ on $(-3,-1)$, and $f'>0$ on $(-1,2)$ and on $(2,4)$. || Above the axis means $f$ rises; below means it falls. || [[Reading $f$ from $f'$|5:5e:pf-read]]
+st: Relative min at $x=-1$, because $f'$ changes from negative to positive there. || A sign change from $-$ to $+$. || [[First derivative test|5:5b:pf-fdt]]
+st: At $x=2$, $f'=0$, but $f'$ is positive on both sides: no extremum. || Touching the axis is not crossing it, so $f$ keeps rising. || [[First derivative test|5:5b:pf-fdt]]
+st: $f'$ rises on $(-3,0)$, falls on $(0,2)$ and rises on $(2,4)$. So $f$ is concave up, then down, then up, with inflection points at $x=0$ and $x=2$. || The peak and the valley of the $f'$ graph are where $f'$ switches between rising and falling. || [[Reading $f$ from $f'$|5:5e:pf-read]]
+chk: At $x=2$, $f$ has a flat tangent and an inflection point at the same time, like $x^3$ at $0$. ✓
+ap: "$f$ has a point of inflection at $x=0$ because $f'$ changes from increasing to decreasing there."
+ex: From words to the derivative graphs || On an interval $(a,b)$, $f$ is decreasing and concave down. What do the graphs of $f'$ and $f''$ look like there? Give one function that fits on $(0,2)$.
+plan: Turn each word about $f$ into a statement about $f'$, then go one level down to $f''$.
+st: Decreasing means $f'<0$: the graph of $f'$ is below the axis. || The height of the $f'$ graph is the slope of $f$. || [[Increasing and decreasing test|5:thm-2]]
+st: Concave down means $f'$ is decreasing: the graph of $f'$ falls as you go right. || That is the definition of concave down. || [[Concavity|5:5c:pf-conc]]
+st: $f'$ decreasing means $f''<0$: the graph of $f''$ is below the axis. || The same test, one level up. || [[Matching graphs|5:5e:pf-match]]
+st: Example: $f(x)=-x^2$ on $(0,2)$. Then $f'(x)=-2x$ is negative and falling, and $f''(x)=-2<0$. || A cap that is already past its top. || Check each condition
+chk: So on $(a,b)$, $f'$ is negative and getting more negative: the graph of $f$ falls faster and faster. ✓
 link: Back to Topics 2 and 3: all the tests at once.
 link: Ahead to Unit 6: given a graph of $f$, read $g(x)=\int_0^xf(t)\,dt$ the same way, with $f$ playing the role of $g'$.
 quiz: On the graph of $f'$, where does $f$ have a relative maximum? || Where the graph of $f'$ has a peak || Where $f'$ is largest || *Where $f'$ crosses the axis from above to below || Where $f'$ crosses from below to above || A max of $f$ is where $f$ stops rising and starts falling: $f'$ from positive to negative. A peak of $f'$ is an inflection point of $f$.
@@ -1623,6 +2143,40 @@ st: With $x$ in place of $1+\frac{2k}{n}$, the term is $x^3$. So the limit is $\
 st: $\displaystyle\int_1^3x^3\,dx=\left[\frac{x^4}{4}\right]_1^3=\frac{81}{4}-\frac14=20$. || Find an antiderivative, then subtract. || [[FTC part 2|6:6b:thm-1]]
 chk: Another correct reading is $x=\frac{2k}{n}$ on $[0,2]$ with $f(x)=(1+x)^3$. Then $\int_0^2(1+x)^3\,dx=\left[\frac{(1+x)^4}{4}\right]_0^2=\frac{81}{4}-\frac14=20$. The same number. ✓
 ap: "$\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac2n\left(1+\frac{2k}{n}\right)^3=\int_1^3x^3\,dx=20$."
+ex: A midpoint sum from a table || A runner's speed is $v(t)$ meters per second: $\begin{array}{c|ccccccc}t&0&2&4&6&8&10&12\\\hline v(t)&5&9&12&14&13&10&6\end{array}$ Estimate $\int_0^{12}v(t)\,dt$ with a midpoint sum that uses three equal pieces. Say what the number means.
+plan: Three equal pieces on $[0,12]$ are wider than the gaps in the table. That is on purpose: the middle of each piece has to be a time that is in the table. So find the pieces first, then the middles.
+st: Each piece has width $\Delta t=\frac{12-0}{3}=4$: the pieces are $[0,4]$, $[4,8]$ and $[8,12]$. || The question says three pieces, so divide the length by $3$. Don't use the table's own gap of $2$. || [[$\Delta x=\frac{b-a}{n}$|6:6a:pf-sums]]
+st: The middles are $t=2$, $t=6$ and $t=10$, with speeds $9$, $14$ and $10$. || The middle of $[0,4]$ is $\frac{0+4}{2}=2$, and so on. Use the speed there as the height of the whole piece. || [[Midpoint sum|6:6a:pf-sums]]
+st: $M_3=4\,[9+14+10]=4\cdot33=132$. || All widths are equal, so the $4$ comes out front. || [[Midpoint sum|6:6a:pf-sums]]
+st: The runner goes about $132$ meters from $t=0$ to $t=12$ seconds. || $\frac{\text{meters}}{\text{second}}\times\text{seconds}=\text{meters}$, and speed added up over time is distance. || Units of a product multiply
+chk: Compare with another estimate. A trapezoidal sum with all six small pieces gives $\frac22\,[5+2(9+12+14+13+10)+6]=127$ meters. The two estimates are close, as they should be. ✓
+ap: "$\int_0^{12}v(t)\,dt\approx4\,[v(2)+v(6)+v(10)]=132$. The runner travels about $132$ meters from $t=0$ to $t=12$ seconds."
+ex: A limit of sums that gives a log || Write $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac{3}{n}\cdot\frac{1}{2+\frac{3k}{n}}$ as a definite integral, and find its value.
+plan: Match the sum to $\sum f(a+k\,\Delta x)\,\Delta x$. Find $\Delta x$ first, because it tells you what to look for inside.
+st: $\Delta x=\frac3n$. || This factor goes to $0$ as $n$ grows, so it is the width of each piece. || [[From a sum to an integral|6:6a:pf-rlim]]
+st: $2+\frac{3k}{n}=2+k\,\Delta x$, so $a=2$ and $x=2+\frac{3k}{n}$. || At $k=0$ you would be at the start, $2$. Each step moves $\frac3n$ to the right. || [[From a sum to an integral|6:6a:pf-rlim]]
+st: $b=a+n\,\Delta x=2+3=5$. || The $n$ pieces have total length $n\cdot\frac3n=3$. || [[From a sum to an integral|6:6a:pf-rlim]]
+st: The rest of the term is $\frac1x$, so the limit is $\displaystyle\int_2^5\frac1x\,dx$. || Replace the whole expression $2+\frac{3k}{n}$ with $x$. What is left is $f(x)$. || [[From a sum to an integral|6:6a:pf-rlim]]
+st: $\Big[\ln|x|\Big]_2^5=\ln5-\ln2=\ln\frac52$. || The power rule fails for $x^{-1}$, so use the log rule. || [[The $\ln$ rule|6:6c:der-2]], [[FTC part 2|6:6b:thm-1]]
+chk: $\ln\frac52\approx0.916$. On $[2,5]$ the height $\frac1x$ is between $0.2$ and $0.5$ and the width is $3$, so the area must be between $0.6$ and $1.5$. ✓
+ex: A limit of sums with a sine || Write $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac{\pi}{n}\sin\left(\frac{k\pi}{n}\right)$ as a definite integral, and find its value.
+plan: Match the sum to $\sum f(a+k\,\Delta x)\,\Delta x$. The factor that goes to $0$ is the width. Then read off where the pieces start and what function is being added up.
+st: $\Delta x=\frac\pi n$. || $\frac\pi n$ shrinks to $0$ as $n$ grows, so it is the width of each piece. || [[From a sum to an integral|6:6a:pf-rlim]]
+st: $\frac{k\pi}{n}=0+k\cdot\frac\pi n$, so $a=0$ and $x=\frac{k\pi}{n}$. || With nothing added in front, the pieces start at $0$ and move $\frac\pi n$ each step. || [[From a sum to an integral|6:6a:pf-rlim]]
+st: $b=a+n\,\Delta x=0+n\cdot\frac\pi n=\pi$. || $n$ pieces of width $\frac\pi n$ have total length $\pi$. || [[From a sum to an integral|6:6a:pf-rlim]]
+st: The rest of the term is $\sin x$, so the limit is $\displaystyle\int_0^\pi\sin x\,dx$. || Replace $\frac{k\pi}{n}$ with $x$. What is left is $f(x)$. || [[From a sum to an integral|6:6a:pf-rlim]]
+st: $\displaystyle\int_0^\pi\sin x\,dx=\Big[-\cos x\Big]_0^\pi=-\cos\pi-(-\cos0)=1+1=2$. || An antiderivative of $\sin x$ is $-\cos x$. Watch both minus signs: $-\cos\pi=+1$. || [[Trig integrals|6:6c:pf-trig]], [[FTC part 2|6:6b:thm-1]]
+chk: A computer sum with $n=200{,}000$ pieces gives $1.99999999996$. ✓ The picture agrees too: one arch of $\sin x$ fits inside a $\pi$-by-$1$ rectangle (area about $3.14$) and holds more than the triangle under it (area about $1.57$). $2$ is between them. ✓
+ap: "$\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac\pi n\sin\left(\frac{k\pi}{n}\right)=\int_0^\pi\sin x\,dx=2$."
+ex: A right sum on a decreasing table || A car slows down. Its velocity $v(t)$, in feet per second, is decreasing on $[0,6]$: $\begin{array}{c|cccc}t&0&2&5&6\\\hline v(t)&60&48&30&24\end{array}$ Use a right Riemann sum with these three pieces to estimate $\int_0^6v(t)\,dt$. Is the estimate too big or too small? Say what the number means.
+plan: The widths are not equal, so work one piece at a time. A right sum uses the value at the end of each piece. Then "decreasing" decides over or under.
+st: The pieces are $[0,2]$, $[2,5]$ and $[5,6]$, with widths $2$, $3$ and $1$ seconds. || Each width is the end time minus the start time of that piece. || [[Riemann sums|6:6a:pf-sums]]
+st: Right sum: $2\cdot v(2)+3\cdot v(5)+1\cdot v(6)$. || A right sum uses the height at the right end of each piece, times that piece's own width. Never use $v(0)$ in a right sum. || [[Right sum|6:6a:pf-sums]]
+st: $=2(48)+3(30)+1(24)=96+90+24=210$. || Multiply each width by its height, then add. || Order of operations
+st: $v$ is decreasing, so the right end of each piece is its lowest point. The right sum, $210$, is an underestimate. || Each rectangle sits below the curve on its piece, so the total is too small. || [[Over or under|6:6a:pf-over]]
+st: The car travels about $210$ feet from $t=0$ to $t=6$ seconds (and really a bit more). || $\frac{\text{feet}}{\text{second}}\times\text{seconds}=\text{feet}$. The car never goes backward ($v>0$), so the integral is the distance. || Units of a product multiply
+chk: The left sum is $2(60)+3(48)+1(30)=294$. For a decreasing function the left sum is too big, so the true distance is between $210$ and $294$. Their average, $252$, is the trapezoidal sum, and it is between them as it should be. ✓
+ap: "$\int_0^6v(t)\,dt\approx2v(2)+3v(5)+1v(6)=210$ feet. This is an underestimate because $v$ is decreasing on $[0,6]$."
 link: Ahead to Topic 2: the exact area is the number that these sums get closer and closer to as the pieces get thinner. That number is the definite integral.
 link: Back to Unit 5: the over-or-under rules use what $f'$ and $f''$ say about the shape of a graph.
 link: Ahead to Unit 8: area, volume and distance all use the same move: slice, treat each slice as simple, add up.
@@ -1741,6 +2295,38 @@ st: $\displaystyle\int_0^13\,dx=3$. || On $[0,1)$, $f(x)=3$. The value at $x=1$ 
 st: $\displaystyle\int_1^32x\,dx=\big[x^2\big]_1^3=9-1=8$. || On $[1,3]$, $f(x)=2x$. || [[FTC part 2|6:6b:thm-1]]
 st: Total: $3+8=11$. || Add the two parts. || [[Adding intervals|6:6b:pf-props]]
 chk: Geometry: a rectangle $1\times3$ (area $3$) and a trapezoid from $x=1$ to $x=3$ with heights $2$ and $6$: $2\cdot\frac{2+6}{2}=8$. Total $11$. ✓
+ex: A tangent line to an accumulation function || $h(x)=x\displaystyle\int_2^x\sqrt{t^3+1}\,dt$. Find the equation of the line tangent to the graph of $h$ at $x=2$.
+plan: A tangent line needs a point, $h(2)$, and a slope, $h'(2)$. $h$ is a product: $x$ times an integral. So use the product rule, with FTC part 1 for the integral's derivative. You never need an antiderivative of $\sqrt{t^3+1}$.
+st: $h(2)=2\displaystyle\int_2^2\sqrt{t^3+1}\,dt=2\cdot0=0$. || An integral from $2$ to $2$ has no width, so it is $0$. || [[Zero-width property|6:6b:pf-props]]
+st: $h'(x)=1\cdot\displaystyle\int_2^x\sqrt{t^3+1}\,dt+x\cdot\sqrt{x^3+1}$. || Product rule: (derivative of the first)(second) + (first)(derivative of the second). The derivative of the integral is the integrand at $x$. || [[Product rule|2:der-1]] and [[FTC part 1|6:6b:thm-0]]
+st: $h'(2)=0+2\sqrt{2^3+1}=2\cdot3=6$. || The integral part is $0$ again, so only the second term is left. || [[Zero-width property|6:6b:pf-props]]
+st: The tangent line is $y-0=6(x-2)$, that is $y=6x-12$. || Point-slope form with the point $(2,0)$ and slope $6$. || Equation of a line
+chk: Just to the right of $2$, at $x=2.01$, the integral is about $0.01\cdot3=0.03$ (a thin strip of height about $3$). So $h(2.01)\approx2.01\cdot0.03\approx0.0603$. The tangent line gives $6(0.01)=0.06$. ✓
+ap: "$h(2)=0$ and $h'(2)=\int_2^2\sqrt{t^3+1}\,dt+2\sqrt9=6$, so the tangent line is $y=6(x-2)$."
+ex: Find the limit that makes an integral zero || For which $k>0$ is $\displaystyle\int_0^k(3x^2-4x)\,dx=0$? What does that say about the graph of $y=3x^2-4x$?
+plan: The unknown is a limit of the integral. Use FTC part 2 as usual, with $k$ as the upper limit. Then you have an ordinary equation for $k$.
+st: $\displaystyle\int_0^k(3x^2-4x)\,dx=\Big[x^3-2x^2\Big]_0^k=k^3-2k^2$. || $\int3x^2\,dx=x^3$ and $\int4x\,dx=2x^2$. The lower limit gives $0$. || [[FTC part 2|6:6b:thm-1]], [[power rule|6:6c:pf-power]]
+st: $k^3-2k^2=0$, so $k^2(k-2)=0$, and $k=0$ or $k=2$. || Factor out $k^2$. Don't divide by $k$ without thinking about $k=0$. || Zero-product property
+st: We need $k>0$, so $k=2$. || $k=0$ only gives an integral with no width. || The condition in the question
+st: $3x^2-4x=x(3x-4)$ is negative on $\left(0,\frac43\right)$ and positive on $\left(\frac43,2\right)$. So the area below the axis on $\left[0,\frac43\right]$ equals the area above it on $\left[\frac43,2\right]$. || An integral is signed area. A total of $0$ does not mean there is no area. It means the two parts cancel. || [[The definite integral|6:6b:pf-def]]
+chk: Find each part. At $x=\frac43$, $x^3-2x^2=\frac{64}{27}-\frac{96}{27}=-\frac{32}{27}$. So the first part is $-\frac{32}{27}$, and the second is $0-\left(-\frac{32}{27}\right)=\frac{32}{27}$. They cancel. ✓
+ex: Both limits move || Find $\dfrac{d}{dx}\displaystyle\int_x^{x^3}\frac{1}{1+t^2}\,dt$.
+plan: FTC part 1 only handles a fixed lower limit. So split the integral at a fixed number, flip the piece whose variable is on the bottom, and use part 1 with the chain rule on each piece.
+st: $\displaystyle\int_x^{x^3}\frac{dt}{1+t^2}=\int_0^{x^3}\frac{dt}{1+t^2}-\int_0^{x}\frac{dt}{1+t^2}$. || Adding intervals: $\int_x^0+\int_0^{x^3}=\int_x^{x^3}$, and $\int_x^0=-\int_0^x$. Any fixed number works in place of $0$. || [[Properties of the definite integral|6:6b:pf-props]]
+st: $\dfrac{d}{dx}\displaystyle\int_0^{x^3}\frac{dt}{1+t^2}=\frac{1}{1+(x^3)^2}\cdot3x^2=\frac{3x^2}{1+x^6}$. || Put the upper limit into the integrand, then multiply by the derivative of that limit. || [[FTC part 1|6:6b:thm-0]], [[chain rule|3:der-0]]
+st: $\dfrac{d}{dx}\displaystyle\int_0^{x}\frac{dt}{1+t^2}=\frac{1}{1+x^2}$. || Plain part 1: the limit is $x$, whose derivative is $1$. || [[FTC part 1|6:6b:thm-0]]
+st: The answer is $\dfrac{3x^2}{1+x^6}-\dfrac{1}{1+x^2}$. || Upper limit's term minus lower limit's term, because the lower piece was subtracted. || [[FTC part 1|6:6b:thm-0]]
+chk: Do it the long way. $\int\frac{dt}{1+t^2}=\arctan t$, so the integral is $\arctan(x^3)-\arctan x$. Its derivative is $\frac{3x^2}{1+x^6}-\frac{1}{1+x^2}$. ✓
+ap: "$\dfrac{d}{dx}\displaystyle\int_x^{x^3}\frac{dt}{1+t^2}=\frac{1}{1+x^6}\cdot3x^2-\frac{1}{1+x^2}\cdot1$."
+ex: An absolute value inside the integral || Find $\displaystyle\int_0^3\left|x^2-2x\right|dx$.
+plan: There is no antiderivative rule for an absolute value. But on each interval where $x^2-2x$ keeps one sign, $|x^2-2x|$ is just $x^2-2x$ or its opposite. So find where it is zero and split there.
+st: $x^2-2x=x(x-2)$ is $0$ at $x=0$ and $x=2$. It is negative on $(0,2)$ and positive on $(2,3)$. || Test a point in each part: at $x=1$ it is $-1$, at $x=2.5$ it is $1.25$. || Sign chart
+st: $\displaystyle\int_0^3\left|x^2-2x\right|dx=\int_0^2\left(2x-x^2\right)dx+\int_2^3\left(x^2-2x\right)dx$. || Where the inside is negative, $|x^2-2x|=-(x^2-2x)=2x-x^2$. Then add the two intervals. || [[Adding intervals|6:6b:pf-props]]
+st: $\displaystyle\int_0^2\left(2x-x^2\right)dx=\left[x^2-\frac{x^3}{3}\right]_0^2=4-\frac83=\frac43$. || Power rule, then upper minus lower. || [[Power rule|6:6c:pf-power]], [[FTC part 2|6:6b:thm-1]]
+st: $\displaystyle\int_2^3\left(x^2-2x\right)dx=\left[\frac{x^3}{3}-x^2\right]_2^3=(9-9)-\left(\frac83-4\right)=\frac43$. || Subtract the whole lower value in parentheses: $-\left(-\frac43\right)=+\frac43$. || [[FTC part 2|6:6b:thm-1]]
+st: Total: $\frac43+\frac43=\frac83$. || Both parts are positive, because an absolute value is never negative. || [[Adding intervals|6:6b:pf-props]]
+chk: A computer estimate of the integral gives $2.6667$, and $\frac83\approx2.6667$. ✓ Compare with $\int_0^3(x^2-2x)\,dx=9-9=0$: without the absolute value, the part below the axis cancels the part above. With it, the two parts add.
+ap: "$\displaystyle\int_0^3|x^2-2x|\,dx=\int_0^2(2x-x^2)\,dx+\int_2^3(x^2-2x)\,dx=\frac43+\frac43=\frac83$."
 link: Back to Topic 1: the definite integral is the number that Riemann sums close in on.
 link: Back to Unit 5: the proof of part 2 uses "zero derivative means constant", from the Mean Value Theorem.
 link: Ahead to Topics 3–6: part 2 needs an antiderivative, so the next topics are a toolkit for finding them.
@@ -1825,6 +2411,35 @@ st: $f(x)=\int(6x^2+\cos x)\,dx=2x^3+\sin x+C$. || $6\cdot\frac{x^3}{3}=2x^3$, a
 st: $f(0)=2\cdot0^3+\sin0+C=C$. || Substitute $x=0$. || Evaluate the function
 st: $C=5$, so $f(x)=2x^3+\sin x+5$. || We were told $f(0)=5$. || The starting value picks one member of the [[family|6:6c:pf-plusc]]
 chk: $f'(x)=6x^2+\cos x$ ✓ and $f(0)=0+0+5=5$ ✓.
+ex: Use an identity first || Find $\displaystyle\int\left(\tan^2x+\frac{3}{1+x^2}\right)dx$.
+plan: $\tan^2x$ is not on the basic list, but $\sec^2x$ is. The identity $1+\tan^2x=\sec^2x$ connects them. The other term is already an $\arctan$ form.
+st: $\tan^2x=\sec^2x-1$. || Solve $1+\tan^2x=\sec^2x$ for $\tan^2x$. Now each term is one you know. || Pythagorean identity
+st: $\displaystyle\int(\sec^2x-1)\,dx=\tan x-x$. || $\tan x$ has derivative $\sec^2x$, and $x$ has derivative $1$. || [[Trig integrals|6:6c:pf-trig]]
+st: $\displaystyle\int\frac{3}{1+x^2}\,dx=3\arctan x$. || The constant $3$ comes out front. || [[Inverse trig integrals|6:6c:pf-invtrig]]
+st: Answer: $\tan x-x+3\arctan x+C$. || Add the pieces, with one $+C$. || [[Sums and $+C$|6:6c:pf-plusc]]
+chk: $(\tan x-x+3\arctan x)'=\sec^2x-1+\frac{3}{1+x^2}=\tan^2x+\frac{3}{1+x^2}$. ✓ A common wrong answer is $\frac{\tan^3x}{3}$. Its derivative is $\tan^2x\sec^2x$, so it fails this check.
+ex: Go back two derivatives || For $x>0$, $f''(x)=12x+\dfrac{6}{x^3}$, with $f'(1)=4$ and $f(1)=5$. Find $f(x)$.
+plan: We have the second derivative, so antidifferentiate twice. Each time a new constant appears, and each time one given value finds it. Find the first constant before you integrate again.
+st: $f'(x)=\displaystyle\int\left(12x+6x^{-3}\right)dx=6x^2-3x^{-2}+C$. || $12\cdot\frac{x^2}{2}=6x^2$ and $6\cdot\frac{x^{-2}}{-2}=-3x^{-2}$. || [[Power rule for integrals|6:6c:pf-power]]
+st: $f'(1)=6-3+C=4$, so $C=1$ and $f'(x)=6x^2-3x^{-2}+1$. || Use the value of $f'$ here, not the value of $f$. || [[A starting value finds $C$|6:6c:pf-plusc]]
+st: $f(x)=\displaystyle\int\left(6x^2-3x^{-2}+1\right)dx=2x^3+3x^{-1}+x+D$. || $-3\cdot\frac{x^{-1}}{-1}=+3x^{-1}$. The constant $1$ became $x$. That is why $C$ had to be found first. || [[Power rule for integrals|6:6c:pf-power]]
+st: $f(1)=2+3+1+D=5$, so $D=-1$ and $f(x)=2x^3+\frac3x+x-1$. || The second constant is a new number, so give it a new letter. || [[A starting value finds $C$|6:6c:pf-plusc]]
+chk: $f'(x)=6x^2-\frac{3}{x^2}+1$ and $f''(x)=12x+\frac{6}{x^3}$ ✓. Also $f'(1)=6-3+1=4$ ✓ and $f(1)=2+3+1-1=5$ ✓.
+ex: Multiply out, then match a trig rule || Find $\displaystyle\int\sec x\,(\sec x+\tan x)\,dx$.
+plan: A product has no rule of its own, so multiply it out first. Each piece that comes out is a derivative you already know.
+st: $\sec x\,(\sec x+\tan x)=\sec^2x+\sec x\tan x$. || Distribute $\sec x$ to both terms. || Algebra
+st: $\displaystyle\int\sec^2x\,dx=\tan x$. || $\frac{d}{dx}\tan x=\sec^2x$. || [[Trig integrals|6:6c:pf-trig]]
+st: $\displaystyle\int\sec x\tan x\,dx=\sec x$. || $\frac{d}{dx}\sec x=\sec x\tan x$. || [[Trig integrals|6:6c:pf-trig]]
+st: $\displaystyle\int\sec x\,(\sec x+\tan x)\,dx=\tan x+\sec x+C$. || Integrate term by term, and add one $+C$ at the end. || [[$+C$|6:6c:pf-plusc]]
+chk: $(\tan x+\sec x)'=\sec^2x+\sec x\tan x=\sec x\,(\sec x+\tan x)$. ✓ A common wrong answer is $\int\sec x\,dx\cdot\int(\sec x+\tan x)\,dx$: the integral of a product is not the product of the integrals.
+ex: A starting value with $2^x$ || $f'(x)=2^x+\dfrac{1}{\sqrt{1-x^2}}$ for $-1<x<1$, and $f(0)=1$. Find $f(x)$.
+plan: Find every antiderivative of $f'$ (one $+C$), then use $f(0)=1$ to pick the right $C$. The $2^x$ term is the one to watch: its base is not $e$.
+st: $\displaystyle\int2^x\,dx=\frac{2^x}{\ln2}$. || $\frac{d}{dx}2^x=2^x\ln2$, so dividing by $\ln2$ undoes that factor. It is not $\frac{2^{x+1}}{x+1}$: the power rule is for a variable base. || [[Exponentials|6:6c:pf-exp]]
+st: $\displaystyle\int\frac{dx}{\sqrt{1-x^2}}=\arcsin x$. || That is the derivative of $\arcsin x$, read backwards. || [[Inverse trig integrals|6:6c:pf-invtrig]]
+st: $f(x)=\dfrac{2^x}{\ln2}+\arcsin x+C$. || All antiderivatives differ by a constant. || [[$+C$|6:6c:pf-plusc]]
+st: $f(0)=\dfrac{1}{\ln2}+0+C=1$, so $C=1-\dfrac{1}{\ln2}$. || $2^0=1$ and $\arcsin0=0$. Don't forget the $\frac{1}{\ln2}$: $C$ is not just $1$. || Use the starting value
+st: $f(x)=\dfrac{2^x}{\ln2}+\arcsin x+1-\dfrac{1}{\ln2}$. || Put $C$ back into the general answer. || [[$+C$|6:6c:pf-plusc]]
+chk: $f'(x)=\frac{2^x\ln2}{\ln2}+\frac{1}{\sqrt{1-x^2}}=2^x+\frac{1}{\sqrt{1-x^2}}$ ✓, and $f(0)=\frac{1}{\ln2}+0+1-\frac{1}{\ln2}=1$. ✓
 link: Back to Units 2 and 3: every formula here is a derivative rule read backwards.
 link: Back to Unit 5: "zero derivative means constant" is why every antiderivative is $F+C$.
 link: Ahead to Topics 4–6: when an integrand isn't on these lists, substitution, parts and partial fractions turn it into one that is.
@@ -1901,6 +2516,34 @@ st: $4-x^2=2^2-x^2$, so $a=2$. || Match the integrand to a known form. || [[Inve
 st: An antiderivative is $\arcsin\frac x2$. || The arcsine form with $a=2$. || [[Inverse trig with a constant|6:6d:pf-aform]]
 st: $\left[\arcsin\frac x2\right]_0^1=\arcsin\frac12-\arcsin0=\frac\pi6-0=\frac\pi6$. || $\sin\frac\pi6=\frac12$ and $\sin0=0$. || [[FTC part 2|6:6b:thm-1]]
 chk: On $[0,1]$ the integrand is between $\frac{1}{\sqrt4}=0.5$ and $\frac{1}{\sqrt3}\approx0.577$, and the width is $1$, so the area must be between $0.5$ and $0.577$. $\frac\pi6\approx0.524$. ✓
+ex: When an $x$ is left over || Find $\displaystyle\int_1^6x\sqrt{x+3}\,dx$.
+plan: The inside piece is $x+3$, and its derivative is just $1$. After you substitute, the $x$ in front is still there. It isn't part of $du$, but you can write it with $u$: $x=u-3$.
+st: $u=x+3$, so $du=dx$ and $x=u-3$. || Solving $u=x+3$ for $x$ is the new move. It lets you replace every $x$. || [[$u$-substitution|6:6d:der-1]]
+st: New limits: $x=1$ gives $u=4$, and $x=6$ gives $u=9$. || Limits are values of the variable, and the variable is now $u$. || [[Substitution with limits|6:6d:pf-subdef]]
+st: $\displaystyle\int_1^6x\sqrt{x+3}\,dx=\int_4^9(u-3)\,u^{1/2}\,du=\int_4^9\left(u^{3/2}-3u^{1/2}\right)du$. || Now the root is on a single letter, so you can multiply out. With $\sqrt{x+3}$ you couldn't. || Exponent rules
+st: $=\left[\frac25u^{5/2}-2u^{3/2}\right]_4^9$. || $\frac{u^{5/2}}{5/2}=\frac25u^{5/2}$ and $3\cdot\frac{u^{3/2}}{3/2}=2u^{3/2}$. || [[Power rule for integrals|6:6c:pf-power]]
+st: $=\left(\frac25\cdot243-54\right)-\left(\frac25\cdot32-16\right)=\frac{216}{5}+\frac{16}{5}=\frac{232}{5}$. || $9^{1/2}=3$, so $9^{5/2}=3^5=243$ and $9^{3/2}=27$. In the same way $4^{5/2}=32$ and $4^{3/2}=8$. || [[FTC part 2|6:6b:thm-1]]
+chk: $\frac{232}{5}=46.4$. Integration by parts gives the same number: with $u=x$ and $dv=\sqrt{x+3}\,dx$, it is $\left[\frac23x(x+3)^{3/2}\right]_1^6-\frac23\int_1^6(x+3)^{3/2}\,dx=\frac{308}{3}-\frac{844}{15}=\frac{232}{5}$. ✓
+ex: A hidden square gives $\arctan$ || Find $\displaystyle\int\frac{e^{2x}}{1+e^{4x}}\,dx$.
+plan: The top is not the derivative of the bottom: $(1+e^{4x})'=4e^{4x}$. So it isn't the log pattern. But $e^{4x}=(e^{2x})^2$, so the bottom is $1+(\text{something})^2$, and the top is almost the derivative of that something.
+st: $\displaystyle\frac{e^{2x}}{1+e^{4x}}=\frac{e^{2x}}{1+(e^{2x})^2}$. || Rewriting the square shows the inside piece. || Exponent rules: $(e^{2x})^2=e^{4x}$
+st: $u=e^{2x}$, so $du=2e^{2x}\,dx$ and $e^{2x}\,dx=\frac12\,du$. || The top $e^{2x}\,dx$ is $du$ up to the constant $2$, and a constant can be fixed. || [[$u$-substitution|6:6d:der-1]]
+st: The integral is $\displaystyle\frac12\int\frac{du}{1+u^2}=\frac12\arctan u+C$. || This is now a basic form. || [[Inverse trig integrals|6:6c:pf-invtrig]]
+st: $=\frac12\arctan\left(e^{2x}\right)+C$. || The question was in $x$. || Substitute back
+chk: $\frac{d}{dx}\,\frac12\arctan\left(e^{2x}\right)=\frac12\cdot\frac{1}{1+(e^{2x})^2}\cdot2e^{2x}=\frac{e^{2x}}{1+e^{4x}}$. ✓ (chain rule)
+ex: A substitution that flips the limits || Find $\displaystyle\int_0^{\pi/3}\frac{\sin x}{\cos^2x}\,dx$.
+plan: The inside piece is $\cos x$, and its derivative $-\sin x$ is on top up to a sign. So let $u=\cos x$ and change the limits. The new limits come out in the "wrong" order, and that is fine.
+st: $u=\cos x$, so $du=-\sin x\,dx$, and $\sin x\,dx=-du$. || The minus sign is the only constant to fix. || [[$u$-substitution|6:6d:der-1]]
+st: $x=0$ gives $u=\cos0=1$, and $x=\frac\pi3$ gives $u=\cos\frac\pi3=\frac12$. || Turn each $x$-limit into a $u$-limit. || [[Substitution with limits|6:6d:pf-subdef]]
+st: $\displaystyle\int_0^{\pi/3}\frac{\sin x}{\cos^2x}\,dx=\int_1^{1/2}\frac{-du}{u^2}=\int_{1/2}^{1}u^{-2}\,du$. || Keep the limits in the order they come: $1$ on the bottom. Then flipping them cancels the minus sign. || [[Properties of the definite integral|6:6b:pf-props]]
+st: $\displaystyle\int_{1/2}^1u^{-2}\,du=\left[-\frac1u\right]_{1/2}^1=-1-(-2)=1$. || Power rule with $n=-2$, then upper minus lower. || [[Power rule|6:6c:pf-power]], [[FTC part 2|6:6b:thm-1]]
+chk: Second method: $\frac{\sin x}{\cos^2x}=\frac{1}{\cos x}\cdot\frac{\sin x}{\cos x}=\sec x\tan x$, whose antiderivative is $\sec x$. So the integral is $\sec\frac\pi3-\sec0=2-1=1$. ✓
+ex: The inside piece is a whole $\arctan$ || Find $\displaystyle\int_0^1\frac{(\arctan x)^2}{1+x^2}\,dx$.
+plan: The $\frac{1}{1+x^2}$ looks like an $\arctan$ answer, but there is more on top. Look for an inside piece whose derivative is also there: $\arctan x$ has derivative $\frac{1}{1+x^2}$. So the whole $\arctan x$ is $u$.
+st: $u=\arctan x$, so $du=\frac{1}{1+x^2}\,dx$. || The leftover factor $\frac{dx}{1+x^2}$ is exactly $du$, with no constant to fix. || [[$u$-substitution|6:6d:der-1]], [[derivative of $\arctan x$|3:der-2]]
+st: $x=0$ gives $u=0$, and $x=1$ gives $u=\arctan1=\frac\pi4$. || Change the limits to $u$-values. || [[Substitution with limits|6:6d:pf-subdef]]
+st: $\displaystyle\int_0^{\pi/4}u^2\,du=\left[\frac{u^3}{3}\right]_0^{\pi/4}=\frac13\left(\frac\pi4\right)^3=\frac{\pi^3}{192}$. || After the substitution it is only a power. $4^3\cdot3=192$. || [[Power rule|6:6c:pf-power]], [[FTC part 2|6:6b:thm-1]]
+chk: $\frac{\pi^3}{192}\approx0.1615$, and a computer estimate of the integral gives $0.16149$. ✓ Also, without limits the antiderivative is $\frac13(\arctan x)^3$, and its derivative is $(\arctan x)^2\cdot\frac{1}{1+x^2}$. ✓
 link: Back to Unit 3: substitution is the chain rule read backwards.
 link: Back to Topic 2: substitution with limits rests on FTC part 2.
 link: Ahead to Topic 6: completing the square turns a quadratic bottom into $u^2+k^2$, and the $\arctan$ form here finishes the job.
@@ -1967,6 +2610,61 @@ st: $\int x^2e^x\,dx=x^2e^x-\int2xe^x\,dx=x^2e^x-2\int xe^x\,dx$. || Substitute 
 st: $\int xe^x\,dx=xe^x-e^x$. || That's Example 1. || [[Integration by parts|6:6e:der-0]]
 st: $x^2e^x-2(xe^x-e^x)+C=e^x(x^2-2x+2)+C$. || Distribute the $-2$ carefully: $-2\cdot(-e^x)=+2e^x$. Then factor out $e^x$. || Algebra
 chk: $\frac{d}{dx}\left[e^x(x^2-2x+2)\right]=e^x(x^2-2x+2)+e^x(2x-2)=x^2e^x$. ✓ (product rule)
+ex: Parts twice, with $\cos(3x)$ || Find $\displaystyle\int x^2\cos(3x)\,dx$.
+plan: A power of $x$ times a trig function: take $u=x^2$. Each round of parts lowers the power by one, so $x^2$ needs two rounds. The new difficulty is the $3$: every time you integrate $\cos(3x)$ or $\sin(3x)$, you divide by $3$.
+st: Round 1: $u=x^2$, $dv=\cos(3x)\,dx$, so $du=2x\,dx$ and $v=\frac13\sin(3x)$. || $x^2$ gets simpler when differentiated. The $\frac13$ undoes the chain rule's factor $3$. || LIATE; [[$u$-substitution|6:6d:der-1]] for $v$
+st: $\displaystyle\int x^2\cos(3x)\,dx=\frac{x^2}{3}\sin(3x)-\frac23\int x\sin(3x)\,dx$. || $\int v\,du=\int\frac13\sin(3x)\cdot2x\,dx$, and the constants $\frac13\cdot2$ come out front. || [[Integration by parts|6:6e:der-0]]
+st: Round 2: $u=x$, $dv=\sin(3x)\,dx$, so $du=dx$ and $v=-\frac13\cos(3x)$. Then $\displaystyle\int x\sin(3x)\,dx=-\frac x3\cos(3x)+\frac13\int\cos(3x)\,dx=-\frac x3\cos(3x)+\frac19\sin(3x)$. || Keep the same kind of choice: $u$ is the power of $x$ again. If you switch, round 2 undoes round 1. || [[Integration by parts|6:6e:der-0]]
+st: Put round 2 into round 1: $\frac{x^2}{3}\sin(3x)-\frac23\left(-\frac x3\cos(3x)+\frac19\sin(3x)\right)+C$. || Keep round 2 in parentheses, because $-\frac23$ multiplies all of it. || Algebra
+st: $=\frac{x^2}{3}\sin(3x)+\frac{2x}{9}\cos(3x)-\frac{2}{27}\sin(3x)+C$. || $-\frac23\cdot\left(-\frac x3\right)=+\frac{2x}{9}$ and $-\frac23\cdot\frac19=-\frac{2}{27}$. || Algebra
+chk: Differentiate each term. First: $\frac{2x}{3}\sin(3x)+x^2\cos(3x)$. Second: $\frac29\cos(3x)-\frac{2x}{3}\sin(3x)$. Third: $-\frac29\cos(3x)$. Add them: only $x^2\cos(3x)$ is left. ✓
+ex: One factor that you can't integrate || Find $\displaystyle\int_0^1\arctan x\,dx$.
+plan: $\arctan x$ has no rule on the basic list, but its derivative is simple. So let $u=\arctan x$ and $dv=dx$. That is the same move as for $\int\ln x\,dx$.
+st: $u=\arctan x$ and $dv=dx$, so $du=\frac{1}{1+x^2}\,dx$ and $v=x$. || Differentiating turns $\arctan x$ into a fraction, which is easier to work with. || LIATE: Inverse trig is early in the list; [[derivative of $\arctan x$|3:der-2]]
+st: $\displaystyle\int_0^1\arctan x\,dx=\Big[x\arctan x\Big]_0^1-\int_0^1\frac{x}{1+x^2}\,dx$. || Evaluate $uv$ at both ends, and keep the limits on the new integral. || [[Integration by parts with limits|6:6e:pf-ibpdef]]
+st: $\Big[x\arctan x\Big]_0^1=1\cdot\frac\pi4-0=\frac\pi4$. || $\arctan1=\frac\pi4$ because $\tan\frac\pi4=1$. || [[FTC part 2|6:6b:thm-1]]
+st: $\displaystyle\int_0^1\frac{x}{1+x^2}\,dx=\frac12\Big[\ln(1+x^2)\Big]_0^1=\frac12\ln2$. || The top $x$ is half the derivative of the bottom, so this is a log, not another $\arctan$. || [[Logs from substitution|6:6d:pf-logderiv]]
+st: The answer is $\frac\pi4-\frac12\ln2$. || Parts subtracts the new integral. || [[Integration by parts with limits|6:6e:pf-ibpdef]]
+chk: $\frac\pi4-\frac12\ln2\approx0.785-0.347=0.439$. On $[0,1]$, $\arctan x$ rises from $0$ to about $0.785$ and is concave down. So the area is more than the triangle below it, $\frac12(0.785)\approx0.393$, and less than the rectangle, $0.785$. ✓
+ex: A log over a root, with limits || Find $\displaystyle\int_1^4\frac{\ln x}{\sqrt x}\,dx$.
+plan: Try a substitution first. $u=\ln x$ needs a $\frac1x$, but the integrand has $\frac{1}{\sqrt x}$, so it doesn't fit. Written as $x^{-1/2}\ln x$, this is a power times a log, which is a job for parts with $u=\ln x$.
+st: $u=\ln x$ and $dv=x^{-1/2}\,dx$, so $du=\frac1x\,dx$ and $v=2x^{1/2}$. || Logs come first in LIATE, and $x^{-1/2}$ is easy to integrate. || LIATE; [[power rule|6:6c:pf-power]]
+st: $\displaystyle\int_1^4\frac{\ln x}{\sqrt x}\,dx=\Big[2\sqrt x\ln x\Big]_1^4-\int_1^42x^{1/2}\cdot\frac1x\,dx$. || Put the four pieces into the formula. || [[Integration by parts with limits|6:6e:pf-ibpdef]]
+st: $2x^{1/2}\cdot\frac1x=2x^{-1/2}$, so the new integral is $\Big[4\sqrt x\Big]_1^4=8-4=4$. || Simplify before you integrate: $\frac12-1=-\frac12$. The log is gone, which was the goal. || Exponent rules; [[power rule|6:6c:pf-power]]
+st: $\Big[2\sqrt x\ln x\Big]_1^4=4\ln4-0$, so the answer is $4\ln4-4=8\ln2-4$. || $\ln1=0$, and $\ln4=2\ln2$. || [[FTC part 2|6:6b:thm-1]]
+chk: Differentiate the antiderivative: $\left(2\sqrt x\ln x-4\sqrt x\right)'=\frac{\ln x}{\sqrt x}+\frac{2}{\sqrt x}-\frac{2}{\sqrt x}=\frac{\ln x}{\sqrt x}$. ✓ The value is $8\ln2-4\approx1.545$, which is positive, as it must be because $\ln x\ge0$ on $[1,4]$. ✓
+ex: Parts with a table instead of a formula || $f$ has a continuous derivative. $f(0)=3$, $f(2)=5$ and $\displaystyle\int_0^2f(x)\,dx=7$. Find $\displaystyle\int_0^2x\,f'(x)\,dx$.
+plan: There is no formula for $f$, and you don't need one. The integrand is a product, and one factor is a derivative. That factor is easy to integrate: $\int f'(x)\,dx=f(x)$. So use parts with $dv=f'(x)\,dx$.
+st: $u=x$ and $dv=f'(x)\,dx$, so $du=dx$ and $v=f(x)$. || $x$ becomes $1$, and $f'$ becomes $f$, whose integral is given. || LIATE; an antiderivative of $f'$ is $f$
+st: $\displaystyle\int_0^2x\,f'(x)\,dx=\Big[x\,f(x)\Big]_0^2-\int_0^2f(x)\,dx$. || Put the pieces into the formula. || [[Integration by parts with limits|6:6e:pf-ibpdef]]
+st: $\Big[x\,f(x)\Big]_0^2=2f(2)-0\cdot f(0)=2\cdot5=10$. || The value $f(0)=3$ is multiplied by $0$, so it isn't needed. AP questions often give extra information. || Evaluate at both ends
+st: $10-7=3$. || Subtract the given integral. || [[Integration by parts with limits|6:6e:pf-ibpdef]]
+chk: Test with one function that fits the data: $f(x)=\frac34x^2-\frac12x+3$. It has $f(0)=3$, $f(2)=3-1+3=5$ and $\int_0^2f(x)\,dx=2-1+6=7$. Then $\int_0^2x\left(\frac32x-\frac12\right)dx=4-1=3$. ✓
+ap: "$\displaystyle\int_0^2x\,f'(x)\,dx=2f(2)-0\cdot f(0)-\int_0^2f(x)\,dx=10-7=3$."
+ex: The integral that comes back || Find $\displaystyle\int e^{2x}\cos x\,dx$.
+plan: Neither factor ever disappears: $e^{2x}$ stays an exponential, and $\cos x$ turns into $\sin x$ and back. So two rounds of parts bring back the integral you started with. Call it $I$, and solve for it like an unknown in algebra.
+st: Let $I=\displaystyle\int e^{2x}\cos x\,dx$. Round 1: $u=\cos x$, $dv=e^{2x}\,dx$, so $du=-\sin x\,dx$ and $v=\frac12e^{2x}$. || In LIATE, Trig comes before Exponential. || LIATE
+st: $I=\frac12e^{2x}\cos x+\frac12\displaystyle\int e^{2x}\sin x\,dx$. || The minus sign in the formula and the minus sign in $du$ make a plus. || [[Integration by parts|6:6e:der-0]]
+st: Round 2: $u=\sin x$, $dv=e^{2x}\,dx$, so $\displaystyle\int e^{2x}\sin x\,dx=\frac12e^{2x}\sin x-\frac12\int e^{2x}\cos x\,dx=\frac12e^{2x}\sin x-\frac12I$. || Choose the trig function for $u$ again. If you switch, you only get $I=I$. || [[Integration by parts|6:6e:der-0]]
+st: So $I=\frac12e^{2x}\cos x+\frac14e^{2x}\sin x-\frac14I$. || Put round 2 into round 1. The same $I$ is now on both sides. || Algebra
+st: Add $\frac14I$ to both sides: $\frac54I=\frac12e^{2x}\cos x+\frac14e^{2x}\sin x$. || Collect the $I$ terms, as in any equation. || Algebra
+st: Multiply by $\frac45$: $I=\frac15e^{2x}\left(2\cos x+\sin x\right)+C$. || $\frac45\cdot\frac12=\frac25$ and $\frac45\cdot\frac14=\frac15$. Add the $+C$ at the end. || [[$+C$|6:6c:pf-plusc]]
+chk: $\frac{d}{dx}\left[\frac15e^{2x}(2\cos x+\sin x)\right]=\frac15e^{2x}\left(4\cos x+2\sin x-2\sin x+\cos x\right)=\frac15e^{2x}\cdot5\cos x=e^{2x}\cos x$. ✓
+ex: Parts that ends in $\int\tan x\,dx$ || Find $\displaystyle\int x\sec^2x\,dx$.
+plan: There is no inside piece for substitution: the derivative of $x$ is not $\sec^2x$ or the other way around. It is a power of $x$ times a trig function, so use parts with $u=x$. $\sec^2x$ is easy to integrate.
+st: $u=x$ and $dv=\sec^2x\,dx$, so $du=dx$ and $v=\tan x$. || $x$ becomes $1$, and $\int\sec^2x\,dx=\tan x$. || LIATE; [[trig integrals|6:6c:pf-trig]]
+st: $\displaystyle\int x\sec^2x\,dx=x\tan x-\int\tan x\,dx$. || Substitute into $uv-\int v\,du$. || [[Integration by parts|6:6e:der-0]]
+st: $\displaystyle\int\tan x\,dx=-\ln|\cos x|$. || $\tan x=\frac{\sin x}{\cos x}$, and the top is minus the derivative of the bottom. || [[Logs from substitution|6:6d:pf-logderiv]]
+st: $\displaystyle\int x\sec^2x\,dx=x\tan x+\ln|\cos x|+C$. || Minus a minus is a plus. || Algebra
+chk: $\left(x\tan x+\ln|\cos x|\right)'=\tan x+x\sec^2x+\frac{-\sin x}{\cos x}=\tan x+x\sec^2x-\tan x=x\sec^2x$. ✓
+ex: Substitute first, then parts || Find $\displaystyle\int_0^1e^{\sqrt x}\,dx$.
+plan: Neither parts nor a plain substitution fits at first: there is no $\frac{1}{\sqrt x}$ to go with $e^{\sqrt x}$. So substitute $w=\sqrt x$ to get rid of the root. That leaves a power times $e^w$, which is a job for parts.
+st: $w=\sqrt x$, so $x=w^2$ and $dx=2w\,dw$. $x=0$ gives $w=0$, and $x=1$ gives $w=1$. || Solve for $x$ and differentiate. That way $dx$ is written in $w$, and nothing with $x$ is left. || [[Substitution with limits|6:6d:pf-subdef]]
+st: $\displaystyle\int_0^1e^{\sqrt x}\,dx=\int_0^12w\,e^w\,dw$. || $e^{\sqrt x}=e^w$, and $dx=2w\,dw$. || [[$u$-substitution|6:6d:der-1]]
+st: Parts: $u=2w$, $dv=e^w\,dw$, so $du=2\,dw$ and $v=e^w$. Then $\displaystyle\int_0^12we^w\,dw=\Big[2we^w\Big]_0^1-\int_0^12e^w\,dw$. || A power times an exponential: let the power be $u$. || [[Integration by parts with limits|6:6e:pf-ibpdef]]
+st: $\Big[2we^w\Big]_0^1=2e$ and $\displaystyle\int_0^12e^w\,dw=\Big[2e^w\Big]_0^1=2e-2$. || Evaluate each piece at both ends. || [[FTC part 2|6:6b:thm-1]]
+st: $2e-(2e-2)=2$. || The $e$ terms cancel. || Algebra
+chk: A computer estimate of $\int_0^1e^{\sqrt x}\,dx$ gives $2.0000$. ✓ Without limits, the antiderivative is $2(\sqrt x-1)e^{\sqrt x}$, and its derivative is $\frac{1}{\sqrt x}e^{\sqrt x}+2(\sqrt x-1)e^{\sqrt x}\cdot\frac{1}{2\sqrt x}=e^{\sqrt x}$. ✓
 link: Back to Unit 2: integration by parts is the product rule read backwards.
 link: Back to Topic 4: substitution undoes the chain rule, and parts undoes the product rule. Look for a substitution first; use parts when there isn't one.
 link: Ahead to Unit 8: parts comes back when an area or volume integral is a product, like $\int xe^x\,dx$.
@@ -2027,6 +2725,42 @@ st: Let $u=x+1$, so $du=dx$. The integral is $\int\frac{du}{u^2+4}$. || Substitu
 st: $=\frac12\arctan\frac u2+C$. || $u^2+4=u^2+2^2$, so $k=2$. || [[$\arctan$ form with a constant|6:6d:pf-aform]]
 st: $=\frac12\arctan\frac{x+1}{2}+C$. || Put $x$ back. || Substitute back
 chk: $\frac{d}{dx}\,\frac12\arctan\frac{x+1}{2}=\frac12\cdot\frac{1/2}{1+\left(\frac{x+1}{2}\right)^2}=\frac14\cdot\frac{4}{4+(x+1)^2}=\frac{1}{x^2+2x+5}$. ✓
+ex: A top with an $x$ in it || Find $\displaystyle\int\frac{7x+1}{x^2+x-6}\,dx$.
+plan: First check for the log pattern: the derivative of the bottom is $2x+1$, and the top is not a multiple of it. The bottom factors and the top has lower degree, so use partial fractions.
+st: $x^2+x-6=(x+3)(x-2)$. || Two numbers that multiply to $-6$ and add to $1$: $3$ and $-2$. || Factoring
+st: $\frac{7x+1}{(x+3)(x-2)}=\frac{A}{x+3}+\frac{B}{x-2}$, so $7x+1=A(x-2)+B(x+3)$. || Multiply both sides by the bottom. Each letter ends up next to the other factor. || [[Partial fractions|6:6f:pf-pf]]
+st: $x=2$: $15=5B$, so $B=3$. $\;x=-3$: $-20=-5A$, so $A=4$. || Pick the $x$ that makes one term $0$. Put it into the top, $7x+1$, as well. || [[Partial fractions|6:6f:pf-pf]]
+st: $\displaystyle\int\left(\frac{4}{x+3}+\frac{3}{x-2}\right)dx=4\ln|x+3|+3\ln|x-2|+C$. || Each piece is a constant over a linear factor. || [[Partial fractions, the log step|6:6f:pf-pf]]
+chk: Recombine: $4(x-2)+3(x+3)=4x-8+3x+9=7x+1$. ✓
+ex: Divide, then split || Find $\displaystyle\int\frac{2x^2-5x}{x^2-3x+2}\,dx$.
+plan: Top and bottom both have degree $2$, so partial fractions can't start yet. Equal degrees also count: divide first. Then split what is left.
+st: $2x^2-5x=2(x^2-3x+2)+(x-4)$. || The bottom goes in $2$ times: $2x^2-6x+4$. Subtract: $(2x^2-5x)-(2x^2-6x+4)=x-4$. || [[Divide first|6:6f:pf-div]]
+st: $\frac{2x^2-5x}{x^2-3x+2}=2+\frac{x-4}{(x-1)(x-2)}$. || The leftover top has degree $1$, lower than $2$, so now it can be split. || [[Divide first|6:6f:pf-div]]
+st: $x-4=A(x-2)+B(x-1)$. $\;x=1$: $-3=-A$, so $A=3$. $\;x=2$: $-2=B$. || Use the remainder $x-4$ here, not the original top. || [[Partial fractions|6:6f:pf-pf]]
+st: $\displaystyle\int\left(2+\frac{3}{x-1}-\frac{2}{x-2}\right)dx=2x+3\ln|x-1|-2\ln|x-2|+C$. || Don't lose the $2$ from the division. It integrates to $2x$. || [[Power rule|6:6c:pf-power]] and [[the log step|6:6f:pf-pf]]
+chk: Test one value, $x=3$. The original integrand is $\frac{18-15}{9-9+2}=\frac32$. The split form is $2+\frac32-\frac21=\frac32$. ✓ And for every $x$: $2(x^2-3x+2)+3(x-2)-2(x-1)=2x^2-5x$. ✓
+ex: Complete the square under a root || Find $\displaystyle\int\frac{dx}{\sqrt{5+4x-x^2}}$.
+plan: A quadratic under a root with $-x^2$ suggests the arcsine form, $\sqrt{a^2-u^2}$. Complete the square to reach it. Take out the minus sign first, because that is where most mistakes happen.
+st: $5+4x-x^2=5-(x^2-4x)$. || Factor $-1$ out of both $x$-terms. The sign of $4x$ changes inside. || Algebra
+st: $=5-\left[(x-2)^2-4\right]=9-(x-2)^2$. || $(x-2)^2=x^2-4x+4$, so $x^2-4x=(x-2)^2-4$. The minus in front turns $-4$ into $+4$, and $5+4=9$. || [[Completing the square|6:6f:pf-sq]]
+st: Let $u=x-2$, so $du=dx$. The integral is $\displaystyle\int\frac{du}{\sqrt{3^2-u^2}}$. || Now it matches the form with $a=3$. || [[$u$-substitution|6:6d:der-1]]
+st: $=\arcsin\frac u3+C=\arcsin\frac{x-2}{3}+C$. || The arcsine form has no $\frac1a$ in front. Only the arctangent form does. || [[Inverse trig with a constant|6:6d:pf-aform]]
+chk: $\frac{d}{dx}\arcsin\frac{x-2}{3}=\frac{1/3}{\sqrt{1-\frac{(x-2)^2}{9}}}=\frac{1}{\sqrt{9-(x-2)^2}}=\frac{1}{\sqrt{5+4x-x^2}}$. ✓
+ex: A factor with a $2$ in front || Find $\displaystyle\int_0^1\frac{dx}{2x^2+5x+2}$.
+plan: The bottom factors, and the top has lower degree, so use partial fractions. The new difficulty is the factor $2x+1$: integrating $\frac{1}{2x+1}$ gives a $\frac12$, just like a substitution.
+st: $2x^2+5x+2=(2x+1)(x+2)$. || Check: $(2x+1)(x+2)=2x^2+4x+x+2$. || Factoring
+st: $\dfrac{1}{(2x+1)(x+2)}=\dfrac{A}{2x+1}+\dfrac{B}{x+2}$, so $1=A(x+2)+B(2x+1)$. || Multiply both sides by the bottom to clear the fractions. || [[Partial fractions|6:6f:pf-pf]]
+st: $x=-\frac12$: $1=\frac32A$, so $A=\frac23$. $\;x=-2$: $1=-3B$, so $B=-\frac13$. || Choose the $x$ that makes each factor zero, so one term disappears. || [[Partial fractions|6:6f:pf-pf]]
+st: $\displaystyle\int\frac{2/3}{2x+1}\,dx=\frac23\cdot\frac12\ln|2x+1|=\frac13\ln|2x+1|$, and $\displaystyle\int\frac{-1/3}{x+2}\,dx=-\frac13\ln|x+2|$. || With $u=2x+1$, $du=2\,dx$, so a $\frac12$ comes out. Forgetting it is the most common mistake here. || [[$u$-substitution|6:6d:der-1]], [[the log step|6:6f:pf-pf]]
+st: $\left[\frac13\ln|2x+1|-\frac13\ln|x+2|\right]_0^1=\frac13(\ln3-\ln3)-\frac13(\ln1-\ln2)=\frac13\ln2$. || At $x=1$ both logs are $\ln3$ and cancel. At $x=0$ it is $\frac13(0-\ln2)$, and subtracting it gives $+\frac13\ln2$. || [[FTC part 2|6:6b:thm-1]]
+chk: $\frac13\ln2\approx0.2310$, and a computer estimate of the integral gives $0.23105$. ✓ Recombine: $\frac{2/3}{2x+1}-\frac{1/3}{x+2}=\frac{\frac23(x+2)-\frac13(2x+1)}{(2x+1)(x+2)}=\frac{1}{(2x+1)(x+2)}$. ✓
+ex: A logistic-style split || Find $\displaystyle\int\frac{6}{y(6-y)}\,dy$.
+plan: This is the fraction that shows up when you solve a logistic differential equation. The bottom is already factored, so go straight to $A$ and $B$. Watch the sign in $6-y$: its derivative is $-1$.
+st: $\dfrac{6}{y(6-y)}=\dfrac{A}{y}+\dfrac{B}{6-y}$, so $6=A(6-y)+By$. || Clear the fractions. || [[Partial fractions|6:6f:pf-pf]]
+st: $y=0$: $6=6A$, so $A=1$. $\;y=6$: $6=6B$, so $B=1$. || Each choice makes one term vanish. || [[Partial fractions|6:6f:pf-pf]]
+st: $\displaystyle\int\left(\frac1y+\frac{1}{6-y}\right)dy=\ln|y|-\ln|6-y|+C$. || With $u=6-y$, $du=-dy$, so $\int\frac{dy}{6-y}=-\ln|6-y|$. The minus sign is easy to lose. || [[$u$-substitution|6:6d:der-1]], [[the log step|6:6f:pf-pf]]
+st: You may also write it as $\ln\left|\dfrac{y}{6-y}\right|+C$. || A difference of logs is the log of a quotient. || Log rules
+chk: $\frac{d}{dy}\left(\ln|y|-\ln|6-y|\right)=\frac1y-\frac{-1}{6-y}=\frac1y+\frac{1}{6-y}=\frac{(6-y)+y}{y(6-y)}=\frac{6}{y(6-y)}$. ✓
 link: Back to Topic 3: every piece ends up as $\ln$ or $\arctan$, both on the basic list.
 link: Back to Topic 4: completing the square sets up a substitution.
 link: Ahead to Unit 7: the logistic equation is solved with exactly this kind of split: $\frac{1}{P(L-P)}=\frac1L\left(\frac1P+\frac{1}{L-P}\right)$.
@@ -2086,6 +2820,45 @@ st: $\displaystyle\int_0^1\frac{dx}{\sqrt x}=\lim_{t\to0^+}\int_t^1x^{-1/2}\,dx$
 st: $\displaystyle\int_t^1x^{-1/2}\,dx=\Big[2x^{1/2}\Big]_t^1=2-2\sqrt t$. || $\frac{x^{1/2}}{1/2}=2\sqrt x$. || [[Power rule|6:6c:pf-power]], [[FTC part 2|6:6b:thm-1]]
 st: $\displaystyle\lim_{t\to0^+}\left(2-2\sqrt t\right)=2$. It converges to $2$, even though the region is infinitely tall. || $\sqrt t\to0$ as $t\to0^+$. || Limit
 chk: On $(0,1]$, $\frac{1}{\sqrt x}\ge1$, so the area must be at least the area of the $1\times1$ square. $2\ge1$. ✓ And $(2\sqrt x)'=\frac{1}{\sqrt x}$. ✓
+ex: A substitution inside a limit || Find $\displaystyle\int_2^\infty\frac{dx}{x(\ln x)^2}$, or show that it diverges.
+plan: The interval is infinite, so write a limit first. Inside, $\ln x$ and its derivative $\frac1x$ are both there, so substitute $u=\ln x$.
+st: $\displaystyle\int_2^\infty\frac{dx}{x(\ln x)^2}=\lim_{b\to\infty}\int_2^b\frac{dx}{x(\ln x)^2}$. || Replace $\infty$ with $b$ before you do anything else. || [[Improper integral|6:6g:pf-impdef]]
+st: $u=\ln x$, $du=\frac1x\,dx$. The limits become $u=\ln2$ and $u=\ln b$. || Change the limits too. The lower limit is $\ln2$, not $2$. || [[Substitution with limits|6:6d:pf-subdef]]
+st: $\displaystyle\int_{\ln2}^{\ln b}u^{-2}\,du=\left[-\frac1u\right]_{\ln2}^{\ln b}=\frac{1}{\ln2}-\frac{1}{\ln b}$. || Power rule with $n=-2$, then upper minus lower. || [[Power rule|6:6c:pf-power]], [[FTC part 2|6:6b:thm-1]]
+st: As $b\to\infty$, $\ln b\to\infty$, so $\frac{1}{\ln b}\to0$. The integral converges to $\frac{1}{\ln2}$. || $\ln b$ grows slowly, but it does grow without bound. || Limit at infinity
+chk: In $u$ the integral is $\int_{\ln2}^\infty\frac{du}{u^2}$, which is like a $p$-integral with $p=2>1$, so it should converge. ✓ The value is $\frac{1}{\ln2}\approx1.443$, and it is positive. ✓
+ap: "$\displaystyle\int_2^\infty\frac{dx}{x(\ln x)^2}=\lim_{b\to\infty}\left(\frac{1}{\ln2}-\frac{1}{\ln b}\right)=\frac{1}{\ln2}$."
+ex: Parts, then a limit that needs L'Hôpital || Find $\displaystyle\int_1^\infty\frac{\ln x}{x^2}\,dx$, or show that it diverges.
+plan: Three tools in order. The infinite interval needs a limit. The product $x^{-2}\ln x$ needs parts with $u=\ln x$. Then the limit has a form $\frac\infty\infty$, which needs L'Hôpital's Rule.
+st: $\displaystyle\int_1^\infty\frac{\ln x}{x^2}\,dx=\lim_{b\to\infty}\int_1^bx^{-2}\ln x\,dx$. || The interval is infinite. || [[Improper integral|6:6g:pf-impdef]]
+st: $u=\ln x$ and $dv=x^{-2}\,dx$, so $du=\frac1x\,dx$ and $v=-\frac1x$. || The log gets simpler when differentiated. || LIATE; [[power rule|6:6c:pf-power]]
+st: $\displaystyle\int_1^bx^{-2}\ln x\,dx=\left[-\frac{\ln x}{x}\right]_1^b+\int_1^b\frac{1}{x^2}\,dx$. || $-\int v\,du=-\int\left(-\frac1x\right)\frac1x\,dx$, and two minus signs make a plus. || [[Integration by parts with limits|6:6e:pf-ibpdef]]
+st: $=-\frac{\ln b}{b}+\left(1-\frac1b\right)$. || $\ln1=0$, and $\int_1^bx^{-2}\,dx=1-\frac1b$. || [[FTC part 2|6:6b:thm-1]]
+st: $\displaystyle\lim_{b\to\infty}\frac{\ln b}{b}=\lim_{b\to\infty}\frac{1/b}{1}=0$. || Both $\ln b$ and $b$ go to $\infty$, so you may use L'Hôpital's Rule: differentiate the top and the bottom separately. || [[L'Hôpital's Rule|4:thm-0]]
+st: So the limit is $-0+(1-0)=1$. The integral converges to $1$. || Each piece has a finite limit, so you can add them. || [[Limit laws|1:1b:pf-laws]]
+chk: Differentiate the antiderivative: $\left(-\frac{\ln x+1}{x}\right)'=-\frac{\frac1x\cdot x-(\ln x+1)}{x^2}=\frac{\ln x}{x^2}$. ✓ At $b=1000$ the area is already $1-\frac{\ln1000+1}{1000}\approx0.992$, close to $1$. ✓
+ex: A blow-up in the middle that still converges || Find $\displaystyle\int_0^9\frac{dx}{\sqrt[3]{x-1}}$, or show that it diverges.
+plan: Look for a blow-up before you integrate. The bottom is $0$ at $x=1$, which is inside $[0,9]$. So split there and take a limit from each side. Both halves must converge.
+st: $\displaystyle\int_0^9\frac{dx}{\sqrt[3]{x-1}}=\lim_{s\to1^-}\int_0^s(x-1)^{-1/3}\,dx+\lim_{t\to1^+}\int_t^9(x-1)^{-1/3}\,dx$. || Two different letters, because the two sides are separate limits. || [[Improper integrals|6:6g:pf-impdef]]
+st: An antiderivative is $\frac32(x-1)^{2/3}$. || With $u=x-1$: $-\frac13+1=\frac23$, and dividing by $\frac23$ is multiplying by $\frac32$. || [[Power rule|6:6c:pf-power]]
+st: Left half: $\displaystyle\lim_{s\to1^-}\left[\frac32(s-1)^{2/3}-\frac32(-1)^{2/3}\right]=0-\frac32=-\frac32$. || $(-1)^{2/3}=\left(\sqrt[3]{-1}\right)^2=1$. The answer is negative because $\sqrt[3]{x-1}$ is negative for $x<1$. || [[FTC part 2|6:6b:thm-1]]
+st: Right half: $\displaystyle\lim_{t\to1^+}\left[\frac32\cdot8^{2/3}-\frac32(t-1)^{2/3}\right]=\frac32\cdot4-0=6$. || $8^{2/3}=\left(\sqrt[3]8\right)^2=4$. || [[FTC part 2|6:6b:thm-1]]
+st: Both limits are finite, so the integral converges to $-\frac32+6=\frac92$. || You may add the halves only after you know that each one converges. || [[Improper integrals|6:6g:pf-impdef]]
+chk: Differentiate: $\left(\frac32(x-1)^{2/3}\right)'=(x-1)^{-1/3}$. ✓ Compare with $\int_{-1}^1\frac{dx}{x^2}$, which diverges. There the power is $2$, so the curve rises too fast. Here the power is only $\frac13$, less than $1$, so the area near the blow-up is finite. ✓
+ex: A blow-up at the top end, with $\arcsin$ || Find $\displaystyle\int_0^3\frac{dx}{\sqrt{9-x^2}}$, or show that it diverges.
+plan: At $x=3$ the bottom is $\sqrt0=0$, so the integrand blows up at the upper limit. That makes it improper even though the interval is finite. Replace $3$ with $b$ and let $b\to3^-$.
+st: $\displaystyle\int_0^3\frac{dx}{\sqrt{9-x^2}}=\lim_{b\to3^-}\int_0^b\frac{dx}{\sqrt{9-x^2}}$. || Approach $3$ from the left, because the interval is to the left of $3$. || [[Improper integral|6:6g:pf-impdef]]
+st: $\displaystyle\int_0^b\frac{dx}{\sqrt{9-x^2}}=\left[\arcsin\frac x3\right]_0^b=\arcsin\frac b3-0$. || $9-x^2=3^2-x^2$, so $a=3$ in the arcsine form. || [[Inverse trig with a constant|6:6d:pf-aform]]
+st: $\displaystyle\lim_{b\to3^-}\arcsin\frac b3=\arcsin1=\frac\pi2$. The integral converges to $\frac\pi2$. || $\arcsin$ is continuous at $1$, so you may put in $b=3$ once the limit is written. || Limit of a continuous function
+chk: A computer estimate gives $1.5708$, and $\frac\pi2\approx1.5708$. ✓ Near $x=3$, $9-x^2=(3-x)(3+x)\approx6(3-x)$, so the integrand acts like $\frac{1}{\sqrt6\sqrt{3-x}}$: a power $\frac12<1$ at a blow-up, which converges, like $\int_0^1\frac{dx}{\sqrt x}$. ✓
+ap: "$\displaystyle\int_0^3\frac{dx}{\sqrt{9-x^2}}=\lim_{b\to3^-}\arcsin\frac b3=\frac\pi2$."
+ex: The height goes to $0$, but the area doesn't stop || Find $\displaystyle\int_1^\infty\frac{x}{x^2+1}\,dx$, or show that it diverges.
+plan: The interval is infinite, so write a limit first. Inside, the top $x$ is half the derivative of the bottom, so the antiderivative is a log. Logs grow without bound, so watch for divergence.
+st: $\displaystyle\int_1^\infty\frac{x}{x^2+1}\,dx=\lim_{b\to\infty}\int_1^b\frac{x}{x^2+1}\,dx$. || Replace $\infty$ with $b$ before integrating. || [[Improper integral|6:6g:pf-impdef]]
+st: $\displaystyle\int_1^b\frac{x}{x^2+1}\,dx=\left[\frac12\ln(x^2+1)\right]_1^b=\frac12\ln(b^2+1)-\frac12\ln2$. || $u=x^2+1$, $du=2x\,dx$, so $x\,dx=\frac12du$. No absolute value is needed: $x^2+1>0$. || [[Logs from substitution|6:6d:pf-logderiv]]
+st: As $b\to\infty$, $\ln(b^2+1)\to\infty$. So the integral diverges. || A log grows slowly, but it grows without bound. || Limit at infinity
+chk: For large $x$, $\frac{x}{x^2+1}\approx\frac{x}{x^2}=\frac1x$, and $\int_1^\infty\frac{dx}{x}$ diverges ($p=1$). So divergence is what we should expect. ✓ The height does go to $0$, but like $\frac1x$, not fast enough.
+ap: "$\displaystyle\lim_{b\to\infty}\left(\frac12\ln(b^2+1)-\frac12\ln2\right)=\infty$, so $\displaystyle\int_1^\infty\frac{x}{x^2+1}\,dx$ diverges."
 link: Back to Unit 1: improper integrals are limits, and the same limit rules apply.
 link: Back to Topic 2: improper integrals exist because FTC part 2 needs a closed, finite interval.
 link: Ahead to Unit 10: the integral test says $\sum\frac1{n^p}$ converges exactly when $\int_1^\infty\frac{dx}{x^p}$ does.
